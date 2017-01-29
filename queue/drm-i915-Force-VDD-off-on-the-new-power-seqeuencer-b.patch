@@ -1,4 +1,4 @@
-From 8581f1b5ee0837e55197f036406bc99746ac94b2 Mon Sep 17 00:00:00 2001
+From 8c8a7bb5ed34f1691193abac2a6785389909dcb3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
 Date: Tue, 20 Dec 2016 18:51:17 +0200
 Subject: [PATCH] drm/i915: Force VDD off on the new power seqeuencer before
@@ -39,22 +39,26 @@ Link: http://patchwork.freedesktop.org/patch/msgid/20161220165117.24801-1-ville.
 Reviewed-by: David Weinehall <david.weinehall@linux.intel.com>
 (cherry picked from commit 5d5ab2d26f32bdaa5872b938658e0bf8d341bc4c)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+---
+ drivers/gpu/drm/i915/intel_dp.c | 41 ++++++++++++++++++++++++++++++++++-------
+ drivers/pinctrl/pinctrl-amd.c   | 39 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 73 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/intel_dp.c b/drivers/gpu/drm/i915/intel_dp.c
-index d9bc19be855e..0b8e8eb85c19 100644
+index b8aeb28e14d7..878cc0222392 100644
 --- a/drivers/gpu/drm/i915/intel_dp.c
 +++ b/drivers/gpu/drm/i915/intel_dp.c
-@@ -355,7 +355,8 @@ intel_dp_init_panel_power_sequencer(struct drm_device *dev,
- 				    struct intel_dp *intel_dp);
+@@ -252,7 +252,8 @@ static void intel_dp_unpack_aux(uint32_t src, uint8_t *dst, int dst_bytes)
+ 
+ static void
+ intel_dp_init_panel_power_sequencer(struct drm_device *dev,
+-				    struct intel_dp *intel_dp);
++				    struct intel_dp *intel_dp,
++				    bool force_disable_vdd);
  static void
  intel_dp_init_panel_power_sequencer_registers(struct drm_device *dev,
--					      struct intel_dp *intel_dp);
-+					      struct intel_dp *intel_dp,
-+					      bool force_disable_vdd);
- static void
- intel_dp_pps_init(struct drm_device *dev, struct intel_dp *intel_dp);
- 
-@@ -516,7 +517,7 @@ vlv_power_sequencer_pipe(struct intel_dp *intel_dp)
+ 					      struct intel_dp *intel_dp);
+@@ -415,7 +416,7 @@ vlv_power_sequencer_pipe(struct intel_dp *intel_dp)
  
  	/* init power sequencer on this pipe and port */
  	intel_dp_init_panel_power_sequencer(dev, intel_dp);
@@ -63,7 +67,7 @@ index d9bc19be855e..0b8e8eb85c19 100644
  
  	/*
  	 * Even vdd force doesn't work until we've made
-@@ -553,7 +554,7 @@ bxt_power_sequencer_idx(struct intel_dp *intel_dp)
+@@ -452,7 +453,7 @@ bxt_power_sequencer_idx(struct intel_dp *intel_dp)
  	 * Only the HW needs to be reprogrammed, the SW state is fixed and
  	 * has been setup during connector init.
  	 */
@@ -72,7 +76,7 @@ index d9bc19be855e..0b8e8eb85c19 100644
  
  	return 0;
  }
-@@ -636,7 +637,7 @@ vlv_initial_power_sequencer_setup(struct intel_dp *intel_dp)
+@@ -535,7 +536,7 @@ vlv_initial_power_sequencer_setup(struct intel_dp *intel_dp)
  		      port_name(port), pipe_name(intel_dp->pps_pipe));
  
  	intel_dp_init_panel_power_sequencer(dev, intel_dp);
@@ -81,7 +85,7 @@ index d9bc19be855e..0b8e8eb85c19 100644
  }
  
  void intel_power_sequencer_reset(struct drm_i915_private *dev_priv)
-@@ -2912,7 +2913,7 @@ static void vlv_init_panel_power_sequencer(struct intel_dp *intel_dp)
+@@ -2832,7 +2833,7 @@ static void vlv_init_panel_power_sequencer(struct intel_dp *intel_dp)
  
  	/* init power sequencer on this pipe and port */
  	intel_dp_init_panel_power_sequencer(dev, intel_dp);
@@ -89,8 +93,8 @@ index d9bc19be855e..0b8e8eb85c19 100644
 +	intel_dp_init_panel_power_sequencer_registers(dev, intel_dp, true);
  }
  
- static void vlv_pre_enable_dp(struct intel_encoder *encoder,
-@@ -5055,7 +5056,8 @@ intel_dp_init_panel_power_sequencer(struct drm_device *dev,
+ static void vlv_pre_enable_dp(struct intel_encoder *encoder)
+@@ -4919,7 +4920,8 @@ intel_dp_init_panel_power_sequencer(struct drm_device *dev,
  
  static void
  intel_dp_init_panel_power_sequencer_registers(struct drm_device *dev,
@@ -100,7 +104,7 @@ index d9bc19be855e..0b8e8eb85c19 100644
  {
  	struct drm_i915_private *dev_priv = to_i915(dev);
  	u32 pp_on, pp_off, pp_div, port_sel = 0;
-@@ -5068,6 +5070,31 @@ intel_dp_init_panel_power_sequencer_registers(struct drm_device *dev,
+@@ -4932,6 +4934,31 @@ intel_dp_init_panel_power_sequencer_registers(struct drm_device *dev,
  
  	intel_pps_get_registers(dev_priv, intel_dp, &regs);
  
@@ -132,15 +136,12 @@ index d9bc19be855e..0b8e8eb85c19 100644
  	pp_on = (seq->t1_t3 << PANEL_POWER_UP_DELAY_SHIFT) |
  		(seq->t8 << PANEL_LIGHT_ON_DELAY_SHIFT);
  	pp_off = (seq->t9 << PANEL_LIGHT_OFF_DELAY_SHIFT) |
-@@ -5122,7 +5149,7 @@ static void intel_dp_pps_init(struct drm_device *dev,
+@@ -5398,7 +5425,7 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
  		vlv_initial_power_sequencer_setup(intel_dp);
  	} else {
  		intel_dp_init_panel_power_sequencer(dev, intel_dp);
 -		intel_dp_init_panel_power_sequencer_registers(dev, intel_dp);
 +		intel_dp_init_panel_power_sequencer_registers(dev, intel_dp, false);
  	}
- }
  
--- 
-2.10.1
-
+ 	intel_edp_panel_vdd_sanitize(intel_dp);
