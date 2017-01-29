@@ -8,7 +8,6 @@ fscrypt-fix-renaming-and-linking-special-files.patch
 parisc-Mark-cr16-clocksource-unstable-on-SMP-systems.patch
 ARM-davinci-da850-don-t-add-emac-clock-to-lookup-tab.patch
 mac80211-initialize-fast-xmit-info-later.patch
-asm-prototypes-Clear-any-CPP-defines-before-declarin.patch
 gcc-plugins-update-gcc-common.h-for-gcc-7.patch
 drm-i915-Fix-oopses-in-the-overlay-code-due-to-i915_.patch
 drm-i915-Fix-oops-in-overlay-due-to-frontbuffer-trac.patch
