@@ -64,7 +64,6 @@ usb-musb-blackfin-add-bfin_fifo_offset-in-bfin_ops.patch
 ALSA-usb-audio-Fix-bogus-error-return-in-snd_usb_cre.patch
 USB-serial-kl5kusb105-abort-on-open-exception-path.patch
 usb-gadget-Fix-second-argument-of-percpu_ida_alloc.patch
-usb-gadget-fix-request-length-error-for-isoc-transfe.patch
 ARM-dts-r8a7794-Correct-hsusb-parent-clock.patch
 USB-phy-am335x-control-fix-device-and-of_node-leaks.patch
 arm64-dts-hip06-Correct-hardware-pin-number-of-usb-n.patch
