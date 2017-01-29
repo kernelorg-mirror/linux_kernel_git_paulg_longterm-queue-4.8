@@ -9,10 +9,7 @@ parisc-Mark-cr16-clocksource-unstable-on-SMP-systems.patch
 ARM-davinci-da850-don-t-add-emac-clock-to-lookup-tab.patch
 mac80211-initialize-fast-xmit-info-later.patch
 gcc-plugins-update-gcc-common.h-for-gcc-7.patch
-drm-i915-Fix-oopses-in-the-overlay-code-due-to-i915_.patch
-drm-i915-Fix-oops-in-overlay-due-to-frontbuffer-trac.patch
 drm-i915-Force-VDD-off-on-the-new-power-seqeuencer-b.patch
-drm-i915-Initialize-overlay-last_flip-properly.patch
 KVM-x86-reset-MMU-on-KVM_SET_VCPU_EVENTS.patch
 KVM-MIPS-Don-t-clobber-CP0_Status.UX.patch
 KVM-MIPS-Flush-KVM-entry-code-from-icache-globally.patch
