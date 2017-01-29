@@ -1,0 +1,32 @@
+From 51c1685d956221576e165dd88a20063b169bae5a Mon Sep 17 00:00:00 2001
+From: Hans de Goede <hdegoede@redhat.com>
+Date: Tue, 27 Dec 2016 13:13:42 +0200
+Subject: [PATCH] usb: dwc3: pci: Fix dr_mode misspelling
+
+commit 51c1685d956221576e165dd88a20063b169bae5a upstream.
+
+usb_get_dr_mode() expects the device-property to be spelled
+"dr_mode" not "dr-mode".
+
+Spelling it properly fixes the following warning showing up in dmesg:
+[ 8704.500545] dwc3 dwc3.2.auto: Configuration mismatch. dr_mode forced to gadget
+
+Signed-off-by: Hans de Goede <hdegoede@redhat.com
+Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+
+diff --git a/drivers/usb/dwc3/dwc3-pci.c b/drivers/usb/dwc3/dwc3-pci.c
+index 2b73339f286b..409d2eb848b5 100644
+--- a/drivers/usb/dwc3/dwc3-pci.c
++++ b/drivers/usb/dwc3/dwc3-pci.c
+@@ -115,7 +115,7 @@ static int dwc3_pci_quirks(struct dwc3_pci *dwc)
+ 		int ret;
+ 
+ 		struct property_entry properties[] = {
+-			PROPERTY_ENTRY_STRING("dr-mode", "peripheral"),
++			PROPERTY_ENTRY_STRING("dr_mode", "peripheral"),
+ 			{ }
+ 		};
+ 
+-- 
+2.10.1
+
