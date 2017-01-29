@@ -7,7 +7,6 @@ ALSA-usb-audio-Fix-irq-process-data-synchronization.patch
 fscrypt-fix-renaming-and-linking-special-files.patch
 parisc-Mark-cr16-clocksource-unstable-on-SMP-systems.patch
 ARM-davinci-da850-don-t-add-emac-clock-to-lookup-tab.patch
-pinctrl-amd-Set-the-level-based-on-ACPI-tables.patch
 mac80211-initialize-fast-xmit-info-later.patch
 asm-prototypes-Clear-any-CPP-defines-before-declarin.patch
 gcc-plugins-update-gcc-common.h-for-gcc-7.patch
