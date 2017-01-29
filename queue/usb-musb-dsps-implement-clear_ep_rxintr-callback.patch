@@ -1,4 +1,4 @@
-From c48400baa02155a5ddad63e8554602e48782278c Mon Sep 17 00:00:00 2001
+From 70754dfe7f31cd73b47528800004674d96a8f15b Mon Sep 17 00:00:00 2001
 From: Bin Liu <b-liu@ti.com>
 Date: Tue, 3 Jan 2017 18:13:47 -0600
 Subject: [PATCH] usb: musb: dsps: implement clear_ep_rxintr() callback
@@ -23,13 +23,16 @@ but I only validated the fix back to v4.1, so only cc stable for v4.1+.
 cc: stable@vger.kernel.org # 4.1+
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/usb/musb/musb_dsps.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/drivers/usb/musb/musb_dsps.c b/drivers/usb/musb/musb_dsps.c
-index feae1561b9ab..9f125e179acd 100644
+index 2537179636db..6af150bce544 100644
 --- a/drivers/usb/musb/musb_dsps.c
 +++ b/drivers/usb/musb/musb_dsps.c
-@@ -267,6 +267,17 @@ static void otg_timer(unsigned long _musb)
- 	pm_runtime_put_autosuspend(dev);
+@@ -277,6 +277,17 @@ static void otg_timer(unsigned long _musb)
+ 	spin_unlock_irqrestore(&musb->lock, flags);
  }
  
 +void dsps_musb_clear_ep_rxintr(struct musb *musb, int epnum)
@@ -46,8 +49,8 @@ index feae1561b9ab..9f125e179acd 100644
  static irqreturn_t dsps_interrupt(int irq, void *hci)
  {
  	struct musb  *musb = hci;
-@@ -622,6 +633,7 @@ static struct musb_platform_ops dsps_ops = {
- 
+@@ -623,6 +634,7 @@ static struct musb_platform_ops dsps_ops = {
+ 	.try_idle	= dsps_musb_try_idle,
  	.set_mode	= dsps_musb_set_mode,
  	.recover	= dsps_musb_recover,
 +	.clear_ep_rxintr = dsps_musb_clear_ep_rxintr,
