@@ -1,4 +1,4 @@
-From 8f8983a5683623b62b339d159573f95a1fce44f3 Mon Sep 17 00:00:00 2001
+From 5a2cf2323cfcd1a2608bfdbe55824d4c873a9f9e Mon Sep 17 00:00:00 2001
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Date: Fri, 1 Apr 2016 17:13:12 +0300
 Subject: [PATCH] usb: dwc3: pci: add Intel Gemini Lake PCI ID
@@ -10,9 +10,12 @@ the new ID to the supported Devices.
 
 Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+---
+ drivers/usb/dwc3/dwc3-pci.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/usb/dwc3/dwc3-pci.c b/drivers/usb/dwc3/dwc3-pci.c
-index b01156343513..cce0a220b6b0 100644
+index 6df0f5dad9a4..788853b5b215 100644
 --- a/drivers/usb/dwc3/dwc3-pci.c
 +++ b/drivers/usb/dwc3/dwc3-pci.c
 @@ -38,6 +38,7 @@
@@ -21,9 +24,9 @@ index b01156343513..cce0a220b6b0 100644
  #define PCI_DEVICE_ID_INTEL_KBP			0xa2b0
 +#define PCI_DEVICE_ID_INTEL_GLK			0x31aa
  
- #define PCI_INTEL_BXT_DSM_UUID		"732b85d5-b7a7-4a1b-9ba0-4bbd00ffd511"
- #define PCI_INTEL_BXT_FUNC_PMU_PWR	4
-@@ -267,6 +268,7 @@ static const struct pci_device_id dwc3_pci_id_table[] = {
+ static const struct acpi_gpio_params reset_gpios = { 0, 0, false };
+ static const struct acpi_gpio_params cs_gpios = { 1, 0, false };
+@@ -229,6 +230,7 @@ static const struct pci_device_id dwc3_pci_id_table[] = {
  	{ PCI_DEVICE(PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_BXT_M), },
  	{ PCI_DEVICE(PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_APL), },
  	{ PCI_DEVICE(PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_KBP), },
