@@ -1,14 +1,11 @@
 iio-common-st_sensors-fix-channel-data-parsing.patch
 iio-max44000-correct-value-in-illuminance_integratio.patch
 iio-bmi160-Fix-time-needed-to-sleep-after-command-ex.patch
-staging-octeon-Call-SET_NETDEV_DEV.patch
 ALSA-hda-Fix-up-GPIO-for-ASUS-ROG-Ranger.patch
 ALSA-hda-Apply-asus-mode8-fixup-to-ASUS-X71SL.patch
 ALSA-usb-audio-Fix-irq-process-data-synchronization.patch
 fscrypt-fix-renaming-and-linking-special-files.patch
-parisc-Add-line-break-when-printing-segfault-info.patch
 parisc-Mark-cr16-clocksource-unstable-on-SMP-systems.patch
-HID-sensor-hub-Move-the-memset-to-sensor_hub_get_fea.patch
 ARM-davinci-da850-don-t-add-emac-clock-to-lookup-tab.patch
 pinctrl-amd-Set-the-level-based-on-ACPI-tables.patch
 mac80211-initialize-fast-xmit-info-later.patch
@@ -31,7 +28,6 @@ USB-gadgetfs-fix-checks-of-wTotalLength-in-config-de.patch
 USB-fix-problems-with-duplicate-endpoint-addresses.patch
 USB-dummy-hcd-fix-bug-in-stop_activity-handle-ep0.patch
 usb-gadget-composite-Test-get_alt-presence-instead-o.patch
-usb-dwc3-core-avoid-Overflow-events.patch
 usb-xhci-fix-possible-wild-pointer.patch
 usb-xhci-apply-XHCI_PME_STUCK_QUIRK-to-Intel-Apollo-.patch
 xhci-free-xhci-virtual-devices-with-leaf-nodes-first.patch
