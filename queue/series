@@ -69,7 +69,6 @@ USB-phy-am335x-control-fix-device-and-of_node-leaks.patch
 arm64-dts-hip06-Correct-hardware-pin-number-of-usb-n.patch
 ARM-dts-sun7i-bananapi-m1-plus-Enable-USB-PHY-for-US.patch
 USB-serial-io_ti-bind-to-interface-after-fw-download.patch
-mei-fix-parameter-rename-KDoc.patch
 mei-bus-fix-mei_cldev_enable-KDoc.patch
 mei-move-write-cb-to-completion-on-credentials-failu.patch
 staging-iio-ad7606-fix-improper-setting-of-oversampl.patch
