@@ -1,4 +1,4 @@
-From 4fd29ec47212c8cbf98916af519019ccc5e58e49 Mon Sep 17 00:00:00 2001
+From 6e4ffebc4401c5ddd0f510bfaeabca7f2f7205be Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Tue, 8 Nov 2016 11:59:26 +1100
 Subject: [PATCH] xfs: check return value of _trans_reserve_quota_nblks
@@ -10,24 +10,29 @@ Check the return value of xfs_trans_reserve_quota_nblks for errors.
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+[PG: re-indent for the deeper nesting in the 4.8 baseline.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+---
+ fs/xfs/libxfs/xfs_bmap.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index c6eb21940783..71dd6d783710 100644
+index b060bca93402..2f0c29edf36a 100644
 --- a/fs/xfs/libxfs/xfs_bmap.c
 +++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -4902,8 +4902,11 @@ xfs_bmap_del_extent_delay(
- 	 * sb counters as we might have to borrow some blocks for the
- 	 * indirect block accounting.
- 	 */
--	xfs_trans_reserve_quota_nblks(NULL, ip, -((long)del->br_blockcount), 0,
-+	error = xfs_trans_reserve_quota_nblks(NULL, ip,
-+			-((long)del->br_blockcount), 0,
- 			isrt ? XFS_QMOPT_RES_RTBLKS : XFS_QMOPT_RES_REGBLKS);
-+	if (error)
-+		return error;
- 	ip->i_delayed_blks -= del->br_blockcount;
- 
- 	if (whichfork == XFS_COW_FORK)
+@@ -5384,9 +5384,11 @@ xfs_bunmapi(
+ 					ip, -((long)del.br_blockcount), 0,
+ 					XFS_QMOPT_RES_RTBLKS);
+ 			} else {
+-				(void)xfs_trans_reserve_quota_nblks(NULL,
++				error = xfs_trans_reserve_quota_nblks(NULL,
+ 					ip, -((long)del.br_blockcount), 0,
+ 					XFS_QMOPT_RES_REGBLKS);
++				if (error)
++					return error;
+ 			}
+ 			ip->i_delayed_blks -= del.br_blockcount;
+ 			if (cur)
 -- 
 2.10.1
 
