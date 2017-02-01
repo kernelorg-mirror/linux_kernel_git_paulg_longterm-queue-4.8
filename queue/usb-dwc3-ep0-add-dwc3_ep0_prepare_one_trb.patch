@@ -1,4 +1,4 @@
-From 7931ec86c1b738e4e90e58c6d95e5f720d45ee56 Mon Sep 17 00:00:00 2001
+From 46ef1401a0fad5484a99422fa13dd614715bde47 Mon Sep 17 00:00:00 2001
 From: Felipe Balbi <felipe.balbi@linux.intel.com>
 Date: Tue, 20 Dec 2016 13:57:32 +0200
 Subject: [PATCH] usb: dwc3: ep0: add dwc3_ep0_prepare_one_trb()
@@ -16,14 +16,19 @@ aligned transfers > 512")
 Cc: <stable@vger.kernel.org>
 Reported-by: Janusz Dziedzic <januszx.dziedzic@linux.intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+[PG: also delete encapsulated dwc3_trace in BUSY stanza.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+---
+ drivers/usb/dwc3/ep0.c | 28 ++++++++++++++++------------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
-index 4878d187c7d4..06febd07ec4e 100644
+index fe79d771dee4..5ac5b3a2704a 100644
 --- a/drivers/usb/dwc3/ep0.c
 +++ b/drivers/usb/dwc3/ep0.c
-@@ -39,18 +39,13 @@ static void __dwc3_ep0_do_control_status(struct dwc3 *dwc, struct dwc3_ep *dep);
- static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
- 		struct dwc3_ep *dep, struct dwc3_request *req);
+@@ -55,20 +55,13 @@ static const char *dwc3_ep0_state_string(enum dwc3_ep0_state state)
+ 	}
+ }
  
 -static int dwc3_ep0_start_trans(struct dwc3 *dwc, u8 epnum, dma_addr_t buf_dma,
 -		u32 len, u32 type, bool chain)
@@ -37,12 +42,14 @@ index 4878d187c7d4..06febd07ec4e 100644
 -	int				ret;
 -
  	dep = dwc->eps[epnum];
--	if (dep->flags & DWC3_EP_BUSY)
+-	if (dep->flags & DWC3_EP_BUSY) {
+-		dwc3_trace(trace_dwc3_ep0, "%s still busy", dep->name);
 -		return 0;
+-	}
  
  	trb = &dwc->ep0_trb[dep->trb_enqueue];
  
-@@ -71,15 +66,26 @@ static int dwc3_ep0_start_trans(struct dwc3 *dwc, u8 epnum, dma_addr_t buf_dma,
+@@ -89,15 +82,26 @@ static int dwc3_ep0_start_trans(struct dwc3 *dwc, u8 epnum, dma_addr_t buf_dma,
  		trb->ctrl |= (DWC3_TRB_CTRL_IOC
  				| DWC3_TRB_CTRL_LST);
  
@@ -70,8 +77,8 @@ index 4878d187c7d4..06febd07ec4e 100644
 -	trace_dwc3_prepare_trb(dep, trb);
 -
  	ret = dwc3_send_gadget_ep_cmd(dep, DWC3_DEPCMD_STARTTRANSFER, &params);
- 	if (ret < 0)
- 		return ret;
+ 	if (ret < 0) {
+ 		dwc3_trace(trace_dwc3_ep0, "%s STARTTRANSFER failed",
 -- 
 2.10.1
 
