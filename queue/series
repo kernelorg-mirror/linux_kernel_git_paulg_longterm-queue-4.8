@@ -80,7 +80,6 @@ drm-i915-dp-add-lane_count-check-in-intel_dp_check_l.patch
 drm-i915-tune-down-the-fast-link-training-vs-boot-fa.patch
 mac80211-fix-tid_agg_rx-NULL-dereference.patch
 nl80211-Use-different-attrs-for-BSSID-and-random-MAC.patch
-ath10k-fix-failure-to-send-NULL-func-frame-for-10.4.patch
 mfd-tps65217-Fix-page-fault-on-unloading-modules.patch
 ath10k-use-the-right-length-of-background.patch
 cris-Only-build-flash-rescue-image-if-CONFIG_ETRAX_A.patch
