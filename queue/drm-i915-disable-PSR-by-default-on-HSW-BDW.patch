@@ -1,4 +1,4 @@
-From 1c4672ce4eeaeaadeea8adabaad21262b7172607 Mon Sep 17 00:00:00 2001
+From 3367827902f27a9e743571b25afe16d6a349b6ac Mon Sep 17 00:00:00 2001
 From: Paulo Zanoni <paulo.r.zanoni@intel.com>
 Date: Tue, 13 Dec 2016 18:57:44 -0200
 Subject: [PATCH] drm/i915: disable PSR by default on HSW/BDW
@@ -28,18 +28,21 @@ Acked-by: Jani Nikula <jani.nikula@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1481662664-18986-1-git-send-email-paulo.r.zanoni@intel.com
 (cherry picked from commit 2ee7dc497e348eecbb82adbb1ea9e9a7e29fe921)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+---
+ drivers/gpu/drm/i915/intel_psr.c | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/intel_psr.c b/drivers/gpu/drm/i915/intel_psr.c
-index 7b488e2793d9..c6be70686b4a 100644
+index cf171b4b8c67..7216b9fa86b7 100644
 --- a/drivers/gpu/drm/i915/intel_psr.c
 +++ b/drivers/gpu/drm/i915/intel_psr.c
-@@ -825,13 +825,9 @@ void intel_psr_init(struct drm_device *dev)
+@@ -829,13 +829,9 @@ void intel_psr_init(struct drm_device *dev)
  	dev_priv->psr_mmio_base = IS_HASWELL(dev_priv) ?
  		HSW_EDP_PSR_BASE : BDW_EDP_PSR_BASE;
  
 -	/* Per platform default */
 -	if (i915.enable_psr == -1) {
--		if (IS_HASWELL(dev_priv) || IS_BROADWELL(dev_priv))
+-		if (IS_HASWELL(dev) || IS_BROADWELL(dev))
 -			i915.enable_psr = 1;
 -		else
 -			i915.enable_psr = 0;
@@ -49,7 +52,7 @@ index 7b488e2793d9..c6be70686b4a 100644
 +		i915.enable_psr = 0;
  
  	/* Set link_standby x link_off defaults */
- 	if (IS_HASWELL(dev_priv) || IS_BROADWELL(dev_priv))
+ 	if (IS_HASWELL(dev) || IS_BROADWELL(dev))
 -- 
 2.10.1
 
