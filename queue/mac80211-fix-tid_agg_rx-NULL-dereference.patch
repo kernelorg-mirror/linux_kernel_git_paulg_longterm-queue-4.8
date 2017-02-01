@@ -1,4 +1,4 @@
-From 1c3d185a9a0b136a58e73b02912d593d0303d1da Mon Sep 17 00:00:00 2001
+From fea7ee242e6b3f0f54bf59902e16f879f006cd50 Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Tue, 18 Oct 2016 23:12:08 +0300
 Subject: [PATCH] mac80211: fix tid_agg_rx NULL dereference
@@ -17,12 +17,19 @@ be able to compare them to the received AddBA request.
 Fixes: f89e07d4cf26 ("mac80211: agg-rx: refuse ADDBA Request with timeout update")
 Reported-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+[PG: fixup surrounding context for lack of 1st chunk of bfe40fa395dd in 4.9]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+---
+ net/mac80211/agg-rx.c      | 11 ++++-------
+ net/mac80211/debugfs_sta.c |  2 +-
+ net/mac80211/sta_info.h    |  4 ++--
+ 3 files changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/net/mac80211/agg-rx.c b/net/mac80211/agg-rx.c
-index f6749dced021..3b5fd4188f2a 100644
+index afa94687d5e1..d309e26a8ec4 100644
 --- a/net/mac80211/agg-rx.c
 +++ b/net/mac80211/agg-rx.c
-@@ -315,11 +315,7 @@ void __ieee80211_start_rx_ba_session(struct sta_info *sta,
+@@ -312,11 +312,7 @@ void __ieee80211_start_rx_ba_session(struct sta_info *sta,
  	mutex_lock(&sta->ampdu_mlme.mtx);
  
  	if (test_bit(tid, sta->ampdu_mlme.agg_session_valid)) {
@@ -35,7 +42,7 @@ index f6749dced021..3b5fd4188f2a 100644
  			ht_dbg_ratelimited(sta->sdata,
  					   "updated AddBA Req from %pM on tid %u\n",
  					   sta->sta.addr, tid);
-@@ -396,7 +392,6 @@ void __ieee80211_start_rx_ba_session(struct sta_info *sta,
+@@ -393,7 +389,6 @@ void __ieee80211_start_rx_ba_session(struct sta_info *sta,
  	}
  
  	/* update data */
@@ -43,19 +50,23 @@ index f6749dced021..3b5fd4188f2a 100644
  	tid_agg_rx->ssn = start_seq_num;
  	tid_agg_rx->head_seq_num = start_seq_num;
  	tid_agg_rx->buf_size = buf_size;
-@@ -418,6 +413,7 @@ void __ieee80211_start_rx_ba_session(struct sta_info *sta,
- 	if (status == WLAN_STATUS_SUCCESS) {
- 		__set_bit(tid, sta->ampdu_mlme.agg_session_valid);
- 		__clear_bit(tid, sta->ampdu_mlme.unexpected_agg);
-+		sta->ampdu_mlme.tid_rx_token[tid] = dialog_token;
+@@ -412,8 +407,10 @@ void __ieee80211_start_rx_ba_session(struct sta_info *sta,
  	}
+ 
+ end:
+-	if (status == WLAN_STATUS_SUCCESS)
++	if (status == WLAN_STATUS_SUCCESS) {
+ 		__set_bit(tid, sta->ampdu_mlme.agg_session_valid);
++		sta->ampdu_mlme.tid_rx_token[tid] = dialog_token;
++	}
  	mutex_unlock(&sta->ampdu_mlme.mtx);
  
+ end_no_lock:
 diff --git a/net/mac80211/debugfs_sta.c b/net/mac80211/debugfs_sta.c
-index a2fcdb47a0e6..14ec63a02669 100644
+index fd334133ff45..743dc631962f 100644
 --- a/net/mac80211/debugfs_sta.c
 +++ b/net/mac80211/debugfs_sta.c
-@@ -205,7 +205,7 @@ static ssize_t sta_agg_status_read(struct file *file, char __user *userbuf,
+@@ -156,7 +156,7 @@ static ssize_t sta_agg_status_read(struct file *file, char __user *userbuf,
  		p += scnprintf(p, sizeof(buf) + buf - p, "%02d", i);
  		p += scnprintf(p, sizeof(buf) + buf - p, "\t\t%x", !!tid_rx);
  		p += scnprintf(p, sizeof(buf) + buf - p, "\t%#.2x",
@@ -65,7 +76,7 @@ index a2fcdb47a0e6..14ec63a02669 100644
  				tid_rx ? tid_rx->ssn : 0);
  
 diff --git a/net/mac80211/sta_info.h b/net/mac80211/sta_info.h
-index ed5fcb984a01..dd06ef0b8861 100644
+index 78b0ef32dddd..01708c85ec3c 100644
 --- a/net/mac80211/sta_info.h
 +++ b/net/mac80211/sta_info.h
 @@ -184,7 +184,6 @@ struct tid_ampdu_tx {
@@ -92,7 +103,7 @@ index ed5fcb984a01..dd06ef0b8861 100644
   * @tid_rx_timer_expired: bitmap indicating on which TIDs the
   *	RX timer expired until the work for it runs
   * @tid_rx_stop_requested:  bitmap indicating which BA sessions per TID the
-@@ -243,6 +242,7 @@ struct sta_ampdu_mlme {
+@@ -241,6 +240,7 @@ struct sta_ampdu_mlme {
  	struct mutex mtx;
  	/* rx */
  	struct tid_ampdu_rx __rcu *tid_rx[IEEE80211_NUM_TIDS];
