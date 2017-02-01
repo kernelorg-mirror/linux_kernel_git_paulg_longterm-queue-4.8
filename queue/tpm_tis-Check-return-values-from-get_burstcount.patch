@@ -1,4 +1,4 @@
-From 26a137e31ffe6fbfdb008554a8d9b3d55bd5c86e Mon Sep 17 00:00:00 2001
+From 2d027dfddd4b04bcf40120c2083b9be1552ccc61 Mon Sep 17 00:00:00 2001
 From: Josh Zimmerman <joshz@google.com>
 Date: Thu, 27 Oct 2016 14:50:09 -0700
 Subject: [PATCH] tpm_tis: Check return values from get_burstcount.
@@ -20,15 +20,18 @@ Fixes: 1107d065fdf1 (tpm_tis: Introduce intermediate layer for TPM access)
 Signed-off-by: Josh Zimmerman <joshz@google.com>
 Reviewed-by: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
+---
+ drivers/char/tpm/tpm_tis_core.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
-index 73f4c4bbc4df..2d1e451fb1b3 100644
+index d66f51b3648e..5e71d6db5455 100644
 --- a/drivers/char/tpm/tpm_tis_core.c
 +++ b/drivers/char/tpm/tpm_tis_core.c
-@@ -187,7 +187,12 @@ static int recv_data(struct tpm_chip *chip, u8 *buf, size_t count)
- 				 &priv->read_queue, true);
- 		if (rc < 0)
- 			return rc;
+@@ -185,7 +185,12 @@ static int recv_data(struct tpm_chip *chip, u8 *buf, size_t count)
+ 				 TPM_STS_DATA_AVAIL | TPM_STS_VALID,
+ 				 chip->timeout_c,
+ 				 &priv->read_queue, true) == 0) {
 -		burstcnt = min_t(int, get_burstcount(chip), count - size);
 +		burstcnt = get_burstcount(chip);
 +		if (burstcnt < 0) {
@@ -39,7 +42,7 @@ index 73f4c4bbc4df..2d1e451fb1b3 100644
  
  		rc = tpm_tis_read_bytes(priv, TPM_DATA_FIFO(priv->locality),
  					burstcnt, buf + size);
-@@ -276,7 +281,13 @@ static int tpm_tis_send_data(struct tpm_chip *chip, u8 *buf, size_t len)
+@@ -271,7 +276,13 @@ static int tpm_tis_send_data(struct tpm_chip *chip, u8 *buf, size_t len)
  	}
  
  	while (count < len - 1) {
