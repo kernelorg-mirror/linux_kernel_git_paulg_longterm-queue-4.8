@@ -143,7 +143,6 @@ drm-i915-gen9-fix-the-WM-memory-bandwidth-WA-for-Y-t.patch
 tpm_tis-Check-return-values-from-get_burstcount.patch
 xfs-don-t-call-xfs_sb_quota_from_disk-twice.patch
 xfs-check-return-value-of-_trans_reserve_quota_nblks.patch
-xfs-don-t-skip-cow-forks-w-delalloc-blocks-in-cowblo.patch
 xfs-don-t-BUG-on-mixed-direct-and-mapped-I-O.patch
 xfs-provide-helper-for-counting-extents-from-if_byte.patch
 xfs-check-minimum-block-size-for-CRC-filesystems.patch
