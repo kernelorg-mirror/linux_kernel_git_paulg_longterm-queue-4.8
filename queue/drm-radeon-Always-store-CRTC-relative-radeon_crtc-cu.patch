@@ -1,4 +1,4 @@
-From 4349bd775cc8fd75cb648e3a2036a690f497de5c Mon Sep 17 00:00:00 2001
+From 63e5589d965f59b65d3f7f375bb22fcf9a0e42e4 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Michel=20D=C3=A4nzer?= <michel.daenzer@amd.com>
 Date: Thu, 27 Oct 2016 15:37:44 +0900
 Subject: [PATCH] drm/radeon: Always store CRTC relative
@@ -19,12 +19,15 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Michel Dänzer <michel.daenzer@amd.com>
 Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+---
+ drivers/gpu/drm/radeon/radeon_cursor.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/radeon/radeon_cursor.c b/drivers/gpu/drm/radeon/radeon_cursor.c
-index 99a1c8e4c7be..a3405fc083ab 100644
+index 87a72476d313..fb16070b266e 100644
 --- a/drivers/gpu/drm/radeon/radeon_cursor.c
 +++ b/drivers/gpu/drm/radeon/radeon_cursor.c
-@@ -143,6 +143,9 @@ static int radeon_cursor_move_locked(struct drm_crtc *crtc, int x, int y)
+@@ -146,6 +146,9 @@ static int radeon_cursor_move_locked(struct drm_crtc *crtc, int x, int y)
  	int xorigin = 0, yorigin = 0;
  	int w = radeon_crtc->cursor_width;
  
@@ -34,16 +37,16 @@ index 99a1c8e4c7be..a3405fc083ab 100644
  	if (ASIC_IS_AVIVO(rdev)) {
  		/* avivo cursor are offset into the total surface */
  		x += crtc->x;
-@@ -229,9 +232,6 @@ static int radeon_cursor_move_locked(struct drm_crtc *crtc, int x, int y)
+@@ -240,9 +243,6 @@ static int radeon_cursor_move_locked(struct drm_crtc *crtc, int x, int y)
  		       yorigin * 256);
  	}
  
 -	radeon_crtc->cursor_x = x;
 -	radeon_crtc->cursor_y = y;
 -
- 	return 0;
- }
- 
+ 	if (radeon_crtc->cursor_out_of_bounds) {
+ 		radeon_crtc->cursor_out_of_bounds = false;
+ 		if (radeon_crtc->cursor_bo)
 -- 
 2.10.1
 
