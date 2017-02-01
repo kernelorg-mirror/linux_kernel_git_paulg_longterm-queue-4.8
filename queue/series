@@ -129,8 +129,6 @@ md-MD_RECOVERY_NEEDED-is-set-for-mddev-recovery.patch
 f2fs-remove-percpu_count-due-to-performance-regressi.patch
 f2fs-hide-a-maybe-uninitialized-warning.patch
 media-staging-media-davinci_vpfe-unlock-on-error-in-.patch
-PCI-rockchip-Fix-negotiated-lanes-calculation.patch
-PCI-rockchip-Correct-the-use-of-FTS-mask.patch
 PCI-Add-Mellanox-device-IDs.patch
 PCI-Convert-broken-INTx-masking-quirks-from-HEADER-t.patch
 PCI-Convert-Mellanox-broken-INTx-quirks-to-be-for-li.patch
