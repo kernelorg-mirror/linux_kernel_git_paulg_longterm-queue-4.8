@@ -1,4 +1,4 @@
-From ee3d532fcb64872bc20be0ee58f7afdb9fa82abe Mon Sep 17 00:00:00 2001
+From 8bc0994ce30733085e8a14243d7cafef3514cd9a Mon Sep 17 00:00:00 2001
 From: Paulo Zanoni <paulo.r.zanoni@intel.com>
 Date: Tue, 11 Oct 2016 15:25:38 -0300
 Subject: [PATCH] drm/i915/gen9: unconditionally apply the memory bandwidth WA
@@ -34,12 +34,15 @@ Cc: Dhinakaran Pandiyan <dhinakaran.pandiyan@intel.com>
 Signed-off-by: Paulo Zanoni <paulo.r.zanoni@intel.com>
 Reviewed-by: Lyude <cpaul@redhat.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1476210338-9797-1-git-send-email-paulo.r.zanoni@intel.com
+---
+ drivers/gpu/drm/i915/intel_pm.c | 49 ++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 41 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/intel_pm.c b/drivers/gpu/drm/i915/intel_pm.c
-index 9ae23384976c..8b528b279aaa 100644
+index a69160568254..8a2ddbf5d35d 100644
 --- a/drivers/gpu/drm/i915/intel_pm.c
 +++ b/drivers/gpu/drm/i915/intel_pm.c
-@@ -2883,6 +2883,21 @@ skl_wm_plane_id(const struct intel_plane *plane)
+@@ -2878,6 +2878,21 @@ skl_wm_plane_id(const struct intel_plane *plane)
  	}
  }
  
@@ -61,7 +64,7 @@ index 9ae23384976c..8b528b279aaa 100644
  static bool
  intel_has_sagv(struct drm_i915_private *dev_priv)
  {
-@@ -3003,9 +3018,10 @@ bool intel_can_enable_sagv(struct drm_atomic_state *state)
+@@ -2998,9 +3013,10 @@ bool intel_can_enable_sagv(struct drm_atomic_state *state)
  	struct drm_device *dev = state->dev;
  	struct drm_i915_private *dev_priv = to_i915(dev);
  	struct intel_atomic_state *intel_state = to_intel_atomic_state(state);
@@ -74,7 +77,7 @@ index 9ae23384976c..8b528b279aaa 100644
  
  	if (!intel_has_sagv(dev_priv))
  		return false;
-@@ -3023,27 +3039,36 @@ bool intel_can_enable_sagv(struct drm_atomic_state *state)
+@@ -3018,27 +3034,36 @@ bool intel_can_enable_sagv(struct drm_atomic_state *state)
  
  	/* Since we're now guaranteed to only have one active CRTC... */
  	pipe = ffs(intel_state->active_crtcs) - 1;
@@ -95,7 +98,7 @@ index 9ae23384976c..8b528b279aaa 100644
  			continue;
  
  		/* Find the highest enabled wm level for this plane */
- 		for (level = ilk_wm_max_level(dev_priv);
+ 		for (level = ilk_wm_max_level(dev);
 -		     intel_state->wm_results.plane[pipe][plane][level] == 0; --level)
 +		     intel_state->wm_results.plane[pipe][id][level] == 0; --level)
  		     { }
@@ -117,7 +120,7 @@ index 9ae23384976c..8b528b279aaa 100644
  			return false;
  	}
  
-@@ -3558,12 +3583,18 @@ static int skl_compute_plane_wm(const struct drm_i915_private *dev_priv,
+@@ -3550,12 +3575,18 @@ static int skl_compute_plane_wm(const struct drm_i915_private *dev_priv,
  	uint32_t width = 0, height = 0;
  	uint32_t plane_pixel_rate;
  	uint32_t y_tile_minimum, y_min_scanlines;
@@ -125,7 +128,7 @@ index 9ae23384976c..8b528b279aaa 100644
 +		to_intel_atomic_state(cstate->base.state);
 +	bool apply_memory_bw_wa = skl_needs_memory_bw_wa(state);
  
- 	if (latency == 0 || !cstate->base.active || !intel_pstate->base.visible) {
+ 	if (latency == 0 || !cstate->base.active || !intel_pstate->visible) {
  		*enabled = false;
  		return 0;
  	}
@@ -133,10 +136,10 @@ index 9ae23384976c..8b528b279aaa 100644
 +	if (apply_memory_bw_wa && fb->modifier[0] == I915_FORMAT_MOD_X_TILED)
 +		latency += 15;
 +
- 	width = drm_rect_width(&intel_pstate->base.src) >> 16;
- 	height = drm_rect_height(&intel_pstate->base.src) >> 16;
+ 	width = drm_rect_width(&intel_pstate->src) >> 16;
+ 	height = drm_rect_height(&intel_pstate->src) >> 16;
  
-@@ -3616,6 +3647,8 @@ static int skl_compute_plane_wm(const struct drm_i915_private *dev_priv,
+@@ -3607,6 +3638,8 @@ static int skl_compute_plane_wm(const struct drm_i915_private *dev_priv,
  				 plane_blocks_per_line);
  
  	y_tile_minimum = plane_blocks_per_line * y_min_scanlines;
