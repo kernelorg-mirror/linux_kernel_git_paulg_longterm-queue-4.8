@@ -86,7 +86,6 @@ cris-Only-build-flash-rescue-image-if-CONFIG_ETRAX_A.patch
 efi-efivar_ssdt_load-Don-t-return-success-on-allocat.patch
 clk-renesas-cpg-mssr-Fix-inverted-debug-check.patch
 debugfs-improve-DEFINE_DEBUGFS_ATTRIBUTE-for-CONFIG_.patch
-x86-prctl-uapi-Remove-ifdef-for-CHECKPOINT_RESTORE.patch
 x86-cpu-Probe-CPUID-leaf-6-even-when-cpuid_level-6.patch
 platform-x86-fujitsu-laptop-use-brightness_set_block.patch
 hwmon-scpi-Fix-module-autoload.patch
