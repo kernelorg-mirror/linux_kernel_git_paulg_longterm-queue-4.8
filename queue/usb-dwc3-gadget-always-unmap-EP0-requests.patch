@@ -1,4 +1,4 @@
-From d62145929992f331fdde924d5963ab49588ccc7d Mon Sep 17 00:00:00 2001
+From 8c65809e005297412cbbc7bfaf66ddc30c41cc9c Mon Sep 17 00:00:00 2001
 From: Felipe Balbi <felipe.balbi@linux.intel.com>
 Date: Tue, 20 Dec 2016 14:14:40 +0200
 Subject: [PATCH] usb: dwc3: gadget: always unmap EP0 requests
@@ -20,12 +20,17 @@ Cc: <stable@vger.kernel.org>
 Tested-by: Tomasz Medrek <tomaszx.medrek@intel.com>
 Reported-by: Janusz Dziedzic <januszx.dziedzic@linux.intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+[PG: usb_gadget_unmap_request_by_dev is usb_gadget_unmap_request in 4.8]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+---
+ drivers/usb/dwc3/gadget.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index efddaf5d11d1..0286e3141864 100644
+index f493239eb33f..86dffc04e1c3 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -180,11 +180,11 @@ void dwc3_gadget_giveback(struct dwc3_ep *dep, struct dwc3_request *req,
+@@ -189,11 +189,11 @@ void dwc3_gadget_giveback(struct dwc3_ep *dep, struct dwc3_request *req,
  	if (req->request.status == -EINPROGRESS)
  		req->request.status = status;
  
@@ -33,11 +38,11 @@ index efddaf5d11d1..0286e3141864 100644
 +	if (dwc->ep0_bounced && dep->number <= 1)
  		dwc->ep0_bounced = false;
 -	else
--		usb_gadget_unmap_request_by_dev(dwc->sysdev,
--				&req->request, req->direction);
+-		usb_gadget_unmap_request(&dwc->gadget, &req->request,
+-				req->direction);
 +
-+	usb_gadget_unmap_request_by_dev(dwc->sysdev,
-+			&req->request, req->direction);
++	usb_gadget_unmap_request(&dwc->gadget, &req->request,
++			req->direction);
  
  	trace_dwc3_gadget_giveback(req);
  
