@@ -1,4 +1,4 @@
-From 2fa436b3a2a7009c11a3bc03fe0ff4c26e80fd87 Mon Sep 17 00:00:00 2001
+From 09378b71e34b29223efd46e3f7aa1adad6e0be80 Mon Sep 17 00:00:00 2001
 From: Vamsi Krishna <vamsin@qti.qualcomm.com>
 Date: Fri, 2 Dec 2016 23:59:08 +0200
 Subject: [PATCH] nl80211: Use different attrs for BSSID and random MAC addr in
@@ -28,12 +28,16 @@ Fixes: 818965d39177 ("cfg80211: Allow a scan request for a specific BSSID")
 Signed-off-by: Vamsi Krishna <vamsin@qti.qualcomm.com>
 Signed-off-by: Jouni Malinen <jouni@qca.qualcomm.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+---
+ include/uapi/linux/nl80211.h |  7 ++++++-
+ net/wireless/nl80211.c       | 16 +++++++++++++++-
+ 2 files changed, 21 insertions(+), 2 deletions(-)
 
 diff --git a/include/uapi/linux/nl80211.h b/include/uapi/linux/nl80211.h
-index 259c9c77fdc1..6b76e3b0c18e 100644
+index 220694151434..96be3a9b7e4c 100644
 --- a/include/uapi/linux/nl80211.h
 +++ b/include/uapi/linux/nl80211.h
-@@ -323,7 +323,7 @@
+@@ -322,7 +322,7 @@
   * @NL80211_CMD_GET_SCAN: get scan results
   * @NL80211_CMD_TRIGGER_SCAN: trigger a new scan with the given parameters
   *	%NL80211_ATTR_TX_NO_CCK_RATE is used to decide whether to send the
@@ -42,9 +46,9 @@ index 259c9c77fdc1..6b76e3b0c18e 100644
   *	specify a BSSID to scan for; if not included, the wildcard BSSID will
   *	be used.
   * @NL80211_CMD_NEW_SCAN_RESULTS: scan notification (as a reply to
-@@ -1977,6 +1977,9 @@ enum nl80211_commands {
-  * @NL80211_ATTR_MULTICAST_TO_UNICAST_ENABLED: Indicates whether or not multicast
-  *	packets should be send out as unicast to all stations (flag attribute).
+@@ -1867,6 +1867,9 @@ enum nl80211_commands {
+  * @NL80211_ATTR_MESH_PEER_AID: Association ID for the mesh peer (u16). This is
+  *	used to pull the stored data for mesh peer in power save state.
   *
 + * @NL80211_ATTR_BSSID: The BSSID of the AP. Note that %NL80211_ATTR_MAC is also
 + *	used in various commands/events for specifying the BSSID.
@@ -52,9 +56,9 @@ index 259c9c77fdc1..6b76e3b0c18e 100644
   * @NUM_NL80211_ATTR: total number of nl80211_attrs available
   * @NL80211_ATTR_MAX: highest attribute number currently defined
   * @__NL80211_ATTR_AFTER_LAST: internal use
-@@ -2381,6 +2384,8 @@ enum nl80211_attrs {
+@@ -2261,6 +2264,8 @@ enum nl80211_attrs {
  
- 	NL80211_ATTR_MULTICAST_TO_UNICAST_ENABLED,
+ 	NL80211_ATTR_MESH_PEER_AID,
  
 +	NL80211_ATTR_BSSID,
 +
@@ -62,18 +66,18 @@ index 259c9c77fdc1..6b76e3b0c18e 100644
  
  	__NL80211_ATTR_AFTER_LAST,
 diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index 765bd41b1623..3df85a751a85 100644
+index 4809f4d2cdcc..7e6703ea0a8e 100644
 --- a/net/wireless/nl80211.c
 +++ b/net/wireless/nl80211.c
-@@ -404,6 +404,7 @@ static const struct nla_policy nl80211_policy[NUM_NL80211_ATTR] = {
- 				    .len = FILS_MAX_KEK_LEN },
- 	[NL80211_ATTR_FILS_NONCES] = { .len = 2 * FILS_NONCE_LEN },
- 	[NL80211_ATTR_MULTICAST_TO_UNICAST_ENABLED] = { .type = NLA_FLAG, },
+@@ -409,6 +409,7 @@ static const struct nla_policy nl80211_policy[NUM_NL80211_ATTR] = {
+ 		.len = VHT_MUMIMO_GROUPS_DATA_LEN
+ 	},
+ 	[NL80211_ATTR_MU_MIMO_FOLLOW_MAC_ADDR] = { .len = ETH_ALEN },
 +	[NL80211_ATTR_BSSID] = { .len = ETH_ALEN },
  };
  
  /* policy for the key attributes */
-@@ -6703,7 +6704,20 @@ static int nl80211_trigger_scan(struct sk_buff *skb, struct genl_info *info)
+@@ -6302,7 +6303,20 @@ static int nl80211_trigger_scan(struct sk_buff *skb, struct genl_info *info)
  	request->no_cck =
  		nla_get_flag(info->attrs[NL80211_ATTR_TX_NO_CCK_RATE]);
  
