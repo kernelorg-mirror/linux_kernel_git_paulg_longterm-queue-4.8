@@ -1,4 +1,4 @@
-From 5d829300bee000980a09ac2ccb761cb25867b67c Mon Sep 17 00:00:00 2001
+From f97550ebf34738061393f7a2be5a623d291d5d2a Mon Sep 17 00:00:00 2001
 From: Eric Sandeen <sandeen@sandeen.net>
 Date: Tue, 8 Nov 2016 12:59:42 +1100
 Subject: [PATCH] xfs: provide helper for counting extents from if_bytes
@@ -18,12 +18,23 @@ in an inode fork.
 Signed-off-by: Eric Sandeen <sandeen@redhat.com>
 Reviewed-by: Brian Foster <bfoster@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+[PG: drop chunks not in 4.8 due to CoW commits of 4.9.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+---
+ fs/xfs/libxfs/xfs_bmap.c       | 45 ++++++++++++++++++++----------------------
+ fs/xfs/libxfs/xfs_inode_fork.c | 31 ++++++++++++++++++-----------
+ fs/xfs/libxfs/xfs_inode_fork.h |  1 +
+ fs/xfs/xfs_bmap_util.c         |  6 ++----
+ fs/xfs/xfs_inode_item.c        |  4 ++--
+ fs/xfs/xfs_ioctl.c             |  6 ++----
+ fs/xfs/xfs_qm.c                |  2 +-
+ 7 files changed, 48 insertions(+), 47 deletions(-)
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index c6eb21940783..42f4e7a84e2e 100644
+index 2f0c29edf36a..fe3fd1290c65 100644
 --- a/fs/xfs/libxfs/xfs_bmap.c
 +++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -515,7 +515,7 @@ xfs_bmap_trace_exlist(
+@@ -511,7 +511,7 @@ xfs_bmap_trace_exlist(
  		state |= BMAP_ATTRFORK;
  
  	ifp = XFS_IFORK_PTR(ip, whichfork);
@@ -32,7 +43,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  	for (idx = 0; idx < cnt; idx++)
  		trace_xfs_extlist(ip, idx, whichfork, caller_ip);
  }
-@@ -811,7 +811,7 @@ xfs_bmap_extents_to_btree(
+@@ -789,7 +789,7 @@ xfs_bmap_extents_to_btree(
  				XFS_BTREE_LONG_PTRS);
  
  	arp = XFS_BMBT_REC_ADDR(mp, ablock, 1);
@@ -41,7 +52,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  	for (cnt = i = 0; i < nextents; i++) {
  		ep = xfs_iext_get_ext(ifp, i);
  		if (!isnullstartblock(xfs_bmbt_get_startblock(ep))) {
-@@ -1296,7 +1296,7 @@ xfs_bmap_read_extents(
+@@ -1259,7 +1259,7 @@ xfs_bmap_read_extents(
  	/*
  	 * Here with bp and block set to the leftmost leaf node in the tree.
  	 */
@@ -50,7 +61,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  	i = 0;
  	/*
  	 * Loop over all leaf nodes.  Copy information to the extent records.
-@@ -1361,7 +1361,7 @@ xfs_bmap_read_extents(
+@@ -1324,7 +1324,7 @@ xfs_bmap_read_extents(
  			return error;
  		block = XFS_BUF_TO_BLOCK(bp);
  	}
@@ -59,7 +70,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  	ASSERT(i == XFS_IFORK_NEXTENTS(ip, whichfork));
  	XFS_BMAP_TRACE_EXLIST(ip, i, whichfork);
  	return 0;
-@@ -1404,7 +1404,7 @@ xfs_bmap_search_multi_extents(
+@@ -1367,7 +1367,7 @@ xfs_bmap_search_multi_extents(
  	if (lastx > 0) {
  		xfs_bmbt_get_all(xfs_iext_get_ext(ifp, lastx - 1), prevp);
  	}
@@ -68,7 +79,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  		xfs_bmbt_get_all(ep, gotp);
  		*eofp = 0;
  	} else {
-@@ -1497,7 +1497,7 @@ xfs_bmap_first_unused(
+@@ -1460,7 +1460,7 @@ xfs_bmap_first_unused(
  	    (error = xfs_iread_extents(tp, ip, whichfork)))
  		return error;
  	lowest = *first_unused;
@@ -77,7 +88,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  	for (idx = 0, lastaddr = 0, max = lowest; idx < nextents; idx++) {
  		xfs_bmbt_rec_host_t *ep = xfs_iext_get_ext(ifp, idx);
  		off = xfs_bmbt_get_startoff(ep);
-@@ -1582,7 +1582,7 @@ xfs_bmap_last_extent(
+@@ -1545,7 +1545,7 @@ xfs_bmap_last_extent(
  			return error;
  	}
  
@@ -86,8 +97,8 @@ index c6eb21940783..42f4e7a84e2e 100644
  	if (nextents == 0) {
  		*is_empty = 1;
  		return 0;
-@@ -1735,7 +1735,7 @@ xfs_bmap_add_extent_delay_real(
- 						&bma->ip->i_d.di_nextents);
+@@ -1694,7 +1694,7 @@ xfs_bmap_add_extent_delay_real(
+ 	ifp = XFS_IFORK_PTR(bma->ip, whichfork);
  
  	ASSERT(bma->idx >= 0);
 -	ASSERT(bma->idx <= ifp->if_bytes / sizeof(struct xfs_bmbt_rec));
@@ -95,7 +106,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  	ASSERT(!isnullstartblock(new->br_startblock));
  	ASSERT(!bma->cur ||
  	       (bma->cur->bc_private.b.flags & XFS_BTCUR_BPRV_WASDEL));
-@@ -1794,7 +1794,7 @@ xfs_bmap_add_extent_delay_real(
+@@ -1750,7 +1750,7 @@ xfs_bmap_add_extent_delay_real(
  	 * Don't set contiguous if the combined extent would be too large.
  	 * Also check for all-three-contiguous being too large.
  	 */
@@ -104,7 +115,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  		state |= BMAP_RIGHT_VALID;
  		xfs_bmbt_get_all(xfs_iext_get_ext(ifp, bma->idx + 1), &RIGHT);
  
-@@ -2300,7 +2300,7 @@ xfs_bmap_add_extent_unwritten_real(
+@@ -2255,7 +2255,7 @@ xfs_bmap_add_extent_unwritten_real(
  	ifp = XFS_IFORK_PTR(ip, XFS_DATA_FORK);
  
  	ASSERT(*idx >= 0);
@@ -113,7 +124,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  	ASSERT(!isnullstartblock(new->br_startblock));
  
  	XFS_STATS_INC(mp, xs_add_exlist);
-@@ -2356,7 +2356,7 @@ xfs_bmap_add_extent_unwritten_real(
+@@ -2311,7 +2311,7 @@ xfs_bmap_add_extent_unwritten_real(
  	 * Don't set contiguous if the combined extent would be too large.
  	 * Also check for all-three-contiguous being too large.
  	 */
@@ -122,16 +133,16 @@ index c6eb21940783..42f4e7a84e2e 100644
  		state |= BMAP_RIGHT_VALID;
  		xfs_bmbt_get_all(xfs_iext_get_ext(ifp, *idx + 1), &RIGHT);
  		if (isnullstartblock(RIGHT.br_startblock))
-@@ -2836,7 +2836,7 @@ xfs_bmap_add_extent_hole_delay(
+@@ -2788,7 +2788,7 @@ xfs_bmap_add_extent_hole_delay(
  	 * Check and set flags if the current (right) segment exists.
  	 * If it doesn't exist, we're converting the hole at end-of-file.
  	 */
--	if (*idx < ifp->if_bytes / (uint)sizeof(xfs_bmbt_rec_t)) {
-+	if (*idx < xfs_iext_count(ifp)) {
+-	if (*idx < ip->i_df.if_bytes / (uint)sizeof(xfs_bmbt_rec_t)) {
++	if (*idx < xfs_iext_count(&ip->i_df)) {
  		state |= BMAP_RIGHT_VALID;
  		xfs_bmbt_get_all(xfs_iext_get_ext(ifp, *idx), &right);
  
-@@ -2966,7 +2966,7 @@ xfs_bmap_add_extent_hole_real(
+@@ -2918,7 +2918,7 @@ xfs_bmap_add_extent_hole_real(
  	ifp = XFS_IFORK_PTR(bma->ip, whichfork);
  
  	ASSERT(bma->idx >= 0);
@@ -140,7 +151,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  	ASSERT(!isnullstartblock(new->br_startblock));
  	ASSERT(!bma->cur ||
  	       !(bma->cur->bc_private.b.flags & XFS_BTCUR_BPRV_WASDEL));
-@@ -2992,7 +2992,7 @@ xfs_bmap_add_extent_hole_real(
+@@ -2943,7 +2943,7 @@ xfs_bmap_add_extent_hole_real(
  	 * Check and set flags if this segment has a current value.
  	 * Not true if we're inserting into the "hole" at eof.
  	 */
@@ -149,7 +160,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  		state |= BMAP_RIGHT_VALID;
  		xfs_bmbt_get_all(xfs_iext_get_ext(ifp, bma->idx), &right);
  		if (isnullstartblock(right.br_startblock))
-@@ -4221,7 +4221,7 @@ xfs_bmapi_read(
+@@ -4065,7 +4065,7 @@ xfs_bmapi_read(
  			break;
  
  		/* Else go on to the next record. */
@@ -158,7 +169,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  			xfs_bmbt_get_all(xfs_iext_get_ext(ifp, lastx), &got);
  		else
  			eof = 1;
-@@ -4733,7 +4733,7 @@ xfs_bmapi_write(
+@@ -4629,7 +4629,7 @@ xfs_bmapi_write(
  
  		/* Else go on to the next record. */
  		bma.prev = bma.got;
@@ -167,26 +178,8 @@ index c6eb21940783..42f4e7a84e2e 100644
  			xfs_bmbt_get_all(xfs_iext_get_ext(ifp, bma.idx),
  					 &bma.got);
  		} else
-@@ -4885,7 +4885,7 @@ xfs_bmap_del_extent_delay(
- 	da_new = 0;
- 
- 	ASSERT(*idx >= 0);
--	ASSERT(*idx < ifp->if_bytes / sizeof(struct xfs_bmbt_rec));
-+	ASSERT(*idx <= xfs_iext_count(ifp));
- 	ASSERT(del->br_blockcount > 0);
- 	ASSERT(got->br_startoff <= del->br_startoff);
- 	ASSERT(got_endoff >= del_endoff);
-@@ -5013,7 +5013,7 @@ xfs_bmap_del_extent_cow(
- 	got_endoff = got->br_startoff + got->br_blockcount;
- 
- 	ASSERT(*idx >= 0);
--	ASSERT(*idx < ifp->if_bytes / sizeof(struct xfs_bmbt_rec));
-+	ASSERT(*idx <= xfs_iext_count(ifp));
- 	ASSERT(del->br_blockcount > 0);
- 	ASSERT(got->br_startoff <= del->br_startoff);
- 	ASSERT(got_endoff >= del_endoff);
-@@ -5119,8 +5119,7 @@ xfs_bmap_del_extent(
- 		state |= BMAP_COWFORK;
+@@ -4799,8 +4799,7 @@ xfs_bmap_del_extent(
+ 		state |= BMAP_ATTRFORK;
  
  	ifp = XFS_IFORK_PTR(ip, whichfork);
 -	ASSERT((*idx >= 0) && (*idx < ifp->if_bytes /
@@ -195,7 +188,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  	ASSERT(del->br_blockcount > 0);
  	ep = xfs_iext_get_ext(ifp, *idx);
  	xfs_bmbt_get_all(ep, &got);
-@@ -5445,7 +5444,6 @@ __xfs_bunmapi(
+@@ -5118,7 +5117,6 @@ xfs_bunmapi(
  	int			logflags;	/* transaction logging flags */
  	xfs_extlen_t		mod;		/* rt extent offset */
  	xfs_mount_t		*mp;		/* mount structure */
@@ -203,17 +196,17 @@ index c6eb21940783..42f4e7a84e2e 100644
  	xfs_bmbt_irec_t		prev;		/* previous extent record */
  	xfs_fileoff_t		start;		/* first file offset deleted */
  	int			tmp_logflags;	/* partial logging flags */
-@@ -5477,8 +5475,7 @@ __xfs_bunmapi(
+@@ -5149,8 +5147,7 @@ xfs_bunmapi(
  	if (!(ifp->if_flags & XFS_IFEXTENTS) &&
  	    (error = xfs_iread_extents(tp, ip, whichfork)))
  		return error;
 -	nextents = ifp->if_bytes / (uint)sizeof(xfs_bmbt_rec_t);
 -	if (nextents == 0) {
 +	if (xfs_iext_count(ifp) == 0) {
- 		*rlen = 0;
+ 		*done = 1;
  		return 0;
  	}
-@@ -5963,7 +5960,7 @@ xfs_bmse_shift_one(
+@@ -5613,7 +5610,7 @@ xfs_bmse_shift_one(
  
  	mp = ip->i_mount;
  	ifp = XFS_IFORK_PTR(ip, whichfork);
@@ -222,7 +215,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  
  	xfs_bmbt_get_all(gotp, &got);
  
-@@ -6140,7 +6137,7 @@ xfs_bmap_shift_extents(
+@@ -5790,7 +5787,7 @@ xfs_bmap_shift_extents(
  	 * are collapsing out, so we cannot use the count of real extents here.
  	 * Instead we have to calculate it from the incore fork.
  	 */
@@ -231,7 +224,7 @@ index c6eb21940783..42f4e7a84e2e 100644
  	if (total_extents == 0) {
  		*done = 1;
  		goto del_cursor;
-@@ -6200,7 +6197,7 @@ xfs_bmap_shift_extents(
+@@ -5850,7 +5847,7 @@ xfs_bmap_shift_extents(
  		 * count can change. Update the total and grade the next record.
  		 */
  		if (direction == SHIFT_LEFT) {
@@ -241,10 +234,10 @@ index c6eb21940783..42f4e7a84e2e 100644
  		}
  
 diff --git a/fs/xfs/libxfs/xfs_inode_fork.c b/fs/xfs/libxfs/xfs_inode_fork.c
-index 5dd56d3dbb3a..5fbe24c31679 100644
+index bbcc8c7a44b3..426de9fa2c8b 100644
 --- a/fs/xfs/libxfs/xfs_inode_fork.c
 +++ b/fs/xfs/libxfs/xfs_inode_fork.c
-@@ -775,6 +775,13 @@ xfs_idestroy_fork(
+@@ -743,6 +743,13 @@ xfs_idestroy_fork(
  	}
  }
  
@@ -258,7 +251,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  /*
   * Convert in-core extents to on-disk form
   *
-@@ -803,7 +810,7 @@ xfs_iextents_copy(
+@@ -771,7 +778,7 @@ xfs_iextents_copy(
  	ASSERT(xfs_isilocked(ip, XFS_ILOCK_EXCL|XFS_ILOCK_SHARED));
  	ASSERT(ifp->if_bytes > 0);
  
@@ -267,7 +260,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  	XFS_BMAP_TRACE_EXLIST(ip, nrecs, whichfork);
  	ASSERT(nrecs > 0);
  
-@@ -941,7 +948,7 @@ xfs_iext_get_ext(
+@@ -909,7 +916,7 @@ xfs_iext_get_ext(
  	xfs_extnum_t	idx)		/* index of target extent */
  {
  	ASSERT(idx >= 0);
@@ -276,7 +269,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  
  	if ((ifp->if_flags & XFS_IFEXTIREC) && (idx == 0)) {
  		return ifp->if_u1.if_ext_irec->er_extbuf;
-@@ -1017,7 +1024,7 @@ xfs_iext_add(
+@@ -972,7 +979,7 @@ xfs_iext_add(
  	int		new_size;	/* size of extents after adding */
  	xfs_extnum_t	nextents;	/* number of extents in file */
  
@@ -285,7 +278,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  	ASSERT((idx >= 0) && (idx <= nextents));
  	byte_diff = ext_diff * sizeof(xfs_bmbt_rec_t);
  	new_size = ifp->if_bytes + byte_diff;
-@@ -1241,7 +1248,7 @@ xfs_iext_remove(
+@@ -1196,7 +1203,7 @@ xfs_iext_remove(
  	trace_xfs_iext_remove(ip, idx, state, _RET_IP_);
  
  	ASSERT(ext_diff > 0);
@@ -294,7 +287,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  	new_size = (nextents - ext_diff) * sizeof(xfs_bmbt_rec_t);
  
  	if (new_size == 0) {
-@@ -1270,7 +1277,7 @@ xfs_iext_remove_inline(
+@@ -1225,7 +1232,7 @@ xfs_iext_remove_inline(
  
  	ASSERT(!(ifp->if_flags & XFS_IFEXTIREC));
  	ASSERT(idx < XFS_INLINE_EXTS);
@@ -303,7 +296,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  	ASSERT(((nextents - ext_diff) > 0) &&
  		(nextents - ext_diff) < XFS_INLINE_EXTS);
  
-@@ -1309,7 +1316,7 @@ xfs_iext_remove_direct(
+@@ -1264,7 +1271,7 @@ xfs_iext_remove_direct(
  	ASSERT(!(ifp->if_flags & XFS_IFEXTIREC));
  	new_size = ifp->if_bytes -
  		(ext_diff * sizeof(xfs_bmbt_rec_t));
@@ -312,7 +305,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  
  	if (new_size == 0) {
  		xfs_iext_destroy(ifp);
-@@ -1546,7 +1553,7 @@ xfs_iext_indirect_to_direct(
+@@ -1501,7 +1508,7 @@ xfs_iext_indirect_to_direct(
  	int		size;		/* size of file extents */
  
  	ASSERT(ifp->if_flags & XFS_IFEXTIREC);
@@ -321,7 +314,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  	ASSERT(nextents <= XFS_LINEAR_EXTS);
  	size = nextents * sizeof(xfs_bmbt_rec_t);
  
-@@ -1620,7 +1627,7 @@ xfs_iext_bno_to_ext(
+@@ -1575,7 +1582,7 @@ xfs_iext_bno_to_ext(
  	xfs_extnum_t	nextents;	/* number of file extents */
  	xfs_fileoff_t	startoff = 0;	/* start offset of extent */
  
@@ -330,7 +323,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  	if (nextents == 0) {
  		*idxp = 0;
  		return NULL;
-@@ -1733,8 +1740,8 @@ xfs_iext_idx_to_irec(
+@@ -1688,8 +1695,8 @@ xfs_iext_idx_to_irec(
  
  	ASSERT(ifp->if_flags & XFS_IFEXTIREC);
  	ASSERT(page_idx >= 0);
@@ -341,7 +334,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  
  	nlists = ifp->if_real_bytes / XFS_IEXT_BUFSZ;
  	erp_idx = 0;
-@@ -1782,7 +1789,7 @@ xfs_iext_irec_init(
+@@ -1737,7 +1744,7 @@ xfs_iext_irec_init(
  	xfs_extnum_t	nextents;	/* number of extents in file */
  
  	ASSERT(!(ifp->if_flags & XFS_IFEXTIREC));
@@ -350,7 +343,7 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  	ASSERT(nextents <= XFS_LINEAR_EXTS);
  
  	erp = kmem_alloc(sizeof(xfs_ext_irec_t), KM_NOFS);
-@@ -1906,7 +1913,7 @@ xfs_iext_irec_compact(
+@@ -1861,7 +1868,7 @@ xfs_iext_irec_compact(
  
  	ASSERT(ifp->if_flags & XFS_IFEXTIREC);
  	nlists = ifp->if_real_bytes / XFS_IEXT_BUFSZ;
@@ -360,10 +353,10 @@ index 5dd56d3dbb3a..5fbe24c31679 100644
  	if (nextents == 0) {
  		xfs_iext_destroy(ifp);
 diff --git a/fs/xfs/libxfs/xfs_inode_fork.h b/fs/xfs/libxfs/xfs_inode_fork.h
-index c9476f50e32d..8bf112e29aa1 100644
+index f95e072ae646..d70ba443f116 100644
 --- a/fs/xfs/libxfs/xfs_inode_fork.h
 +++ b/fs/xfs/libxfs/xfs_inode_fork.h
-@@ -152,6 +152,7 @@ void		xfs_init_local_fork(struct xfs_inode *, int, const void *, int);
+@@ -138,6 +138,7 @@ void		xfs_init_local_fork(struct xfs_inode *, int, const void *, int);
  
  struct xfs_bmbt_rec_host *
  		xfs_iext_get_ext(struct xfs_ifork *, xfs_extnum_t);
@@ -372,10 +365,10 @@ index c9476f50e32d..8bf112e29aa1 100644
  				struct xfs_bmbt_irec *, int);
  void		xfs_iext_add(struct xfs_ifork *, xfs_extnum_t, int);
 diff --git a/fs/xfs/xfs_bmap_util.c b/fs/xfs/xfs_bmap_util.c
-index 47074e0c33f3..0670a8bd5818 100644
+index 4ece4f2ffc72..3364fb2d87a9 100644
 --- a/fs/xfs/xfs_bmap_util.c
 +++ b/fs/xfs/xfs_bmap_util.c
-@@ -359,9 +359,7 @@ xfs_bmap_count_blocks(
+@@ -356,9 +356,7 @@ xfs_bmap_count_blocks(
  	mp = ip->i_mount;
  	ifp = XFS_IFORK_PTR(ip, whichfork);
  	if ( XFS_IFORK_FORMAT(ip, whichfork) == XFS_DINODE_FMT_EXTENTS ) {
@@ -386,61 +379,17 @@ index 47074e0c33f3..0670a8bd5818 100644
  		return 0;
  	}
  
-@@ -426,7 +424,7 @@ xfs_getbmapx_fix_eof_hole(
- 		ifp = XFS_IFORK_PTR(ip, whichfork);
- 		if (!moretocome &&
- 		    xfs_iext_bno_to_ext(ifp, fileblock, &lastx) &&
+@@ -420,7 +418,7 @@ xfs_getbmapx_fix_eof_hole(
+ 		fileblock = XFS_BB_TO_FSB(ip->i_mount, out->bmv_offset);
+ 		ifp = XFS_IFORK_PTR(ip, XFS_DATA_FORK);
+ 		if (xfs_iext_bno_to_ext(ifp, fileblock, &lastx) &&
 -		   (lastx == (ifp->if_bytes / (uint)sizeof(xfs_bmbt_rec_t))-1))
 +		   (lastx == xfs_iext_count(ifp) - 1))
  			out->bmv_oflags |= BMV_OF_LAST;
  	}
  
-@@ -1878,15 +1876,13 @@ xfs_swap_extent_forks(
- 
- 	switch (ip->i_d.di_format) {
- 	case XFS_DINODE_FMT_EXTENTS:
--		/* If the extents fit in the inode, fix the
--		 * pointer.  Otherwise it's already NULL or
--		 * pointing to the extent.
-+		/*
-+		 * If the extents fit in the inode, fix the pointer.  Otherwise
-+		 * it's already NULL or pointing to the extent.
- 		 */
--		nextents = ip->i_df.if_bytes / (uint)sizeof(xfs_bmbt_rec_t);
--		if (nextents <= XFS_INLINE_EXTS) {
--			ifp->if_u1.if_extents =
--				ifp->if_u2.if_inline_ext;
--		}
-+		nextents = xfs_iext_count(&ip->i_df);
-+		if (nextents <= XFS_INLINE_EXTS)
-+			ifp->if_u1.if_extents = ifp->if_u2.if_inline_ext;
- 		(*src_log_flags) |= XFS_ILOG_DEXT;
- 		break;
- 	case XFS_DINODE_FMT_BTREE:
-@@ -1898,15 +1894,13 @@ xfs_swap_extent_forks(
- 
- 	switch (tip->i_d.di_format) {
- 	case XFS_DINODE_FMT_EXTENTS:
--		/* If the extents fit in the inode, fix the
--		 * pointer.  Otherwise it's already NULL or
--		 * pointing to the extent.
-+		/*
-+		 * If the extents fit in the inode, fix the pointer.  Otherwise
-+		 * it's already NULL or pointing to the extent.
- 		 */
--		nextents = tip->i_df.if_bytes / (uint)sizeof(xfs_bmbt_rec_t);
--		if (nextents <= XFS_INLINE_EXTS) {
--			tifp->if_u1.if_extents =
--				tifp->if_u2.if_inline_ext;
--		}
-+		nextents = xfs_iext_count(&tip->i_df);
-+		if (nextents <= XFS_INLINE_EXTS)
-+			tifp->if_u1.if_extents = tifp->if_u2.if_inline_ext;
- 		(*target_log_flags) |= XFS_ILOG_DEXT;
- 		break;
- 	case XFS_DINODE_FMT_BTREE:
 diff --git a/fs/xfs/xfs_inode_item.c b/fs/xfs/xfs_inode_item.c
-index 9610e9c00952..d90e7811ccdd 100644
+index 892c2aced207..03a7076e9cca 100644
 --- a/fs/xfs/xfs_inode_item.c
 +++ b/fs/xfs/xfs_inode_item.c
 @@ -164,7 +164,7 @@ xfs_inode_item_format_data_fork(
@@ -462,10 +411,10 @@ index 9610e9c00952..d90e7811ccdd 100644
  			ASSERT(ip->i_afp->if_u1.if_extents != NULL);
  
 diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
-index c245bed3249b..a39197501a7c 100644
+index 96a70fd1f5d6..e4df1b443bb5 100644
 --- a/fs/xfs/xfs_ioctl.c
 +++ b/fs/xfs/xfs_ioctl.c
-@@ -910,16 +910,14 @@ xfs_ioc_fsgetxattr(
+@@ -908,16 +908,14 @@ xfs_ioc_fsgetxattr(
  	if (attr) {
  		if (ip->i_afp) {
  			if (ip->i_afp->if_flags & XFS_IFEXTENTS)
@@ -497,28 +446,6 @@ index a60d9e2739d1..45e50ea90769 100644
  	for (idx = 0; idx < nextents; idx++)
  		rtblks += xfs_bmbt_get_blockcount(xfs_iext_get_ext(ifp, idx));
  	*O_rtblks = (xfs_qcnt_t)rtblks;
-diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
-index c06904893202..0edf835af32d 100644
---- a/fs/xfs/xfs_reflink.c
-+++ b/fs/xfs/xfs_reflink.c
-@@ -486,7 +486,7 @@ xfs_reflink_trim_irec_to_next_cow(
- 	/* This is the extent before; try sliding up one. */
- 	if (irec.br_startoff < offset_fsb) {
- 		idx++;
--		if (idx >= ifp->if_bytes / sizeof(xfs_bmbt_rec_t))
-+		if (idx >= xfs_iext_count(ifp))
- 			return 0;
- 		gotp = xfs_iext_get_ext(ifp, idx);
- 		xfs_bmbt_get_all(gotp, &irec);
-@@ -566,7 +566,7 @@ xfs_reflink_cancel_cow_blocks(
- 			xfs_bmap_del_extent_cow(ip, &idx, &got, &del);
- 		}
- 
--		if (++idx >= ifp->if_bytes / sizeof(struct xfs_bmbt_rec))
-+		if (++idx >= xfs_iext_count(ifp))
- 			break;
- 		xfs_bmbt_get_all(xfs_iext_get_ext(ifp, idx), &got);
- 	}
 -- 
 2.10.1
 
