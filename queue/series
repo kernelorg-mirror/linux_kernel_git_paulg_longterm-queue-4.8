@@ -112,9 +112,7 @@ ima-fix-memory-leak-in-ima_release_policy.patch
 irqchip-bcm7038-l1-Implement-irq_cpu_offline-callbac.patch
 PM-wakeirq-Fix-dedicated-wakeirq-for-drivers-not-usi.patch
 mmc-mmc_test-Uninitialized-return-value.patch
-rpmsg-qcom_smd-Correct-return-value-for-O_NONBLOCK.patch
 mm-hugetlb.c-use-the-right-pte-val-for-compare-in-hu.patch
-docs-rst-fix-LaTeX-DURole-renewcommand-with-Sphinx-1.patch
 mm-khugepaged-close-use-after-free-race-during-shmem.patch
 mm-khugepaged-fix-radix-tree-node-leak-in-shmem-coll.patch
 mm-compaction-fix-NR_ISOLATED_-stats-for-pfn-based-m.patch
@@ -128,7 +126,6 @@ crypto-arm64-sha1-ce-fix-for-big-endian.patch
 crypto-arm64-aes-xts-ce-fix-for-big-endian.patch
 crypto-arm64-aes-ce-fix-for-big-endian.patch
 md-MD_RECOVERY_NEEDED-is-set-for-mddev-recovery.patch
-md-fix-refcount-problem-on-mddev-when-stopping-array.patch
 f2fs-remove-percpu_count-due-to-performance-regressi.patch
 f2fs-hide-a-maybe-uninitialized-warning.patch
 media-staging-media-davinci_vpfe-unlock-on-error-in-.patch
