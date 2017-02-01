@@ -136,7 +136,6 @@ PCI-Support-INTx-masking-on-ConnectX-4-with-firmware.patch
 PCI-Enable-access-to-non-standard-VPD-for-Chelsio-de.patch
 powerpc-pci-rpadlpar-Fix-device-reference-leaks.patch
 s390-topology-always-use-s390-specific-sched_domain_.patch
-s390-pci-fix-dma-address-calculation-in-map_sg.patch
 drm-radeon-Always-store-CRTC-relative-radeon_crtc-cu.patch
 drm-i915-disable-PSR-by-default-on-HSW-BDW.patch
 drm-i915-gen9-unconditionally-apply-the-memory-bandw.patch
