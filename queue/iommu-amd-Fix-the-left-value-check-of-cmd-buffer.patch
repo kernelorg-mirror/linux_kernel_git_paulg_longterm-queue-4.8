@@ -1,4 +1,4 @@
-From 432abf68a79332282329286d190e21fe3ac02a31 Mon Sep 17 00:00:00 2001
+From d2e4592832a1ea91b2b6e42c78360452b43ad794 Mon Sep 17 00:00:00 2001
 From: Huang Rui <ray.huang@amd.com>
 Date: Mon, 12 Dec 2016 07:28:26 -0500
 Subject: [PATCH] iommu/amd: Fix the left value check of cmd buffer
@@ -21,20 +21,23 @@ So left check value should be left <= 0x20 (two commands).
 Signed-off-by: Huang Rui <ray.huang@amd.com>
 Fixes: ac0ea6e92b222 ('x86/amd-iommu: Improve handling of full command buffer')
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+---
+ drivers/iommu/amd_iommu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/iommu/amd_iommu.c b/drivers/iommu/amd_iommu.c
-index 019e02707cd5..3ef0f42984f2 100644
+index 822fc4afad3c..7ffefe090aa5 100644
 --- a/drivers/iommu/amd_iommu.c
 +++ b/drivers/iommu/amd_iommu.c
-@@ -1023,7 +1023,7 @@ static int __iommu_queue_command_sync(struct amd_iommu *iommu,
+@@ -955,7 +955,7 @@ again:
  	next_tail = (tail + sizeof(*cmd)) % CMD_BUFFER_SIZE;
  	left      = (head - next_tail) % CMD_BUFFER_SIZE;
  
 -	if (left <= 2) {
 +	if (left <= 0x20) {
  		struct iommu_cmd sync_cmd;
+ 		volatile u64 sem = 0;
  		int ret;
- 
 -- 
 2.10.1
 
