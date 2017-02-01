@@ -93,12 +93,9 @@ hwmon-amc6821-sign-extension-temperature.patch
 hwmon-ds620-Fix-overflows-seen-when-writing-temperat.patch
 hwmon-nct7802-Fix-overflows-seen-when-writing-into-l.patch
 hwmon-g762-Fix-overflows-and-crash-seen-when-writing.patch
-hwmon-lm90-fix-temp1_max_alarm-attribute.patch
-Input-synaptics-rmi4-unlock-on-error.patch
 clk-qcom-ipq806x-Fix-board-clk-rates.patch
 clk-clk-wm831x-fix-a-logic-error.patch
 clk-ti-dra7-fix-failed-to-lookup-clock-node-gmac_gmi.patch
-clk-sunxi-ng-sun8i-a23-Set-CLK_SET_RATE_PARENT-for-a.patch
 clk-sunxi-ng-sun8i-h3-Set-CLK_SET_RATE_PARENT-for-au.patch
 clk-imx31-fix-rewritten-input-argument-of-mx31_clock.patch
 clk-renesas-mstp-Support-8-bit-registers-for-r7s7210.patch
