@@ -1,4 +1,4 @@
-From 19ec31230eb3084431bc2e565fd085f79f564274 Mon Sep 17 00:00:00 2001
+From 287f023f64e86b7ef891101053d36e2a4569a8f9 Mon Sep 17 00:00:00 2001
 From: Felipe Balbi <felipe.balbi@linux.intel.com>
 Date: Tue, 20 Dec 2016 14:08:48 +0200
 Subject: [PATCH] usb: dwc3: ep0: explicitly call dwc3_ep0_prepare_one_trb()
@@ -16,12 +16,15 @@ mapping/unmapping requests for DMA.
 Cc: <stable@vger.kernel.org>
 Reported-by: Janusz Dziedzic <januszx.dziedzic@linux.intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+---
+ drivers/usb/dwc3/ep0.c | 28 +++++++++++++++-------------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
-index 06febd07ec4e..9bb1f8526f3e 100644
+index 5ac5b3a2704a..ef2d5cc01bd5 100644
 --- a/drivers/usb/dwc3/ep0.c
 +++ b/drivers/usb/dwc3/ep0.c
-@@ -69,8 +69,7 @@ static void dwc3_ep0_prepare_one_trb(struct dwc3 *dwc, u8 epnum,
+@@ -85,8 +85,7 @@ static void dwc3_ep0_prepare_one_trb(struct dwc3 *dwc, u8 epnum,
  	trace_dwc3_prepare_trb(dep, trb);
  }
  
@@ -31,7 +34,7 @@ index 06febd07ec4e..9bb1f8526f3e 100644
  {
  	struct dwc3_gadget_ep_cmd_params params;
  	struct dwc3_ep			*dep;
-@@ -80,8 +79,6 @@ static int dwc3_ep0_start_trans(struct dwc3 *dwc, u8 epnum, dma_addr_t buf_dma,
+@@ -96,8 +95,6 @@ static int dwc3_ep0_start_trans(struct dwc3 *dwc, u8 epnum, dma_addr_t buf_dma,
  	if (dep->flags & DWC3_EP_BUSY)
  		return 0;
  
@@ -40,9 +43,9 @@ index 06febd07ec4e..9bb1f8526f3e 100644
  	memset(&params, 0, sizeof(params));
  	params.param0 = upper_32_bits(dwc->ep0_trb_addr);
  	params.param1 = lower_32_bits(dwc->ep0_trb_addr);
-@@ -286,8 +283,9 @@ void dwc3_ep0_out_start(struct dwc3 *dwc)
- 
- 	complete(&dwc->ep0_in_setup);
+@@ -312,8 +309,9 @@ void dwc3_ep0_out_start(struct dwc3 *dwc)
+ {
+ 	int				ret;
  
 -	ret = dwc3_ep0_start_trans(dwc, 0, dwc->ctrl_req_addr, 8,
 +	dwc3_ep0_prepare_one_trb(dwc, 0, dwc->ctrl_req_addr, 8,
@@ -51,7 +54,7 @@ index 06febd07ec4e..9bb1f8526f3e 100644
  	WARN_ON(ret < 0);
  }
  
-@@ -918,9 +916,9 @@ static void dwc3_ep0_complete_data(struct dwc3 *dwc,
+@@ -884,9 +882,9 @@ static void dwc3_ep0_complete_data(struct dwc3 *dwc,
  
  			dwc->ep0_next_event = DWC3_EP0_COMPLETE;
  
@@ -64,7 +67,7 @@ index 06febd07ec4e..9bb1f8526f3e 100644
  			WARN_ON(ret < 0);
  		}
  	}
-@@ -999,9 +997,10 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
+@@ -970,9 +968,10 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
  	req->direction = !!dep->number;
  
  	if (req->request.length == 0) {
@@ -76,7 +79,7 @@ index 06febd07ec4e..9bb1f8526f3e 100644
  	} else if (!IS_ALIGNED(req->request.length, dep->endpoint.maxpacket)
  			&& (dep->number == 0)) {
  		u32	transfer_size = 0;
-@@ -1017,7 +1016,7 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
+@@ -990,7 +989,7 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
  		if (req->request.length > DWC3_EP0_BOUNCE_SIZE) {
  			transfer_size = ALIGN(req->request.length - maxpacket,
  					      maxpacket);
@@ -85,7 +88,7 @@ index 06febd07ec4e..9bb1f8526f3e 100644
  						   req->request.dma,
  						   transfer_size,
  						   DWC3_TRBCTL_CONTROL_DATA,
-@@ -1029,18 +1028,20 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
+@@ -1002,9 +1001,10 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
  
  		dwc->ep0_bounced = true;
  
@@ -95,10 +98,11 @@ index 06febd07ec4e..9bb1f8526f3e 100644
  				DWC3_TRBCTL_CONTROL_DATA, false);
 +		ret = dwc3_ep0_start_trans(dwc, dep->number);
  	} else {
- 		ret = usb_gadget_map_request_by_dev(dwc->sysdev,
- 				&req->request, dep->number);
- 		if (ret)
+ 		ret = usb_gadget_map_request(&dwc->gadget, &req->request,
+ 				dep->number);
+@@ -1013,9 +1013,10 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
  			return;
+ 		}
  
 -		ret = dwc3_ep0_start_trans(dwc, dep->number, req->request.dma,
 +		dwc3_ep0_prepare_one_trb(dwc, dep->number, req->request.dma,
@@ -108,7 +112,7 @@ index 06febd07ec4e..9bb1f8526f3e 100644
  	}
  
  	WARN_ON(ret < 0);
-@@ -1054,8 +1055,9 @@ static int dwc3_ep0_start_control_status(struct dwc3_ep *dep)
+@@ -1029,8 +1030,9 @@ static int dwc3_ep0_start_control_status(struct dwc3_ep *dep)
  	type = dwc->three_stage_setup ? DWC3_TRBCTL_CONTROL_STATUS3
  		: DWC3_TRBCTL_CONTROL_STATUS2;
  
