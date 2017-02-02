@@ -1,4 +1,4 @@
-From 8c8a7bb5ed34f1691193abac2a6785389909dcb3 Mon Sep 17 00:00:00 2001
+From 2b2fab29eb28180a32324b6440567d31505c7d4e Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
 Date: Tue, 20 Dec 2016 18:51:17 +0200
 Subject: [PATCH] drm/i915: Force VDD off on the new power seqeuencer before
@@ -41,23 +41,22 @@ Reviewed-by: David Weinehall <david.weinehall@linux.intel.com>
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 ---
  drivers/gpu/drm/i915/intel_dp.c | 41 ++++++++++++++++++++++++++++++++++-------
- drivers/pinctrl/pinctrl-amd.c   | 39 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 73 insertions(+), 7 deletions(-)
+ 1 file changed, 34 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/intel_dp.c b/drivers/gpu/drm/i915/intel_dp.c
-index b8aeb28e14d7..878cc0222392 100644
+index b8aeb28e14d7..6869c453dd87 100644
 --- a/drivers/gpu/drm/i915/intel_dp.c
 +++ b/drivers/gpu/drm/i915/intel_dp.c
-@@ -252,7 +252,8 @@ static void intel_dp_unpack_aux(uint32_t src, uint8_t *dst, int dst_bytes)
- 
- static void
- intel_dp_init_panel_power_sequencer(struct drm_device *dev,
--				    struct intel_dp *intel_dp);
-+				    struct intel_dp *intel_dp,
-+				    bool force_disable_vdd);
+@@ -255,7 +255,8 @@ intel_dp_init_panel_power_sequencer(struct drm_device *dev,
+ 				    struct intel_dp *intel_dp);
  static void
  intel_dp_init_panel_power_sequencer_registers(struct drm_device *dev,
- 					      struct intel_dp *intel_dp);
+-					      struct intel_dp *intel_dp);
++					      struct intel_dp *intel_dp,
++					      bool force_disable_vdd);
+ 
+ static void pps_lock(struct intel_dp *intel_dp)
+ {
 @@ -415,7 +416,7 @@ vlv_power_sequencer_pipe(struct intel_dp *intel_dp)
  
  	/* init power sequencer on this pipe and port */
@@ -145,3 +144,6 @@ index b8aeb28e14d7..878cc0222392 100644
  	}
  
  	intel_edp_panel_vdd_sanitize(intel_dp);
+-- 
+2.10.1
+
