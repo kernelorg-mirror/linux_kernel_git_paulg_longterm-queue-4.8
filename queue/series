@@ -161,4 +161,3 @@ xfs-ignore-leaf-attr-ichdr.count-in-verifier-during-.patch
 xfs-use-GPF_NOFS-when-allocating-btree-cursors.patch
 clocksource-dummy_timer-Move-hotplug-callback-after-.patch
 tick-broadcast-Prevent-NULL-pointer-dereference.patch
-usb-gadget-composite-always-set-ep-mult-to-a-sensibl.patch
