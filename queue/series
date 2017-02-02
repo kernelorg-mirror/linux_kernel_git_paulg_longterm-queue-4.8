@@ -148,7 +148,6 @@ xfs-provide-helper-for-counting-extents-from-if_byte.patch
 xfs-check-minimum-block-size-for-CRC-filesystems.patch
 xfs-fix-unbalanced-inode-reclaim-flush-locking.patch
 xfs-new-inode-extent-list-lookup-helpers.patch
-xfs-factor-rmap-btree-size-into-the-indlen-calculati.patch
 xfs-Move-AGI-buffer-type-setting-to-xfs_read_agi.patch
 xfs-pass-state-not-whichfork-to-trace_xfs_extlist.patch
 xfs-handle-cow-fork-in-xfs_bmap_trace_exlist.patch
