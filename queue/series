@@ -149,7 +149,6 @@ xfs-fix-unbalanced-inode-reclaim-flush-locking.patch
 xfs-new-inode-extent-list-lookup-helpers.patch
 xfs-Move-AGI-buffer-type-setting-to-xfs_read_agi.patch
 xfs-pass-state-not-whichfork-to-trace_xfs_extlist.patch
-xfs-handle-cow-fork-in-xfs_bmap_trace_exlist.patch
 xfs-check-for-bogus-values-in-btree-block-headers.patch
 xfs-complain-if-we-don-t-get-nextents-bmap-records.patch
 xfs-don-t-crash-if-reading-a-directory-results-in-an.patch
