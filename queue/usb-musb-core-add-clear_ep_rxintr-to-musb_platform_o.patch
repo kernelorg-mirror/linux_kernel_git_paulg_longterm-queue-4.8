@@ -1,4 +1,4 @@
-From d1b51e20f16b95b50ec8bffc365990d94efae8e9 Mon Sep 17 00:00:00 2001
+From 68e6b6c7d354c5cd9c854c1d2db1340f40b0827f Mon Sep 17 00:00:00 2001
 From: Bin Liu <b-liu@ti.com>
 Date: Tue, 3 Jan 2017 18:13:46 -0600
 Subject: [PATCH] usb: musb: core: add clear_ep_rxintr() to musb_platform_ops
@@ -31,7 +31,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  2 files changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/usb/musb/musb_core.h b/drivers/usb/musb/musb_core.h
-index b55a776b03eb..06efe2c8dca9 100644
+index b55a776b03eb..9fac6a99471f 100644
 --- a/drivers/usb/musb/musb_core.h
 +++ b/drivers/usb/musb/musb_core.h
 @@ -216,6 +216,7 @@ struct musb_platform_ops {
@@ -42,9 +42,9 @@ index b55a776b03eb..06efe2c8dca9 100644
  };
  
  /*
-@@ -297,6 +298,12 @@ struct musb_context_registers {
- 	struct musb_csr_regs index_regs[MUSB_C_NUM_EPS];
- };
+@@ -615,4 +616,10 @@ static inline void musb_platform_post_root_reset_end(struct musb *musb)
+ 		musb->ops->post_root_reset_end(musb);
+ }
  
 +static inline void musb_platform_clear_ep_rxintr(struct musb *musb, int epnum)
 +{
@@ -52,9 +52,7 @@ index b55a776b03eb..06efe2c8dca9 100644
 +		musb->ops->clear_ep_rxintr(musb, epnum);
 +}
 +
- /*
-  * struct musb - Driver instance data.
-  */
+ #endif	/* __MUSB_CORE_H__ */
 diff --git a/drivers/usb/musb/musb_host.c b/drivers/usb/musb/musb_host.c
 index 53bc4ceefe89..806451418cfe 100644
 --- a/drivers/usb/musb/musb_host.c
