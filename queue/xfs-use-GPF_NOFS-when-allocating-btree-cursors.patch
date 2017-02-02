@@ -1,4 +1,4 @@
-From b24a978c377be5f14e798cb41238e66fe51aab2f Mon Sep 17 00:00:00 2001
+From 3059cf67c5a6103fca036cd63f1df62a6faecfae Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Fri, 9 Dec 2016 16:49:54 +1100
 Subject: [PATCH] xfs: use GPF_NOFS when allocating btree cursors
@@ -11,6 +11,11 @@ under the ilock.
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+---
+ fs/xfs/libxfs/xfs_alloc_btree.c  | 2 +-
+ fs/xfs/libxfs/xfs_bmap_btree.c   | 2 +-
+ fs/xfs/libxfs/xfs_ialloc_btree.c | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/fs/xfs/libxfs/xfs_alloc_btree.c b/fs/xfs/libxfs/xfs_alloc_btree.c
 index 5ba2dac5e67c..c06ec77a9418 100644
@@ -26,12 +31,12 @@ index 5ba2dac5e67c..c06ec77a9418 100644
  	cur->bc_tp = tp;
  	cur->bc_mp = mp;
 diff --git a/fs/xfs/libxfs/xfs_bmap_btree.c b/fs/xfs/libxfs/xfs_bmap_btree.c
-index 8007d2ba9aef..049fa597ae91 100644
+index cd85274e810c..d4ad9fcb89f7 100644
 --- a/fs/xfs/libxfs/xfs_bmap_btree.c
 +++ b/fs/xfs/libxfs/xfs_bmap_btree.c
-@@ -796,7 +796,7 @@ xfs_bmbt_init_cursor(
+@@ -778,7 +778,7 @@ xfs_bmbt_init_cursor(
+ 	struct xfs_ifork	*ifp = XFS_IFORK_PTR(ip, whichfork);
  	struct xfs_btree_cur	*cur;
- 	ASSERT(whichfork != XFS_COW_FORK);
  
 -	cur = kmem_zone_zalloc(xfs_btree_cur_zone, KM_SLEEP);
 +	cur = kmem_zone_zalloc(xfs_btree_cur_zone, KM_NOFS);
@@ -39,7 +44,7 @@ index 8007d2ba9aef..049fa597ae91 100644
  	cur->bc_tp = tp;
  	cur->bc_mp = mp;
 diff --git a/fs/xfs/libxfs/xfs_ialloc_btree.c b/fs/xfs/libxfs/xfs_ialloc_btree.c
-index eab68ae2e011..6c6b95947e71 100644
+index 31ca2208c03d..77131d7b2293 100644
 --- a/fs/xfs/libxfs/xfs_ialloc_btree.c
 +++ b/fs/xfs/libxfs/xfs_ialloc_btree.c
 @@ -357,7 +357,7 @@ xfs_inobt_init_cursor(
