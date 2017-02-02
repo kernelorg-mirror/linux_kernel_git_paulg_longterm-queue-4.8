@@ -1,4 +1,4 @@
-From fd26a88093bab6529ea2de819114ca92dbd1d71d Mon Sep 17 00:00:00 2001
+From d08565defeed1ef98fb9c34c350fe2e631a8dc87 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Mon, 28 Nov 2016 14:57:42 +1100
 Subject: [PATCH] xfs: factor rmap btree size into the indlen calculations
@@ -15,20 +15,23 @@ Reported-by: Eryu Guan <eguan@redhat.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+---
+ fs/xfs/libxfs/xfs_bmap.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index c2e13db14563..164790c1b419 100644
+index fe3fd1290c65..ff2785847bea 100644
 --- a/fs/xfs/libxfs/xfs_bmap.c
 +++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -49,6 +49,7 @@
+@@ -47,6 +47,7 @@
+ #include "xfs_attr_leaf.h"
+ #include "xfs_filestream.h"
  #include "xfs_rmap.h"
- #include "xfs_ag_resv.h"
- #include "xfs_refcount.h"
 +#include "xfs_rmap_btree.h"
  
  
  kmem_zone_t		*xfs_bmap_free_item_zone;
-@@ -190,8 +191,12 @@ xfs_bmap_worst_indlen(
+@@ -186,8 +187,12 @@ xfs_bmap_worst_indlen(
  	int		maxrecs;	/* maximum record count at this level */
  	xfs_mount_t	*mp;		/* mount structure */
  	xfs_filblks_t	rval;		/* return value */
@@ -41,7 +44,7 @@ index c2e13db14563..164790c1b419 100644
  	maxrecs = mp->m_bmap_dmxr[0];
  	for (level = 0, rval = 0;
  	     level < XFS_BM_MAXLEVELS(mp, XFS_DATA_FORK);
-@@ -199,12 +204,20 @@ xfs_bmap_worst_indlen(
+@@ -195,12 +200,20 @@ xfs_bmap_worst_indlen(
  		len += maxrecs - 1;
  		do_div(len, maxrecs);
  		rval += len;
