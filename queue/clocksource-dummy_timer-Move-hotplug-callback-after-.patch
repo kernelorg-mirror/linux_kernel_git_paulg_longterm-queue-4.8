@@ -1,4 +1,4 @@
-From 9bf11ecce5a2758e5a097c2f3a13d08552d0d6f9 Mon Sep 17 00:00:00 2001
+From d4952b5e27267786293ab9da2934da8857bfcf26 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 15 Dec 2016 12:01:05 +0100
 Subject: [PATCH] clocksource/dummy_timer: Move hotplug callback after the real
@@ -30,20 +30,23 @@ Cc: Sebastian Frias <sf84@laposte.net>
 Cc: Thibaud Cornic <thibaud_cornic@sigmadesigns.com>
 Cc: Robin Murphy <robin.murphy@arm.com>
 Link: http://lkml.kernel.org/r/1147ef90-7877-e4d2-bb2b-5c4fa8d3144b@free.fr
+---
+ include/linux/cpuhotplug.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
-index 22acee76cf4c..2ab7bf53d529 100644
+index 34bd80512a0c..1052ce4ad52e 100644
 --- a/include/linux/cpuhotplug.h
 +++ b/include/linux/cpuhotplug.h
-@@ -101,7 +101,6 @@ enum cpuhp_state {
+@@ -51,7 +51,6 @@ enum cpuhp_state {
  	CPUHP_AP_ARM_L2X0_STARTING,
  	CPUHP_AP_ARM_ARCH_TIMER_STARTING,
  	CPUHP_AP_ARM_GLOBAL_TIMER_STARTING,
 -	CPUHP_AP_DUMMY_TIMER_STARTING,
- 	CPUHP_AP_JCORE_TIMER_STARTING,
  	CPUHP_AP_EXYNOS4_MCT_TIMER_STARTING,
  	CPUHP_AP_ARM_TWD_STARTING,
-@@ -115,6 +114,8 @@ enum cpuhp_state {
+ 	CPUHP_AP_METAG_TIMER_STARTING,
+@@ -64,6 +63,8 @@ enum cpuhp_state {
  	CPUHP_AP_KVM_ARM_VGIC_INIT_STARTING,
  	CPUHP_AP_KVM_ARM_VGIC_STARTING,
  	CPUHP_AP_KVM_ARM_TIMER_STARTING,
