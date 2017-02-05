@@ -1,4 +1,4 @@
-From e6fc6fcf4447c9266038c55c25e4c7c14bee110c Mon Sep 17 00:00:00 2001
+From 1e7198ac811f6416903a8f0877813da5c9e327f4 Mon Sep 17 00:00:00 2001
 From: Eric Sandeen <sandeen@redhat.com>
 Date: Tue, 8 Nov 2016 11:58:55 +1100
 Subject: [PATCH] xfs: don't call xfs_sb_quota_from_disk twice
@@ -34,12 +34,13 @@ Reported-by: Eryu Guan <eguan@redhat.com>
 Signed-off-by: Eric Sandeen <sandeen@redhat.com>
 Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_sb.c b/fs/xfs/libxfs/xfs_sb.c
-index a70aec910626..7a392402f2f8 100644
+index 4aecc5fefe96..9da2071b4531 100644
 --- a/fs/xfs/libxfs/xfs_sb.c
 +++ b/fs/xfs/libxfs/xfs_sb.c
-@@ -338,13 +338,16 @@ xfs_sb_quota_from_disk(struct xfs_sb *sbp)
+@@ -336,13 +336,16 @@ xfs_sb_quota_from_disk(struct xfs_sb *sbp)
  					XFS_PQUOTA_CHKD : XFS_GQUOTA_CHKD;
  	sbp->sb_qflags &= ~(XFS_OQUOTA_ENFD | XFS_OQUOTA_CHKD);
  

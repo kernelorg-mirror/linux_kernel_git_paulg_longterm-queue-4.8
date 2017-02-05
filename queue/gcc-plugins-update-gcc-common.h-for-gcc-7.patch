@@ -1,4 +1,4 @@
-From 81d873a87114b05dbb74d1fbf0c4322ba4bfdee4 Mon Sep 17 00:00:00 2001
+From d121a3c0179eee7b318bda107a3768788e597482 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Fri, 16 Dec 2016 11:36:06 -0800
 Subject: [PATCH] gcc-plugins: update gcc-common.h for gcc-7
@@ -10,9 +10,10 @@ by Kugan and Arnd. Build tested with gcc 5.4 and 7 snapshot.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Kees Cook <keescook@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/gcc-plugins/gcc-common.h b/scripts/gcc-plugins/gcc-common.h
-index 950fd2e64bb7..12262c0cc691 100644
+index 172850bcd0d9..f32cdf10f001 100644
 --- a/scripts/gcc-plugins/gcc-common.h
 +++ b/scripts/gcc-plugins/gcc-common.h
 @@ -39,6 +39,9 @@
@@ -35,7 +36,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  #include "tree-ssanames.h"
  #include "print-tree.h"
  #include "tree-eh.h"
-@@ -287,6 +293,22 @@ static inline struct cgraph_node *cgraph_next_function_with_gimple_body(struct c
+@@ -286,6 +292,22 @@ static inline struct cgraph_node *cgraph_next_function_with_gimple_body(struct c
  	return NULL;
  }
  
@@ -58,7 +59,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  #define FOR_EACH_FUNCTION_WITH_GIMPLE_BODY(node) \
  	for ((node) = cgraph_first_function_with_gimple_body(); (node); \
  		(node) = cgraph_next_function_with_gimple_body(node))
-@@ -399,6 +421,7 @@ typedef union gimple_statement_d gassign;
+@@ -398,6 +420,7 @@ typedef union gimple_statement_d gassign;
  typedef union gimple_statement_d gcall;
  typedef union gimple_statement_d gcond;
  typedef union gimple_statement_d gdebug;
@@ -66,7 +67,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  typedef union gimple_statement_d gphi;
  typedef union gimple_statement_d greturn;
  
-@@ -452,6 +475,16 @@ static inline const gdebug *as_a_const_gdebug(const_gimple stmt)
+@@ -451,6 +474,16 @@ static inline const gdebug *as_a_const_gdebug(const_gimple stmt)
  	return stmt;
  }
  
@@ -83,7 +84,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  static inline gphi *as_a_gphi(gimple stmt)
  {
  	return stmt;
-@@ -496,6 +529,14 @@ static inline const greturn *as_a_const_greturn(const_gimple stmt)
+@@ -495,6 +528,14 @@ static inline const greturn *as_a_const_greturn(const_gimple stmt)
  
  typedef struct rtx_def rtx_insn;
  
@@ -98,7 +99,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  static inline void set_decl_section_name(tree node, const char *value)
  {
  	if (value)
-@@ -511,6 +552,7 @@ typedef struct gimple_statement_base gassign;
+@@ -510,6 +551,7 @@ typedef struct gimple_statement_base gassign;
  typedef struct gimple_statement_call gcall;
  typedef struct gimple_statement_base gcond;
  typedef struct gimple_statement_base gdebug;
@@ -106,7 +107,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  typedef struct gimple_statement_phi gphi;
  typedef struct gimple_statement_base greturn;
  
-@@ -564,6 +606,16 @@ static inline const gdebug *as_a_const_gdebug(const_gimple stmt)
+@@ -563,6 +605,16 @@ static inline const gdebug *as_a_const_gdebug(const_gimple stmt)
  	return stmt;
  }
  
@@ -123,7 +124,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  static inline gphi *as_a_gphi(gimple stmt)
  {
  	return as_a<gphi>(stmt);
-@@ -611,6 +663,11 @@ inline bool is_a_helper<const gassign *>::test(const_gimple gs)
+@@ -610,6 +662,11 @@ inline bool is_a_helper<const gassign *>::test(const_gimple gs)
  
  #define INSN_DELETED_P(insn) (insn)->deleted()
  
@@ -135,7 +136,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  /* symtab/cgraph related */
  #define debug_cgraph_node(node) (node)->debug()
  #define cgraph_get_node(decl) cgraph_node::get(decl)
-@@ -619,6 +676,7 @@ inline bool is_a_helper<const gassign *>::test(const_gimple gs)
+@@ -618,6 +675,7 @@ inline bool is_a_helper<const gassign *>::test(const_gimple gs)
  #define cgraph_n_nodes symtab->cgraph_count
  #define cgraph_max_uid symtab->cgraph_max_uid
  #define varpool_get_node(decl) varpool_node::get(decl)
@@ -143,7 +144,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  
  #define cgraph_create_edge(caller, callee, call_stmt, count, freq, nest) \
  	(caller)->create_edge((callee), (call_stmt), (count), (freq))
-@@ -674,6 +732,11 @@ static inline cgraph_node_ptr cgraph_alias_target(cgraph_node_ptr node)
+@@ -673,6 +731,11 @@ static inline cgraph_node_ptr cgraph_alias_target(cgraph_node_ptr node)
  	return node->get_alias_target();
  }
  
@@ -155,7 +156,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  static inline struct cgraph_node_hook_list *cgraph_add_function_insertion_hook(cgraph_node_hook hook, void *data)
  {
  	return symtab->add_cgraph_insertion_hook(hook, data);
-@@ -731,6 +794,13 @@ static inline gimple gimple_build_assign_with_ops(enum tree_code subcode, tree l
+@@ -730,6 +793,13 @@ static inline gimple gimple_build_assign_with_ops(enum tree_code subcode, tree l
  
  template <>
  template <>
@@ -169,7 +170,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  inline bool is_a_helper<const greturn *>::test(const_gimple gs)
  {
  	return gs->code == GIMPLE_RETURN;
-@@ -766,6 +836,16 @@ static inline const gcall *as_a_const_gcall(const_gimple stmt)
+@@ -765,6 +835,16 @@ static inline const gcall *as_a_const_gcall(const_gimple stmt)
  	return as_a<const gcall *>(stmt);
  }
  
@@ -186,7 +187,7 @@ index 950fd2e64bb7..12262c0cc691 100644
  static inline gphi *as_a_gphi(gimple stmt)
  {
  	return as_a<gphi *>(stmt);
-@@ -828,4 +908,9 @@ static inline void debug_gimple_stmt(const_gimple s)
+@@ -827,4 +907,9 @@ static inline void debug_gimple_stmt(const_gimple s)
  #define debug_gimple_stmt(s) debug_gimple_stmt(CONST_CAST_GIMPLE(s))
  #endif
  

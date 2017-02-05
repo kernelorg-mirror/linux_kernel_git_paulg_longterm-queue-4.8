@@ -1,4 +1,4 @@
-From ef37427ac5677331145ab27a17e6f5f1b43f0c11 Mon Sep 17 00:00:00 2001
+From cc11a897a9a840a5f981321e834e2e35a8b3d845 Mon Sep 17 00:00:00 2001
 From: Bartosz Golaszewski <bgolaszewski@baylibre.com>
 Date: Wed, 7 Dec 2016 16:22:16 +0100
 Subject: [PATCH] ARM: davinci: da850: don't add emac clock to lookup table
@@ -15,9 +15,10 @@ Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
 [nsekhar@ti.com: add a comment over mdio_clk to explaing its existence +
 		 commit headline updates]
 Signed-off-by: Sekhar Nori <nsekhar@ti.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-davinci/da850.c b/arch/arm/mach-davinci/da850.c
-index e9d019cc8f46..1d873d15b545 100644
+index 0d046accb35b..fe0b48c71ee7 100644
 --- a/arch/arm/mach-davinci/da850.c
 +++ b/arch/arm/mach-davinci/da850.c
 @@ -319,6 +319,16 @@ static struct clk emac_clk = {
@@ -37,7 +38,7 @@ index e9d019cc8f46..1d873d15b545 100644
  static struct clk mcasp_clk = {
  	.name		= "mcasp",
  	.parent		= &async3_clk,
-@@ -539,7 +549,7 @@ static struct clk_lookup da850_clks[] = {
+@@ -494,7 +504,7 @@ static struct clk_lookup da850_clks[] = {
  	CLK(NULL,		"arm",		&arm_clk),
  	CLK(NULL,		"rmii",		&rmii_clk),
  	CLK("davinci_emac.1",	NULL,		&emac_clk),

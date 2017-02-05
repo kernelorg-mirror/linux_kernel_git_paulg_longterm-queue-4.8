@@ -1,4 +1,4 @@
-From 0f352f8ee8412bd9d34fb2a6411241da61175c0e Mon Sep 17 00:00:00 2001
+From 3afb2b082a1e9973fe85b92ad5149ddc544f45f4 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Mon, 5 Dec 2016 12:38:11 +1100
 Subject: [PATCH] xfs: error out if trying to add attrs and anextents > 0
@@ -13,12 +13,13 @@ userspace.
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index 829ad632533b..29ffc0569ce1 100644
+index 55b06ebca4c3..06004c1a5efa 100644
 --- a/fs/xfs/libxfs/xfs_bmap.c
 +++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -1153,6 +1153,10 @@ xfs_bmap_add_attrfork(
+@@ -1100,6 +1100,10 @@ xfs_bmap_add_attrfork(
  		goto trans_cancel;
  	if (XFS_IFORK_Q(ip))
  		goto trans_cancel;
@@ -29,7 +30,7 @@ index 829ad632533b..29ffc0569ce1 100644
  	if (ip->i_d.di_aformat != XFS_DINODE_FMT_EXTENTS) {
  		/*
  		 * For inodes coming from pre-6.2 filesystems.
-@@ -1160,7 +1164,6 @@ xfs_bmap_add_attrfork(
+@@ -1107,7 +1111,6 @@ xfs_bmap_add_attrfork(
  		ASSERT(ip->i_d.di_aformat == 0);
  		ip->i_d.di_aformat = XFS_DINODE_FMT_EXTENTS;
  	}

@@ -1,4 +1,4 @@
-From 7710517fc37b1899722707883b54694ea710b3c0 Mon Sep 17 00:00:00 2001
+From fe1e222f17f0ad62ecaa765987cfcd14eab68a7b Mon Sep 17 00:00:00 2001
 From: Eric Sandeen <sandeen@sandeen.net>
 Date: Mon, 5 Dec 2016 12:31:50 +1100
 Subject: [PATCH] xfs: pass state not whichfork to trace_xfs_extlist
@@ -21,12 +21,13 @@ XFS: Assertion failed: idx < ifp->if_bytes / sizeof(xfs_bmbt_rec_t)
 Signed-off-by: Eric Sandeen <sandeen@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index 6b7e6eb29414..e4120fcefcc8 100644
+index fe3fd1290c65..86491aa7d854 100644
 --- a/fs/xfs/libxfs/xfs_bmap.c
 +++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -531,7 +531,7 @@ xfs_bmap_trace_exlist(
+@@ -513,7 +513,7 @@ xfs_bmap_trace_exlist(
  	ifp = XFS_IFORK_PTR(ip, whichfork);
  	ASSERT(cnt == xfs_iext_count(ifp));
  	for (idx = 0; idx < cnt; idx++)

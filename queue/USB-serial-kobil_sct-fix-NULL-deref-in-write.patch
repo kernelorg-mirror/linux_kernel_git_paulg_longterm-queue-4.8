@@ -1,4 +1,4 @@
-From 21ce57840243c7b70fbc1ebd3dceeb70bb6e9e09 Mon Sep 17 00:00:00 2001
+From 2a45e50d76bb1cad375cbff251912ea7c9bde3a9 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:49 +0100
 Subject: [PATCH] USB: serial: kobil_sct: fix NULL-deref in write
@@ -15,6 +15,7 @@ PC is at kobil_write+0x144/0x2a0 [kobil_sct]
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sct.c
 index 2363654cafc9..813035f51fe7 100644

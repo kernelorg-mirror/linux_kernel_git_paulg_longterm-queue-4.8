@@ -1,4 +1,4 @@
-From 0ca31f94e1989c45ada3fb74d5d35de0d5d5b662 Mon Sep 17 00:00:00 2001
+From 54de3ed41bb0337a097cf512a3e1b25069101189 Mon Sep 17 00:00:00 2001
 From: Christoph Hellwig <hch@lst.de>
 Date: Thu, 24 Nov 2016 11:39:32 +1100
 Subject: [PATCH] xfs: new inode extent list lookup helpers
@@ -21,10 +21,7 @@ value is a bool whether the index is valid or not.
 Signed-off-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Brian Foster <bfoster@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
----
- fs/xfs/libxfs/xfs_inode_fork.c | 46 ++++++++++++++++++++++++++++++++++++++++++
- fs/xfs/libxfs/xfs_inode_fork.h |  6 ++++++
- 2 files changed, 52 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_inode_fork.c b/fs/xfs/libxfs/xfs_inode_fork.c
 index 426de9fa2c8b..2ed398547707 100644

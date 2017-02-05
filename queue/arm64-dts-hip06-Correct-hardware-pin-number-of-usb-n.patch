@@ -1,4 +1,4 @@
-From 4d75a171b67ffc3f4dadbd654c9d281091300eb2 Mon Sep 17 00:00:00 2001
+From c69f66064f8a7ba3c09b972ae1d12a78bcf633fa Mon Sep 17 00:00:00 2001
 From: Kefeng Wang <wangkefeng.wang@huawei.com>
 Date: Sat, 24 Sep 2016 17:14:21 +0800
 Subject: [PATCH] arm64: dts: hip06: Correct hardware pin number of usb node
@@ -10,12 +10,13 @@ The ohci/ehci hardware pin number should be 640/641, correct them.
 Fixes: commit aa8d3e74f54d ("arm64: dts: Add initial dts for Hisilicon Hip06 D03 board")
 Signed-off-by: Kefeng Wang <wangkefeng.wang@huawei.com>
 Signed-off-by: Wei Xu <xuwei5@hisilicon.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/hisilicon/hip06.dtsi b/arch/arm64/boot/dts/hisilicon/hip06.dtsi
-index b548763366dd..af450413b9dd 100644
+index 5927bc472f1b..65091a8aee01 100644
 --- a/arch/arm64/boot/dts/hisilicon/hip06.dtsi
 +++ b/arch/arm64/boot/dts/hisilicon/hip06.dtsi
-@@ -322,7 +322,7 @@
+@@ -289,7 +289,7 @@
  			compatible = "generic-ohci";
  			reg = <0x0 0xa7030000 0x0 0x10000>;
  			interrupt-parent = <&mbigen_usb>;
@@ -24,7 +25,7 @@ index b548763366dd..af450413b9dd 100644
  			dma-coherent;
  			status = "disabled";
  		};
-@@ -331,7 +331,7 @@
+@@ -298,7 +298,7 @@
  			compatible = "generic-ehci";
  			reg = <0x0 0xa7020000 0x0 0x10000>;
  			interrupt-parent = <&mbigen_usb>;

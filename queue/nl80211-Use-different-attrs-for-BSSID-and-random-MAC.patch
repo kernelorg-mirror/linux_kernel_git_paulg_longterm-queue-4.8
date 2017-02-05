@@ -1,4 +1,4 @@
-From 09378b71e34b29223efd46e3f7aa1adad6e0be80 Mon Sep 17 00:00:00 2001
+From 05ca0c3e58c3b0fb194d327ce72c5cfb499361f6 Mon Sep 17 00:00:00 2001
 From: Vamsi Krishna <vamsin@qti.qualcomm.com>
 Date: Fri, 2 Dec 2016 23:59:08 +0200
 Subject: [PATCH] nl80211: Use different attrs for BSSID and random MAC addr in
@@ -28,10 +28,7 @@ Fixes: 818965d39177 ("cfg80211: Allow a scan request for a specific BSSID")
 Signed-off-by: Vamsi Krishna <vamsin@qti.qualcomm.com>
 Signed-off-by: Jouni Malinen <jouni@qca.qualcomm.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
----
- include/uapi/linux/nl80211.h |  7 ++++++-
- net/wireless/nl80211.c       | 16 +++++++++++++++-
- 2 files changed, 21 insertions(+), 2 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/uapi/linux/nl80211.h b/include/uapi/linux/nl80211.h
 index 220694151434..96be3a9b7e4c 100644

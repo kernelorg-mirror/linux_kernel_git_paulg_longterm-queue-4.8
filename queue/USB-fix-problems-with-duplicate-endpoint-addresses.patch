@@ -1,4 +1,4 @@
-From 0a8fd1346254974c3a852338508e4a4cddbb35f1 Mon Sep 17 00:00:00 2001
+From 6355fe363cdddfda95334cb42b80526b55d15ea0 Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Mon, 19 Dec 2016 12:03:41 -0500
 Subject: [PATCH] USB: fix problems with duplicate endpoint addresses
@@ -49,12 +49,13 @@ Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Tested-by: Andrey Konovalov <andreyknvl@google.com>
 CC: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/config.c b/drivers/usb/core/config.c
-index 0aa9e7d697a5..25dbd8c7aec7 100644
+index a2d90aca779f..1f7036c8f57b 100644
 --- a/drivers/usb/core/config.c
 +++ b/drivers/usb/core/config.c
-@@ -239,6 +239,16 @@ static int usb_parse_endpoint(struct device *ddev, int cfgno, int inum,
+@@ -234,6 +234,16 @@ static int usb_parse_endpoint(struct device *ddev, int cfgno, int inum,
  	if (ifp->desc.bNumEndpoints >= num_ep)
  		goto skip_to_next_endpoint_or_interface_descriptor;
  

@@ -1,4 +1,4 @@
-From 70754dfe7f31cd73b47528800004674d96a8f15b Mon Sep 17 00:00:00 2001
+From c0cfee5e216cc83bf6b38857168d153452a76f5b Mon Sep 17 00:00:00 2001
 From: Bin Liu <b-liu@ti.com>
 Date: Tue, 3 Jan 2017 18:13:47 -0600
 Subject: [PATCH] usb: musb: dsps: implement clear_ep_rxintr() callback
@@ -23,9 +23,7 @@ but I only validated the fix back to v4.1, so only cc stable for v4.1+.
 cc: stable@vger.kernel.org # 4.1+
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/usb/musb/musb_dsps.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/musb/musb_dsps.c b/drivers/usb/musb/musb_dsps.c
 index 2537179636db..6af150bce544 100644

@@ -1,4 +1,4 @@
-From a823a17981a73faa115bc0f7eda0190763075e2c Mon Sep 17 00:00:00 2001
+From 53cc43a7d0bee477d43021d27177259fcc83a8f2 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Tue, 22 Nov 2016 18:11:08 +0100
 Subject: [PATCH] ASoC: cht_bsw_rt5645: Fix leftover kmalloc
@@ -12,6 +12,7 @@ the string is allocated in a shot and released altogether.
 Fixes: c8560b7c917f ("ASoC: cht_bsw_rt5645: Fix writing to string literal")
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/intel/boards/cht_bsw_rt5645.c b/sound/soc/intel/boards/cht_bsw_rt5645.c
 index 56056ed7fcfd..16c94c45ce50 100644

@@ -1,4 +1,4 @@
-From 50e3329a1e72226012a97821ad74f0ef6bd0aef0 Mon Sep 17 00:00:00 2001
+From 435c5e0dcd5710e1ec0ac4573e70aafef9eb6d69 Mon Sep 17 00:00:00 2001
 From: Jaegeuk Kim <jaegeuk@kernel.org>
 Date: Thu, 20 Oct 2016 19:09:57 -0700
 Subject: [PATCH] f2fs: remove percpu_count due to performance regression
@@ -11,11 +11,6 @@ Fixes: 523be8a6b3 ("f2fs: use percpu_counter for page counters")
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
 [PG: 4.8 doesn't have ndirty_imeta, hence the smaller diffstat.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- fs/f2fs/debug.c | 10 +++++-----
- fs/f2fs/f2fs.h  | 10 +++++-----
- fs/f2fs/super.c | 16 +++++-----------
- 3 files changed, 15 insertions(+), 21 deletions(-)
 
 diff --git a/fs/f2fs/debug.c b/fs/f2fs/debug.c
 index c05d66d98871..8953e07743d6 100644

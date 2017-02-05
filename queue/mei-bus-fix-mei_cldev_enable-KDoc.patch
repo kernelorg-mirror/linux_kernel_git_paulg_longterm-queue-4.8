@@ -1,4 +1,4 @@
-From 5026c9cb0744a9cd40242743ca91a5d712f468c6 Mon Sep 17 00:00:00 2001
+From 18131453ee8cdd5143a090d67c53588dcd3e0fc3 Mon Sep 17 00:00:00 2001
 From: Alexander Usyskin <alexander.usyskin@intel.com>
 Date: Wed, 14 Dec 2016 17:56:51 +0200
 Subject: [PATCH] mei: bus: fix mei_cldev_enable KDoc
@@ -11,12 +11,13 @@ Fixes: d49dc5e76fc9 (mei: bus: use mei_cldev_ prefix for the API functions)
 Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
 Signed-off-by: Tomas Winkler <tomas.winkler@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/mei/bus.c b/drivers/misc/mei/bus.c
-index 0037153c80a6..2d9c5dd06e42 100644
+index 5b5b2e07e99e..81cce5552b2a 100644
 --- a/drivers/misc/mei/bus.c
 +++ b/drivers/misc/mei/bus.c
-@@ -450,7 +450,7 @@ bool mei_cldev_enabled(struct mei_cl_device *cldev)
+@@ -407,7 +407,7 @@ bool mei_cldev_enabled(struct mei_cl_device *cldev)
  EXPORT_SYMBOL_GPL(mei_cldev_enabled);
  
  /**

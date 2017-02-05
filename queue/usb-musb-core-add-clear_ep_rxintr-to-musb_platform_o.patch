@@ -1,4 +1,4 @@
-From 68e6b6c7d354c5cd9c854c1d2db1340f40b0827f Mon Sep 17 00:00:00 2001
+From 2633692689f0e9774be17b7feaaab42a83a92afd Mon Sep 17 00:00:00 2001
 From: Bin Liu <b-liu@ti.com>
 Date: Tue, 3 Jan 2017 18:13:46 -0600
 Subject: [PATCH] usb: musb: core: add clear_ep_rxintr() to musb_platform_ops
@@ -25,10 +25,7 @@ but I only validated the fix back to v4.1, so only cc stable for v4.1+.
 cc: stable@vger.kernel.org # 4.1+
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/usb/musb/musb_core.h |  7 +++++++
- drivers/usb/musb/musb_host.c | 10 ++++------
- 2 files changed, 11 insertions(+), 6 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/musb/musb_core.h b/drivers/usb/musb/musb_core.h
 index b55a776b03eb..9fac6a99471f 100644

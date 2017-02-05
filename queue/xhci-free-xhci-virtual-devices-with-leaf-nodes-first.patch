@@ -1,4 +1,4 @@
-From ee8665e28e8d90ce69d4abe5a469c14a8707ae0e Mon Sep 17 00:00:00 2001
+From 7c3f308a67a5636699815049e1f9d184db069f2a Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Tue, 3 Jan 2017 18:28:43 +0200
 Subject: [PATCH] xhci: free xhci virtual devices with leaf nodes first
@@ -19,9 +19,10 @@ Reported-by: Guenter Roeck <groeck@chromium.org>
 Tested-by: Guenter Roeck <groeck@chromium.org>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-mem.c b/drivers/usb/host/xhci-mem.c
-index 321de2e0161b..1dfd1c223cf2 100644
+index 6afe32381209..b3a5cd86e86c 100644
 --- a/drivers/usb/host/xhci-mem.c
 +++ b/drivers/usb/host/xhci-mem.c
 @@ -979,6 +979,40 @@ void xhci_free_virt_device(struct xhci_hcd *xhci, int slot_id)
@@ -65,7 +66,7 @@ index 321de2e0161b..1dfd1c223cf2 100644
  int xhci_alloc_virt_device(struct xhci_hcd *xhci, int slot_id,
  		struct usb_device *udev, gfp_t flags)
  {
-@@ -1828,8 +1862,8 @@ void xhci_mem_cleanup(struct xhci_hcd *xhci)
+@@ -1829,8 +1863,8 @@ void xhci_mem_cleanup(struct xhci_hcd *xhci)
  		}
  	}
  

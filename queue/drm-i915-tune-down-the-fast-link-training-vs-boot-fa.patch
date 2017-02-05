@@ -1,4 +1,4 @@
-From 2c57b18adb93fc070039538f1ce375d3d3e99bbb Mon Sep 17 00:00:00 2001
+From d5da48472f5658b03ec1fdbf8cd2828babe1b055 Mon Sep 17 00:00:00 2001
 From: Daniel Vetter <daniel.vetter@ffwll.ch>
 Date: Tue, 13 Dec 2016 20:54:14 +0100
 Subject: [PATCH] drm/i915: tune down the fast link training vs boot fail
@@ -23,12 +23,13 @@ Link: http://patchwork.freedesktop.org/patch/msgid/20161213195414.28923-1-daniel
 
 (cherry picked from commit 2dd85aeb5bc99e3763dd192cdb95ff405a102c8a)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_dp.c b/drivers/gpu/drm/i915/intel_dp.c
-index 90283edcafba..d9bc19be855e 100644
+index 96b96dd03a31..967f389b873a 100644
 --- a/drivers/gpu/drm/i915/intel_dp.c
 +++ b/drivers/gpu/drm/i915/intel_dp.c
-@@ -4014,8 +4014,8 @@ intel_dp_check_link_status(struct intel_dp *intel_dp)
+@@ -3893,8 +3893,8 @@ intel_dp_check_link_status(struct intel_dp *intel_dp)
  		return;
  
  	/* FIXME: we need to synchronize this sort of stuff with hardware

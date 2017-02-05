@@ -1,4 +1,4 @@
-From 2d027dfddd4b04bcf40120c2083b9be1552ccc61 Mon Sep 17 00:00:00 2001
+From 08711d09c5c90d9c737dfa2c7172783cb6073e66 Mon Sep 17 00:00:00 2001
 From: Josh Zimmerman <joshz@google.com>
 Date: Thu, 27 Oct 2016 14:50:09 -0700
 Subject: [PATCH] tpm_tis: Check return values from get_burstcount.
@@ -20,9 +20,7 @@ Fixes: 1107d065fdf1 (tpm_tis: Introduce intermediate layer for TPM access)
 Signed-off-by: Josh Zimmerman <joshz@google.com>
 Reviewed-by: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
----
- drivers/char/tpm/tpm_tis_core.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
 index d66f51b3648e..5e71d6db5455 100644

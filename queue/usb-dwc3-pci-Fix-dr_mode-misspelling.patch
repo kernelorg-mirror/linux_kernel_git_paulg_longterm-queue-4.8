@@ -1,4 +1,4 @@
-From 51c1685d956221576e165dd88a20063b169bae5a Mon Sep 17 00:00:00 2001
+From a5d2872ab08145a1505174cb69acadebfc3e2222 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Tue, 27 Dec 2016 13:13:42 +0200
 Subject: [PATCH] usb: dwc3: pci: Fix dr_mode misspelling
@@ -13,12 +13,13 @@ Spelling it properly fixes the following warning showing up in dmesg:
 
 Signed-off-by: Hans de Goede <hdegoede@redhat.com
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/dwc3-pci.c b/drivers/usb/dwc3/dwc3-pci.c
-index 2b73339f286b..409d2eb848b5 100644
+index 788853b5b215..427291a19e6d 100644
 --- a/drivers/usb/dwc3/dwc3-pci.c
 +++ b/drivers/usb/dwc3/dwc3-pci.c
-@@ -115,7 +115,7 @@ static int dwc3_pci_quirks(struct dwc3_pci *dwc)
+@@ -82,7 +82,7 @@ static int dwc3_pci_quirks(struct pci_dev *pdev, struct platform_device *dwc3)
  		int ret;
  
  		struct property_entry properties[] = {

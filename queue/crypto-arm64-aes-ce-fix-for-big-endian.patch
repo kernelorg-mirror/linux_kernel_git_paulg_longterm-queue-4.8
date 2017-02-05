@@ -1,4 +1,4 @@
-From 1803b9a52c4e5a5dbb8a27126f6bc06939359753 Mon Sep 17 00:00:00 2001
+From 7b48ed1a93cbaa0d51e49543598115512e83c99a Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Tue, 11 Oct 2016 19:15:13 +0100
 Subject: [PATCH] crypto: arm64/aes-ce - fix for big endian
@@ -15,6 +15,7 @@ the round constants. So fix both issues.
 Fixes: 12ac3efe74f8 ("arm64/crypto: use crypto instructions to generate AES key schedule")
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/crypto/aes-ce-cipher.c b/arch/arm64/crypto/aes-ce-cipher.c
 index f7bd9bf0bbb3..50d9fe11d0c8 100644

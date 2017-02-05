@@ -1,4 +1,4 @@
-From add333a81a16abbd4f106266a2553677a165725f Mon Sep 17 00:00:00 2001
+From f4c80899eb222c5c9e389875caabe84281caf03b Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Fri, 9 Dec 2016 15:18:43 -0500
 Subject: [PATCH] USB: gadgetfs: fix use-after-free bug
@@ -54,9 +54,10 @@ Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Tested-by: Andrey Konovalov <andreyknvl@google.com>
 CC: <stable@vger.kernel.org>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-index 01ed3bc0c3c8..f1ca33942607 100644
+index 98f9fc041930..9f090682518c 100644
 --- a/drivers/usb/gadget/legacy/inode.c
 +++ b/drivers/usb/gadget/legacy/inode.c
 @@ -1800,6 +1800,8 @@ dev_config (struct file *fd, const char __user *buf, size_t len, loff_t *ptr)

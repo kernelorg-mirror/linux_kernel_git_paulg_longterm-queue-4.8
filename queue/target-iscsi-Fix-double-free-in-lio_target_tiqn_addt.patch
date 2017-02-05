@@ -1,4 +1,4 @@
-From a91918cd3ea11f91c68e08e1e8ce1b560447a80e Mon Sep 17 00:00:00 2001
+From b17d04abf640df85f67b047ec8f7f445394580b0 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Tue, 13 Dec 2016 15:27:04 +0300
 Subject: [PATCH] target/iscsi: Fix double free in lio_target_tiqn_addtpg()
@@ -15,12 +15,13 @@ Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Reviewed-by: David Disseldorp <ddiss@suse.de>
 [ bvanassche: Added "Fix" at start of patch title ]
 Signed-off-by: Bart Van Assche <bart.vanassche@sandisk.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/iscsi/iscsi_target_tpg.c b/drivers/target/iscsi/iscsi_target_tpg.c
-index 552151579a28..2e7e08dbda48 100644
+index 0814e5894a96..205a509b0dfb 100644
 --- a/drivers/target/iscsi/iscsi_target_tpg.c
 +++ b/drivers/target/iscsi/iscsi_target_tpg.c
-@@ -260,7 +260,6 @@ int iscsit_tpg_add_portal_group(struct iscsi_tiqn *tiqn, struct iscsi_portal_gro
+@@ -260,7 +260,6 @@ err_out:
  		iscsi_release_param_list(tpg->param_list);
  		tpg->param_list = NULL;
  	}

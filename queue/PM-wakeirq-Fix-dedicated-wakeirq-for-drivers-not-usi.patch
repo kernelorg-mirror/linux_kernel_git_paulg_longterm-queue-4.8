@@ -1,4 +1,4 @@
-From bed570307ed78f21b77cb04a1df781dee4a8f05a Mon Sep 17 00:00:00 2001
+From cc39a340947fb9d11a00e09dd6aab9534cfc7b1d Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Mon, 5 Dec 2016 16:38:16 -0800
 Subject: [PATCH] PM / wakeirq: Fix dedicated wakeirq for drivers not using
@@ -38,6 +38,7 @@ for us.
 Fixes: 4990d4fe327b (PM / Wakeirq: Add automated device wake IRQ handling)
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/base/power/power.h b/drivers/base/power/power.h
 index 50e30e7b059d..a84332aefc2d 100644
@@ -84,10 +85,10 @@ index 50e30e7b059d..a84332aefc2d 100644
  
  #ifdef CONFIG_PM_SLEEP
 diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
-index f0d863089345..26856d050037 100644
+index 82a081ea4317..23f3b95a1158 100644
 --- a/drivers/base/power/runtime.c
 +++ b/drivers/base/power/runtime.c
-@@ -516,7 +516,7 @@ static int rpm_suspend(struct device *dev, int rpmflags)
+@@ -515,7 +515,7 @@ static int rpm_suspend(struct device *dev, int rpmflags)
  
  	callback = RPM_GET_CALLBACK(dev, runtime_suspend);
  
@@ -96,7 +97,7 @@ index f0d863089345..26856d050037 100644
  	retval = rpm_callback(callback, dev);
  	if (retval)
  		goto fail;
-@@ -555,7 +555,7 @@ static int rpm_suspend(struct device *dev, int rpmflags)
+@@ -554,7 +554,7 @@ static int rpm_suspend(struct device *dev, int rpmflags)
  	return retval;
  
   fail:
@@ -105,7 +106,7 @@ index f0d863089345..26856d050037 100644
  	__update_runtime_status(dev, RPM_ACTIVE);
  	dev->power.deferred_resume = false;
  	wake_up_all(&dev->power.wait_queue);
-@@ -738,12 +738,12 @@ static int rpm_resume(struct device *dev, int rpmflags)
+@@ -737,12 +737,12 @@ static int rpm_resume(struct device *dev, int rpmflags)
  
  	callback = RPM_GET_CALLBACK(dev, runtime_resume);
  

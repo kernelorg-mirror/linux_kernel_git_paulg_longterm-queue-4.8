@@ -1,4 +1,4 @@
-From 8bc0994ce30733085e8a14243d7cafef3514cd9a Mon Sep 17 00:00:00 2001
+From dbd8b4a594954d29fe672f30da95172130e00317 Mon Sep 17 00:00:00 2001
 From: Paulo Zanoni <paulo.r.zanoni@intel.com>
 Date: Tue, 11 Oct 2016 15:25:38 -0300
 Subject: [PATCH] drm/i915/gen9: unconditionally apply the memory bandwidth WA
@@ -34,9 +34,7 @@ Cc: Dhinakaran Pandiyan <dhinakaran.pandiyan@intel.com>
 Signed-off-by: Paulo Zanoni <paulo.r.zanoni@intel.com>
 Reviewed-by: Lyude <cpaul@redhat.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1476210338-9797-1-git-send-email-paulo.r.zanoni@intel.com
----
- drivers/gpu/drm/i915/intel_pm.c | 49 ++++++++++++++++++++++++++++++++++-------
- 1 file changed, 41 insertions(+), 8 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_pm.c b/drivers/gpu/drm/i915/intel_pm.c
 index a69160568254..8a2ddbf5d35d 100644

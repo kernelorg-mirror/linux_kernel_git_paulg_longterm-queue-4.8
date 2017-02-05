@@ -1,4 +1,4 @@
-From 2e1d23370e75d7d89350d41b4ab58c7f6a0e26b2 Mon Sep 17 00:00:00 2001
+From 12164572b79e74c815ae38c8dd952dffb881b825 Mon Sep 17 00:00:00 2001
 From: Eric Sandeen <sandeen@redhat.com>
 Date: Fri, 9 Dec 2016 16:49:47 +1100
 Subject: [PATCH] xfs: ignore leaf attr ichdr.count in verifier during log
@@ -21,6 +21,7 @@ Thanks as usual to dchinner for spotting the problem.
 Signed-off-by: Eric Sandeen <sandeen@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_attr_leaf.c b/fs/xfs/libxfs/xfs_attr_leaf.c
 index 8ea91f363093..2852521fc8ec 100644

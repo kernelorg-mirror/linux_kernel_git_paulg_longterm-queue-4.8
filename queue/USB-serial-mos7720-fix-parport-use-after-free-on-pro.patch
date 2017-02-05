@@ -1,4 +1,4 @@
-From 75dd211e773afcbc264677b0749d1cf7d937ab2d Mon Sep 17 00:00:00 2001
+From e0f31c9cd61426b133551192e8320918abbd3666 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:52 +0100
 Subject: [PATCH] USB: serial: mos7720: fix parport use-after-free on probe
@@ -15,12 +15,13 @@ Fixes: b69578df7e98 ("USB: usbserial: mos7720: add support for parallel
 port on moschip 7715")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/mos7720.c b/drivers/usb/serial/mos7720.c
-index 9170ae856b34..e494821ae528 100644
+index d9d2b5e6a6f3..935a2dec3a9b 100644
 --- a/drivers/usb/serial/mos7720.c
 +++ b/drivers/usb/serial/mos7720.c
-@@ -1952,22 +1952,20 @@ static int mos7720_startup(struct usb_serial *serial)
+@@ -1955,22 +1955,20 @@ static int mos7720_startup(struct usb_serial *serial)
  	usb_control_msg(serial->dev, usb_sndctrlpipe(serial->dev, 0),
  			(__u8)0x03, 0x00, 0x01, 0x00, NULL, 0x00, 5000);
  

@@ -1,4 +1,4 @@
-From f97550ebf34738061393f7a2be5a623d291d5d2a Mon Sep 17 00:00:00 2001
+From 05df9d2f8d07bfe2925651b08fe69a69d265957b Mon Sep 17 00:00:00 2001
 From: Eric Sandeen <sandeen@sandeen.net>
 Date: Tue, 8 Nov 2016 12:59:42 +1100
 Subject: [PATCH] xfs: provide helper for counting extents from if_bytes
@@ -20,15 +20,6 @@ Reviewed-by: Brian Foster <bfoster@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
 [PG: drop chunks not in 4.8 due to CoW commits of 4.9.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- fs/xfs/libxfs/xfs_bmap.c       | 45 ++++++++++++++++++++----------------------
- fs/xfs/libxfs/xfs_inode_fork.c | 31 ++++++++++++++++++-----------
- fs/xfs/libxfs/xfs_inode_fork.h |  1 +
- fs/xfs/xfs_bmap_util.c         |  6 ++----
- fs/xfs/xfs_inode_item.c        |  4 ++--
- fs/xfs/xfs_ioctl.c             |  6 ++----
- fs/xfs/xfs_qm.c                |  2 +-
- 7 files changed, 48 insertions(+), 47 deletions(-)
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
 index 2f0c29edf36a..fe3fd1290c65 100644

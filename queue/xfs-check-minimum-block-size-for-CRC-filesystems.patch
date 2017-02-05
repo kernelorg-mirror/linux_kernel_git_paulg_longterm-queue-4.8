@@ -1,4 +1,4 @@
-From bec9d48d7a303a5bb95c05961ff07ec7eeb59058 Mon Sep 17 00:00:00 2001
+From 49fdcfeedb495297ab6196a8499821673a106d51 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Wed, 9 Nov 2016 12:11:12 +1100
 Subject: [PATCH] xfs: check minimum block size for CRC filesystems
@@ -12,12 +12,13 @@ Check the minimum block size on v5 filesystems.
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_sb.c b/fs/xfs/libxfs/xfs_sb.c
-index 7a392402f2f8..2580262e4ea0 100644
+index 9da2071b4531..9f764e7fc139 100644
 --- a/fs/xfs/libxfs/xfs_sb.c
 +++ b/fs/xfs/libxfs/xfs_sb.c
-@@ -262,6 +262,12 @@ xfs_mount_validate_sb(
+@@ -260,6 +260,12 @@ xfs_mount_validate_sb(
  		return -EFSCORRUPTED;
  	}
  
@@ -31,7 +32,7 @@ index 7a392402f2f8..2580262e4ea0 100644
  	 * Until this is fixed only page-sized or smaller data blocks work.
  	 */
 diff --git a/fs/xfs/libxfs/xfs_types.h b/fs/xfs/libxfs/xfs_types.h
-index 8d74870468c2..cf044c0f4d41 100644
+index 3d503647f26b..da877968091d 100644
 --- a/fs/xfs/libxfs/xfs_types.h
 +++ b/fs/xfs/libxfs/xfs_types.h
 @@ -75,11 +75,14 @@ typedef __int64_t	xfs_sfiloff_t;	/* signed block number in a file */

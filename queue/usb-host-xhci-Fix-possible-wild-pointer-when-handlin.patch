@@ -1,4 +1,4 @@
-From 2a7cfdf37b7c08ac29df4c62ea5ccb01474b6597 Mon Sep 17 00:00:00 2001
+From 8e1f3834a8e214967b935a70d75afcaf3f3ced12 Mon Sep 17 00:00:00 2001
 From: Baolin Wang <baolin.wang@linaro.org>
 Date: Tue, 3 Jan 2017 18:28:47 +0200
 Subject: [PATCH] usb: host: xhci: Fix possible wild pointer when handling
@@ -14,12 +14,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Baolin Wang <baolin.wang@linaro.org>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index acc37311c938..bc8be6f6669e 100644
+index f7431f4df5a3..8a8c133280ab 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -1363,8 +1363,11 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
+@@ -1368,8 +1368,11 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
  	 */
  	if (cmd_comp_code == COMP_CMD_ABORT) {
  		xhci->cmd_ring_state = CMD_RING_STATE_STOPPED;

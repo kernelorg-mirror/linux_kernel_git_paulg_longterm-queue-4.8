@@ -1,4 +1,4 @@
-From 015105b12183556771e111e93f5266851e7c5582 Mon Sep 17 00:00:00 2001
+From 76297179b4ebeb8f2402eaa587c36391ee7fc375 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 1 Nov 2016 11:40:25 +0100
 Subject: [PATCH] USB: phy: am335x-control: fix device and of_node leaks
@@ -16,6 +16,7 @@ Fixes: 3bb869c8b3f1 ("usb: phy: Add AM335x PHY driver")
 Acked-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/phy/phy-am335x-control.c b/drivers/usb/phy/phy-am335x-control.c
 index 42a1afe36a90..5f5f19813fde 100644

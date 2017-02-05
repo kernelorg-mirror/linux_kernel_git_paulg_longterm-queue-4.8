@@ -1,4 +1,4 @@
-From 7f847dd31736f1284538e54f46cf10e63929eb7f Mon Sep 17 00:00:00 2001
+From 218b681aa65d4722701e238b521a149b9029bd59 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Thu, 20 Oct 2016 22:07:53 +0200
 Subject: [PATCH] debugfs: improve DEFINE_DEBUGFS_ATTRIBUTE for
@@ -33,6 +33,7 @@ Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Nicolai Stange <nicstange@gmail.com>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/debugfs.h b/include/linux/debugfs.h
 index 4d3f0d1aec73..1b413a9aab81 100644

@@ -1,4 +1,4 @@
-From 91a1ff4d53c5184d383d0baeeaeab6f9736f2ff3 Mon Sep 17 00:00:00 2001
+From cb3d3a935a5297d231f70074ecce6e487079eabb Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:51 +0100
 Subject: [PATCH] USB: serial: mos7720: fix use-after-free on probe errors
@@ -19,12 +19,13 @@ Fixes: b69578df7e98 ("USB: usbserial: mos7720: add support for parallel
 port on moschip 7715")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/mos7720.c b/drivers/usb/serial/mos7720.c
-index 3220d0bc767b..9170ae856b34 100644
+index 8d085eb95ff9..d9d2b5e6a6f3 100644
 --- a/drivers/usb/serial/mos7720.c
 +++ b/drivers/usb/serial/mos7720.c
-@@ -1962,8 +1962,10 @@ static int mos7720_startup(struct usb_serial *serial)
+@@ -1965,8 +1965,10 @@ static int mos7720_startup(struct usb_serial *serial)
  #ifdef CONFIG_USB_SERIAL_MOS7715_PARPORT
  	if (product == MOSCHIP_DEVICE_ID_7715) {
  		ret_val = mos7715_parport_init(serial);
@@ -36,7 +37,7 @@ index 3220d0bc767b..9170ae856b34 100644
  	}
  #endif
  	/* LSR For Port 1 */
-@@ -1975,6 +1977,8 @@ static int mos7720_startup(struct usb_serial *serial)
+@@ -1978,6 +1980,8 @@ static int mos7720_startup(struct usb_serial *serial)
  
  static void mos7720_release(struct usb_serial *serial)
  {

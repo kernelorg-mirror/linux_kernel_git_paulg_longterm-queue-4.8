@@ -1,4 +1,4 @@
-From 58010fa6f71c9577922b22e46014b95a4ec80fa0 Mon Sep 17 00:00:00 2001
+From a583fda214845fe7a041ea3c383924e514e45ed8 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Tue, 11 Oct 2016 19:15:20 +0100
 Subject: [PATCH] crypto: arm/aes-ce - fix for big endian
@@ -13,6 +13,7 @@ of that part to make the whole routine big endian compatible.
 Fixes: 86464859cc77 ("crypto: arm - AES in ECB/CBC/CTR/XTS modes using ARMv8 Crypto Extensions")
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/crypto/aes-ce-glue.c b/arch/arm/crypto/aes-ce-glue.c
 index aef022a87c53..04410d9f5e72 100644

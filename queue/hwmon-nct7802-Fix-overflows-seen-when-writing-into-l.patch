@@ -1,4 +1,4 @@
-From c0d04e9112ad59d73f23f3b0f6726c5e798dfcbf Mon Sep 17 00:00:00 2001
+From ed25161ace293001f185db4fd3798069dbddb462 Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Sun, 4 Dec 2016 18:15:25 -0800
 Subject: [PATCH] hwmon: (nct7802) Fix overflows seen when writing into limit
@@ -22,6 +22,7 @@ of 0x1fff into the chip register).
 Fixes: 3434f3783580 ("hwmon: Driver for Nuvoton NCT7802Y")
 Reviewed-by: Jean Delvare <jdelvare@suse.de>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/nct7802.c b/drivers/hwmon/nct7802.c
 index 3ce33d244cc0..12b94b094c0d 100644

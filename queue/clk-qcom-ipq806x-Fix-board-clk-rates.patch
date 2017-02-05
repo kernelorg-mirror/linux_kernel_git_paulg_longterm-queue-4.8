@@ -1,4 +1,4 @@
-From cbf2e548ca8ad4bb274d014e9a70bd841d29948e Mon Sep 17 00:00:00 2001
+From ea9b5e798773ce8ecd57d507d98f8c239155cdb5 Mon Sep 17 00:00:00 2001
 From: Stephen Boyd <sboyd@codeaurora.org>
 Date: Wed, 9 Nov 2016 17:08:28 -0800
 Subject: [PATCH] clk: qcom: ipq806x: Fix board clk rates
@@ -11,6 +11,7 @@ SoCs but forgot this one is different. Fix it.
 
 Fixes: a085f877a882 ("clk: qcom: Move cxo/pxo/xo into dt files")
 Signed-off-by: Stephen Boyd <sboyd@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/qcom/gcc-ipq806x.c b/drivers/clk/qcom/gcc-ipq806x.c
 index 52a7d3959875..28eb200d0f1e 100644

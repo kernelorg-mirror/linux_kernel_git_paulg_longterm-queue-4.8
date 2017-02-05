@@ -1,4 +1,4 @@
-From a2c435cc99862fd3d165e1b66bf48ac72c839c62 Mon Sep 17 00:00:00 2001
+From 135d09a339de4639949e90e2cbf293be05ce5643 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Tue, 11 Oct 2016 19:15:18 +0100
 Subject: [PATCH] crypto: arm64/aes-neon - fix for big endian
@@ -16,6 +16,7 @@ order depending on whether we are building for big endian or not.
 Fixes: 49788fe2a128 ("arm64/crypto: AES-ECB/CBC/CTR/XTS using ARMv8 NEON and Crypto Extensions")
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/crypto/aes-neon.S b/arch/arm64/crypto/aes-neon.S
 index b93170e1cc93..85f07ead7c5c 100644

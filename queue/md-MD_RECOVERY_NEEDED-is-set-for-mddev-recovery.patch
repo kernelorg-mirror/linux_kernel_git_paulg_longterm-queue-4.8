@@ -1,4 +1,4 @@
-From 82a301cb0ea2df8a5c88213094a01660067c7fb4 Mon Sep 17 00:00:00 2001
+From 33b741021741f1f8a9dae390f98e0ba7cb72cd57 Mon Sep 17 00:00:00 2001
 From: Shaohua Li <shli@fb.com>
 Date: Thu, 8 Dec 2016 15:48:18 -0800
 Subject: [PATCH] md: MD_RECOVERY_NEEDED is set for mddev->recovery
@@ -10,12 +10,13 @@ removal.")
 
 Reviewed-by: NeilBrown <neilb@suse.com>
 Signed-off-by: Shaohua Li <shli@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 84dc8913d13b..5e666482db3c 100644
+index db0aa6c058e7..520e86eef894 100644
 --- a/drivers/md/md.c
 +++ b/drivers/md/md.c
-@@ -6856,7 +6856,7 @@ static int md_ioctl(struct block_device *bdev, fmode_t mode,
+@@ -6809,7 +6809,7 @@ static int md_ioctl(struct block_device *bdev, fmode_t mode,
  		/* need to ensure recovery thread has run */
  		wait_event_interruptible_timeout(mddev->sb_wait,
  						 !test_bit(MD_RECOVERY_NEEDED,

@@ -1,4 +1,4 @@
-From faab50984fe6636e616c7cc3d30308ba391d36fd Mon Sep 17 00:00:00 2001
+From ec5147473d01def5f5fa9182959ebf0b4a9fef81 Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Fri, 9 Dec 2016 15:17:46 -0500
 Subject: [PATCH] USB: gadgetfs: fix unbounded memory allocation bug
@@ -47,9 +47,10 @@ Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Tested-by: Andrey Konovalov <andreyknvl@google.com>
 CC: <stable@vger.kernel.org>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-index 48f1409b438a..01ed3bc0c3c8 100644
+index d93c93957b48..98f9fc041930 100644
 --- a/drivers/usb/gadget/legacy/inode.c
 +++ b/drivers/usb/gadget/legacy/inode.c
 @@ -1126,7 +1126,7 @@ ep0_write (struct file *fd, const char __user *buf, size_t len, loff_t *ptr)

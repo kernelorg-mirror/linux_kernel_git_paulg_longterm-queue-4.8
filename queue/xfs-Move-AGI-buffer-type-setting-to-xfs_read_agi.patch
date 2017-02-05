@@ -1,4 +1,4 @@
-From 200237d6746faaeaf7f4ff4abbf13f3917cee60a Mon Sep 17 00:00:00 2001
+From a473dab1b135b1bed03d47f111e2230f663d80ba Mon Sep 17 00:00:00 2001
 From: Eric Sandeen <sandeen@sandeen.net>
 Date: Mon, 5 Dec 2016 12:31:31 +1100
 Subject: [PATCH] xfs: Move AGI buffer type setting to xfs_read_agi
@@ -17,6 +17,7 @@ Signed-off-by: Eric Sandeen <sandeen@redhat.com>
 Reviewed-by: Brian Foster <bfoster@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_ialloc.c b/fs/xfs/libxfs/xfs_ialloc.c
 index 51b4e0de1fdc..c482b9716347 100644
@@ -41,10 +42,10 @@ index 51b4e0de1fdc..c482b9716347 100644
  	xfs_buf_set_ref(*bpp, XFS_AGI_REF);
  	return 0;
 diff --git a/fs/xfs/xfs_inode.c b/fs/xfs/xfs_inode.c
-index 4e560e6a12c1..512ff13ed66a 100644
+index e08eaea6327b..f5128390baa6 100644
 --- a/fs/xfs/xfs_inode.c
 +++ b/fs/xfs/xfs_inode.c
-@@ -2041,7 +2041,6 @@ xfs_iunlink(
+@@ -1990,7 +1990,6 @@ xfs_iunlink(
  	agi->agi_unlinked[bucket_index] = cpu_to_be32(agino);
  	offset = offsetof(xfs_agi_t, agi_unlinked) +
  		(sizeof(xfs_agino_t) * bucket_index);
@@ -52,7 +53,7 @@ index 4e560e6a12c1..512ff13ed66a 100644
  	xfs_trans_log_buf(tp, agibp, offset,
  			  (offset + sizeof(xfs_agino_t) - 1));
  	return 0;
-@@ -2133,7 +2132,6 @@ xfs_iunlink_remove(
+@@ -2082,7 +2081,6 @@ xfs_iunlink_remove(
  		agi->agi_unlinked[bucket_index] = cpu_to_be32(next_agino);
  		offset = offsetof(xfs_agi_t, agi_unlinked) +
  			(sizeof(xfs_agino_t) * bucket_index);
@@ -61,10 +62,10 @@ index 4e560e6a12c1..512ff13ed66a 100644
  				  (offset + sizeof(xfs_agino_t) - 1));
  	} else {
 diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
-index 2d91f5ab7538..9b3d7c76915d 100644
+index 6f07b3e89ff2..e8638fd2c0c3 100644
 --- a/fs/xfs/xfs_log_recover.c
 +++ b/fs/xfs/xfs_log_recover.c
-@@ -4929,7 +4929,6 @@ xlog_recover_clear_agi_bucket(
+@@ -4506,7 +4506,6 @@ xlog_recover_clear_agi_bucket(
  	agi->agi_unlinked[bucket] = cpu_to_be32(NULLAGINO);
  	offset = offsetof(xfs_agi_t, agi_unlinked) +
  		 (sizeof(xfs_agino_t) * bucket);

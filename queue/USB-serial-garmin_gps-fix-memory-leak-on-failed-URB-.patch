@@ -1,4 +1,4 @@
-From c4ac4496e835b78a45dfbf74f6173932217e4116 Mon Sep 17 00:00:00 2001
+From 4701411f8e40d5e3250a6f937dd57524a333542f Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:41 +0100
 Subject: [PATCH] USB: serial: garmin_gps: fix memory leak on failed URB submit
@@ -11,6 +11,7 @@ due to a disconnect).
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/garmin_gps.c b/drivers/usb/serial/garmin_gps.c
 index 97cabf803c2f..b2f2e87aed94 100644

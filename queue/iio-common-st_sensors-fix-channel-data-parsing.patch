@@ -1,4 +1,4 @@
-From 65c8aea07de11b6507efa175edb44bd8b4488218 Mon Sep 17 00:00:00 2001
+From ff30884f362f28802f59a5bee9119083a2cfd9e4 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi83@gmail.com>
 Date: Wed, 16 Nov 2016 22:15:28 +0100
 Subject: [PATCH] iio: common: st_sensors: fix channel data parsing
@@ -19,9 +19,10 @@ Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@st.com>
 Tested-by: Linus Walleij <linus.walleij@linaro.org>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <jic23@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/common/st_sensors/st_sensors_buffer.c b/drivers/iio/common/st_sensors/st_sensors_buffer.c
-index fe7775bb3740..df4045203a07 100644
+index d06e728cea37..950ea0726434 100644
 --- a/drivers/iio/common/st_sensors/st_sensors_buffer.c
 +++ b/drivers/iio/common/st_sensors/st_sensors_buffer.c
 @@ -30,7 +30,9 @@ static int st_sensors_get_buffer_element(struct iio_dev *indio_dev, u8 *buf)
@@ -36,10 +37,10 @@ index fe7775bb3740..df4045203a07 100644
  			channel->scan_type.storagebits >> 3;
  
 diff --git a/drivers/iio/common/st_sensors/st_sensors_core.c b/drivers/iio/common/st_sensors/st_sensors_core.c
-index 975a1f19f747..d5cf7f31eaf9 100644
+index 32a594675a54..f8ce75a19bae 100644
 --- a/drivers/iio/common/st_sensors/st_sensors_core.c
 +++ b/drivers/iio/common/st_sensors/st_sensors_core.c
-@@ -483,8 +483,10 @@ static int st_sensors_read_axis_data(struct iio_dev *indio_dev,
+@@ -490,8 +490,10 @@ static int st_sensors_read_axis_data(struct iio_dev *indio_dev,
  	int err;
  	u8 *outdata;
  	struct st_sensor_data *sdata = iio_priv(indio_dev);

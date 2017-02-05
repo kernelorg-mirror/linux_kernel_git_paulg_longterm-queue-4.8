@@ -1,4 +1,4 @@
-From 0dd408425eb21ddf26a692b3c8044c9e7d1a7948 Mon Sep 17 00:00:00 2001
+From f79cd9a80d4d4822ba89de8840cc4aad7d49e4f7 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:42 +0100
 Subject: [PATCH] USB: serial: io_edgeport: fix NULL-deref at open
@@ -18,12 +18,13 @@ this makes those checks partially redundant.
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/io_edgeport.c b/drivers/usb/serial/io_edgeport.c
-index dcc0c58aaad5..d50e5773483f 100644
+index 11c05ce2f35f..36dfe9972b17 100644
 --- a/drivers/usb/serial/io_edgeport.c
 +++ b/drivers/usb/serial/io_edgeport.c
-@@ -2751,6 +2751,11 @@ static int edge_startup(struct usb_serial *serial)
+@@ -2754,6 +2754,11 @@ static int edge_startup(struct usb_serial *serial)
  					EDGE_COMPATIBILITY_MASK1,
  					EDGE_COMPATIBILITY_MASK2 };
  

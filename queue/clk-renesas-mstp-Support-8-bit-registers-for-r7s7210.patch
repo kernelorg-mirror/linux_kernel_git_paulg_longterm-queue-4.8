@@ -1,4 +1,4 @@
-From e2a33c34ddff22ee208d80abdd12b88a98d6cb60 Mon Sep 17 00:00:00 2001
+From 5d4ed996f49008d199c883b7bb26b2ada5b0b17a Mon Sep 17 00:00:00 2001
 From: Chris Brandt <chris.brandt@renesas.com>
 Date: Thu, 15 Dec 2016 12:00:27 -0500
 Subject: [PATCH] clk: renesas: mstp: Support 8-bit registers for r7s72100
@@ -15,9 +15,10 @@ Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Acked-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 Signed-off-by: Stephen Boyd <sboyd@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/renesas/clk-mstp.c b/drivers/clk/renesas/clk-mstp.c
-index 9375777776d9..b533f99550e1 100644
+index 5093a250650d..0f22684b72f6 100644
 --- a/drivers/clk/renesas/clk-mstp.c
 +++ b/drivers/clk/renesas/clk-mstp.c
 @@ -37,12 +37,14 @@

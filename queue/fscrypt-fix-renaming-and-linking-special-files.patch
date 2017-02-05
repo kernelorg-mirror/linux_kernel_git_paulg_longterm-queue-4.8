@@ -1,4 +1,4 @@
-From 42d97eb0ade31e1bc537d086842f5d6e766d9d51 Mon Sep 17 00:00:00 2001
+From 134cb2b5c0d67d16cefe1f91ba77d12bce2df602 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Mon, 19 Dec 2016 14:20:13 -0800
 Subject: [PATCH] fscrypt: fix renaming and linking special files
@@ -22,12 +22,13 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Reviewed-by: Richard Weinberger <richard@nod.at>
 Cc: stable@vger.kernel.org
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/crypto/policy.c b/fs/crypto/policy.c
-index 6ed7c2eebeec..d6cd7ea4851d 100644
+index 6865663aac69..abc18847b98d 100644
 --- a/fs/crypto/policy.c
 +++ b/fs/crypto/policy.c
-@@ -179,6 +179,11 @@ int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
+@@ -171,6 +171,11 @@ int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
  		BUG_ON(1);
  	}
  

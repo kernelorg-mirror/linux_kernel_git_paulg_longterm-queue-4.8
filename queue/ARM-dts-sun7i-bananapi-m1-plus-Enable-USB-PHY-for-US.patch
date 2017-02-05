@@ -1,4 +1,4 @@
-From 0cff18cbab4f55581d9da86e4286655d9723d7d2 Mon Sep 17 00:00:00 2001
+From fc9bdf340b684d783be0eb20fb72c3378d2c9404 Mon Sep 17 00:00:00 2001
 From: Chen-Yu Tsai <wens@csie.org>
 Date: Tue, 15 Nov 2016 21:51:04 +0800
 Subject: [PATCH] ARM: dts: sun7i: bananapi-m1-plus: Enable USB PHY for USB
@@ -16,9 +16,10 @@ Fixes: 04c85ecad32a ("ARM: dts: sun7i: Add dts file for Bananapi M1 Plus
 		      board")
 Signed-off-by: Chen-Yu Tsai <wens@csie.org>
 Signed-off-by: Maxime Ripard <maxime.ripard@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/sun7i-a20-bananapi-m1-plus.dts b/arch/arm/boot/dts/sun7i-a20-bananapi-m1-plus.dts
-index 1df47aa0a07b..c88b48ab2836 100644
+index ba5bca0fe997..44377a98cc89 100644
 --- a/arch/arm/boot/dts/sun7i-a20-bananapi-m1-plus.dts
 +++ b/arch/arm/boot/dts/sun7i-a20-bananapi-m1-plus.dts
 @@ -227,3 +227,8 @@

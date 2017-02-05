@@ -1,4 +1,4 @@
-From 2330d0a853da260d8a9834a70df448032b9ff623 Mon Sep 17 00:00:00 2001
+From cb13ce4579174cfd060161c0e9d5cc6d456f1721 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:45 +0100
 Subject: [PATCH] USB: serial: io_ti: fix I/O after disconnect
@@ -15,12 +15,13 @@ Fixes: 26c78daade0f ("USB: io_ti: Add heartbeat to keep idle EP/416
 ports from disconnecting")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/io_ti.c b/drivers/usb/serial/io_ti.c
-index 3b1cfba0ec84..4b0b978fb356 100644
+index 07779c721242..8dab8e5e339e 100644
 --- a/drivers/usb/serial/io_ti.c
 +++ b/drivers/usb/serial/io_ti.c
-@@ -2590,6 +2590,9 @@ static int edge_startup(struct usb_serial *serial)
+@@ -2593,6 +2593,9 @@ static int edge_startup(struct usb_serial *serial)
  
  static void edge_disconnect(struct usb_serial *serial)
  {

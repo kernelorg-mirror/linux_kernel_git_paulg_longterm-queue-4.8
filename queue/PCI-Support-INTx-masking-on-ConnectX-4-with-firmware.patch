@@ -1,4 +1,4 @@
-From 1600f62534b7b3da7978b43b52231a54c24df287 Mon Sep 17 00:00:00 2001
+From b771ad65d7ab0e1711e9362b9853da474f886ccf Mon Sep 17 00:00:00 2001
 From: Noa Osherovich <noaos@mellanox.com>
 Date: Tue, 15 Nov 2016 10:00:00 +0200
 Subject: [PATCH] PCI: Support INTx masking on ConnectX-4 with firmware
@@ -29,12 +29,13 @@ Signed-off-by: Noa Osherovich <noaos@mellanox.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Or Gerlitz <ogerlitz@mellanox.com>
 Reviewed-by: Gavin Shan <gwshan@linux.vnet.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index f0515b78a4a6..93b03128bec0 100644
+index 9e3e8c255d28..46ef315671a7 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -3209,13 +3209,25 @@ static u16 mellanox_broken_intx_devs[] = {
+@@ -3198,13 +3198,25 @@ static u16 mellanox_broken_intx_devs[] = {
  	PCI_DEVICE_ID_MELLANOX_CONNECTX2,
  	PCI_DEVICE_ID_MELLANOX_CONNECTX3,
  	PCI_DEVICE_ID_MELLANOX_CONNECTX3_PRO,
@@ -63,7 +64,7 @@ index f0515b78a4a6..93b03128bec0 100644
  	int i;
  
  	for (i = 0; i < ARRAY_SIZE(mellanox_broken_intx_devs); i++) {
-@@ -3224,6 +3236,47 @@ static void mellanox_check_broken_intx_masking(struct pci_dev *pdev)
+@@ -3213,6 +3225,47 @@ static void mellanox_check_broken_intx_masking(struct pci_dev *pdev)
  			return;
  		}
  	}

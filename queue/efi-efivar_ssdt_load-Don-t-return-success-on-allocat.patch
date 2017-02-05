@@ -1,4 +1,4 @@
-From a75dcb5848359f488c32c0aef8711d9bd37a77b8 Mon Sep 17 00:00:00 2001
+From f67fca3c89bedd4e002e9b89471cab6cd35dc36b Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Tue, 18 Oct 2016 15:33:18 +0100
 Subject: [PATCH] efi/efivar_ssdt_load: Don't return success on allocation
@@ -17,12 +17,13 @@ Cc: linux-efi@vger.kernel.org
 Fixes: 475fb4e8b2f4 ("efi / ACPI: load SSTDs from EFI variables")
 Link: http://lkml.kernel.org/r/20161018143318.15673-9-matt@codeblueprint.co.uk
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
-index 1ac199cd75e7..a4944e22f294 100644
+index 7dd2e2d37231..5dc8dfa70a50 100644
 --- a/drivers/firmware/efi/efi.c
 +++ b/drivers/firmware/efi/efi.c
-@@ -259,8 +259,10 @@ static __init int efivar_ssdt_load(void)
+@@ -258,8 +258,10 @@ static __init int efivar_ssdt_load(void)
  		}
  
  		data = kmalloc(size, GFP_KERNEL);

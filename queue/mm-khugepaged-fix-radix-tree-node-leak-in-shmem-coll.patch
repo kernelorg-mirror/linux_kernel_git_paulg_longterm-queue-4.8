@@ -1,4 +1,4 @@
-From 59749e6ce53735d8b696763742225f126e94603f Mon Sep 17 00:00:00 2001
+From 7e28e93be7094a6e329dfd31c3e20628a5ad1f36 Mon Sep 17 00:00:00 2001
 From: Johannes Weiner <hannes@cmpxchg.org>
 Date: Mon, 12 Dec 2016 16:43:35 -0800
 Subject: [PATCH] mm: khugepaged: fix radix tree node leak in shmem collapse
@@ -23,12 +23,13 @@ Cc: Hugh Dickins <hughd@google.com>
 Cc: Matthew Wilcox <mawilcox@linuxonhyperv.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
 index 2779c63bdea0..5d7c006373d3 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -1525,9 +1525,11 @@ static void collapse_shmem(struct mm_struct *mm,
+@@ -1525,9 +1525,11 @@ tree_unlocked:
  			if (!page || iter.index < page->index) {
  				if (!nr_none)
  					break;

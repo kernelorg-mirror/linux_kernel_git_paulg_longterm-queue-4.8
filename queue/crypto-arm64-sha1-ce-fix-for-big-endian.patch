@@ -1,4 +1,4 @@
-From ee71e5f1e7d25543ee63a80451871f8985b8d431 Mon Sep 17 00:00:00 2001
+From 939b8706d71542432a2b69c6626c26f32369f6ee Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Tue, 11 Oct 2016 19:15:15 +0100
 Subject: [PATCH] crypto: arm64/sha1-ce - fix for big endian
@@ -13,6 +13,7 @@ ones where appropriate.
 Fixes: 2c98833a42cd ("arm64/crypto: SHA-1 using ARMv8 Crypto Extensions")
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/crypto/sha1-ce-core.S b/arch/arm64/crypto/sha1-ce-core.S
 index 033aae6d732a..c98e7e849f06 100644

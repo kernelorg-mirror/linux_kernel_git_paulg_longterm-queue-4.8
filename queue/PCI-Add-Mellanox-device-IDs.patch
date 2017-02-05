@@ -1,4 +1,4 @@
-From 7254383341bc6e1a61996accd836009f0c922b21 Mon Sep 17 00:00:00 2001
+From dd3dc84936eb7063abb4e0ab6da7e5bff05a184c Mon Sep 17 00:00:00 2001
 From: Noa Osherovich <noaos@mellanox.com>
 Date: Thu, 17 Nov 2016 16:06:56 -0600
 Subject: [PATCH] PCI: Add Mellanox device IDs
@@ -11,6 +11,7 @@ Add Mellanox device IDs for use by the mlx4 driver and INTx quirks.
 http://lkml.kernel.org/r/1478011644-12080-1-git-send-email-noaos@mellanox.com]
 Signed-off-by: Noa Osherovich <noaos@mellanox.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
 index c58752fe16c4..f020ab4079d3 100644

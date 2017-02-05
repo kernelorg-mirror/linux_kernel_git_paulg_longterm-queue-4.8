@@ -1,4 +1,4 @@
-From 328cf6927bb72cadefddebbc9a23c793108147a2 Mon Sep 17 00:00:00 2001
+From cd0e1458a2d504f7f1f7ef28ce4178356dcd8a6c Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Sun, 30 Oct 2016 09:09:18 -0700
 Subject: [PATCH] cris: Only build flash rescue image if
@@ -23,6 +23,7 @@ Reported-by: kbuild test robot <fengguang.wu@intel.com>
 Fixes: 66ab3a74c5ce ("CRIS: Merge machine dependent boot/compressed ..")
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Jesper Nilsson <jesper.nilsson@axis.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/cris/boot/rescue/Makefile b/arch/cris/boot/rescue/Makefile
 index 52bd0bd1dd22..d98edbb30a18 100644

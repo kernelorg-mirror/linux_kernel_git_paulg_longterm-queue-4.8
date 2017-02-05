@@ -1,4 +1,4 @@
-From c95a9f83711bf53faeb4ed9bbb63a3f065613dfb Mon Sep 17 00:00:00 2001
+From da109607cb7820793ca4ed05de0d4ca32681edba Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Thu, 10 Nov 2016 22:33:17 +0300
 Subject: [PATCH] usb: xhci-mem: use passed in GFP flags instead of GFP_KERNEL
@@ -13,12 +13,13 @@ Cc: Mathias Nyman <mathias.nyman@intel.com>
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Acked-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-mem.c b/drivers/usb/host/xhci-mem.c
-index 5da765a23fe1..45b39b4f3314 100644
+index b3a5cd86e86c..495ffc01fa89 100644
 --- a/drivers/usb/host/xhci-mem.c
 +++ b/drivers/usb/host/xhci-mem.c
-@@ -2383,7 +2383,7 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
+@@ -2418,7 +2418,7 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
  	 * "physically contiguous and 64-byte (cache line) aligned".
  	 */
  	xhci->dcbaa = dma_alloc_coherent(dev, sizeof(*xhci->dcbaa), &dma,
@@ -27,7 +28,7 @@ index 5da765a23fe1..45b39b4f3314 100644
  	if (!xhci->dcbaa)
  		goto fail;
  	memset(xhci->dcbaa, 0, sizeof *(xhci->dcbaa));
-@@ -2479,7 +2479,7 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
+@@ -2514,7 +2514,7 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
  
  	xhci->erst.entries = dma_alloc_coherent(dev,
  			sizeof(struct xhci_erst_entry) * ERST_NUM_SEGS, &dma,

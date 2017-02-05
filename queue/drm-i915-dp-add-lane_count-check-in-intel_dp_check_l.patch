@@ -1,4 +1,4 @@
-From d4cb3fd9b548b8bfe2a712ec920b9ebabd3547ab Mon Sep 17 00:00:00 2001
+From 94b58ce6403e56bbd61574c776d84a4bd3b4719f Mon Sep 17 00:00:00 2001
 From: Matthew Auld <matthew.auld@intel.com>
 Date: Wed, 19 Oct 2016 22:29:53 +0100
 Subject: [PATCH] drm/i915/dp: add lane_count check in
@@ -27,12 +27,13 @@ Cc: Mika Kahola <mika.kahola@intel.com>
 Signed-off-by: Matthew Auld <matthew.auld@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1476912593-10019-1-git-send-email-matthew.auld@intel.com
 Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_dp.c b/drivers/gpu/drm/i915/intel_dp.c
-index e03e79f7714a..f30db8f2425e 100644
+index 6869c453dd87..96b96dd03a31 100644
 --- a/drivers/gpu/drm/i915/intel_dp.c
 +++ b/drivers/gpu/drm/i915/intel_dp.c
-@@ -4041,6 +4041,11 @@ intel_dp_check_link_status(struct intel_dp *intel_dp)
+@@ -3892,6 +3892,11 @@ intel_dp_check_link_status(struct intel_dp *intel_dp)
  	if (!to_intel_crtc(intel_encoder->base.crtc)->active)
  		return;
  

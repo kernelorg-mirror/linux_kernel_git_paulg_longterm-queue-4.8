@@ -1,4 +1,4 @@
-From a608a9d52fa4168efd478d684039ed545a69dbcd Mon Sep 17 00:00:00 2001
+From 8577dc80cf5c9dffc2b6e7015abe86baeeeb708d Mon Sep 17 00:00:00 2001
 From: Micha? K?pie? <kernel@kempniu.pl>
 Date: Fri, 23 Dec 2016 10:00:08 +0100
 Subject: [PATCH] platform/x86: fujitsu-laptop: use brightness_set_blocking for
@@ -25,6 +25,7 @@ Fixes: d6b88f64b0d4 ("fujitsu-laptop: Add support for eco LED")
 Signed-off-by: Michał Kępień <kernel@kempniu.pl>
 Acked-by: Jonathan Woithe <jwoithe@just42.net>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/fujitsu-laptop.c b/drivers/platform/x86/fujitsu-laptop.c
 index 61f39abf5dc8..82d67715ce76 100644

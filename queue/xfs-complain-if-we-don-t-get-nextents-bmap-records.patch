@@ -1,4 +1,4 @@
-From 356a3225222e5bc4df88aef3419fb6424f18ab69 Mon Sep 17 00:00:00 2001
+From 0db8fba8de55ae96d094236098f42e84e5ae22ab Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Mon, 5 Dec 2016 12:36:56 +1100
 Subject: [PATCH] xfs: complain if we don't get nextents bmap records
@@ -15,12 +15,13 @@ action from accessing the garbage areas of the in-core fork.
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index 23aa70b2790c..829ad632533b 100644
+index 86491aa7d854..55b06ebca4c3 100644
 --- a/fs/xfs/libxfs/xfs_bmap.c
 +++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -1377,8 +1377,9 @@ xfs_bmap_read_extents(
+@@ -1324,8 +1324,9 @@ xfs_bmap_read_extents(
  			return error;
  		block = XFS_BUF_TO_BLOCK(bp);
  	}

@@ -1,4 +1,4 @@
-From 04197b341f23b908193308b8d63d17ff23232598 Mon Sep 17 00:00:00 2001
+From 81ed6aca61a5a8bc7b7540b502f9f66ebec5b962 Mon Sep 17 00:00:00 2001
 From: Brian Foster <bfoster@redhat.com>
 Date: Tue, 8 Nov 2016 12:54:14 +1100
 Subject: [PATCH] xfs: don't BUG() on mixed direct and mapped I/O
@@ -37,12 +37,13 @@ methods are in use.
 Signed-off-by: Brian Foster <bfoster@redhat.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
-index 3e57a56cf829..2693ba84ec25 100644
+index 7575cfc3ad15..c7ebaf172950 100644
 --- a/fs/xfs/xfs_aops.c
 +++ b/fs/xfs/xfs_aops.c
-@@ -1361,6 +1361,26 @@ __xfs_get_blocks(
+@@ -1196,6 +1196,26 @@ __xfs_get_blocks(
  	if (error)
  		goto out_unlock;
  
@@ -69,7 +70,7 @@ index 3e57a56cf829..2693ba84ec25 100644
  	/* for DAX, we convert unwritten extents directly */
  	if (create &&
  	    (!nimaps ||
-@@ -1450,8 +1470,6 @@ __xfs_get_blocks(
+@@ -1277,8 +1297,6 @@ __xfs_get_blocks(
  	     (new || ISUNWRITTEN(&imap))))
  		set_buffer_new(bh_result);
  

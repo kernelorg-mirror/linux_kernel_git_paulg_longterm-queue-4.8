@@ -1,4 +1,4 @@
-From 90507d54f712d81b74815ef3a4bbb555cd9fab2f Mon Sep 17 00:00:00 2001
+From 2c246ee94953c3ace75c9a760b8b3802270f7c18 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:47 +0100
 Subject: [PATCH] USB: serial: iuu_phoenix: fix NULL-deref at open
@@ -16,6 +16,7 @@ Fixes: 07c3b1a10016 ("USB: remove broken usb-serial num_endpoints
 check")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/iuu_phoenix.c b/drivers/usb/serial/iuu_phoenix.c
 index 344b4eea4bd5..d57fb5199218 100644

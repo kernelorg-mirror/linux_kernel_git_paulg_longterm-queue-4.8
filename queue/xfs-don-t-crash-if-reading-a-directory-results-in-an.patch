@@ -1,4 +1,4 @@
-From 96a3aefb8ffde23180130460b0b2407b328eb727 Mon Sep 17 00:00:00 2001
+From 079ebed96be2e2ef1880d7c43e9baaba0f360ac2 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Mon, 5 Dec 2016 12:37:47 +1100
 Subject: [PATCH] xfs: don't crash if reading a directory results in an
@@ -15,6 +15,7 @@ so be a little more careful when we're handling buffers.
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_dir2_data.c b/fs/xfs/libxfs/xfs_dir2_data.c
 index 725fc7841fde..e526f5a5f0be 100644

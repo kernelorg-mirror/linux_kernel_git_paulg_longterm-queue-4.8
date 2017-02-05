@@ -1,4 +1,4 @@
-From a323fefc6f5079844dc62ffeb54f491d0242ca35 Mon Sep 17 00:00:00 2001
+From 6ac3b653dd0848a0a8ce6d74be2e4c4e67f6eced Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:43 +0100
 Subject: [PATCH] USB: serial: io_ti: fix NULL-deref at open
@@ -18,12 +18,13 @@ Unable to handle kernel NULL pointer dereference at virtual address 00000030
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/io_ti.c b/drivers/usb/serial/io_ti.c
-index c339163698eb..bf8a4f432f4b 100644
+index fce82fd79f77..fd7d9b57ccd5 100644
 --- a/drivers/usb/serial/io_ti.c
 +++ b/drivers/usb/serial/io_ti.c
-@@ -2546,6 +2546,13 @@ static int edge_startup(struct usb_serial *serial)
+@@ -2549,6 +2549,13 @@ static int edge_startup(struct usb_serial *serial)
  	int status;
  	u16 product_id;
  

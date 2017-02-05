@@ -1,4 +1,4 @@
-From 9418ee15f718939aa7e650fd586d73765eb21f20 Mon Sep 17 00:00:00 2001
+From caeb4c8d5ee71dab07e4e59405d28d1ed5fde0d4 Mon Sep 17 00:00:00 2001
 From: Roger Quadros <rogerq@ti.com>
 Date: Tue, 3 Jan 2017 14:32:09 +0200
 Subject: [PATCH] usb: dwc3: gadget: Fix full speed mode
@@ -16,12 +16,13 @@ don't mention 0x3 at all.
 Cc: John Youn <John.Youn@synopsys.com>
 Signed-off-by: Roger Quadros <rogerq@ti.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index 7bf8016e1182..14b760209680 100644
+index 45d6de5107c7..d46b65ba7e77 100644
 --- a/drivers/usb/dwc3/core.h
 +++ b/drivers/usb/dwc3/core.h
-@@ -309,9 +309,8 @@
+@@ -287,9 +287,8 @@
  #define DWC3_DCFG_SUPERSPEED_PLUS (5 << 0)  /* DWC_usb31 only */
  #define DWC3_DCFG_SUPERSPEED	(4 << 0)
  #define DWC3_DCFG_HIGHSPEED	(0 << 0)
@@ -32,7 +33,7 @@ index 7bf8016e1182..14b760209680 100644
  
  #define DWC3_DCFG_NUMP_SHIFT	17
  #define DWC3_DCFG_NUMP(n)	(((n) >> DWC3_DCFG_NUMP_SHIFT) & 0x1f)
-@@ -403,9 +402,8 @@
+@@ -381,9 +380,8 @@
  #define DWC3_DSTS_SUPERSPEED_PLUS	(5 << 0) /* DWC_usb31 only */
  #define DWC3_DSTS_SUPERSPEED		(4 << 0)
  #define DWC3_DSTS_HIGHSPEED		(0 << 0)
@@ -44,10 +45,10 @@ index 7bf8016e1182..14b760209680 100644
  /* Device Generic Command Register */
  #define DWC3_DGCMD_SET_LMP		0x01
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 725b13ad220d..204c754cc647 100644
+index 717d5f6d3e7c..f493239eb33f 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -1720,7 +1720,7 @@ static int __dwc3_gadget_start(struct dwc3 *dwc)
+@@ -1700,7 +1700,7 @@ static int __dwc3_gadget_start(struct dwc3 *dwc)
  			reg |= DWC3_DCFG_LOWSPEED;
  			break;
  		case USB_SPEED_FULL:
@@ -56,7 +57,7 @@ index 725b13ad220d..204c754cc647 100644
  			break;
  		case USB_SPEED_HIGH:
  			reg |= DWC3_DCFG_HIGHSPEED;
-@@ -2536,8 +2536,7 @@ static void dwc3_gadget_conndone_interrupt(struct dwc3 *dwc)
+@@ -2531,8 +2531,7 @@ static void dwc3_gadget_conndone_interrupt(struct dwc3 *dwc)
  		dwc->gadget.ep0->maxpacket = 64;
  		dwc->gadget.speed = USB_SPEED_HIGH;
  		break;

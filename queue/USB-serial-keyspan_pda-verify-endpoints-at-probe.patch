@@ -1,4 +1,4 @@
-From 5d9b0f859babe96175cd33d7162a9463a875ffde Mon Sep 17 00:00:00 2001
+From c09cbec34c0da73b12e20d0c4ebf5b07bf9424b1 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:48 +0100
 Subject: [PATCH] USB: serial: keyspan_pda: verify endpoints at probe
@@ -16,9 +16,10 @@ write-urb as free.
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>	# < v3.3
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/keyspan_pda.c b/drivers/usb/serial/keyspan_pda.c
-index e49ad0c63ad8..83523fcf6fb9 100644
+index 4f7e072e4e00..930be98d59b3 100644
 --- a/drivers/usb/serial/keyspan_pda.c
 +++ b/drivers/usb/serial/keyspan_pda.c
 @@ -699,6 +699,19 @@ MODULE_FIRMWARE("keyspan_pda/keyspan_pda.fw");

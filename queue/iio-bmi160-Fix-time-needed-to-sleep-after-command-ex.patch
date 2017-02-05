@@ -1,4 +1,4 @@
-From 01d1f7a99e457952aa51849ed7c1cc4ced7bca4b Mon Sep 17 00:00:00 2001
+From 2ecf01788e41957a08005520b64a37a9a766a521 Mon Sep 17 00:00:00 2001
 From: Marcin Niestroj <m.niestroj@grinn-global.com>
 Date: Thu, 8 Dec 2016 15:22:58 +0100
 Subject: [PATCH] iio: bmi160: Fix time needed to sleep after command execution
@@ -16,9 +16,10 @@ To be sure, that the CMD register is no longer occupied we need to wait
 Signed-off-by: Marcin Niestroj <m.niestroj@grinn-global.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <jic23@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/imu/bmi160/bmi160_core.c b/drivers/iio/imu/bmi160/bmi160_core.c
-index 5355507f8fa1..c9e319bff58b 100644
+index e0251b8c1a52..5fb571d03153 100644
 --- a/drivers/iio/imu/bmi160/bmi160_core.c
 +++ b/drivers/iio/imu/bmi160/bmi160_core.c
 @@ -66,10 +66,8 @@

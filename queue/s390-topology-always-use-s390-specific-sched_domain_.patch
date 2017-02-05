@@ -1,4 +1,4 @@
-From ebb299a51059017ec253bd30781a83d1f6e11b24 Mon Sep 17 00:00:00 2001
+From e13677c7b552561e06970ea6019e240c605b7789 Mon Sep 17 00:00:00 2001
 From: Heiko Carstens <heiko.carstens@de.ibm.com>
 Date: Sat, 3 Dec 2016 09:50:16 +0100
 Subject: [PATCH] s390/topology: always use s390 specific
@@ -15,6 +15,7 @@ masks") has currently no side effect.
 Fixes: d05d15da18f5 ("s390/topology: delay initialization of topology cpumasks")
 Signed-off-by: Heiko Carstens <heiko.carstens@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/topology.c b/arch/s390/kernel/topology.c
 index e959c02e0cac..8705ee66c087 100644

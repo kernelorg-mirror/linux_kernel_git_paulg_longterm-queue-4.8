@@ -1,4 +1,4 @@
-From 3367827902f27a9e743571b25afe16d6a349b6ac Mon Sep 17 00:00:00 2001
+From baf5a28880b8c9840fd32d9fd9a2ed5401a95e8e Mon Sep 17 00:00:00 2001
 From: Paulo Zanoni <paulo.r.zanoni@intel.com>
 Date: Tue, 13 Dec 2016 18:57:44 -0200
 Subject: [PATCH] drm/i915: disable PSR by default on HSW/BDW
@@ -28,9 +28,7 @@ Acked-by: Jani Nikula <jani.nikula@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1481662664-18986-1-git-send-email-paulo.r.zanoni@intel.com
 (cherry picked from commit 2ee7dc497e348eecbb82adbb1ea9e9a7e29fe921)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- drivers/gpu/drm/i915/intel_psr.c | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_psr.c b/drivers/gpu/drm/i915/intel_psr.c
 index cf171b4b8c67..7216b9fa86b7 100644

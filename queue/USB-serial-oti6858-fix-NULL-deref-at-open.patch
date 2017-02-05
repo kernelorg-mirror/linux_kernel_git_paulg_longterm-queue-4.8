@@ -1,4 +1,4 @@
-From 5afeef2366db14587b65558bbfd5a067542e07fb Mon Sep 17 00:00:00 2001
+From f9fb905f23982927017e8c04cddc73803a5c81bf Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:59 +0100
 Subject: [PATCH] USB: serial: oti6858: fix NULL-deref at open
@@ -19,6 +19,7 @@ Fixes: 49cdee0ed0fc ("USB: oti6858 usb-serial driver (in Nokia CA-42
 cable)")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/oti6858.c b/drivers/usb/serial/oti6858.c
 index a4b88bc038b6..b8bf52bf7a94 100644

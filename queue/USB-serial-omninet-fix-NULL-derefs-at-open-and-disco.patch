@@ -1,4 +1,4 @@
-From a5bc01949e3b19d8a23b5eabc6fc71bb50dc820e Mon Sep 17 00:00:00 2001
+From fb4204341530fa970c34fb664cd34c70f144d1dd Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:58 +0100
 Subject: [PATCH] USB: serial: omninet: fix NULL-derefs at open and disconnect
@@ -23,6 +23,7 @@ Unable to handle kernel NULL pointer dereference at virtual address 00000234
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/omninet.c b/drivers/usb/serial/omninet.c
 index f6c6900bccf0..a180b17d2432 100644

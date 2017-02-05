@@ -1,4 +1,4 @@
-From b6240cb05955eb23ece5ffe2fefe3d373f0224a0 Mon Sep 17 00:00:00 2001
+From 7cf36245a51eb57fc145ca586fda757e9d0cafae Mon Sep 17 00:00:00 2001
 From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
 Date: Tue, 3 Jan 2017 18:28:50 +0200
 Subject: [PATCH] xhci: Use delayed_work instead of timer for command timeout
@@ -13,11 +13,7 @@ delayed_work instead of timer.
 Signed-off-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/usb/host/xhci-mem.c  |  7 +++----
- drivers/usb/host/xhci-ring.c | 26 ++++++++++++++++----------
- drivers/usb/host/xhci.h      |  4 ++--
- 3 files changed, 21 insertions(+), 16 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-mem.c b/drivers/usb/host/xhci-mem.c
 index 495ffc01fa89..baba11b6cb1e 100644

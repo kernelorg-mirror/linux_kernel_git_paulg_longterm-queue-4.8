@@ -1,4 +1,4 @@
-From 4fccd4a1e8944033bcd7693ea4e8fb478cd2059a Mon Sep 17 00:00:00 2001
+From 8abec6ec5db2418ccfb5f8961da4d6ef19d7c6cd Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Sun, 11 Dec 2016 13:27:42 -0800
 Subject: [PATCH] hwmon: (g762) Fix overflows and crash seen when writing limit
@@ -15,6 +15,7 @@ Fixes: 594fbe713bf60 ("Add support for GMT G762/G763 PWM fan controllers")
 Cc: Arnaud Ebalard <arno@natisbad.org>
 Reviewed-by: Jean Delvare <jdelvare@suse.de>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/g762.c b/drivers/hwmon/g762.c
 index b96a2a9e4df7..628be9c95ff9 100644

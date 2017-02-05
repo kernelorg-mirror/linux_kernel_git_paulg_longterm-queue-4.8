@@ -1,4 +1,4 @@
-From 6e4ffebc4401c5ddd0f510bfaeabca7f2f7205be Mon Sep 17 00:00:00 2001
+From 4d58933c4d0d13a08ea6bfdff8893a79b63da213 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Tue, 8 Nov 2016 11:59:26 +1100
 Subject: [PATCH] xfs: check return value of _trans_reserve_quota_nblks
@@ -12,9 +12,6 @@ Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
 [PG: re-indent for the deeper nesting in the 4.8 baseline.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- fs/xfs/libxfs/xfs_bmap.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
 index b060bca93402..2f0c29edf36a 100644

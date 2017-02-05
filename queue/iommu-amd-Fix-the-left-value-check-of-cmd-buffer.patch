@@ -1,4 +1,4 @@
-From d2e4592832a1ea91b2b6e42c78360452b43ad794 Mon Sep 17 00:00:00 2001
+From 938540c6698d76629b8c51e53e6acb8e7463bd6c Mon Sep 17 00:00:00 2001
 From: Huang Rui <ray.huang@amd.com>
 Date: Mon, 12 Dec 2016 07:28:26 -0500
 Subject: [PATCH] iommu/amd: Fix the left value check of cmd buffer
@@ -21,9 +21,7 @@ So left check value should be left <= 0x20 (two commands).
 Signed-off-by: Huang Rui <ray.huang@amd.com>
 Fixes: ac0ea6e92b222 ('x86/amd-iommu: Improve handling of full command buffer')
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
----
- drivers/iommu/amd_iommu.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/amd_iommu.c b/drivers/iommu/amd_iommu.c
 index 822fc4afad3c..7ffefe090aa5 100644

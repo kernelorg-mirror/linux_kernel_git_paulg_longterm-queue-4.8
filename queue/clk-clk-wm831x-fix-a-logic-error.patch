@@ -1,4 +1,4 @@
-From 20979202ee6e4c68dab7bcf408787225a656d18e Mon Sep 17 00:00:00 2001
+From f6780f6d0272a58906fc4f67b08efeee6595830d Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Thu, 1 Dec 2016 14:25:44 +0800
 Subject: [PATCH] clk: clk-wm831x: fix a logic error
@@ -14,12 +14,13 @@ Signed-off-by: Pan Bian <bianpan2016@163.com>
 Acked-by: Charles Keepax <ckeepax@opensource.wolfsonmicro.com>
 Fixes: f05259a6ffa4 ("clk: wm831x: Add initial WM831x clock driver")
 Signed-off-by: Stephen Boyd <sboyd@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/clk-wm831x.c b/drivers/clk/clk-wm831x.c
-index f4fdac55727c..0621fbfb4beb 100644
+index 88def4b2761c..b84f7c786df7 100644
 --- a/drivers/clk/clk-wm831x.c
 +++ b/drivers/clk/clk-wm831x.c
-@@ -243,7 +243,7 @@ static int wm831x_clkout_is_prepared(struct clk_hw *hw)
+@@ -246,7 +246,7 @@ static int wm831x_clkout_is_prepared(struct clk_hw *hw)
  	if (ret < 0) {
  		dev_err(wm831x->dev, "Unable to read CLOCK_CONTROL_1: %d\n",
  			ret);

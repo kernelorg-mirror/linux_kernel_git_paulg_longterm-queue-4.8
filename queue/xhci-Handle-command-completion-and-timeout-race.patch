@@ -1,4 +1,4 @@
-From a5a1b9514154437aa1ed35c291191f82fd3e941a Mon Sep 17 00:00:00 2001
+From 092aab12364c88ee727e01265518f24ad657f12d Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Tue, 3 Jan 2017 18:28:48 +0200
 Subject: [PATCH] xhci: Handle command completion and timeout race
@@ -25,12 +25,13 @@ Cc: <stable@vger.kernel.org>
 Reported-by: Baolin Wang <baolin.wang@linaro.org>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index bc8be6f6669e..935193c6bf23 100644
+index 8a8c133280ab..3c815592002e 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -1269,7 +1269,11 @@ void xhci_handle_command_timeout(unsigned long data)
+@@ -1273,7 +1273,11 @@ void xhci_handle_command_timeout(unsigned long data)
  
  	spin_lock_irqsave(&xhci->lock, flags);
  

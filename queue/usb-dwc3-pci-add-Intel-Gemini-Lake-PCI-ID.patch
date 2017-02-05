@@ -1,4 +1,4 @@
-From 5a2cf2323cfcd1a2608bfdbe55824d4c873a9f9e Mon Sep 17 00:00:00 2001
+From 8b6a80bdf84440be5486d35b2c97d655f1de059b Mon Sep 17 00:00:00 2001
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Date: Fri, 1 Apr 2016 17:13:12 +0300
 Subject: [PATCH] usb: dwc3: pci: add Intel Gemini Lake PCI ID
@@ -10,9 +10,7 @@ the new ID to the supported Devices.
 
 Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
----
- drivers/usb/dwc3/dwc3-pci.c | 2 ++
- 1 file changed, 2 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/dwc3-pci.c b/drivers/usb/dwc3/dwc3-pci.c
 index 6df0f5dad9a4..788853b5b215 100644

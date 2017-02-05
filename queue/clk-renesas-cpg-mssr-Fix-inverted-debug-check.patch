@@ -1,4 +1,4 @@
-From bc4725d9029e2c8205fbaf1105e193d1c4e463bb Mon Sep 17 00:00:00 2001
+From 269bc0fef33d4201f6aaa89d3673c79f8783b4f1 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Mon, 3 Oct 2016 13:03:38 +0200
 Subject: [PATCH] clk: renesas: cpg-mssr: Fix inverted debug check
@@ -10,9 +10,10 @@ disabled.
 
 Fixes: f793d1e51705b276 ("clk: shmobile: Add new CPG/MSSR driver core")
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas/renesas-cpg-mssr.c
-index a1d5b7431ec4..057bb8759e38 100644
+index e1365e7491ae..25c41cd9cdfc 100644
 --- a/drivers/clk/renesas/renesas-cpg-mssr.c
 +++ b/drivers/clk/renesas/renesas-cpg-mssr.c
 @@ -33,9 +33,9 @@

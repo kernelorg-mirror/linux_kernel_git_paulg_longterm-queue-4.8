@@ -1,4 +1,4 @@
-From 5e4ebacafbc2a48ae13efa51ed4911f2b70232dd Mon Sep 17 00:00:00 2001
+From 71b7819114293552e62d12bb155f5bc4815acdc7 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Mon, 14 Nov 2016 14:31:34 +0300
 Subject: [PATCH] mmc: mmc_test: Uninitialized return value
@@ -10,9 +10,7 @@ We never set "ret" to RESULT_OK.
 Fixes: 9f9c4180f88d ("mmc: mmc_test: add test for non-blocking transfers")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
----
- drivers/mmc/card/mmc_test.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/card/mmc_test.c b/drivers/mmc/card/mmc_test.c
 index c032eef45762..708aaa6b9dd5 100644

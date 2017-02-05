@@ -1,4 +1,4 @@
-From 3df8d9208569ef0b2313e516566222d745f3b94b Mon Sep 17 00:00:00 2001
+From 323d67c1c351c3b5f05d5705e5865688930d0259 Mon Sep 17 00:00:00 2001
 From: Andy Lutomirski <luto@kernel.org>
 Date: Thu, 15 Dec 2016 10:14:42 -0800
 Subject: [PATCH] x86/cpu: Probe CPUID leaf 6 even when cpuid_level == 6
@@ -14,9 +14,10 @@ Acked-by: Borislav Petkov <bp@alien8.de>
 Cc: Brian Gerst <brgerst@gmail.com>
 Link: http://lkml.kernel.org/r/6ea30c0e9daec21e488b54761881a6dfcf3e04d0.1481825597.git.luto@kernel.org
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index 1f6b50a449ab..dc1697ca5191 100644
+index bcc9ccc220c9..8e5d91c3dc98 100644
 --- a/arch/x86/kernel/cpu/common.c
 +++ b/arch/x86/kernel/cpu/common.c
 @@ -667,13 +667,14 @@ void get_cpu_cap(struct cpuinfo_x86 *c)

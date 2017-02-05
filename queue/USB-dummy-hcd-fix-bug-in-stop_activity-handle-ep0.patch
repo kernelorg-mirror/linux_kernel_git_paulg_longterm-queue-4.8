@@ -1,4 +1,4 @@
-From bcdbeb844773333d2d1c08004f3b3e25921040e5 Mon Sep 17 00:00:00 2001
+From 761deecece6f1e9c8b708c40a9c98afd5e814b46 Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Wed, 14 Dec 2016 14:55:56 -0500
 Subject: [PATCH] USB: dummy-hcd: fix bug in stop_activity (handle ep0)
@@ -36,9 +36,10 @@ Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 CC: <stable@vger.kernel.org>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/dummy_hcd.c b/drivers/usb/gadget/udc/dummy_hcd.c
-index 02b14e91ae6c..c60abe3a68f9 100644
+index 77d07904f932..a81d9ab861dc 100644
 --- a/drivers/usb/gadget/udc/dummy_hcd.c
 +++ b/drivers/usb/gadget/udc/dummy_hcd.c
 @@ -330,7 +330,7 @@ static void nuke(struct dummy *dum, struct dummy_ep *ep)

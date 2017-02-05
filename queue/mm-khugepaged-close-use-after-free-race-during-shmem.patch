@@ -1,4 +1,4 @@
-From 91a45f71078a6569ec3ca5bef74e1ab58121d80e Mon Sep 17 00:00:00 2001
+From 34f20027171bc4b26592a689f8793f3a4eaa96a0 Mon Sep 17 00:00:00 2001
 From: Johannes Weiner <hannes@cmpxchg.org>
 Date: Mon, 12 Dec 2016 16:43:32 -0800
 Subject: [PATCH] mm: khugepaged: close use-after-free race during shmem
@@ -40,6 +40,7 @@ Cc: Hugh Dickins <hughd@google.com>
 Cc: Matthew Wilcox <mawilcox@linuxonhyperv.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
 index 87e1a7ca3846..2779c63bdea0 100644
@@ -63,7 +64,7 @@ index 87e1a7ca3846..2779c63bdea0 100644
  		index++;
  		continue;
  out_lru:
-@@ -1537,6 +1541,7 @@ static void collapse_shmem(struct mm_struct *mm,
+@@ -1537,6 +1541,7 @@ tree_unlocked:
  			putback_lru_page(page);
  			unlock_page(page);
  			spin_lock_irq(&mapping->tree_lock);

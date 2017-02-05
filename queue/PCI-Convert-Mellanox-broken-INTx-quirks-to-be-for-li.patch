@@ -1,4 +1,4 @@
-From d76d2fe05fd93673d184af77255bbbc63780f4ea Mon Sep 17 00:00:00 2001
+From 83bbdbcea64bfcc7a204e41618c44df04b054bbe Mon Sep 17 00:00:00 2001
 From: Noa Osherovich <noaos@mellanox.com>
 Date: Tue, 15 Nov 2016 09:59:59 +0200
 Subject: [PATCH] PCI: Convert Mellanox broken INTx quirks to be for listed
@@ -14,12 +14,13 @@ Signed-off-by: Noa Osherovich <noaos@mellanox.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Or Gerlitz <ogerlitz@mellanox.com>
 Reviewed-by: Gavin Shan <gwshan@linux.vnet.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 85048fdf2474..f0515b78a4a6 100644
+index 1534c9c81ab1..9e3e8c255d28 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -3137,8 +3137,9 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x22b5, quirk_remove_d3_delay);
+@@ -3126,8 +3126,9 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x22b5, quirk_remove_d3_delay);
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x22b7, quirk_remove_d3_delay);
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x2298, quirk_remove_d3_delay);
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x229c, quirk_remove_d3_delay);
@@ -30,7 +31,7 @@ index 85048fdf2474..f0515b78a4a6 100644
   * PCI_COMMAND_INTX_DISABLE works though they actually do not properly
   * support this feature.
   */
-@@ -3150,6 +3151,7 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_CHELSIO, 0x0030,
+@@ -3139,6 +3140,7 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_CHELSIO, 0x0030,
  			quirk_broken_intx_masking);
  DECLARE_PCI_FIXUP_FINAL(0x1814, 0x0601, /* Ralink RT2800 802.11n PCI */
  			quirk_broken_intx_masking);
@@ -38,7 +39,7 @@ index 85048fdf2474..f0515b78a4a6 100644
  /*
   * Realtek RTL8169 PCI Gigabit Ethernet Controller (rev 10)
   * Subsystem: Realtek RTL8169/8110 Family PCI Gigabit Ethernet NIC
-@@ -3158,8 +3160,6 @@ DECLARE_PCI_FIXUP_FINAL(0x1814, 0x0601, /* Ralink RT2800 802.11n PCI */
+@@ -3147,8 +3149,6 @@ DECLARE_PCI_FIXUP_FINAL(0x1814, 0x0601, /* Ralink RT2800 802.11n PCI */
   */
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_REALTEK, 0x8169,
  			quirk_broken_intx_masking);
@@ -47,7 +48,7 @@ index 85048fdf2474..f0515b78a4a6 100644
  
  /*
   * Intel i40e (XL710/X710) 10/20/40GbE NICs all have broken INTx masking,
-@@ -3194,6 +3194,40 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x37d1,
+@@ -3183,6 +3183,40 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x37d1,
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x37d2,
  			quirk_broken_intx_masking);
  

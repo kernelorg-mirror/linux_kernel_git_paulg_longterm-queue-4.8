@@ -1,4 +1,4 @@
-From 9a11a18902bc3b904353063763d06480620245a6 Mon Sep 17 00:00:00 2001
+From ba82989b5622038be28b772f877da31ad2fbd085 Mon Sep 17 00:00:00 2001
 From: Eric Richter <erichte@linux.vnet.ibm.com>
 Date: Thu, 13 Oct 2016 17:47:36 -0500
 Subject: [PATCH] ima: fix memory leak in ima_release_policy
@@ -17,6 +17,7 @@ Reported-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: Eric Richter <erichte@linux.vnet.ibm.com>
 Tested-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: Mimi Zohar <zohar@linux.vnet.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/integrity/ima/ima_fs.c b/security/integrity/ima/ima_fs.c
 index c07a3844ea0a..3df46906492d 100644

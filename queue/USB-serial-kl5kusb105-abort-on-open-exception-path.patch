@@ -1,4 +1,4 @@
-From 3c3dd1e058cb01e835dcade4b54a6f13ffaeaf7c Mon Sep 17 00:00:00 2001
+From aec9215f400270a666d50ac0a38dae94088fd625 Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Tue, 29 Nov 2016 16:55:02 +0100
 Subject: [PATCH] USB: serial: kl5kusb105: abort on open exception path
@@ -15,6 +15,7 @@ Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Pan Bian <bianpan2016@163.com>
 [johan: rebase on prerequisite fix and amend commit message]
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/kl5kusb105.c b/drivers/usb/serial/kl5kusb105.c
 index 6f29bfadbe33..0ee190fc1bf8 100644
@@ -28,7 +29,7 @@ index 6f29bfadbe33..0ee190fc1bf8 100644
  	} else
  		dev_dbg(&port->dev, "%s - enabled reading\n", __func__);
  
-@@ -337,6 +338,7 @@ static int  klsi_105_open(struct tty_struct *tty, struct usb_serial_port *port)
+@@ -337,6 +338,7 @@ err_disable_read:
  			     0, /* index */
  			     NULL, 0,
  			     KLSI_TIMEOUT);

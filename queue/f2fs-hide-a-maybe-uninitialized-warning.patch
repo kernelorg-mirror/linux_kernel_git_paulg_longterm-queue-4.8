@@ -1,4 +1,4 @@
-From 230436b3ef3fd7d4a1da19edf5e87bb2d74e0fc2 Mon Sep 17 00:00:00 2001
+From dd1b3eb0d784cf77f858a253823b51dc62f142ba Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Wed, 2 Nov 2016 14:52:15 +0100
 Subject: [PATCH] f2fs: hide a maybe-uninitialized warning
@@ -29,12 +29,13 @@ the extra assignment here.
 Fixes: 46008c6d4232 ("f2fs: support in batch multi blocks preallocation")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index 68edb47f5f71..cf5ec39f907d 100644
+index ccb401eebc11..3c60729dcbc6 100644
 --- a/fs/f2fs/data.c
 +++ b/fs/f2fs/data.c
-@@ -713,7 +713,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map,
+@@ -706,7 +706,7 @@ next_dnode:
  	}
  
  	prealloc = 0;

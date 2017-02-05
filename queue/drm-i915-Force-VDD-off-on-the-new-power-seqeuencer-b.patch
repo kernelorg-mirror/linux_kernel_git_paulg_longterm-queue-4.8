@@ -1,4 +1,4 @@
-From 2b2fab29eb28180a32324b6440567d31505c7d4e Mon Sep 17 00:00:00 2001
+From e5f1d29dee87d3216c7d4589569c4a7befdb76e2 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
 Date: Tue, 20 Dec 2016 18:51:17 +0200
 Subject: [PATCH] drm/i915: Force VDD off on the new power seqeuencer before
@@ -39,9 +39,7 @@ Link: http://patchwork.freedesktop.org/patch/msgid/20161220165117.24801-1-ville.
 Reviewed-by: David Weinehall <david.weinehall@linux.intel.com>
 (cherry picked from commit 5d5ab2d26f32bdaa5872b938658e0bf8d341bc4c)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- drivers/gpu/drm/i915/intel_dp.c | 41 ++++++++++++++++++++++++++++++++++-------
- 1 file changed, 34 insertions(+), 7 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_dp.c b/drivers/gpu/drm/i915/intel_dp.c
 index b8aeb28e14d7..6869c453dd87 100644

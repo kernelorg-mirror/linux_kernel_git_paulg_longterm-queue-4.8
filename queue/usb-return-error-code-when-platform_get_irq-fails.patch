@@ -1,4 +1,4 @@
-From 28bedb5ae463b9f7e5195cbc93f1795e374bdef8 Mon Sep 17 00:00:00 2001
+From b52be9f6eee8e33f90bec2fef36f577ffcdd7cc2 Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Tue, 3 Jan 2017 18:28:45 +0200
 Subject: [PATCH] usb: return error code when platform_get_irq fails
@@ -18,12 +18,13 @@ Signed-off-by: Pan Bian <bianpan2016@163.com>
 Reviewed-by: Matthias Brugger <matthias.bgg@gmail.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-mtk.c b/drivers/usb/host/xhci-mtk.c
-index 1094ebd2838f..bac961cd24ad 100644
+index 79959f17c38c..f2365a47fa4a 100644
 --- a/drivers/usb/host/xhci-mtk.c
 +++ b/drivers/usb/host/xhci-mtk.c
-@@ -579,8 +579,10 @@ static int xhci_mtk_probe(struct platform_device *pdev)
+@@ -560,8 +560,10 @@ static int xhci_mtk_probe(struct platform_device *pdev)
  		goto disable_ldos;
  
  	irq = platform_get_irq(pdev, 0);

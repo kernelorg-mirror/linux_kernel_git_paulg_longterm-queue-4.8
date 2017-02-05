@@ -1,4 +1,4 @@
-From a714469499891af19708c95491e22dc4a294fe5e Mon Sep 17 00:00:00 2001
+From 592b6a581f6454a4b3d14f0acd387b22a0ca5773 Mon Sep 17 00:00:00 2001
 From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
 Date: Tue, 3 Jan 2017 18:28:51 +0200
 Subject: [PATCH] xhci: Fix race related to abort operation
@@ -47,11 +47,7 @@ operation]
 Signed-off-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/usb/host/xhci-mem.c  |   1 +
- drivers/usb/host/xhci-ring.c | 168 ++++++++++++++++++++++---------------------
- drivers/usb/host/xhci.h      |   1 +
- 3 files changed, 90 insertions(+), 80 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-mem.c b/drivers/usb/host/xhci-mem.c
 index baba11b6cb1e..7064892ff4a6 100644

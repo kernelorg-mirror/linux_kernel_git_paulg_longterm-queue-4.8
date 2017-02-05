@@ -1,4 +1,4 @@
-From 8c300fe282fa254ea730c92cb0983e2642dc1fff Mon Sep 17 00:00:00 2001
+From 8628dbe205a7f73dcaf5db1961957a5418a288a8 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Tue, 3 Jan 2017 18:13:48 -0600
 Subject: [PATCH] usb: musb: Fix trying to free already-free IRQ 4
@@ -26,6 +26,7 @@ Signed-off-by: Tony Lindgren <tony@atomide.com>
 [b-liu@ti.com: added Fixes tag]
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/musb/musbhsdma.h b/drivers/usb/musb/musbhsdma.h
 index f7b13fd25257..a3dcbd55e436 100644

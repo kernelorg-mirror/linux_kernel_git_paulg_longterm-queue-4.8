@@ -1,4 +1,4 @@
-From 4c881451d3017033597ea186cf79ae41a73e1ef8 Mon Sep 17 00:00:00 2001
+From baedc1d9da2cde65b3d4a6d1f4bff3f85a73ee4f Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Tue, 3 Jan 2017 17:43:00 +0000
 Subject: [PATCH] KVM: MIPS: Don't clobber CP0_Status.UX
@@ -34,6 +34,7 @@ Cc: linux-mips@linux-mips.org
 Cc: kvm@vger.kernel.org
 Cc: <stable@vger.kernel.org> # 4.8.x-
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kvm/entry.c b/arch/mips/kvm/entry.c
 index 6a02b3a3fa65..e92fb190e2d6 100644

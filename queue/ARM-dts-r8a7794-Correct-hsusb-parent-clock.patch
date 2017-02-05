@@ -1,4 +1,4 @@
-From dc8ee9dbdba509fb58e23ba79f2e6059fe5d8b3b Mon Sep 17 00:00:00 2001
+From c6bff6344b3114a51a20f8b36dd4170960a9ff11 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Mon, 7 Nov 2016 20:07:07 +0100
 Subject: [PATCH] ARM: dts: r8a7794: Correct hsusb parent clock
@@ -11,12 +11,13 @@ Fixes: c7bab9f929e51761 ("ARM: shmobile: r8a7794: Add USB clocks to device tree"
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Acked-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
 Signed-off-by: Simon Horman <horms+renesas@verge.net.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/r8a7794.dtsi b/arch/arm/boot/dts/r8a7794.dtsi
-index 01816ac775a8..7d9f0601d3ca 100644
+index 685f986cf962..89c4f623b5a8 100644
 --- a/arch/arm/boot/dts/r8a7794.dtsi
 +++ b/arch/arm/boot/dts/r8a7794.dtsi
-@@ -1262,7 +1262,7 @@
+@@ -1186,7 +1186,7 @@
  		mstp7_clks: mstp7_clks@e615014c {
  			compatible = "renesas,r8a7794-mstp-clocks", "renesas,cpg-mstp-clocks";
  			reg = <0 0xe615014c 0 4>, <0 0xe61501c4 0 4>;

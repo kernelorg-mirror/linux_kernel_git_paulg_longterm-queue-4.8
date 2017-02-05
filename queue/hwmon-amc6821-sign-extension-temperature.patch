@@ -1,4 +1,4 @@
-From 4538bfbf2d9f1fc48c07ac0cc0ee58716fe7fe96 Mon Sep 17 00:00:00 2001
+From 5117f5a95a06e0410d1f8fe6ea39cfd54c792f58 Mon Sep 17 00:00:00 2001
 From: Jared Bents <jared.bents@rockwellcollins.com>
 Date: Fri, 18 Nov 2016 22:20:38 -0600
 Subject: [PATCH] hwmon: (amc6821) sign extension temperature
@@ -14,6 +14,7 @@ Signed-off-by: Jared Bents <jared.bents@rockwellcollins.com>
 Signed-off-by: Matt Weber <matthew.weber@rockwellcollins.com>
 [groeck: Dropped unnecessary continuation line]
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/amc6821.c b/drivers/hwmon/amc6821.c
 index 12e851a5af48..46b4e35fd555 100644

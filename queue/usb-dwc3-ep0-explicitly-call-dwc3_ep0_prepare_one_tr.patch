@@ -1,4 +1,4 @@
-From 287f023f64e86b7ef891101053d36e2a4569a8f9 Mon Sep 17 00:00:00 2001
+From 54b559b571104a7ae3c968be6a054996f9ddd0f5 Mon Sep 17 00:00:00 2001
 From: Felipe Balbi <felipe.balbi@linux.intel.com>
 Date: Tue, 20 Dec 2016 14:08:48 +0200
 Subject: [PATCH] usb: dwc3: ep0: explicitly call dwc3_ep0_prepare_one_trb()
@@ -16,9 +16,7 @@ mapping/unmapping requests for DMA.
 Cc: <stable@vger.kernel.org>
 Reported-by: Janusz Dziedzic <januszx.dziedzic@linux.intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
----
- drivers/usb/dwc3/ep0.c | 28 +++++++++++++++-------------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
 index 5ac5b3a2704a..ef2d5cc01bd5 100644

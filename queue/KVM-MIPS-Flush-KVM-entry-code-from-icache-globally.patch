@@ -1,4 +1,4 @@
-From 32eb12a6c11034867401d56b012e3c15d5f8141e Mon Sep 17 00:00:00 2001
+From bbdaa2814f24bc488b64e416f41886b7afbeec98 Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Tue, 3 Jan 2017 17:43:01 +0000
 Subject: [PATCH] KVM: MIPS: Flush KVM entry code from icache globally
@@ -19,12 +19,13 @@ Cc: linux-mips@linux-mips.org
 Cc: kvm@vger.kernel.org
 Cc: <stable@vger.kernel.org> # 3.16.x-
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kvm/mips.c b/arch/mips/kvm/mips.c
-index 06a60b19acfb..29ec9ab3fd55 100644
+index a6ea084b4d9d..5d14ce519a82 100644
 --- a/arch/mips/kvm/mips.c
 +++ b/arch/mips/kvm/mips.c
-@@ -360,8 +360,8 @@ struct kvm_vcpu *kvm_arch_vcpu_create(struct kvm *kvm, unsigned int id)
+@@ -349,8 +349,8 @@ struct kvm_vcpu *kvm_arch_vcpu_create(struct kvm *kvm, unsigned int id)
  	dump_handler("kvm_exit", gebase + 0x2000, vcpu->arch.vcpu_run);
  
  	/* Invalidate the icache for these ranges */

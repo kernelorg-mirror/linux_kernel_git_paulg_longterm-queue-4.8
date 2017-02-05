@@ -1,4 +1,4 @@
-From 85bcf96caba8b4a7c0805555638629ba3c67ea0c Mon Sep 17 00:00:00 2001
+From 5f9f62c1349eee28e8572060116cb9451841ebee Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Tue, 6 Dec 2016 16:20:36 +0100
 Subject: [PATCH] ALSA: hda - Fix up GPIO for ASUS ROG Ranger
@@ -12,9 +12,10 @@ the GPIO pins.
 Bugzilla: https://bugzilla.kernel.org/show_bug.cgi?id=189411
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 9448daff9d8b..d43f396450f2 100644
+index 512fd83407f2..d0fad62f5aad 100644
 --- a/sound/pci/hda/patch_realtek.c
 +++ b/sound/pci/hda/patch_realtek.c
 @@ -2230,6 +2230,7 @@ static const struct snd_pci_quirk alc882_fixup_tbl[] = {

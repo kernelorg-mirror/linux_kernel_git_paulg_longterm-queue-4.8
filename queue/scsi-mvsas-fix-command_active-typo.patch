@@ -1,4 +1,4 @@
-From af15769ffab13d777e55fdef09d0762bf0c249c4 Mon Sep 17 00:00:00 2001
+From d9bc45f6221ddf48f9a378cdaa612137134dc103 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Wed, 16 Nov 2016 16:08:34 +0100
 Subject: [PATCH] scsi: mvsas: fix command_active typo
@@ -21,9 +21,10 @@ Fixes: a4632aae8b66 ("[SCSI] mvsas: Add new macros and functions")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Reviewed-by: Johannes Thumshirn <jthumshirn@suse.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/mvsas/mv_94xx.c b/drivers/scsi/mvsas/mv_94xx.c
-index 4c57d9abce7b..7de5d8d75480 100644
+index f6fc4a705924..c272dfa105db 100644
 --- a/drivers/scsi/mvsas/mv_94xx.c
 +++ b/drivers/scsi/mvsas/mv_94xx.c
 @@ -668,7 +668,7 @@ static void mvs_94xx_command_active(struct mvs_info *mvi, u32 slot_idx)

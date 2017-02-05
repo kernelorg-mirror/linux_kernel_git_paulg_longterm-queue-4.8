@@ -1,4 +1,4 @@
-From aec0e86172a79eb5e44aff1055bb953fe4d47c59 Mon Sep 17 00:00:00 2001
+From 151980cf338ea9914133a4f3fb8edd073f305372 Mon Sep 17 00:00:00 2001
 From: Xunlei Pang <xlpang@redhat.com>
 Date: Mon, 5 Dec 2016 20:09:07 +0800
 Subject: [PATCH] iommu/vt-d: Flush old iommu caches for kdump when the device
@@ -52,9 +52,10 @@ Fixes: cf484d0e6939 ("iommu/vt-d: Mark copied context entries")
 Signed-off-by: Xunlei Pang <xlpang@redhat.com>
 Tested-by: Don Brace <don.brace@microsemi.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/intel-iommu.c b/drivers/iommu/intel-iommu.c
-index c66c273dfd8a..8862dc1e88eb 100644
+index 46a42e31c922..dbc03e2d8235 100644
 --- a/drivers/iommu/intel-iommu.c
 +++ b/drivers/iommu/intel-iommu.c
 @@ -2037,6 +2037,25 @@ static int domain_context_mapping_one(struct dmar_domain *domain,

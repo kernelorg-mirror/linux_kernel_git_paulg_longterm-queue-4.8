@@ -1,4 +1,4 @@
-From b88214ce4d7064992452765028bd50702414f15f Mon Sep 17 00:00:00 2001
+From 691a5615b00ddd104a319c78d4f8b7e9f59d46f0 Mon Sep 17 00:00:00 2001
 From: Noa Osherovich <noaos@mellanox.com>
 Date: Tue, 15 Nov 2016 09:59:58 +0200
 Subject: [PATCH] PCI: Convert broken INTx masking quirks from HEADER to FINAL
@@ -15,12 +15,13 @@ quirks have been run.
 Signed-off-by: Noa Osherovich <noaos@mellanox.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Gavin Shan <gwshan@linux.vnet.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index c232729f5b1b..85048fdf2474 100644
+index 4bf1a88d7ba7..1534c9c81ab1 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -3146,53 +3146,53 @@ static void quirk_broken_intx_masking(struct pci_dev *dev)
+@@ -3135,53 +3135,53 @@ static void quirk_broken_intx_masking(struct pci_dev *dev)
  {
  	dev->broken_intx_masking = 1;
  }

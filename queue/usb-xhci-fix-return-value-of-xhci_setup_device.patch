@@ -1,4 +1,4 @@
-From 90797aee5d6902b49a453c97d83c326408aeb5a8 Mon Sep 17 00:00:00 2001
+From ddc938f84404c947d22f7ae03c2a9afa3d1f668a Mon Sep 17 00:00:00 2001
 From: Lu Baolu <baolu.lu@linux.intel.com>
 Date: Tue, 3 Jan 2017 18:28:44 +0200
 Subject: [PATCH] usb: xhci: fix return value of xhci_setup_device()
@@ -20,12 +20,13 @@ Cc: <stable@vger.kernel.org> # v4.3+
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 1cd56417cbec..0c8deb9ed42d 100644
+index 01d96c9b3a75..3e66e735cff3 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
-@@ -3787,8 +3787,10 @@ static int xhci_setup_device(struct usb_hcd *hcd, struct usb_device *udev,
+@@ -3785,8 +3785,10 @@ static int xhci_setup_device(struct usb_hcd *hcd, struct usb_device *udev,
  
  	mutex_lock(&xhci->mutex);
  

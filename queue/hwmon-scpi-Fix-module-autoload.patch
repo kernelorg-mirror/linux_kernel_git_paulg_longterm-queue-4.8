@@ -1,4 +1,4 @@
-From 13edb767aa609b6efb7c0c2b57fbd72a6ded0eed Mon Sep 17 00:00:00 2001
+From 2b52633b9f4d1f6eb3aecd6b67ae9b8539a76cf8 Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javier@osg.samsung.com>
 Date: Mon, 7 Nov 2016 17:31:44 -0300
 Subject: [PATCH] hwmon: (scpi) Fix module autoload
@@ -25,9 +25,10 @@ alias:          of:N*T*Carm,scpi-sensors
 Signed-off-by: Javier Martinez Canillas <javier@osg.samsung.com>
 Fixes: ea98b29a05e9c ("hwmon: Support sensors exported via ARM SCP interface")
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/scpi-hwmon.c b/drivers/hwmon/scpi-hwmon.c
-index 559a3dcd64d8..094f948f99ff 100644
+index 25b44e68926d..66eac1b39d05 100644
 --- a/drivers/hwmon/scpi-hwmon.c
 +++ b/drivers/hwmon/scpi-hwmon.c
 @@ -251,6 +251,7 @@ static const struct of_device_id scpi_of_match[] = {

@@ -1,4 +1,4 @@
-From 1d0f953086f090a022f2c0e1448300c15372db46 Mon Sep 17 00:00:00 2001
+From 04318188290cba4661dea92b395b349ab1a22c0d Mon Sep 17 00:00:00 2001
 From: Ioan-Adrian Ratiu <adi@adirat.com>
 Date: Thu, 5 Jan 2017 00:37:46 +0200
 Subject: [PATCH] ALSA: usb-audio: Fix irq/process data synchronization
@@ -34,12 +34,13 @@ Fixes: f8114f8583bb ("Revert "ALSA: usb-audio: Fix race at stopping the stream""
 
 Signed-off-by: Ioan-Adrian Ratiu <adi@adirat.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-index 15d1d5c63c3c..2f0ea70a998c 100644
+index c07a7eda42a2..be1f511e4f54 100644
 --- a/sound/usb/endpoint.c
 +++ b/sound/usb/endpoint.c
-@@ -534,6 +534,11 @@ static int wait_clear_urbs(struct snd_usb_endpoint *ep)
+@@ -538,6 +538,11 @@ static int wait_clear_urbs(struct snd_usb_endpoint *ep)
  			alive, ep->ep_num);
  	clear_bit(EP_FLAG_STOPPING, &ep->flags);
  
@@ -51,7 +52,7 @@ index 15d1d5c63c3c..2f0ea70a998c 100644
  	return 0;
  }
  
-@@ -912,9 +917,7 @@ int snd_usb_endpoint_set_params(struct snd_usb_endpoint *ep,
+@@ -902,9 +907,7 @@ int snd_usb_endpoint_set_params(struct snd_usb_endpoint *ep,
  /**
   * snd_usb_endpoint_start: start an snd_usb_endpoint
   *
@@ -62,7 +63,7 @@ index 15d1d5c63c3c..2f0ea70a998c 100644
   *
   * A call to this function will increment the use count of the endpoint.
   * In case it is not already running, the URBs for this endpoint will be
-@@ -924,7 +927,7 @@ int snd_usb_endpoint_set_params(struct snd_usb_endpoint *ep,
+@@ -914,7 +917,7 @@ int snd_usb_endpoint_set_params(struct snd_usb_endpoint *ep,
   *
   * Returns an error if the URB submission failed, 0 in all other cases.
   */
@@ -71,7 +72,7 @@ index 15d1d5c63c3c..2f0ea70a998c 100644
  {
  	int err;
  	unsigned int i;
-@@ -938,8 +941,6 @@ int snd_usb_endpoint_start(struct snd_usb_endpoint *ep, bool can_sleep)
+@@ -928,8 +931,6 @@ int snd_usb_endpoint_start(struct snd_usb_endpoint *ep, bool can_sleep)
  
  	/* just to be sure */
  	deactivate_urbs(ep, false);
@@ -80,7 +81,7 @@ index 15d1d5c63c3c..2f0ea70a998c 100644
  
  	ep->active_mask = 0;
  	ep->unlink_mask = 0;
-@@ -1020,10 +1021,6 @@ void snd_usb_endpoint_stop(struct snd_usb_endpoint *ep)
+@@ -1010,10 +1011,6 @@ void snd_usb_endpoint_stop(struct snd_usb_endpoint *ep)
  
  	if (--ep->use_count == 0) {
  		deactivate_urbs(ep, false);
@@ -105,7 +106,7 @@ index 6428392d8f62..584f295d7c77 100644
  void snd_usb_endpoint_sync_pending_stop(struct snd_usb_endpoint *ep);
  int  snd_usb_endpoint_activate(struct snd_usb_endpoint *ep);
 diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-index 34c6d4f2c0b6..9aa5b1855481 100644
+index 44d178ee9177..48afae053c56 100644
 --- a/sound/usb/pcm.c
 +++ b/sound/usb/pcm.c
 @@ -218,7 +218,7 @@ int snd_usb_init_pitch(struct snd_usb_audio *chip, int iface,
@@ -135,7 +136,7 @@ index 34c6d4f2c0b6..9aa5b1855481 100644
  		if (err < 0) {
  			clear_bit(SUBSTREAM_FLAG_SYNC_EP_STARTED, &subs->flags);
  			return err;
-@@ -850,7 +850,7 @@ static int snd_usb_pcm_prepare(struct snd_pcm_substream *substream)
+@@ -839,7 +839,7 @@ static int snd_usb_pcm_prepare(struct snd_pcm_substream *substream)
  	/* for playback, submit the URBs now; otherwise, the first hwptr_done
  	 * updates for all URBs would happen at the same time when starting */
  	if (subs->direction == SNDRV_PCM_STREAM_PLAYBACK)
@@ -144,7 +145,7 @@ index 34c6d4f2c0b6..9aa5b1855481 100644
  
   unlock:
  	snd_usb_unlock_shutdown(subs->stream->chip);
-@@ -1666,7 +1666,7 @@ static int snd_usb_substream_capture_trigger(struct snd_pcm_substream *substream
+@@ -1655,7 +1655,7 @@ static int snd_usb_substream_capture_trigger(struct snd_pcm_substream *substream
  
  	switch (cmd) {
  	case SNDRV_PCM_TRIGGER_START:

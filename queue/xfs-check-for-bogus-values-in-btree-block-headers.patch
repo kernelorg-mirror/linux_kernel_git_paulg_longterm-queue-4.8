@@ -1,4 +1,4 @@
-From bb3be7e7c1c18e1b141d4cadeb98cc89ecf78099 Mon Sep 17 00:00:00 2001
+From 9c27b0e996939bb5fa17a0465fc099fc91f6f132 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Mon, 5 Dec 2016 12:33:54 +1100
 Subject: [PATCH] xfs: check for bogus values in btree block headers
@@ -11,12 +11,13 @@ matches the owner and level; and has a plausible number of records.
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_btree.c b/fs/xfs/libxfs/xfs_btree.c
-index 0e80993c8a59..21e6a6ab6b9a 100644
+index 08569792fe20..edb6c80191ae 100644
 --- a/fs/xfs/libxfs/xfs_btree.c
 +++ b/fs/xfs/libxfs/xfs_btree.c
-@@ -1769,8 +1769,28 @@ xfs_btree_lookup_get_block(
+@@ -1765,8 +1765,28 @@ xfs_btree_lookup_get_block(
  	if (error)
  		return error;
  

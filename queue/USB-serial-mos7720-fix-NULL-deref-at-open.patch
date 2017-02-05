@@ -1,4 +1,4 @@
-From b05aebc25fdc5aeeac3ee29f0dc9f58dd07c13cc Mon Sep 17 00:00:00 2001
+From cc25ee7b6d64c8b0ee94ba50775b6505fec17388 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 3 Jan 2017 16:39:50 +0100
 Subject: [PATCH] USB: serial: mos7720: fix NULL-deref at open
@@ -18,12 +18,13 @@ Unable to handle kernel NULL pointer dereference at virtual address 00000030
 Fixes: 0f64478cbc7a ("USB: add USB serial mos7720 driver")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/mos7720.c b/drivers/usb/serial/mos7720.c
-index d52caa03679c..3220d0bc767b 100644
+index de9992b492b0..8d085eb95ff9 100644
 --- a/drivers/usb/serial/mos7720.c
 +++ b/drivers/usb/serial/mos7720.c
-@@ -1917,6 +1917,11 @@ static int mos7720_startup(struct usb_serial *serial)
+@@ -1920,6 +1920,11 @@ static int mos7720_startup(struct usb_serial *serial)
  	u16 product;
  	int ret_val;
  

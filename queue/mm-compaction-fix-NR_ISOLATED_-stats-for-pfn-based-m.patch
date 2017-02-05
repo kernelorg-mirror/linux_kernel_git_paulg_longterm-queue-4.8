@@ -1,4 +1,4 @@
-From 6afcf8ef0ca0a69d014f8edb613d94821f0ae700 Mon Sep 17 00:00:00 2001
+From ae8624b1d6bb8c137f8564ee242e8ef4848d55f9 Mon Sep 17 00:00:00 2001
 From: Ming Ling <ming.ling@spreadtrum.com>
 Date: Mon, 12 Dec 2016 16:42:26 -0800
 Subject: [PATCH] mm, compaction: fix NR_ISOLATED_* stats for pfn based
@@ -48,9 +48,10 @@ Cc: Mel Gorman <mgorman@suse.de>
 Cc: Joonsoo Kim <js1304@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/compaction.c b/mm/compaction.c
-index 0409a4ad6ea1..70e6bec46dc2 100644
+index 9affb2908304..187a12b5a4cf 100644
 --- a/mm/compaction.c
 +++ b/mm/compaction.c
 @@ -634,22 +634,6 @@ isolate_freepages_range(struct compact_control *cc,
@@ -85,7 +86,7 @@ index 0409a4ad6ea1..70e6bec46dc2 100644
  
  isolate_success:
  		list_add(&page->lru, &cc->migratepages);
-@@ -902,7 +888,6 @@ isolate_migratepages_block(struct compact_control *cc, unsigned long low_pfn,
+@@ -902,7 +888,6 @@ isolate_fail:
  				spin_unlock_irqrestore(zone_lru_lock(zone), flags);
  				locked = false;
  			}
@@ -101,7 +102,7 @@ index 0409a4ad6ea1..70e6bec46dc2 100644
  
  	return pfn;
  }
-@@ -1258,10 +1242,8 @@ static isolate_migrate_t isolate_migratepages(struct zone *zone,
+@@ -1254,10 +1238,8 @@ static isolate_migrate_t isolate_migratepages(struct zone *zone,
  		low_pfn = isolate_migratepages_block(cc, low_pfn,
  						block_end_pfn, isolate_mode);
  
@@ -113,7 +114,7 @@ index 0409a4ad6ea1..70e6bec46dc2 100644
  
  		/*
  		 * Either we isolated something and proceed with migration. Or
-@@ -1271,7 +1253,6 @@ static isolate_migrate_t isolate_migratepages(struct zone *zone,
+@@ -1267,7 +1249,6 @@ static isolate_migrate_t isolate_migratepages(struct zone *zone,
  		break;
  	}
  
@@ -122,7 +123,7 @@ index 0409a4ad6ea1..70e6bec46dc2 100644
  	cc->migrate_pfn = low_pfn;
  
 diff --git a/mm/migrate.c b/mm/migrate.c
-index 99250aee1ac1..66ce6b490b13 100644
+index f7ee04a5ae27..2469caa9156f 100644
 --- a/mm/migrate.c
 +++ b/mm/migrate.c
 @@ -168,8 +168,6 @@ void putback_movable_pages(struct list_head *l)
@@ -143,7 +144,7 @@ index 99250aee1ac1..66ce6b490b13 100644
  		}
  	}
  }
-@@ -1121,8 +1121,15 @@ static ICE_noinline int unmap_and_move(new_page_t get_new_page,
+@@ -1121,8 +1121,15 @@ out:
  		 * restored.
  		 */
  		list_del(&page->lru);

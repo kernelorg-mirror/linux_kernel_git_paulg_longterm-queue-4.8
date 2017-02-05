@@ -1,4 +1,4 @@
-From 41744213602a206f24adcb4a2b7551db3c700e72 Mon Sep 17 00:00:00 2001
+From ebcbeb0a11ceeba3478c530acca40626d2a7e342 Mon Sep 17 00:00:00 2001
 From: Helge Deller <deller@gmx.de>
 Date: Mon, 26 Dec 2016 12:46:01 +0100
 Subject: [PATCH] parisc: Mark cr16 clocksource unstable on SMP systems
@@ -16,12 +16,13 @@ introduction of the cr16 clocksource.
 
 Signed-off-by: Helge Deller <deller@gmx.de>
 Cc: <stable@vger.kernel.org> # v4.8+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/parisc/kernel/time.c b/arch/parisc/kernel/time.c
-index da0d9cb63403..1e22f981cd81 100644
+index 325f30d82b64..47ef8fdcd382 100644
 --- a/arch/parisc/kernel/time.c
 +++ b/arch/parisc/kernel/time.c
-@@ -235,9 +235,26 @@ void __init time_init(void)
+@@ -289,9 +289,26 @@ void __init time_init(void)
  
  	cr16_hz = 100 * PAGE0->mem_10msec;  /* Hz */
  

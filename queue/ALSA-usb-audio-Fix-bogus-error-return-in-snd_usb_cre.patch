@@ -1,4 +1,4 @@
-From 4763601a56f155ddf94ef35fc2c41504a2de15f5 Mon Sep 17 00:00:00 2001
+From 7c105c85ed8f87e27348b096dc853196ce2a70f4 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Tue, 29 Nov 2016 22:28:40 +0100
 Subject: [PATCH] ALSA: usb-audio: Fix bogus error return in
@@ -14,6 +14,7 @@ this patch, obviously.
 
 Fixes: e5779998bf8b ('ALSA: usb-audio: refactor code')
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/usb/card.c b/sound/usb/card.c
 index 2ddc034673a8..f36cb068dad3 100644

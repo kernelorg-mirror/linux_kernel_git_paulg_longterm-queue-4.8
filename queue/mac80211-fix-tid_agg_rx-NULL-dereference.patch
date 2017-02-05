@@ -1,4 +1,4 @@
-From fea7ee242e6b3f0f54bf59902e16f879f006cd50 Mon Sep 17 00:00:00 2001
+From 74cf8d0754a9ccb3f4a5cb1c5a33993a0f769d58 Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Tue, 18 Oct 2016 23:12:08 +0300
 Subject: [PATCH] mac80211: fix tid_agg_rx NULL dereference
@@ -19,11 +19,6 @@ Reported-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 [PG: fixup surrounding context for lack of 1st chunk of bfe40fa395dd in 4.9]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- net/mac80211/agg-rx.c      | 11 ++++-------
- net/mac80211/debugfs_sta.c |  2 +-
- net/mac80211/sta_info.h    |  4 ++--
- 3 files changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/net/mac80211/agg-rx.c b/net/mac80211/agg-rx.c
 index afa94687d5e1..d309e26a8ec4 100644

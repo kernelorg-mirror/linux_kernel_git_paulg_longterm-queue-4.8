@@ -1,4 +1,4 @@
-From 17bb5a3f764759aad5e31bc4a5bf02f01a37e58f Mon Sep 17 00:00:00 2001
+From eada379f96040151e89f51b97c089148f59ac796 Mon Sep 17 00:00:00 2001
 From: Linus Walleij <linus.walleij@linaro.org>
 Date: Fri, 30 Dec 2016 23:54:18 +0100
 Subject: [PATCH] iio: accel: st_accel: fix LIS3LV02 reading and scaling
@@ -39,11 +39,6 @@ Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
 Signed-off-by: Jonathan Cameron <jic23@kernel.org>
 [PG: relocate values to different location in older code base.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- drivers/iio/accel/st_accel_core.c               | 12 ++++++++++--
- drivers/iio/common/st_sensors/st_sensors_core.c |  9 +++++++++
- include/linux/iio/common/st_sensors.h           | 12 ++++++++++++
- 3 files changed, 31 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/iio/accel/st_accel_core.c b/drivers/iio/accel/st_accel_core.c
 index ce69048c88e9..3a557e3181ea 100644

@@ -1,4 +1,4 @@
-From 8c65809e005297412cbbc7bfaf66ddc30c41cc9c Mon Sep 17 00:00:00 2001
+From 0b2cfd4652a351538a1fbcef1d95fefef51f4b9c Mon Sep 17 00:00:00 2001
 From: Felipe Balbi <felipe.balbi@linux.intel.com>
 Date: Tue, 20 Dec 2016 14:14:40 +0200
 Subject: [PATCH] usb: dwc3: gadget: always unmap EP0 requests
@@ -22,9 +22,6 @@ Reported-by: Janusz Dziedzic <januszx.dziedzic@linux.intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
 [PG: usb_gadget_unmap_request_by_dev is usb_gadget_unmap_request in 4.8]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- drivers/usb/dwc3/gadget.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
 index f493239eb33f..86dffc04e1c3 100644

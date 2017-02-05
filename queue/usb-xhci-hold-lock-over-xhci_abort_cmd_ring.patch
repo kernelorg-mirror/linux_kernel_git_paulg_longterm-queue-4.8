@@ -1,4 +1,4 @@
-From 4dea70778c0f48b4385c7720c363ec8d37a401b4 Mon Sep 17 00:00:00 2001
+From 00b58d586797600620b79dd5b56474a80d676be6 Mon Sep 17 00:00:00 2001
 From: Lu Baolu <baolu.lu@linux.intel.com>
 Date: Tue, 3 Jan 2017 18:28:49 +0200
 Subject: [PATCH] usb: xhci: hold lock over xhci_abort_cmd_ring()
@@ -23,12 +23,13 @@ Cc: <stable@vger.kernel.org> # 3.7+
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 935193c6bf23..2f453e442ac7 100644
+index 3c815592002e..7fe375075687 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -1287,29 +1287,34 @@ void xhci_handle_command_timeout(unsigned long data)
+@@ -1291,29 +1291,34 @@ void xhci_handle_command_timeout(unsigned long data)
  	hw_ring_state = xhci_read_64(xhci, &xhci->op_regs->cmd_ring);
  	if ((xhci->cmd_ring_state & CMD_RING_STATE_RUNNING) &&
  	    (hw_ring_state & CMD_RING_RUNNING))  {

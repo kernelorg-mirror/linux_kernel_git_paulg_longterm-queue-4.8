@@ -1,4 +1,4 @@
-From 9c433ad5083fd4a4a3c721d86cbfbd0b2a2326a5 Mon Sep 17 00:00:00 2001
+From 412d5a092773fc1d5e53135666587aab156d28de Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Tue, 11 Oct 2016 19:15:14 +0100
 Subject: [PATCH] crypto: arm64/ghash-ce - fix for big endian
@@ -12,6 +12,7 @@ built for big endian. So replace the 16x1 loads and stores with 2x8 ones.
 Fixes: b913a6404ce2 ("arm64/crypto: improve performance of GHASH algorithm")
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/crypto/ghash-ce-core.S b/arch/arm64/crypto/ghash-ce-core.S
 index dc457015884e..f0bb9f0b524f 100644

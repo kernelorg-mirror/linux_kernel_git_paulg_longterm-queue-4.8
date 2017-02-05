@@ -1,4 +1,4 @@
-From 63e5589d965f59b65d3f7f375bb22fcf9a0e42e4 Mon Sep 17 00:00:00 2001
+From 134dbb814956d36d60b331e4a3783da693b62cb4 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Michel=20D=C3=A4nzer?= <michel.daenzer@amd.com>
 Date: Thu, 27 Oct 2016 15:37:44 +0900
 Subject: [PATCH] drm/radeon: Always store CRTC relative
@@ -19,9 +19,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Michel Dänzer <michel.daenzer@amd.com>
 Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
----
- drivers/gpu/drm/radeon/radeon_cursor.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/radeon/radeon_cursor.c b/drivers/gpu/drm/radeon/radeon_cursor.c
 index 87a72476d313..fb16070b266e 100644

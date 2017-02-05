@@ -1,4 +1,4 @@
-From e36ce99ee0815d7919a7b589bfb66f3de50b6bc7 Mon Sep 17 00:00:00 2001
+From a11718032a4b529374c20b06a5ad58bf99093294 Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Sun, 20 Nov 2016 10:37:39 -0800
 Subject: [PATCH] hwmon: (ds620) Fix overflows seen when writing temperature
@@ -17,6 +17,7 @@ are unbound.
 Reviewed-by: Jean Delvare <jdelvare@suse.de>
 Fixes: 6099469805c2 ("hwmon: Support for Dallas Semiconductor DS620")
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/ds620.c b/drivers/hwmon/ds620.c
 index edf550fc4eef..0043a4c02b85 100644

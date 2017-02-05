@@ -1,4 +1,4 @@
-From 6ef4e07ecd2db21025c446327ecf34414366498b Mon Sep 17 00:00:00 2001
+From 99121178ea9e4a3bbd060d71f69afaee96b5f11f Mon Sep 17 00:00:00 2001
 From: Xiao Guangrong <guangrong.xiao@linux.intel.com>
 Date: Sat, 24 Dec 2016 10:00:42 +0100
 Subject: [PATCH] KVM: x86: reset MMU on KVM_SET_VCPU_EVENTS
@@ -11,12 +11,13 @@ can cause a NULL pointer dereference.
 Cc: stable@vger.kernel.org
 Signed-off-by: Xiao Guangrong <guangrong.xiao@linux.intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 445c51b6cf6d..0b387d61c103 100644
+index 2fff65794f46..8a1efa9b6534 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -3070,6 +3070,8 @@ static void kvm_vcpu_ioctl_x86_get_vcpu_events(struct kvm_vcpu *vcpu,
+@@ -2986,6 +2986,8 @@ static void kvm_vcpu_ioctl_x86_get_vcpu_events(struct kvm_vcpu *vcpu,
  	memset(&events->reserved, 0, sizeof(events->reserved));
  }
  
@@ -25,7 +26,7 @@ index 445c51b6cf6d..0b387d61c103 100644
  static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
  					      struct kvm_vcpu_events *events)
  {
-@@ -3106,10 +3108,13 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
+@@ -3022,10 +3024,13 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
  		vcpu->arch.apic->sipi_vector = events->sipi_vector;
  
  	if (events->flags & KVM_VCPUEVENT_VALID_SMM) {

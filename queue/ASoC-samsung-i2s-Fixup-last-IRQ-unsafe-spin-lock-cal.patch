@@ -1,4 +1,4 @@
-From 5faf071d08ddd1c1be66deaa93a09ccf43f5b538 Mon Sep 17 00:00:00 2001
+From 2e95169b57f7be97a4ebef98dc45f6f690559d22 Mon Sep 17 00:00:00 2001
 From: Charles Keepax <ckeepax@opensource.wolfsonmicro.com>
 Date: Fri, 21 Oct 2016 14:18:48 +0100
 Subject: [PATCH] ASoC: samsung: i2s: Fixup last IRQ unsafe spin lock call
@@ -29,9 +29,10 @@ Signed-off-by: Charles Keepax <ckeepax@opensource.wolfsonmicro.com>
 Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
 Reviewed-by: Sylwester Nawrocki <s.nawrocki@samsung.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/samsung/i2s.c b/sound/soc/samsung/i2s.c
-index 7e32cf4581f8..588aa0160a3f 100644
+index 50635ee8ff20..c8af0af8a095 100644
 --- a/sound/soc/samsung/i2s.c
 +++ b/sound/soc/samsung/i2s.c
 @@ -1029,12 +1029,13 @@ static int samsung_i2s_dai_probe(struct snd_soc_dai *dai)

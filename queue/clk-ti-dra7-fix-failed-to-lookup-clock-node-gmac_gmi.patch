@@ -1,4 +1,4 @@
-From f8d17344a60921c2387759fc0a85aa64299d1ec6 Mon Sep 17 00:00:00 2001
+From 276606a788e0b4d223c028ca213976affd28ab1e Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <grygorii.strashko@ti.com>
 Date: Tue, 29 Nov 2016 17:07:57 -0600
 Subject: [PATCH] clk: ti: dra7: fix "failed to lookup clock node
@@ -14,6 +14,7 @@ this way, eliminate excessive error message during boot:
 Fixes: c097338ebd3f ("ARM: dts: dra7: cpsw: fix clocks tree")
 Signed-off-by: Grygorii Strashko <grygorii.strashko@ti.com>
 Signed-off-by: Stephen Boyd <sboyd@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/ti/clk-7xx.c b/drivers/clk/ti/clk-7xx.c
 index bfa17d33ef3b..9fd6043314eb 100644
