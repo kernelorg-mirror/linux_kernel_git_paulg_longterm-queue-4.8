@@ -5,7 +5,6 @@ inet-fix-IP-V6-_RECVORIGDSTADDR-for-udp-sockets.patch
 ipv6-handle-EFAULT-from-skb_copy_bits.patch
 net-sched-fix-soft-lockup-in-tc_classify.patch
 net-stmmac-Fix-race-between-stmmac_drv_probe-and-stm.patch
-net-sched-cls_flower-Fix-missing-addr_type-in-classi.patch
 net-mlx5-Check-FW-limitations-on-log_max_qp-before-s.patch
 net-mlx5-Cancel-recovery-work-in-remove-flow.patch
 net-mlx5-Avoid-shadowing-numa_node.patch
