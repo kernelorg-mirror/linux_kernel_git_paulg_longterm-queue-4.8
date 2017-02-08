@@ -1,4 +1,4 @@
-From 08abb79542c9e8c367d1d8e44fe1026868d3f0a7 Mon Sep 17 00:00:00 2001
+From b6369487091f405287d98697a526a9501bed834d Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Thu, 15 Dec 2016 23:05:52 +0800
 Subject: [PATCH] sctp: sctp_transport_lookup_process should rcu_read_unlock
@@ -18,10 +18,10 @@ Acked-by: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index d5f4b4a8369b..318c6786d653 100644
+index 7b0e059bf13b..236088007e62 100644
 --- a/net/sctp/socket.c
 +++ b/net/sctp/socket.c
-@@ -4472,18 +4472,17 @@ int sctp_transport_lookup_process(int (*cb)(struct sctp_transport *, void *),
+@@ -4471,21 +4471,20 @@ int sctp_transport_lookup_process(int (*cb)(struct sctp_transport *, void *),
  				  const union sctp_addr *paddr, void *p)
  {
  	struct sctp_transport *transport;
@@ -31,13 +31,16 @@ index d5f4b4a8369b..318c6786d653 100644
  	rcu_read_lock();
  	transport = sctp_addrs_lookup_transport(net, laddr, paddr);
 +	rcu_read_unlock();
- 	if (!transport)
+ 	if (!transport || !sctp_transport_hold(transport))
 -		goto out;
 +		return -ENOENT;
  
+ 	sctp_association_hold(transport->asoc);
+ 	sctp_transport_put(transport);
+ 
 -	rcu_read_unlock();
  	err = cb(transport, p);
- 	sctp_transport_put(transport);
+ 	sctp_association_put(transport->asoc);
  
 -out:
  	return err;
