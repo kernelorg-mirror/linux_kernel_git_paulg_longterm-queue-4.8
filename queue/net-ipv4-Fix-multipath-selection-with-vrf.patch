@@ -1,4 +1,4 @@
-From 7a18c5b9fb31a999afc62b0e60978aa896fc89e9 Mon Sep 17 00:00:00 2001
+From dfbf102b314923b35746e5f8a54bde4452ebe9a1 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsa@cumulusnetworks.com>
 Date: Tue, 10 Jan 2017 14:37:35 -0800
 Subject: [PATCH] net: ipv4: Fix multipath selection with vrf
@@ -18,13 +18,13 @@ Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
-index 23dfb0eac098..0a067708aa39 100644
+index 45510c78c9f0..9254aa145eda 100644
 --- a/drivers/net/vrf.c
 +++ b/drivers/net/vrf.c
-@@ -263,7 +263,9 @@ static netdev_tx_t vrf_process_v4_outbound(struct sk_buff *skb,
- 		.flowi4_iif = LOOPBACK_IFINDEX,
+@@ -239,7 +239,9 @@ static netdev_tx_t vrf_process_v4_outbound(struct sk_buff *skb,
  		.flowi4_tos = RT_TOS(ip4h->tos),
- 		.flowi4_flags = FLOWI_FLAG_ANYSRC | FLOWI_FLAG_SKIP_NH_OIF,
+ 		.flowi4_flags = FLOWI_FLAG_ANYSRC | FLOWI_FLAG_L3MDEV_SRC |
+ 				FLOWI_FLAG_SKIP_NH_OIF,
 +		.flowi4_proto = ip4h->protocol,
  		.daddr = ip4h->daddr,
 +		.saddr = ip4h->saddr,
@@ -32,10 +32,10 @@ index 23dfb0eac098..0a067708aa39 100644
  	struct net *net = dev_net(vrf_dev);
  	struct rtable *rt;
 diff --git a/net/ipv4/fib_semantics.c b/net/ipv4/fib_semantics.c
-index 7a5b4c7d9a87..eba1546b5031 100644
+index e9f56225e53f..2b596c0e0ca4 100644
 --- a/net/ipv4/fib_semantics.c
 +++ b/net/ipv4/fib_semantics.c
-@@ -1618,8 +1618,13 @@ void fib_select_multipath(struct fib_result *res, int hash)
+@@ -1616,8 +1616,13 @@ void fib_select_multipath(struct fib_result *res, int hash)
  void fib_select_path(struct net *net, struct fib_result *res,
  		     struct flowi4 *fl4, int mp_hash)
  {
@@ -50,7 +50,7 @@ index 7a5b4c7d9a87..eba1546b5031 100644
  		if (mp_hash < 0)
  			mp_hash = get_hash_from_flowi4(fl4) >> 1;
  
-@@ -1629,7 +1634,7 @@ void fib_select_path(struct net *net, struct fib_result *res,
+@@ -1627,7 +1632,7 @@ void fib_select_path(struct net *net, struct fib_result *res,
  #endif
  	if (!res->prefixlen &&
  	    res->table->tb_num_default > 1 &&
