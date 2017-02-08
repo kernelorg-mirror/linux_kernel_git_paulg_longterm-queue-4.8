@@ -11,21 +11,18 @@ net-mlx5-Mask-destination-mac-value-in-ethtool-steer.patch
 net-mlx5-Prevent-setting-multicast-macs-for-VFs.patch
 rtnl-stats-add-missing-netlink-message-size-checks.patch
 net-fix-incorrect-original-ingress-device-index-in-P.patch
-net-ipv4-dst-for-local-input-routes-should-use-l3mde.patch
 drop_monitor-add-missing-call-to-genlmsg_end.patch
 drop_monitor-consider-inserted-data-in-genlmsg_end.patch
 igmp-Make-igmp-group-member-RFC-3376-compliant.patch
 ipv4-Do-not-allow-MAIN-to-be-alias-for-new-LOCAL-w-c.patch
 net-vrf-Add-missing-Rx-counters.patch
 bpf-change-back-to-orig-prog-on-too-many-passes.patch
-net-dsa-bcm_sf2-Do-not-clobber-b53_switch_ops.patch
 net-dsa-bcm_sf2-Utilize-nested-MDIO-read-write.patch
 r8152-split-rtl8152_suspend-function.patch
 r8152-fix-rx-issue-for-runtime-suspend.patch
 net-dsa-Ensure-validity-of-dst-ds-0.patch
 net-add-the-AF_QIPCRTR-entries-to-family-name-tables.patch
 gro-Enter-slow-path-if-there-is-no-tailroom.patch
-gro-use-min_t-in-skb_gro_reset_offset.patch
 gro-Disable-frag0-optimization-on-IPv6-ext-headers.patch
 net-mlx5e-Remove-WARN_ONCE-from-adaptive-moderation-.patch
 net-ipv4-Fix-multipath-selection-with-vrf.patch
@@ -37,7 +34,6 @@ tools-virtio-fix-READ_ONCE.patch
 arm64-dts-mt8173-Fix-auxadc-node.patch
 ARM64-dts-bcm2837-rpi-3-b-remove-incorrect-pwr-LED.patch
 ARM64-dts-bcm2835-Fix-bcm2837-compatible-string.patch
-ARM-pxa-fix-pxa25x-interrupt-init.patch
 ARM-zynq-Reserve-correct-amount-of-non-DMA-RAM.patch
 ARM-qcom_defconfig-Fix-MDM9515-LCC-and-GCC-config.patch
 svcrdma-Clear-xpt_bc_xps-in-xprt_setup_rdma_bc-error.patch
@@ -51,4 +47,3 @@ spi-mvebu-fix-baudrate-calculation-for-armada-varian.patch
 ALSA-usb-audio-Add-a-quirk-for-Plantronics-BT600.patch
 drm-i915-gen9-Fix-PCODE-polling-during-CDCLK-change-.patch
 rtlwifi-Fix-enter-exit-power_save.patch
-rtlwifi-rtl_usb-Fix-missing-entry-in-USB-driver-s-pr.patch
