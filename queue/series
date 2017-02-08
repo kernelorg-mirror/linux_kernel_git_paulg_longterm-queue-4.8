@@ -9,8 +9,6 @@ net-mlx5-Check-FW-limitations-on-log_max_qp-before-s.patch
 net-mlx5-Avoid-shadowing-numa_node.patch
 net-mlx5-Mask-destination-mac-value-in-ethtool-steer.patch
 net-mlx5-Prevent-setting-multicast-macs-for-VFs.patch
-net-mlx5e-Don-t-sync-netdev-state-when-not-registere.patch
-net-mlx5e-Disable-netdev-after-close.patch
 rtnl-stats-add-missing-netlink-message-size-checks.patch
 net-fix-incorrect-original-ingress-device-index-in-P.patch
 net-ipv4-dst-for-local-input-routes-should-use-l3mde.patch
