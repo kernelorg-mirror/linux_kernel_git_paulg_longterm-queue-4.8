@@ -1,4 +1,4 @@
-From 5701659004d68085182d2fd4199c79172165fa65 Mon Sep 17 00:00:00 2001
+From bb7363b2342ad5b1c48a785735c4a701dc3245e9 Mon Sep 17 00:00:00 2001
 From: Florian Fainelli <f.fainelli@gmail.com>
 Date: Tue, 27 Dec 2016 18:23:06 -0800
 Subject: [PATCH] net: stmmac: Fix race between stmmac_drv_probe and
@@ -43,24 +43,23 @@ Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index bb40382e205d..5910ea51f8f6 100644
+index fe9e7b1979b8..4b76f0b5bba6 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -3339,13 +3339,6 @@ int stmmac_dvr_probe(struct device *device,
- 
+@@ -3337,12 +3337,6 @@ int stmmac_dvr_probe(struct device *device,
  	spin_lock_init(&priv->lock);
+ 	spin_lock_init(&priv->tx_lock);
  
 -	ret = register_netdev(ndev);
 -	if (ret) {
--		netdev_err(priv->dev, "%s: ERROR %i registering the device\n",
--			   __func__, ret);
+-		pr_err("%s: ERROR %i registering the device\n", __func__, ret);
 -		goto error_netdev_register;
 -	}
 -
  	/* If a specific clk_csr value is passed from the platform
  	 * this means that the CSR Clock Range selection cannot be
  	 * changed at run-time and it is fixed. Viceversa the driver'll try to
-@@ -3372,11 +3365,14 @@ int stmmac_dvr_probe(struct device *device,
+@@ -3368,11 +3362,14 @@ int stmmac_dvr_probe(struct device *device,
  		}
  	}
  
