@@ -1,0 +1,32 @@
+From ccce1700263d8b5b219359d04180492a726cea16 Mon Sep 17 00:00:00 2001
+From: Mohamad Haj Yahia <mohamad@mellanox.com>
+Date: Wed, 28 Dec 2016 14:58:37 +0200
+Subject: [PATCH] net/mlx5: Prevent setting multicast macs for VFs
+
+commit ccce1700263d8b5b219359d04180492a726cea16 upstream.
+
+Need to check that VF mac address entered by the admin user is either
+zero or unicast mac.
+Multicast mac addresses are prohibited.
+
+Fixes: 77256579c6b4 ('net/mlx5: E-Switch, Introduce Vport administration functions')
+Signed-off-by: Mohamad Haj Yahia <mohamad@mellanox.com>
+Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+index d6807c3cc461..f14d9c9ba773 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+@@ -1860,7 +1860,7 @@ int mlx5_eswitch_set_vport_mac(struct mlx5_eswitch *esw,
+ 
+ 	if (!ESW_ALLOWED(esw))
+ 		return -EPERM;
+-	if (!LEGAL_VPORT(esw, vport))
++	if (!LEGAL_VPORT(esw, vport) || is_multicast_ether_addr(mac))
+ 		return -EINVAL;
+ 
+ 	mutex_lock(&esw->state_lock);
+-- 
+2.5.0
+

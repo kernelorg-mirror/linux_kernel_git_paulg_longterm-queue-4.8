@@ -1,0 +1,31 @@
+From a0f37efa82253994b99623dbf41eea8dd0ba169b Mon Sep 17 00:00:00 2001
+From: David Ahern <dsa@cumulusnetworks.com>
+Date: Wed, 14 Dec 2016 11:06:18 -0800
+Subject: [PATCH] net: vrf: Fix NAT within a VRF
+
+commit a0f37efa82253994b99623dbf41eea8dd0ba169b upstream.
+
+Connection tracking with VRF is broken because the pass through the VRF
+device drops the connection tracking info. Removing the call to nf_reset
+allows DNAT and MASQUERADE to work across interfaces within a VRF.
+
+Fixes: 73e20b761acf ("net: vrf: Add support for PREROUTING rules on vrf device")
+Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
+index 3bca24651dc0..015a1321c7dd 100644
+--- a/drivers/net/vrf.c
++++ b/drivers/net/vrf.c
+@@ -849,8 +849,6 @@ static struct sk_buff *vrf_rcv_nfhook(u8 pf, unsigned int hook,
+ {
+ 	struct net *net = dev_net(dev);
+ 
+-	nf_reset(skb);
+-
+ 	if (NF_HOOK(pf, hook, net, NULL, skb, dev, NULL, vrf_rcv_finish) < 0)
+ 		skb = NULL;    /* kfree_skb(skb) handled by nf code */
+ 
+-- 
+2.5.0
+
