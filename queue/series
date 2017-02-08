@@ -14,7 +14,6 @@ net-fix-incorrect-original-ingress-device-index-in-P.patch
 net-ipv4-dst-for-local-input-routes-should-use-l3mde.patch
 drop_monitor-add-missing-call-to-genlmsg_end.patch
 drop_monitor-consider-inserted-data-in-genlmsg_end.patch
-flow_dissector-Update-pptp-handling-to-avoid-null-po.patch
 igmp-Make-igmp-group-member-RFC-3376-compliant.patch
 ipv4-Do-not-allow-MAIN-to-be-alias-for-new-LOCAL-w-c.patch
 net-vrf-Add-missing-Rx-counters.patch
