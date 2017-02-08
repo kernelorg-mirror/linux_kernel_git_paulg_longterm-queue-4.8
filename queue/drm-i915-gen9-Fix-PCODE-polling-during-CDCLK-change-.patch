@@ -1,4 +1,4 @@
-From 2c7d0602c815277f7cb7c932b091288710d8aba7 Mon Sep 17 00:00:00 2001
+From 96a1501ab6633279e9bcffdd19e2418b20226fda Mon Sep 17 00:00:00 2001
 From: Imre Deak <imre.deak@intel.com>
 Date: Mon, 5 Dec 2016 18:27:37 +0200
 Subject: [PATCH] drm/i915/gen9: Fix PCODE polling during CDCLK change
@@ -69,10 +69,10 @@ Link: http://patchwork.freedesktop.org/patch/msgid/1480955258-26311-1-git-send-e
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 
 diff --git a/drivers/gpu/drm/i915/i915_drv.h b/drivers/gpu/drm/i915/i915_drv.h
-index 56002a52936d..243224aeabf8 100644
+index 84a00105871d..6b52ce8e21d9 100644
 --- a/drivers/gpu/drm/i915/i915_drv.h
 +++ b/drivers/gpu/drm/i915/i915_drv.h
-@@ -3509,6 +3509,8 @@ extern void intel_display_print_error_state(struct drm_i915_error_state_buf *e,
+@@ -3828,6 +3828,8 @@ extern void intel_display_print_error_state(struct drm_i915_error_state_buf *e,
  
  int sandybridge_pcode_read(struct drm_i915_private *dev_priv, u32 mbox, u32 *val);
  int sandybridge_pcode_write(struct drm_i915_private *dev_priv, u32 mbox, u32 val);
@@ -82,10 +82,10 @@ index 56002a52936d..243224aeabf8 100644
  /* intel_sideband.c */
  u32 vlv_punit_read(struct drm_i915_private *dev_priv, u32 addr);
 diff --git a/drivers/gpu/drm/i915/intel_display.c b/drivers/gpu/drm/i915/intel_display.c
-index 4ef5a39acc69..7d234043822d 100644
+index 6bc93ba7e1dd..be9ed45f1c22 100644
 --- a/drivers/gpu/drm/i915/intel_display.c
 +++ b/drivers/gpu/drm/i915/intel_display.c
-@@ -6244,35 +6244,24 @@ skl_dpll0_disable(struct drm_i915_private *dev_priv)
+@@ -5762,36 +5762,25 @@ skl_dpll0_disable(struct drm_i915_private *dev_priv)
  	dev_priv->cdclk_pll.vco = 0;
  }
  
@@ -110,6 +110,7 @@ index 4ef5a39acc69..7d234043822d 100644
 -
  static void skl_set_cdclk(struct drm_i915_private *dev_priv, int cdclk, int vco)
  {
+ 	struct drm_device *dev = &dev_priv->drm;
  	u32 freq_select, pcu_ack;
 +	int ret;
  
@@ -132,10 +133,10 @@ index 4ef5a39acc69..7d234043822d 100644
  	}
  
 diff --git a/drivers/gpu/drm/i915/intel_pm.c b/drivers/gpu/drm/i915/intel_pm.c
-index cbd0f3269b2d..90e42e094b13 100644
+index e8a579623c13..9e6488fe88f9 100644
 --- a/drivers/gpu/drm/i915/intel_pm.c
 +++ b/drivers/gpu/drm/i915/intel_pm.c
-@@ -7890,6 +7890,81 @@ int sandybridge_pcode_write(struct drm_i915_private *dev_priv,
+@@ -7982,6 +7982,81 @@ int sandybridge_pcode_write(struct drm_i915_private *dev_priv,
  	return 0;
  }
  
