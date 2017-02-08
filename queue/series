@@ -46,4 +46,3 @@ ARM-omap2-am437x-rollback-to-use-omap3_gptimer_timer.patch
 spi-mvebu-fix-baudrate-calculation-for-armada-varian.patch
 ALSA-usb-audio-Add-a-quirk-for-Plantronics-BT600.patch
 drm-i915-gen9-Fix-PCODE-polling-during-CDCLK-change-.patch
-rtlwifi-Fix-enter-exit-power_save.patch
