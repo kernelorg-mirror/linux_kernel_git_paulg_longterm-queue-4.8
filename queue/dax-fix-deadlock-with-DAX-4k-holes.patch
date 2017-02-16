@@ -1,4 +1,4 @@
-From 965d004af54088d138f806d04d803fb60d441986 Mon Sep 17 00:00:00 2001
+From 410eff257613be0052eb92984b951f49220117bf Mon Sep 17 00:00:00 2001
 From: Ross Zwisler <ross.zwisler@linux.intel.com>
 Date: Tue, 10 Jan 2017 16:57:15 -0800
 Subject: [PATCH] dax: fix deadlock with DAX 4k holes
@@ -66,20 +66,23 @@ Reviewed-by: Jan Kara <jack@suse.cz>
 Cc: <stable@vger.kernel.org>	[4.7+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+---
+ mm/filemap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/mm/filemap.c b/mm/filemap.c
-index d0e4d1002059..b772a33ef640 100644
+index f1da48d1f95f..a237ec5bf8be 100644
 --- a/mm/filemap.c
 +++ b/mm/filemap.c
-@@ -138,7 +138,7 @@ static int page_cache_tree_insert(struct address_space *mapping,
- 				dax_radix_locked_entry(0, RADIX_DAX_EMPTY));
+@@ -144,7 +144,7 @@ static int page_cache_tree_insert(struct address_space *mapping,
+ 				workingset_node_pages_dec(node);
  			/* Wakeup waiters for exceptional entry lock */
- 			dax_wake_mapping_entry_waiter(mapping, page->index, p,
+ 			dax_wake_mapping_entry_waiter(mapping, page->index,
 -						      false);
 +						      true);
  		}
  	}
- 	__radix_tree_replace(&mapping->page_tree, node, slot, page,
+ 	radix_tree_replace_slot(slot, page);
 -- 
 2.10.1
 
