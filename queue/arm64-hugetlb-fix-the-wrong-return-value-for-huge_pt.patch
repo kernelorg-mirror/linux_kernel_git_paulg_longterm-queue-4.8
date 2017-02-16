@@ -1,0 +1,35 @@
+From 69d012345a1a32d3f03957f14d972efccc106a98 Mon Sep 17 00:00:00 2001
+From: Huang Shijie <shijie.huang@arm.com>
+Date: Wed, 11 Jan 2017 14:02:00 +0800
+Subject: [PATCH] arm64: hugetlb: fix the wrong return value for
+ huge_ptep_set_access_flags
+
+commit 69d012345a1a32d3f03957f14d972efccc106a98 upstream.
+
+In current code, the @changed always returns the last one's status for
+the huge page with the contiguous bit set. This is really not what we
+want. Even one of the PTEs is changed, we should tell it to the caller.
+
+This patch fixes this issue.
+
+Fixes: 66b3923a1a0f ("arm64: hugetlb: add support for PTE contiguous bit")
+Cc: <stable@vger.kernel.org> # 4.5.x-
+Signed-off-by: Huang Shijie <shijie.huang@arm.com>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+
+diff --git a/arch/arm64/mm/hugetlbpage.c b/arch/arm64/mm/hugetlbpage.c
+index 964b7549af5c..e25584d72396 100644
+--- a/arch/arm64/mm/hugetlbpage.c
++++ b/arch/arm64/mm/hugetlbpage.c
+@@ -239,7 +239,7 @@ int huge_ptep_set_access_flags(struct vm_area_struct *vma,
+ 		ncontig = find_num_contig(vma->vm_mm, addr, cpte,
+ 					  *cpte, &pgsize);
+ 		for (i = 0; i < ncontig; ++i, ++cpte, addr += pgsize) {
+-			changed = ptep_set_access_flags(vma, addr, cpte,
++			changed |= ptep_set_access_flags(vma, addr, cpte,
+ 							pfn_pte(pfn,
+ 								hugeprot),
+ 							dirty);
+-- 
+2.10.1
+
