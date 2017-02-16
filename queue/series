@@ -46,6 +46,7 @@ ARM-omap2-am437x-rollback-to-use-omap3_gptimer_timer.patch
 spi-mvebu-fix-baudrate-calculation-for-armada-varian.patch
 ALSA-usb-audio-Add-a-quirk-for-Plantronics-BT600.patch
 drm-i915-gen9-Fix-PCODE-polling-during-CDCLK-change-.patch
+drm-i915-gen9-Fix-PCODE-polling-timeout-in-stable-ba.patch
 Input-xpad-use-correct-product-id-for-x360w-controll.patch
 Input-i8042-add-Pegatron-touchpad-to-noloop-table.patch
 pinctrl-imx-fix-imx_pinctrl_desc-initialization.patch
@@ -118,7 +119,6 @@ extcon-return-error-code-on-failure.patch
 Clearing-FIFOs-in-RS485-emulation-mode-causes-subseq.patch
 sysctl-Drop-reference-added-by-grab_header-in-proc_s.patch
 net-af_iucv-don-t-use-paged-skbs-for-TX-on-HiperSock.patch
-drm-i915-gen9-Fix-PCODE-polling-timeout-in-stable-ba.patch
 drm-Clean-up-planes-in-atomic-commit-helper-failure-.patch
 drm-radeon-update-smc-firmware-selection-for-SI.patch
 drm-radeon-drop-verde-dpm-quirks.patch
