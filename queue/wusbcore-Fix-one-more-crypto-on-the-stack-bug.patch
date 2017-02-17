@@ -1,4 +1,4 @@
-From 620f1a632ebcc9811c2f8009ba52297c7006f805 Mon Sep 17 00:00:00 2001
+From d196a475385514ed35a9cacd50340900ef14cba6 Mon Sep 17 00:00:00 2001
 From: Andy Lutomirski <luto@kernel.org>
 Date: Tue, 13 Dec 2016 18:50:13 -0800
 Subject: [PATCH] wusbcore: Fix one more crypto-on-the-stack bug
@@ -13,12 +13,15 @@ Cc: stable@vger.kernel.org # 4.9 only
 Reported-by: Eric Biggers <ebiggers3@gmail.com>
 Signed-off-by: Andy Lutomirski <luto@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/usb/wusbcore/crypto.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/drivers/usb/wusbcore/crypto.c b/drivers/usb/wusbcore/crypto.c
-index 79451f7ef1b7..062c205f0046 100644
+index 33acd1599e99..5d51756f118c 100644
 --- a/drivers/usb/wusbcore/crypto.c
 +++ b/drivers/usb/wusbcore/crypto.c
-@@ -216,7 +216,6 @@ static int wusb_ccm_mac(struct crypto_skcipher *tfm_cbc,
+@@ -210,7 +210,6 @@ static int wusb_ccm_mac(struct crypto_skcipher *tfm_cbc,
  	struct scatterlist sg[4], sg_dst;
  	void *dst_buf;
  	size_t dst_size;
@@ -26,8 +29,8 @@ index 79451f7ef1b7..062c205f0046 100644
  	u8 iv[crypto_skcipher_ivsize(tfm_cbc)];
  	size_t zero_padding;
  
-@@ -261,7 +260,7 @@ static int wusb_ccm_mac(struct crypto_skcipher *tfm_cbc,
- 	sg_set_buf(&sg[1], &scratch->b1, sizeof(scratch->b1));
+@@ -256,7 +255,7 @@ static int wusb_ccm_mac(struct crypto_skcipher *tfm_cbc,
+ 	sg_set_buf(&sg[1], &b1, sizeof(b1));
  	sg_set_buf(&sg[2], b, blen);
  	/* 0 if well behaved :) */
 -	sg_set_buf(&sg[3], bzero, zero_padding);
