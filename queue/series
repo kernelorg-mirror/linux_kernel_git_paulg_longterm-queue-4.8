@@ -112,7 +112,6 @@ net-af_iucv-don-t-use-paged-skbs-for-TX-on-HiperSock.patch
 drm-radeon-update-smc-firmware-selection-for-SI.patch
 drm-radeon-drop-verde-dpm-quirks.patch
 USB-serial-ch341-fix-modem-control-and-B0-handling.patch
-net-mlx5-Only-cancel-recovery-work-when-cleaning-up-.patch
 i2c-piix4-Avoid-race-conditions-with-IMC.patch
 x86-cpu-Fix-bootup-crashes-by-sanitizing-the-argumen.patch
 nvme-apply-DELAY_BEFORE_CHK_RDY-quirk-at-probe-time-.patch
