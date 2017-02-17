@@ -1,4 +1,4 @@
-From 0100a3e67a9cef64d72cd3a1da86f3ddbee50363 Mon Sep 17 00:00:00 2001
+From 9c189ec40a893361bf2b5e9f085d79bd07a85ceb Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Mon, 12 Dec 2016 18:42:28 -0500
 Subject: [PATCH] efi/x86: Prune invalid memory map entries and fix boot
@@ -48,12 +48,16 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: https://bugzilla.kernel.org/show_bug.cgi?id=191121
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+---
+ arch/x86/platform/efi/efi.c | 66 +++++++++++++++++++++++++++++++++++++++++++++
+ include/linux/efi.h         |  1 +
+ 2 files changed, 67 insertions(+)
 
 diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
-index 936a488d6cf6..274dfc481849 100644
+index 1fbb408e2e72..db8f562e54b3 100644
 --- a/arch/x86/platform/efi/efi.c
 +++ b/arch/x86/platform/efi/efi.c
-@@ -210,6 +210,70 @@ int __init efi_memblock_x86_reserve_range(void)
+@@ -202,6 +202,70 @@ int __init efi_memblock_x86_reserve_range(void)
  	return 0;
  }
  
@@ -124,20 +128,20 @@ index 936a488d6cf6..274dfc481849 100644
  void __init efi_print_memmap(void)
  {
  	efi_memory_desc_t *md;
-@@ -472,6 +536,8 @@ void __init efi_init(void)
- 		}
- 	}
+@@ -504,6 +568,8 @@ void __init efi_init(void)
+ 	if (efi_memmap_init())
+ 		return;
  
 +	efi_clean_memmap();
 +
  	if (efi_enabled(EFI_DBG))
  		efi_print_memmap();
- }
+ 
 diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 0c5420208c40..5b1af30ece55 100644
+index 0148a3046b48..b8daea9bb9d6 100644
 --- a/include/linux/efi.h
 +++ b/include/linux/efi.h
-@@ -103,6 +103,7 @@ typedef	struct {
+@@ -101,6 +101,7 @@ typedef	struct {
  
  #define EFI_PAGE_SHIFT		12
  #define EFI_PAGE_SIZE		(1UL << EFI_PAGE_SHIFT)
