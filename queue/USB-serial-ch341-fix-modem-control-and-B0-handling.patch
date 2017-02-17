@@ -1,4 +1,4 @@
-From 030ee7ae52a46a2be52ccc8242c4a330aba8d38e Mon Sep 17 00:00:00 2001
+From f1d41ed0600f2973380e9a3040c0d9d275a36d30 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Fri, 6 Jan 2017 19:15:12 +0100
 Subject: [PATCH] USB: serial: ch341: fix modem-control and B0 handling
@@ -15,13 +15,16 @@ from B0.
 Fixes: 664d5df92e88 ("USB: usb-serial ch341: support for DTR/RTS/CTS")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+---
+ drivers/usb/serial/ch341.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
-index 6279df905c14..0cc5056b304d 100644
+index 764d3fc2b1a6..bf669397a304 100644
 --- a/drivers/usb/serial/ch341.c
 +++ b/drivers/usb/serial/ch341.c
-@@ -384,10 +384,6 @@ static void ch341_set_termios(struct tty_struct *tty,
- 		ctrl |= CH341_LCR_STOP_BITS_2;
+@@ -363,21 +363,19 @@ static void ch341_set_termios(struct tty_struct *tty,
+ 
  
  	if (baud_rate) {
 -		spin_lock_irqsave(&priv->lock, flags);
@@ -30,11 +33,7 @@ index 6279df905c14..0cc5056b304d 100644
 -
  		priv->baud_rate = baud_rate;
  
- 		r = ch341_init_set_baudrate(port->serial->dev, priv, ctrl);
-@@ -395,14 +391,16 @@ static void ch341_set_termios(struct tty_struct *tty,
- 			priv->baud_rate = tty_termios_baud_rate(old_termios);
- 			tty_termios_copy_hw(&tty->termios, old_termios);
- 		}
+ 		ch341_set_baudrate(port->serial->dev, priv);
 -	} else {
 -		spin_lock_irqsave(&priv->lock, flags);
 -		priv->line_control &= ~(CH341_BIT_DTR | CH341_BIT_RTS);
@@ -50,9 +49,9 @@ index 6279df905c14..0cc5056b304d 100644
 +	spin_unlock_irqrestore(&priv->lock, flags);
  
 +	ch341_set_handshake(port->serial->dev, priv->line_control);
- }
- 
- static void ch341_break_ctl(struct tty_struct *tty, int break_state)
+ 	/* Unimplemented:
+ 	 * (cflag & CSIZE) : data bits [5, 8]
+ 	 * (cflag & PARENB) : parity {NONE, EVEN, ODD}
 -- 
 2.10.1
 
