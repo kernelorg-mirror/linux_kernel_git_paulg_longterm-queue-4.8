@@ -1,4 +1,4 @@
-From 20f664aabeb88d582b623a625f83b0454fa34f07 Mon Sep 17 00:00:00 2001
+From 6feefea95f7d59bb235ea6eb971b8d59144f769d Mon Sep 17 00:00:00 2001
 From: Minchan Kim <minchan@kernel.org>
 Date: Tue, 10 Jan 2017 16:57:51 -0800
 Subject: [PATCH] mm: pmd dirty emulation in page fault handler
@@ -38,30 +38,34 @@ Cc: Will Deacon <will.deacon@arm.com>
 Cc: Catalin Marinas <catalin.marinas@arm.com>
 Cc: <stable@vger.kernel.org> [4.5+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+[PG: update for vmf vs. fe struct name on older baseline.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+---
+ mm/huge_memory.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 72339a646fb1..9a6bd6c8d55a 100644
+index 53ae6d00656a..290e6825e1f4 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -883,15 +883,17 @@ void huge_pmd_set_accessed(struct vm_fault *vmf, pmd_t orig_pmd)
+@@ -811,15 +811,17 @@ void huge_pmd_set_accessed(struct fault_env *fe, pmd_t orig_pmd)
  {
  	pmd_t entry;
  	unsigned long haddr;
 +	bool write = vmf->flags & FAULT_FLAG_WRITE;
  
- 	vmf->ptl = pmd_lock(vmf->vma->vm_mm, vmf->pmd);
- 	if (unlikely(!pmd_same(*vmf->pmd, orig_pmd)))
+ 	fe->ptl = pmd_lock(fe->vma->vm_mm, fe->pmd);
+ 	if (unlikely(!pmd_same(*fe->pmd, orig_pmd)))
  		goto unlock;
  
  	entry = pmd_mkyoung(orig_pmd);
 +	if (write)
 +		entry = pmd_mkdirty(entry);
- 	haddr = vmf->address & HPAGE_PMD_MASK;
--	if (pmdp_set_access_flags(vmf->vma, haddr, vmf->pmd, entry,
--				vmf->flags & FAULT_FLAG_WRITE))
-+	if (pmdp_set_access_flags(vmf->vma, haddr, vmf->pmd, entry, write))
- 		update_mmu_cache_pmd(vmf->vma, vmf->address, vmf->pmd);
+ 	haddr = fe->address & HPAGE_PMD_MASK;
+-	if (pmdp_set_access_flags(fe->vma, haddr, fe->pmd, entry,
+-				fe->flags & FAULT_FLAG_WRITE))
++	if (pmdp_set_access_flags(fe->vma, haddr, fe->pmd, entry, write))
+ 		update_mmu_cache_pmd(fe->vma, fe->address, fe->pmd);
  
  unlock:
 -- 
