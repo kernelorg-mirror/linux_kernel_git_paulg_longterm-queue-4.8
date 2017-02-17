@@ -134,7 +134,6 @@ block-cfq_cpd_alloc-should-use-gfp.patch
 ACPI-APEI-Fix-NMI-notification-handling.patch
 powercap-intel_rapl-fix-and-tidy-up-error-handling.patch
 iw_cxgb4-Fix-error-return-code-in-c4iw_rdev_open.patch
-bq24190_charger-Fix-PM-runtime-use-for-bq24190_batte.patch
 power-supply-bq27xxx_battery-Fix-register-map-for-BQ.patch
 blk-mq-Always-schedule-hctx-next_cpu.patch
 bus-vexpress-config-fix-device-reference-leak.patch
