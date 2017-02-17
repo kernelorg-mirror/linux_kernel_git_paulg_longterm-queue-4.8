@@ -94,7 +94,6 @@ USB-serial-ch341-fix-open-and-resume-after-B0.patch
 Input-elants_i2c-avoid-divide-by-0-errors-on-bad-tou.patch
 i2c-print-correct-device-invalid-address.patch
 i2c-fix-kernel-memory-disclosure-in-dev-interface.patch
-fix-a-fencepost-error-in-pipe_advance.patch
 xhci-fix-deadlock-at-host-remove-by-running-watchdog.patch
 btrfs-fix-crash-when-tracepoint-arguments-are-freed-.patch
 ASoC-hdmi-codec-use-unsigned-type-to-structure-membe.patch
