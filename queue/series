@@ -73,6 +73,7 @@ KVM-x86-flush-pending-lapic-jump-label-updates-on-mo.patch
 KVM-x86-fix-NULL-deref-in-vcpu_scan_ioapic.patch
 KVM-x86-add-Align16-instruction-flag.patch
 KVM-x86-add-asm_safe-wrapper.patch
+KVM-x86-emulate-FXSAVE-and-FXRSTOR.patch
 KVM-x86-Introduce-segmented_write_std.patch
 efi-libstub-arm-Pass-latest-memory-map-to-the-kernel.patch
 efi-x86-Prune-invalid-memory-map-entries-and-fix-boo.patch
