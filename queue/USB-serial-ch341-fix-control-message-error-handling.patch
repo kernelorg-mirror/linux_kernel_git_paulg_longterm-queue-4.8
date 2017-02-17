@@ -1,4 +1,4 @@
-From 2d5a9c72d0c4ac73cf97f4b7814ed6c44b1e49ae Mon Sep 17 00:00:00 2001
+From 94e9546d3e075d9b1b40c684cae395c6c833df8c Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Fri, 6 Jan 2017 19:15:18 +0100
 Subject: [PATCH] USB: serial: ch341: fix control-message error handling
@@ -16,12 +16,15 @@ and the remote device (break control).
 Fixes: 6ce76104781a ("USB: Driver for CH341 USB-serial adaptor")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+---
+ drivers/usb/serial/ch341.c | 32 +++++++++++++++++++++-----------
+ 1 file changed, 21 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
-index 8d7b0847109b..95aa5233726c 100644
+index 0a2420063098..517671522fe8 100644
 --- a/drivers/usb/serial/ch341.c
 +++ b/drivers/usb/serial/ch341.c
-@@ -113,6 +113,8 @@ static int ch341_control_out(struct usb_device *dev, u8 request,
+@@ -99,6 +99,8 @@ static int ch341_control_out(struct usb_device *dev, u8 request,
  	r = usb_control_msg(dev, usb_sndctrlpipe(dev, 0), request,
  			    USB_TYPE_VENDOR | USB_RECIP_DEVICE | USB_DIR_OUT,
  			    value, index, NULL, 0, DEFAULT_TIMEOUT);
@@ -30,7 +33,7 @@ index 8d7b0847109b..95aa5233726c 100644
  
  	return r;
  }
-@@ -130,7 +132,20 @@ static int ch341_control_in(struct usb_device *dev,
+@@ -116,7 +118,20 @@ static int ch341_control_in(struct usb_device *dev,
  	r = usb_control_msg(dev, usb_rcvctrlpipe(dev, 0), request,
  			    USB_TYPE_VENDOR | USB_RECIP_DEVICE | USB_DIR_IN,
  			    value, index, buf, bufsize, DEFAULT_TIMEOUT);
@@ -51,8 +54,8 @@ index 8d7b0847109b..95aa5233726c 100644
 +	return 0;
  }
  
- static int ch341_set_baudrate_lcr(struct usb_device *dev,
-@@ -181,9 +196,9 @@ static int ch341_set_handshake(struct usb_device *dev, u8 control)
+ static int ch341_set_baudrate(struct usb_device *dev,
+@@ -158,9 +173,9 @@ static int ch341_set_handshake(struct usb_device *dev, u8 control)
  
  static int ch341_get_status(struct usb_device *dev, struct ch341_private *priv)
  {
@@ -63,7 +66,7 @@ index 8d7b0847109b..95aa5233726c 100644
  	unsigned long flags;
  
  	buffer = kmalloc(size, GFP_KERNEL);
-@@ -194,14 +209,9 @@ static int ch341_get_status(struct usb_device *dev, struct ch341_private *priv)
+@@ -171,14 +186,9 @@ static int ch341_get_status(struct usb_device *dev, struct ch341_private *priv)
  	if (r < 0)
  		goto out;
  
@@ -81,7 +84,7 @@ index 8d7b0847109b..95aa5233726c 100644
  
  out:	kfree(buffer);
  	return r;
-@@ -211,9 +221,9 @@ out:	kfree(buffer);
+@@ -188,9 +198,9 @@ out:	kfree(buffer);
  
  static int ch341_configure(struct usb_device *dev, struct ch341_private *priv)
  {
