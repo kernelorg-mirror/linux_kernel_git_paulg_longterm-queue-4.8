@@ -52,7 +52,7 @@ index 53ae6d00656a..290e6825e1f4 100644
  {
  	pmd_t entry;
  	unsigned long haddr;
-+	bool write = vmf->flags & FAULT_FLAG_WRITE;
++	bool write = fe->flags & FAULT_FLAG_WRITE;
  
  	fe->ptl = pmd_lock(fe->vma->vm_mm, fe->pmd);
  	if (unlikely(!pmd_same(*fe->pmd, orig_pmd)))
