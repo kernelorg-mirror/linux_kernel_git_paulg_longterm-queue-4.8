@@ -1,4 +1,4 @@
-From aa7c8da35d1905d80e840d075f07d26ec90144b5 Mon Sep 17 00:00:00 2001
+From d49fac0a0c7b96ee8e8ff5f0419cf9720eb4b23a Mon Sep 17 00:00:00 2001
 From: Jeff Mahoney <jeffm@suse.com>
 Date: Tue, 20 Dec 2016 13:28:27 -0500
 Subject: [PATCH] btrfs: fix error handling when run_delayed_extent_op fails
@@ -15,12 +15,15 @@ Reported-by: Jon Nelson <jnelson-suse@jamponi.net>
 Signed-off-by: Jeff Mahoney <jeffm@suse.com>
 Reviewed-by: Liu Bo <bo.li.liu@oracle.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+---
+ fs/btrfs/extent-tree.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/fs/btrfs/extent-tree.c b/fs/btrfs/extent-tree.c
-index e97302f437a1..5366e50c84c6 100644
+index 6bd151c328e5..dfa22a7dc9f6 100644
 --- a/fs/btrfs/extent-tree.c
 +++ b/fs/btrfs/extent-tree.c
-@@ -2572,7 +2572,10 @@ static noinline int __btrfs_run_delayed_refs(struct btrfs_trans_handle *trans,
+@@ -2589,7 +2589,10 @@ static noinline int __btrfs_run_delayed_refs(struct btrfs_trans_handle *trans,
  					 */
  					if (must_insert_reserved)
  						locked_ref->must_insert_reserved = 1;
@@ -28,9 +31,9 @@ index e97302f437a1..5366e50c84c6 100644
  					locked_ref->processing = 0;
 +					delayed_refs->num_heads_ready++;
 +					spin_unlock(&delayed_refs->lock);
- 					btrfs_debug(fs_info,
- 						    "run_delayed_extent_op returned %d",
- 						    ret);
+ 					btrfs_debug(fs_info, "run_delayed_extent_op returned %d", ret);
+ 					btrfs_delayed_ref_unlock(locked_ref);
+ 					return ret;
 -- 
 2.10.1
 
