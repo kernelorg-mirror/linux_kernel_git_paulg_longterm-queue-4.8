@@ -1,4 +1,4 @@
-From e64ea2d43c8626f933899ff2804acaaeab25c9c4 Mon Sep 17 00:00:00 2001
+From 78b9fcd7c95b051d9d4ae0450a18eba1d3c80b37 Mon Sep 17 00:00:00 2001
 From: Mohamad Haj Yahia <mohamad@mellanox.com>
 Date: Wed, 28 Dec 2016 14:58:37 +0200
 Subject: [PATCH] net/mlx5: Prevent setting multicast macs for VFs
@@ -13,12 +13,15 @@ Fixes: 77256579c6b4 ('net/mlx5: E-Switch, Introduce Vport administration functio
 Signed-off-by: Mohamad Haj Yahia <mohamad@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+---
+ drivers/net/ethernet/mellanox/mlx5/core/eswitch.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-index b247949df135..848379a095ff 100644
+index b247949df135..d0c0e39a1dd0 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-@@ -1862,7 +1862,7 @@ int mlx5_eswitch_set_vport_spoofchk(struct mlx5_eswitch *esw,
+@@ -1741,7 +1741,7 @@ int mlx5_eswitch_set_vport_mac(struct mlx5_eswitch *esw,
  
  	if (!ESW_ALLOWED(esw))
  		return -EPERM;
@@ -28,5 +31,5 @@ index b247949df135..848379a095ff 100644
  
  	evport = &esw->vports[vport];
 -- 
-2.5.0
+2.10.1
 
