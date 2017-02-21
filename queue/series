@@ -43,8 +43,6 @@ mtd-nand-xway-fix-build-because-of-module-functions.patch
 KVM-s390-do-not-expose-random-data-via-facility-bitm.patch
 KVM-arm-arm64-vgic-Fix-deadlock-on-error-handling.patch
 powerpc-icp-opal-Fix-missing-KVM-case-and-harden-rep.patch
-powerpc-ptrace-Preserve-previous-fprs-vsrs-on-short-.patch
-powerpc-ptrace-Preserve-previous-TM-fprs-vsrs-on-sho.patch
 powerpc-Ignore-reserved-field-in-DCSR-and-PVR-reads-.patch
 x86-ioapic-Restore-IO-APIC-irq_chip-retrigger-callba.patch
 qla2xxx-Fix-crash-due-to-null-pointer-access.patch
