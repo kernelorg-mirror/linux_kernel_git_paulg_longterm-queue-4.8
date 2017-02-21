@@ -1,0 +1,33 @@
+From 73529c872a189c747bdb528ce9b85b67b0e28dec Mon Sep 17 00:00:00 2001
+From: Hauke Mehrtens <hauke@hauke-m.de>
+Date: Mon, 5 Dec 2016 22:14:36 +0100
+Subject: [PATCH] mtd: nand: xway: disable module support
+
+commit 73529c872a189c747bdb528ce9b85b67b0e28dec upstream.
+
+The xway_nand driver accesses the ltq_ebu_membase symbol which is not
+exported. This also should not get exported and we should handle the
+EBU interface in a better way later. This quick fix just deactivated
+support for building as module.
+
+Fixes: 99f2b107924c ("mtd: lantiq: Add NAND support on Lantiq XWAY SoC.")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Hauke Mehrtens <hauke@hauke-m.de>
+Signed-off-by: Boris Brezillon <boris.brezillon@free-electrons.com>
+
+diff --git a/drivers/mtd/nand/Kconfig b/drivers/mtd/nand/Kconfig
+index 353a9ddf6b97..2f35ab5426f8 100644
+--- a/drivers/mtd/nand/Kconfig
++++ b/drivers/mtd/nand/Kconfig
+@@ -540,7 +540,7 @@ config MTD_NAND_FSMC
+ 	  Flexible Static Memory Controller (FSMC)
+ 
+ config MTD_NAND_XWAY
+-	tristate "Support for NAND on Lantiq XWAY SoC"
++	bool "Support for NAND on Lantiq XWAY SoC"
+ 	depends on LANTIQ && SOC_TYPE_XWAY
+ 	help
+ 	  Enables support for NAND Flash chips on Lantiq XWAY SoCs. NAND is attached
+-- 
+2.10.1
+
