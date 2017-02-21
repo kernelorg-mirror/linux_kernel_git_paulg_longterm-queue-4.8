@@ -1,4 +1,4 @@
-From 4775cc1f2d5abca894ac32774eefc22c45347d1c Mon Sep 17 00:00:00 2001
+From 2f7d92f054750e3f6db2d77c89a991d319a647db Mon Sep 17 00:00:00 2001
 From: Mathias Krause <minipli@googlemail.com>
 Date: Wed, 28 Dec 2016 17:52:15 +0100
 Subject: [PATCH] rtnl: stats - add missing netlink message size checks
@@ -15,12 +15,13 @@ Fixes: 10c9ead9f3c6 ("rtnetlink: add new RTM_GETSTATS message to dump...")
 Signed-off-by: Mathias Krause <minipli@googlemail.com>
 Cc: Roopa Prabhu <roopa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-index 18b5aae99bec..75e3ea7bda08 100644
+index 08c3702f7074..45a638ae97b8 100644
 --- a/net/core/rtnetlink.c
 +++ b/net/core/rtnetlink.c
-@@ -3898,6 +3898,9 @@ static int rtnl_stats_get(struct sk_buff *skb, struct nlmsghdr *nlh)
+@@ -3701,6 +3701,9 @@ static int rtnl_stats_get(struct sk_buff *skb, struct nlmsghdr *nlh)
  	u32 filter_mask;
  	int err;
  
@@ -30,7 +31,7 @@ index 18b5aae99bec..75e3ea7bda08 100644
  	ifsm = nlmsg_data(nlh);
  	if (ifsm->ifindex > 0)
  		dev = __dev_get_by_index(net, ifsm->ifindex);
-@@ -3947,6 +3950,9 @@ static int rtnl_stats_dump(struct sk_buff *skb, struct netlink_callback *cb)
+@@ -3750,6 +3753,9 @@ static int rtnl_stats_dump(struct sk_buff *skb, struct netlink_callback *cb)
  
  	cb->seq = net->dev_base_seq;
  
@@ -41,5 +42,5 @@ index 18b5aae99bec..75e3ea7bda08 100644
  	filter_mask = ifsm->filter_mask;
  	if (!filter_mask)
 -- 
-2.5.0
+2.10.1
 

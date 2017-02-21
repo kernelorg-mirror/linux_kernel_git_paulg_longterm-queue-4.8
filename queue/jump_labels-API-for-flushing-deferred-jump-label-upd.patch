@@ -1,4 +1,4 @@
-From b6416e61012429e0277bd15a229222fd17afc1c1 Mon Sep 17 00:00:00 2001
+From 2ac3d30aedfc85bc5ace60c16ed0de90becdd2d1 Mon Sep 17 00:00:00 2001
 From: David Matlack <dmatlack@google.com>
 Date: Fri, 16 Dec 2016 14:30:35 -0800
 Subject: [PATCH] jump_labels: API for flushing deferred jump label updates
@@ -14,6 +14,7 @@ Signed-off-by: David Matlack <dmatlack@google.com>
 Cc: stable@vger.kernel.org
 Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/jump_label_ratelimit.h b/include/linux/jump_label_ratelimit.h
 index 089f70f83e97..23da3af459fe 100644

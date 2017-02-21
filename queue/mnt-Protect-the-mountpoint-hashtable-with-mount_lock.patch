@@ -1,4 +1,4 @@
-From 3895dbf8985f656675b5bde610723a29cbce3fa7 Mon Sep 17 00:00:00 2001
+From 003376c86290b10e117472b8933462ae8531ef87 Mon Sep 17 00:00:00 2001
 From: "Eric W. Biederman" <ebiederm@xmission.com>
 Date: Tue, 3 Jan 2017 14:18:43 +1300
 Subject: [PATCH] mnt: Protect the mountpoint hashtable with mount_lock
@@ -41,12 +41,13 @@ Reported-by: Krister Johansen <kjlx@templeofstupid.com>
 Suggested-by: Al Viro <viro@ZenIV.linux.org.uk>
 Acked-by: Al Viro <viro@ZenIV.linux.org.uk>
 Signed-off-by: "Eric W. Biederman" <ebiederm@xmission.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/dcache.c b/fs/dcache.c
-index 769903dbc19d..95d71eda8142 100644
+index 5c7cc953ac81..4485a48f4091 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
-@@ -1336,8 +1336,11 @@ int d_set_mounted(struct dentry *dentry)
+@@ -1330,8 +1330,11 @@ int d_set_mounted(struct dentry *dentry)
  	}
  	spin_lock(&dentry->d_lock);
  	if (!d_unlinked(dentry)) {
@@ -61,10 +62,10 @@ index 769903dbc19d..95d71eda8142 100644
   	spin_unlock(&dentry->d_lock);
  out:
 diff --git a/fs/namespace.c b/fs/namespace.c
-index b5b1259e064f..487ba30bb5c6 100644
+index 7bb2cda3bfef..6a53e9f6491c 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -742,26 +742,50 @@ static struct mountpoint *lookup_mountpoint(struct dentry *dentry)
+@@ -743,26 +743,50 @@ static struct mountpoint *lookup_mountpoint(struct dentry *dentry)
  	return NULL;
  }
  
@@ -128,7 +129,7 @@ index b5b1259e064f..487ba30bb5c6 100644
  	return mp;
  }
  
-@@ -1595,11 +1619,11 @@ void __detach_mounts(struct dentry *dentry)
+@@ -1557,11 +1581,11 @@ void __detach_mounts(struct dentry *dentry)
  	struct mount *mnt;
  
  	namespace_lock();
@@ -141,7 +142,7 @@ index b5b1259e064f..487ba30bb5c6 100644
  	event++;
  	while (!hlist_empty(&mp->m_list)) {
  		mnt = hlist_entry(mp->m_list.first, struct mount, mnt_mp_list);
-@@ -1609,9 +1633,9 @@ void __detach_mounts(struct dentry *dentry)
+@@ -1571,9 +1595,9 @@ void __detach_mounts(struct dentry *dentry)
  		}
  		else umount_tree(mnt, UMOUNT_CONNECTED);
  	}
@@ -152,7 +153,7 @@ index b5b1259e064f..487ba30bb5c6 100644
  	namespace_unlock();
  }
  
-@@ -2038,9 +2062,7 @@ static struct mountpoint *lock_mount(struct path *path)
+@@ -1970,9 +1994,7 @@ retry:
  	namespace_lock();
  	mnt = lookup_mnt(path);
  	if (likely(!mnt)) {
@@ -163,7 +164,7 @@ index b5b1259e064f..487ba30bb5c6 100644
  		if (IS_ERR(mp)) {
  			namespace_unlock();
  			inode_unlock(dentry->d_inode);
-@@ -2059,7 +2081,11 @@ static struct mountpoint *lock_mount(struct path *path)
+@@ -1991,7 +2013,11 @@ retry:
  static void unlock_mount(struct mountpoint *where)
  {
  	struct dentry *dentry = where->m_dentry;
@@ -175,7 +176,7 @@ index b5b1259e064f..487ba30bb5c6 100644
  	namespace_unlock();
  	inode_unlock(dentry->d_inode);
  }
-@@ -3135,9 +3161,9 @@ SYSCALL_DEFINE2(pivot_root, const char __user *, new_root,
+@@ -3042,9 +3068,9 @@ SYSCALL_DEFINE2(pivot_root, const char __user *, new_root,
  	touch_mnt_namespace(current->nsproxy->mnt_ns);
  	/* A moved mount should not expire automatically */
  	list_del_init(&new_mnt->mnt_expire);

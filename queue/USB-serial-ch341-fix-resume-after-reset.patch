@@ -1,4 +1,4 @@
-From ce5e292828117d1b71cbd3edf9e9137cf31acd30 Mon Sep 17 00:00:00 2001
+From 473ea07a1e21c6ef2f34d9251903d0eaebc40a9f Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Fri, 6 Jan 2017 19:15:14 +0100
 Subject: [PATCH] USB: serial: ch341: fix resume after reset
@@ -14,12 +14,13 @@ resume")
 Fixes: 2bfd1c96a9fb ("USB: serial: ch341: remove reset_resume callback")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
-index 8f41d4385f1c..5343d65f3b52 100644
+index 6c04c45bcd06..a7a16c6ced62 100644
 --- a/drivers/usb/serial/ch341.c
 +++ b/drivers/usb/serial/ch341.c
-@@ -582,14 +582,23 @@ static int ch341_tiocmget(struct tty_struct *tty)
+@@ -538,14 +538,23 @@ static int ch341_tiocmget(struct tty_struct *tty)
  
  static int ch341_reset_resume(struct usb_serial *serial)
  {

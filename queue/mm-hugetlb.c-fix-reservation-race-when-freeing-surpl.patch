@@ -1,4 +1,4 @@
-From e5bbc8a6c992901058bc09e2ce01d16c111ff047 Mon Sep 17 00:00:00 2001
+From 5aab23df2525e0727b791f57d9a2da04fe7f37d7 Mon Sep 17 00:00:00 2001
 From: Mike Kravetz <mike.kravetz@oracle.com>
 Date: Tue, 10 Jan 2017 16:58:27 -0800
 Subject: [PATCH] mm/hugetlb.c: fix reservation race when freeing surplus pages
@@ -35,12 +35,13 @@ Cc: Hillf Danton <hillf.zj@alibaba-inc.com>
 Cc: <stable@vger.kernel.org>	[3.15+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 3edb759c5c7d..c7025c132670 100644
+index be5477952c4c..44e6d9c19af6 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -1773,23 +1773,32 @@ static int gather_surplus_pages(struct hstate *h, int delta)
+@@ -1773,23 +1773,32 @@ free:
  }
  
  /*

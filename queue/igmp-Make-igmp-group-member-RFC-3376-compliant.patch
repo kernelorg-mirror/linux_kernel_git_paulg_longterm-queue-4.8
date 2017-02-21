@@ -1,4 +1,4 @@
-From 7ababb782690e03b78657e27bd051e20163af2d6 Mon Sep 17 00:00:00 2001
+From 2da3f8542d24222809e1f61b4aa12ddd94e7785b Mon Sep 17 00:00:00 2001
 From: Michal Tesar <mtesar@redhat.com>
 Date: Mon, 2 Jan 2017 14:38:36 +0100
 Subject: [PATCH] igmp: Make igmp group member RFC 3376 compliant
@@ -60,9 +60,10 @@ scheduled report.
 
 Signed-off-by: Michal Tesar <mtesar@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
-index 68d622133f53..5b15459955f8 100644
+index 9b4ca87f70ba..33215689cdd1 100644
 --- a/net/ipv4/igmp.c
 +++ b/net/ipv4/igmp.c
 @@ -219,9 +219,14 @@ static void igmp_start_timer(struct ip_mc_list *im, int max_delay)
@@ -82,5 +83,5 @@ index 68d622133f53..5b15459955f8 100644
  }
  
 -- 
-2.5.0
+2.10.1
 

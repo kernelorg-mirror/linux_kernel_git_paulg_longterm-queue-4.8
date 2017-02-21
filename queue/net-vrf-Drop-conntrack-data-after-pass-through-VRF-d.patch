@@ -1,4 +1,4 @@
-From eb63ecc1706b3e094d0f57438b6c2067cfc299f2 Mon Sep 17 00:00:00 2001
+From f3cefafd6b964c1b76e35c4d0f432470ff5f97ad Mon Sep 17 00:00:00 2001
 From: David Ahern <dsa@cumulusnetworks.com>
 Date: Wed, 14 Dec 2016 14:31:11 -0800
 Subject: [PATCH] net: vrf: Drop conntrack data after pass through VRF device
@@ -28,12 +28,13 @@ Fixes: 8f58336d3f78a ("net: Add ethernet header for pass through VRF device")
 Fixes: 35402e3136634 ("net: Add IPv6 support to VRF device")
 Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
-index 015a1321c7dd..7532646c3b7b 100644
+index 292e0ee15946..e823fcb94c66 100644
 --- a/drivers/net/vrf.c
 +++ b/drivers/net/vrf.c
-@@ -366,6 +366,8 @@ static int vrf_finish_output6(struct net *net, struct sock *sk,
+@@ -347,6 +347,8 @@ static int vrf_finish_output6(struct net *net, struct sock *sk,
  	struct in6_addr *nexthop;
  	int ret;
  
@@ -42,7 +43,7 @@ index 015a1321c7dd..7532646c3b7b 100644
  	skb->protocol = htons(ETH_P_IPV6);
  	skb->dev = dev;
  
-@@ -547,6 +549,8 @@ static int vrf_finish_output(struct net *net, struct sock *sk, struct sk_buff *s
+@@ -484,6 +486,8 @@ static int vrf_finish_output(struct net *net, struct sock *sk, struct sk_buff *s
  	u32 nexthop;
  	int ret = -EINVAL;
  
@@ -52,5 +53,5 @@ index 015a1321c7dd..7532646c3b7b 100644
  	if (unlikely(skb_headroom(skb) < hh_len && dev->header_ops)) {
  		struct sk_buff *skb2;
 -- 
-2.5.0
+2.10.1
 

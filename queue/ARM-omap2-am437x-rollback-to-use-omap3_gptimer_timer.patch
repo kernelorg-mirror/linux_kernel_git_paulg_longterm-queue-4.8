@@ -1,4 +1,4 @@
-From f86a2c875fd146d9b82c8fdd86d31084507bcf4c Mon Sep 17 00:00:00 2001
+From a967cb4cd56eb1cd4fc0ac58117cd98821d77366 Mon Sep 17 00:00:00 2001
 From: Grygorii Strashko <grygorii.strashko@ti.com>
 Date: Mon, 5 Dec 2016 09:27:44 +0530
 Subject: [PATCH] ARM: omap2+: am437x: rollback to use
@@ -28,12 +28,13 @@ Signed-off-by: Grygorii Strashko <grygorii.strashko@ti.com>
 Signed-off-by: Lokesh Vutla <lokeshvutla@ti.com>
 Signed-off-by: Keerthy <j-keerthy@ti.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-omap2/board-generic.c b/arch/arm/mach-omap2/board-generic.c
-index 36d9943205ca..dc9e34e670a2 100644
+index bab814d2f37d..60f5e838a3bc 100644
 --- a/arch/arm/mach-omap2/board-generic.c
 +++ b/arch/arm/mach-omap2/board-generic.c
-@@ -304,7 +304,7 @@ DT_MACHINE_START(AM43_DT, "Generic AM43 (Flattened Device Tree)")
+@@ -306,7 +306,7 @@ DT_MACHINE_START(AM43_DT, "Generic AM43 (Flattened Device Tree)")
  	.init_late	= am43xx_init_late,
  	.init_irq	= omap_gic_of_init,
  	.init_machine	= omap_generic_init,
@@ -43,7 +44,7 @@ index 36d9943205ca..dc9e34e670a2 100644
  	.restart	= omap44xx_restart,
  MACHINE_END
 diff --git a/arch/arm/mach-omap2/timer.c b/arch/arm/mach-omap2/timer.c
-index 56128da23c3a..07dd692c4737 100644
+index 5e2e2218a402..b2f2448bfa6d 100644
 --- a/arch/arm/mach-omap2/timer.c
 +++ b/arch/arm/mach-omap2/timer.c
 @@ -510,18 +510,19 @@ void __init omap3_secure_sync32k_timer_init(void)
@@ -71,5 +72,5 @@ index 56128da23c3a..07dd692c4737 100644
  {
  	__omap_sync32k_timer_init(1, "timer_32k_ck", "ti,timer-alwon",
 -- 
-2.5.0
+2.10.1
 

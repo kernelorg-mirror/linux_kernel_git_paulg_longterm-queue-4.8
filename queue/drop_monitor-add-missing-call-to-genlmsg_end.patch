@@ -1,4 +1,4 @@
-From 4200462d88f47f3759bdf4705f87e207b0f5b2e4 Mon Sep 17 00:00:00 2001
+From f424ee500eeb1c6a2098b2a981055148e6e2f52d Mon Sep 17 00:00:00 2001
 From: Reiter Wolfgang <wr0112358@gmail.com>
 Date: Sat, 31 Dec 2016 21:11:57 +0100
 Subject: [PATCH] drop_monitor: add missing call to genlmsg_end
@@ -11,12 +11,13 @@ using nlmsg_next helper. Also adds error handling.
 Signed-off-by: Reiter Wolfgang <wr0112358@gmail.com>
 Acked-by: Neil Horman <nhorman@tuxdriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/drop_monitor.c b/net/core/drop_monitor.c
-index 8e0c0635ee97..f465bad2ef2c 100644
+index d6b3b579560d..959929e86c8d 100644
 --- a/net/core/drop_monitor.c
 +++ b/net/core/drop_monitor.c
-@@ -75,6 +75,7 @@ static struct sk_buff *reset_per_cpu_data(struct per_cpu_dm_data *data)
+@@ -80,6 +80,7 @@ static struct sk_buff *reset_per_cpu_data(struct per_cpu_dm_data *data)
  	struct nlattr *nla;
  	struct sk_buff *skb;
  	unsigned long flags;
@@ -24,7 +25,7 @@ index 8e0c0635ee97..f465bad2ef2c 100644
  
  	al = sizeof(struct net_dm_alert_msg);
  	al += dm_hit_limit * sizeof(struct net_dm_drop_point);
-@@ -82,17 +83,31 @@ static struct sk_buff *reset_per_cpu_data(struct per_cpu_dm_data *data)
+@@ -87,17 +88,31 @@ static struct sk_buff *reset_per_cpu_data(struct per_cpu_dm_data *data)
  
  	skb = genlmsg_new(al, GFP_KERNEL);
  
@@ -66,5 +67,5 @@ index 8e0c0635ee97..f465bad2ef2c 100644
  	swap(data->skb, skb);
  	spin_unlock_irqrestore(&data->lock, flags);
 -- 
-2.5.0
+2.10.1
 

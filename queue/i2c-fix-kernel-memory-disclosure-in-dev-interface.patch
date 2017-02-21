@@ -1,4 +1,4 @@
-From 30f939feaeee23e21391cfc7b484f012eb189c3c Mon Sep 17 00:00:00 2001
+From ed52d3dde5cec6f741c33725eca8119326f9632b Mon Sep 17 00:00:00 2001
 From: Vlad Tsyrklevich <vlad@tsyrklevich.net>
 Date: Mon, 9 Jan 2017 22:53:36 +0700
 Subject: [PATCH] i2c: fix kernel memory disclosure in dev interface
@@ -12,6 +12,7 @@ it before it's read to.
 Signed-off-by: Vlad Tsyrklevich <vlad@tsyrklevich.net>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/i2c-dev.c b/drivers/i2c/i2c-dev.c
 index 66f323fd3982..6f638bbc922d 100644

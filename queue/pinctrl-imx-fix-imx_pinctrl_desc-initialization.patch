@@ -1,4 +1,4 @@
-From 8f5983ad6b81070376db9487ce81000c85a16027 Mon Sep 17 00:00:00 2001
+From 386afbba814e9767bb304b5cf483671b2c3dcc67 Mon Sep 17 00:00:00 2001
 From: Gary Bisson <gary.bisson@boundarydevices.com>
 Date: Thu, 24 Nov 2016 19:11:51 +0100
 Subject: [PATCH] pinctrl: imx: fix imx_pinctrl_desc initialization
@@ -11,9 +11,10 @@ Reviewed-by: Peng Fan <peng.fan@nxp.com>
 Signed-off-by: Gary Bisson <gary.bisson@boundarydevices.com>
 
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/freescale/pinctrl-imx.c
-index 47613201269a..97e9ddc84467 100644
+index 71391757938b..717c11059182 100644
 --- a/drivers/pinctrl/freescale/pinctrl-imx.c
 +++ b/drivers/pinctrl/freescale/pinctrl-imx.c
 @@ -777,10 +777,10 @@ int imx_pinctrl_probe(struct platform_device *pdev,

@@ -1,4 +1,4 @@
-From 8a08403bcb39f5d0e733bcf59a8a74f16b538f6e Mon Sep 17 00:00:00 2001
+From 3c546c04a5c8c5a057d2dc3a65df726f1ad77e18 Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Thu, 5 Jan 2017 12:39:01 -0500
 Subject: [PATCH] drm/radeon: drop verde dpm quirks
@@ -13,6 +13,7 @@ Acked-by: Edward O'Callaghan <funfunctor@folklore1984.net>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
 Cc: Adrian Fiergolski <A.Fiergolski@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/radeon/si_dpm.c b/drivers/gpu/drm/radeon/si_dpm.c
 index 8b5e697f2549..13ba73fd9b68 100644

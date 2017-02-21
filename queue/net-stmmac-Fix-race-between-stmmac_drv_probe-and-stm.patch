@@ -1,4 +1,4 @@
-From bb7363b2342ad5b1c48a785735c4a701dc3245e9 Mon Sep 17 00:00:00 2001
+From a621746a62e706928c45d64bf1a92c610bbaf028 Mon Sep 17 00:00:00 2001
 From: Florian Fainelli <f.fainelli@gmail.com>
 Date: Tue, 27 Dec 2016 18:23:06 -0800
 Subject: [PATCH] net: stmmac: Fix race between stmmac_drv_probe and
@@ -41,6 +41,7 @@ Fixes: 4bfcbd7abce2 ("stmmac: Move the mdio_register/_unregister in probe/remove
 Reported-by: Kweh, Hock Leong <hock.leong.kweh@intel.com>
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 index fe9e7b1979b8..4b76f0b5bba6 100644
@@ -78,5 +79,5 @@ index fe9e7b1979b8..4b76f0b5bba6 100644
  error_hw_init:
  	clk_disable_unprepare(priv->pclk);
 -- 
-2.5.0
+2.10.1
 

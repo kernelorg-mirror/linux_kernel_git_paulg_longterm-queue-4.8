@@ -1,4 +1,4 @@
-From cef84c302fe051744b983a92764d3fcca933415d Mon Sep 17 00:00:00 2001
+From e73c657881e3cacb4efb7882e5875f237b2f735c Mon Sep 17 00:00:00 2001
 From: David Matlack <dmatlack@google.com>
 Date: Fri, 16 Dec 2016 14:30:36 -0800
 Subject: [PATCH] KVM: x86: flush pending lapic jump label updates on module
@@ -17,12 +17,13 @@ module unload.
 Signed-off-by: David Matlack <dmatlack@google.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-index 5fe290c1b7d8..2f6ef5121a4c 100644
+index d2255e4f9589..bf16610dea15 100644
 --- a/arch/x86/kvm/lapic.c
 +++ b/arch/x86/kvm/lapic.c
-@@ -2426,3 +2426,9 @@ void kvm_lapic_init(void)
+@@ -2359,3 +2359,9 @@ void kvm_lapic_init(void)
  	jump_label_rate_limit(&apic_hw_disabled, HZ);
  	jump_label_rate_limit(&apic_sw_disabled, HZ);
  }
@@ -33,10 +34,10 @@ index 5fe290c1b7d8..2f6ef5121a4c 100644
 +	static_key_deferred_flush(&apic_sw_disabled);
 +}
 diff --git a/arch/x86/kvm/lapic.h b/arch/x86/kvm/lapic.h
-index e0c80233b3e1..ff8039d61672 100644
+index f60d01c29d51..4dfe4d6cb338 100644
 --- a/arch/x86/kvm/lapic.h
 +++ b/arch/x86/kvm/lapic.h
-@@ -110,6 +110,7 @@ static inline bool kvm_hv_vapic_assist_page_enabled(struct kvm_vcpu *vcpu)
+@@ -108,6 +108,7 @@ static inline bool kvm_hv_vapic_assist_page_enabled(struct kvm_vcpu *vcpu)
  
  int kvm_lapic_enable_pv_eoi(struct kvm_vcpu *vcpu, u64 data);
  void kvm_lapic_init(void);
@@ -45,10 +46,10 @@ index e0c80233b3e1..ff8039d61672 100644
  #define VEC_POS(v) ((v) & (32 - 1))
  #define REG_POS(v) (((v) >> 5) << 4)
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 2f22810a7e0c..a0ac6e0060fb 100644
+index 8a1efa9b6534..a375adafe5bf 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -6045,6 +6045,7 @@ int kvm_arch_init(void *opaque)
+@@ -5915,6 +5915,7 @@ out:
  
  void kvm_arch_exit(void)
  {

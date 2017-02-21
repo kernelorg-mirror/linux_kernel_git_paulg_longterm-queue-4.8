@@ -1,4 +1,4 @@
-From 20156ce2365d61beaa6f5a78a7a789044e0e7acc Mon Sep 17 00:00:00 2001
+From e157460a52f861b0574fa61b374d46b2dfbbf4cc Mon Sep 17 00:00:00 2001
 From: Huang Shijie <shijie.huang@arm.com>
 Date: Tue, 8 Nov 2016 13:44:38 +0800
 Subject: [PATCH] arm64: hugetlb: remove the wrong pmd check in
@@ -39,9 +39,10 @@ Acked-by: Steve Capper <steve.capper@arm.com>
 Signed-off-by: Huang Shijie <shijie.huang@arm.com>
 Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/mm/hugetlbpage.c b/arch/arm64/mm/hugetlbpage.c
-index 0a4c97b618ec..9a1069dd889f 100644
+index 52f2c8fd1228..fd96ba77389c 100644
 --- a/arch/arm64/mm/hugetlbpage.c
 +++ b/arch/arm64/mm/hugetlbpage.c
 @@ -51,20 +51,8 @@ static int find_num_contig(struct mm_struct *mm, unsigned long addr,

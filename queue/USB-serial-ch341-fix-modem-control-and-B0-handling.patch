@@ -1,4 +1,4 @@
-From f1d41ed0600f2973380e9a3040c0d9d275a36d30 Mon Sep 17 00:00:00 2001
+From 8355118123c7e00056f4062aecc39f0cb6b23f6f Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Fri, 6 Jan 2017 19:15:12 +0100
 Subject: [PATCH] USB: serial: ch341: fix modem-control and B0 handling
@@ -15,9 +15,7 @@ from B0.
 Fixes: 664d5df92e88 ("USB: usb-serial ch341: support for DTR/RTS/CTS")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
----
- drivers/usb/serial/ch341.c | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
 index 764d3fc2b1a6..bf669397a304 100644

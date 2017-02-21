@@ -1,4 +1,4 @@
-From c4e490cf148e85ead0d1b1c2caaba833f1d5b29f Mon Sep 17 00:00:00 2001
+From f4606bbe74976a9c7af62603429b987c18c25fc8 Mon Sep 17 00:00:00 2001
 From: John Sperbeck <jsperbeck@google.com>
 Date: Tue, 10 Jan 2017 16:58:24 -0800
 Subject: [PATCH] mm/slab.c: fix SLAB freelist randomization duplicate entries
@@ -24,12 +24,13 @@ Cc: Joonsoo Kim <iamjoonsoo.kim@lge.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/slab.c b/mm/slab.c
-index 29bc6c0dedd0..4f2ec6bb46eb 100644
+index 525a911985a2..44348149e02b 100644
 --- a/mm/slab.c
 +++ b/mm/slab.c
-@@ -2457,7 +2457,6 @@ union freelist_init_state {
+@@ -2482,7 +2482,6 @@ union freelist_init_state {
  		unsigned int pos;
  		unsigned int *list;
  		unsigned int count;
@@ -37,7 +38,7 @@ index 29bc6c0dedd0..4f2ec6bb46eb 100644
  	};
  	struct rnd_state rnd_state;
  };
-@@ -2483,8 +2482,7 @@ static bool freelist_state_initialize(union freelist_init_state *state,
+@@ -2508,8 +2507,7 @@ static bool freelist_state_initialize(union freelist_init_state *state,
  	} else {
  		state->list = cachep->random_seq;
  		state->count = count;
@@ -47,7 +48,7 @@ index 29bc6c0dedd0..4f2ec6bb46eb 100644
  		ret = true;
  	}
  	return ret;
-@@ -2493,7 +2491,9 @@ static bool freelist_state_initialize(union freelist_init_state *state,
+@@ -2518,7 +2516,9 @@ static bool freelist_state_initialize(union freelist_init_state *state,
  /* Get the next entry on the list and randomize it using a random shift */
  static freelist_idx_t next_random_slot(union freelist_init_state *state)
  {

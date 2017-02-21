@@ -1,4 +1,4 @@
-From 129a72a0d3c8e139a04512325384fe5ac119e74d Mon Sep 17 00:00:00 2001
+From 96c538e86744785c8ad2fba073bb9e476f15056b Mon Sep 17 00:00:00 2001
 From: Steve Rutherford <srutherford@google.com>
 Date: Wed, 11 Jan 2017 18:28:29 -0800
 Subject: [PATCH] KVM: x86: Introduce segmented_write_std
@@ -22,12 +22,13 @@ Fixes: 283c95d0e3891b64087706b344a4b545d04a6e62
 Suggested-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Steve Rutherford <srutherford@google.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
-index 56628a44668b..f36d0fa6b885 100644
+index 8994d23bc45d..9f676adcdfc2 100644
 --- a/arch/x86/kvm/emulate.c
 +++ b/arch/x86/kvm/emulate.c
-@@ -818,6 +818,20 @@ static int segmented_read_std(struct x86_emulate_ctxt *ctxt,
+@@ -815,6 +815,20 @@ static int segmented_read_std(struct x86_emulate_ctxt *ctxt,
  	return ctxt->ops->read_std(ctxt, linear, data, size, &ctxt->exception);
  }
  
@@ -48,7 +49,7 @@ index 56628a44668b..f36d0fa6b885 100644
  /*
   * Prefetch the remaining bytes of the instruction without crossing page
   * boundary if they are not in fetch_cache yet.
-@@ -3685,8 +3699,8 @@ static int emulate_store_desc_ptr(struct x86_emulate_ctxt *ctxt,
+@@ -3710,8 +3724,8 @@ static int emulate_store_desc_ptr(struct x86_emulate_ctxt *ctxt,
  	}
  	/* Disable writeback. */
  	ctxt->dst.type = OP_NONE;
@@ -59,7 +60,7 @@ index 56628a44668b..f36d0fa6b885 100644
  }
  
  static int em_sgdt(struct x86_emulate_ctxt *ctxt)
-@@ -3932,7 +3946,7 @@ static int em_fxsave(struct x86_emulate_ctxt *ctxt)
+@@ -3957,7 +3971,7 @@ static int em_fxsave(struct x86_emulate_ctxt *ctxt)
  	else
  		size = offsetof(struct fxregs_state, xmm_space[0]);
  
@@ -68,7 +69,7 @@ index 56628a44668b..f36d0fa6b885 100644
  }
  
  static int fxrstor_fixup(struct x86_emulate_ctxt *ctxt,
-@@ -3974,7 +3988,7 @@ static int em_fxrstor(struct x86_emulate_ctxt *ctxt)
+@@ -3999,7 +4013,7 @@ static int em_fxrstor(struct x86_emulate_ctxt *ctxt)
  	if (rc != X86EMUL_CONTINUE)
  		return rc;
  

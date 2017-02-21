@@ -1,4 +1,4 @@
-From 15f7e3c21b76598bc6e5816d2577ce843b2b963f Mon Sep 17 00:00:00 2001
+From cc21d67073b23194b8628047c934babdf99a1b1c Mon Sep 17 00:00:00 2001
 From: Wei Yongjun <weiyongjun1@huawei.com>
 Date: Sat, 17 Sep 2016 00:41:37 +0000
 Subject: [PATCH] iw_cxgb4: Fix error return code in c4iw_rdev_open()
@@ -12,9 +12,10 @@ Fixes: 05eb23893c2c ("cxgb4/iw_cxgb4: Doorbell Drop Avoidance Bug Fixes")
 Signed-off-by: Wei Yongjun <weiyongjun1@huawei.com>
 Acked-by: Steve Wise <swise@opengridcomputing.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/cxgb4/device.c b/drivers/infiniband/hw/cxgb4/device.c
-index 93e3d270a98a..b99dc9e0ffb2 100644
+index 3c4b2126e0d1..3f7f869ddcba 100644
 --- a/drivers/infiniband/hw/cxgb4/device.c
 +++ b/drivers/infiniband/hw/cxgb4/device.c
 @@ -828,8 +828,10 @@ static int c4iw_rdev_open(struct c4iw_rdev *rdev)

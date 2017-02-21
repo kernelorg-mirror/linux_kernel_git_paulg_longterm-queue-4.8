@@ -1,4 +1,4 @@
-From faf3a932fbeb77860226a8323eacb835edc98648 Mon Sep 17 00:00:00 2001
+From 067e012e284325d6b5374c9fda55bb4ca676bc13 Mon Sep 17 00:00:00 2001
 From: Florian Fainelli <f.fainelli@gmail.com>
 Date: Mon, 9 Jan 2017 11:58:34 -0800
 Subject: [PATCH] net: dsa: Ensure validity of dst->ds[0]
@@ -14,12 +14,13 @@ Fixes: 0c73c523cf73 ("net: dsa: Initialize CPU port ethtool ops per tree")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Reviewed-by: Vivien Didelot <vivien.didelot@savoirfairelinux.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/dsa/dsa2.c b/net/dsa/dsa2.c
-index 5fff951a0a49..da3862124545 100644
+index 3bdecd2f9b88..4b72315ae704 100644
 --- a/net/dsa/dsa2.c
 +++ b/net/dsa/dsa2.c
-@@ -394,9 +394,11 @@ static int dsa_dst_apply(struct dsa_switch_tree *dst)
+@@ -396,9 +396,11 @@ static int dsa_dst_apply(struct dsa_switch_tree *dst)
  			return err;
  	}
  
@@ -34,7 +35,7 @@ index 5fff951a0a49..da3862124545 100644
  
  	/* If we use a tagging format that doesn't have an ethertype
  	 * field, make sure that all packets from this point on get
-@@ -433,7 +435,8 @@ static void dsa_dst_unapply(struct dsa_switch_tree *dst)
+@@ -435,7 +437,8 @@ static void dsa_dst_unapply(struct dsa_switch_tree *dst)
  		dsa_ds_unapply(dst, ds);
  	}
  
@@ -45,5 +46,5 @@ index 5fff951a0a49..da3862124545 100644
  	pr_info("DSA: tree %d unapplied\n", dst->tree);
  	dst->applied = false;
 -- 
-2.5.0
+2.10.1
 

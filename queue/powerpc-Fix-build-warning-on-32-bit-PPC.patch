@@ -1,4 +1,4 @@
-From 8ae679c4bc2ea2d16d92620da8e3e9332fa4039f Mon Sep 17 00:00:00 2001
+From bb4228eabd11658994a9422d5a25687341ed9395 Mon Sep 17 00:00:00 2001
 From: Larry Finger <Larry.Finger@lwfinger.net>
 Date: Thu, 22 Dec 2016 21:06:53 -0600
 Subject: [PATCH] powerpc: Fix build warning on 32-bit PPC
@@ -31,12 +31,13 @@ Cc: Paul Mackerras <paulus@samba.org>
 Cc: Michael Ellerman <mpe@ellerman.id.au>
 Cc: linuxppc-dev@lists.ozlabs.org
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/misc_32.S b/arch/powerpc/kernel/misc_32.S
-index 1863324c6a3c..84db14e435f5 100644
+index d9c912b6e632..f2f787ec3cd6 100644
 --- a/arch/powerpc/kernel/misc_32.S
 +++ b/arch/powerpc/kernel/misc_32.S
-@@ -296,7 +296,7 @@ _GLOBAL(flush_instruction_cache)
+@@ -295,7 +295,7 @@ _GLOBAL(flush_instruction_cache)
  	lis	r3, KERNELBASE@h
  	iccci	0,r3
  #endif
@@ -46,5 +47,5 @@ index 1863324c6a3c..84db14e435f5 100644
  	mfspr   r3,SPRN_L1CSR0
  	ori     r3,r3,L1CSR0_CFI|L1CSR0_CLFC
 -- 
-2.5.0
+2.10.1
 

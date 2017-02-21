@@ -1,4 +1,4 @@
-From 8a8be46afeaa47aed1debe7e9b18152f9826a6b7 Mon Sep 17 00:00:00 2001
+From 277104354a2b01240dedc07e1c5be8d8f1696d06 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Mon, 7 Nov 2016 16:50:11 -0700
 Subject: [PATCH] ARM: OMAP5: Fix mpuss_early_init
@@ -12,6 +12,7 @@ trying to kexec from a kernel with PM initialized.
 Fixes: 0573b957fc21 ("ARM: OMAP4+: Prevent CPU1 related hang with kexec")
 Acked-by: Santosh Shilimkar <ssantosh@kernel.org>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-omap2/common.h b/arch/arm/mach-omap2/common.h
 index deed42e1dd9c..6dcca2957e23 100644
@@ -188,5 +189,5 @@ index 792b1069f724..5b2966a0f733 100644
  #define SAR_BACKUP_STATUS_OFFSET		(SAR_BANK3_OFFSET + 0x500)
  #define SAR_SECURE_RAM_SIZE_OFFSET		(SAR_BANK3_OFFSET + 0x504)
 -- 
-2.5.0
+2.10.1
 

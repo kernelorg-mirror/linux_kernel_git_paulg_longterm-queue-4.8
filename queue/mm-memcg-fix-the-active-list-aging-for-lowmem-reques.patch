@@ -1,4 +1,4 @@
-From b4536f0c829c8586544c94735c343f9b5070bd01 Mon Sep 17 00:00:00 2001
+From ee07dba6dc47b02dfd13e3c5126b965ec4ccaf4b Mon Sep 17 00:00:00 2001
 From: Michal Hocko <mhocko@suse.com>
 Date: Tue, 10 Jan 2017 16:58:04 -0800
 Subject: [PATCH] mm, memcg: fix the active list aging for lowmem requests when
@@ -64,9 +64,10 @@ Reviewed-by: Vladimir Davydov <vdavydov.dev@gmail.com>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 61d20c17f3b7..254698856b8f 100644
+index 5d8ca6e02e39..b5ed2522e5d1 100644
 --- a/include/linux/memcontrol.h
 +++ b/include/linux/memcontrol.h
 @@ -120,7 +120,7 @@ struct mem_cgroup_reclaim_iter {
@@ -78,7 +79,7 @@ index 61d20c17f3b7..254698856b8f 100644
  
  	struct mem_cgroup_reclaim_iter	iter[DEF_PRIORITY + 1];
  
-@@ -432,7 +432,7 @@ static inline bool mem_cgroup_online(struct mem_cgroup *memcg)
+@@ -430,7 +430,7 @@ static inline bool mem_cgroup_online(struct mem_cgroup *memcg)
  int mem_cgroup_select_victim_node(struct mem_cgroup *memcg);
  
  void mem_cgroup_update_lru_size(struct lruvec *lruvec, enum lru_list lru,
@@ -87,7 +88,7 @@ index 61d20c17f3b7..254698856b8f 100644
  
  unsigned long mem_cgroup_node_nr_lru_pages(struct mem_cgroup *memcg,
  					   int nid, unsigned int lru_mask);
-@@ -441,9 +441,23 @@ static inline
+@@ -439,9 +439,23 @@ static inline
  unsigned long mem_cgroup_get_lru_size(struct lruvec *lruvec, enum lru_list lru)
  {
  	struct mem_cgroup_per_node *mz;
@@ -112,7 +113,7 @@ index 61d20c17f3b7..254698856b8f 100644
  }
  
  void mem_cgroup_handle_over_high(void);
-@@ -671,6 +685,12 @@ mem_cgroup_get_lru_size(struct lruvec *lruvec, enum lru_list lru)
+@@ -661,6 +675,12 @@ mem_cgroup_get_lru_size(struct lruvec *lruvec, enum lru_list lru)
  {
  	return 0;
  }
@@ -139,7 +140,7 @@ index 71613e8a720f..41d376e7116d 100644
  }
  
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 4048897e7b01..a63a8f832664 100644
+index dddead146459..7e4a3c534440 100644
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
 @@ -625,8 +625,8 @@ static void mem_cgroup_charge_statistics(struct mem_cgroup *memcg,
@@ -162,7 +163,7 @@ index 4048897e7b01..a63a8f832664 100644
  	}
  	return nr;
  }
-@@ -1002,6 +1001,7 @@ struct lruvec *mem_cgroup_page_lruvec(struct page *page, struct pglist_data *pgd
+@@ -965,6 +964,7 @@ out:
   * mem_cgroup_update_lru_size - account for adding or removing an lru page
   * @lruvec: mem_cgroup per zone lru vector
   * @lru: index of lru list the page is sitting on
@@ -170,7 +171,7 @@ index 4048897e7b01..a63a8f832664 100644
   * @nr_pages: positive when adding or negative when removing
   *
   * This function must be called under lru_lock, just before a page is added
-@@ -1009,27 +1009,25 @@ struct lruvec *mem_cgroup_page_lruvec(struct page *page, struct pglist_data *pgd
+@@ -972,27 +972,25 @@ out:
   * so as to allow it to check that lru_size 0 is consistent with list_empty).
   */
  void mem_cgroup_update_lru_size(struct lruvec *lruvec, enum lru_list lru,
@@ -204,7 +205,7 @@ index 4048897e7b01..a63a8f832664 100644
  		*lru_size = 0;
  	}
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 6aa5b01d3e75..532a2a750952 100644
+index 5c313a0d1626..9d918cf98f83 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
 @@ -242,6 +242,16 @@ unsigned long lruvec_lru_size(struct lruvec *lruvec, enum lru_list lru)

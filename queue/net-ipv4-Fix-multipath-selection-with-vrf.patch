@@ -1,4 +1,4 @@
-From dfbf102b314923b35746e5f8a54bde4452ebe9a1 Mon Sep 17 00:00:00 2001
+From 985c074b8d87706dd2101bdf087006cb7e232b66 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsa@cumulusnetworks.com>
 Date: Tue, 10 Jan 2017 14:37:35 -0800
 Subject: [PATCH] net: ipv4: Fix multipath selection with vrf
@@ -16,6 +16,7 @@ VRF driver to better match hash computation for a flow.
 Fixes: 613d09b30f8b ("net: Use VRF device index for lookups on TX")
 Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
 index 45510c78c9f0..9254aa145eda 100644
@@ -60,5 +61,5 @@ index e9f56225e53f..2b596c0e0ca4 100644
  
  	if (!fl4->saddr)
 -- 
-2.5.0
+2.10.1
 

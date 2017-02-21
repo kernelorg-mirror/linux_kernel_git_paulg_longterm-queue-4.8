@@ -1,4 +1,4 @@
-From 1c3415a06b1016a596bfe59e0cfee56c773aa958 Mon Sep 17 00:00:00 2001
+From 162d35450c015354b2c4caf8fcd830f66f1b7e2a Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Thu, 5 Jan 2017 14:14:54 -0800
 Subject: [PATCH] Input: elants_i2c - avoid divide by 0 errors on bad
@@ -69,12 +69,13 @@ Fixes: 66aee90088da2 ("Input: add support for Elan eKTH I2C touchscreens")
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/touchscreen/elants_i2c.c b/drivers/input/touchscreen/elants_i2c.c
-index 02aec284deca..3e6003d32e56 100644
+index ac09855fa435..486f8fe242da 100644
 --- a/drivers/input/touchscreen/elants_i2c.c
 +++ b/drivers/input/touchscreen/elants_i2c.c
-@@ -914,9 +914,9 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
+@@ -905,9 +905,9 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
  
  		case QUEUE_HEADER_NORMAL:
  			report_count = ts->buf[FW_HDR_COUNT];

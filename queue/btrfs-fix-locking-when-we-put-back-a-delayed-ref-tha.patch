@@ -1,4 +1,4 @@
-From d0280996437081dd12ed1e982ac8aeaa62835ec4 Mon Sep 17 00:00:00 2001
+From f688ac2e608cb1861478adb0960bf88082dd3f60 Mon Sep 17 00:00:00 2001
 From: Jeff Mahoney <jeffm@suse.com>
 Date: Tue, 20 Dec 2016 13:28:28 -0500
 Subject: [PATCH] btrfs: fix locking when we put back a delayed ref that's too
@@ -16,12 +16,13 @@ Fixes: d7df2c796d7 (Btrfs: attach delayed ref updates to delayed ref heads)
 Signed-off-by: Jeff Mahoney <jeffm@suse.com>
 Reviewed-by: Liu Bo <bo.li.liu@oracle.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/extent-tree.c b/fs/btrfs/extent-tree.c
-index 5366e50c84c6..ac7e6713033c 100644
+index a1b40ab5770a..6bd151c328e5 100644
 --- a/fs/btrfs/extent-tree.c
 +++ b/fs/btrfs/extent-tree.c
-@@ -2522,11 +2522,11 @@ static noinline int __btrfs_run_delayed_refs(struct btrfs_trans_handle *trans,
+@@ -2539,11 +2539,11 @@ static noinline int __btrfs_run_delayed_refs(struct btrfs_trans_handle *trans,
  		if (ref && ref->seq &&
  		    btrfs_check_delayed_seq(fs_info, delayed_refs, ref->seq)) {
  			spin_unlock(&locked_ref->lock);

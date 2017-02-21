@@ -1,4 +1,4 @@
-From 8a10c06a20ec8097a68fd7a4a1c0e285095b4d2f Mon Sep 17 00:00:00 2001
+From f96eb661cf559ec2eed641aceec5f676de222d2f Mon Sep 17 00:00:00 2001
 From: Denis Kirjanov <kda@linux-powerpc.org>
 Date: Tue, 8 Nov 2016 05:39:28 -0500
 Subject: [PATCH] cpufreq: powernv: Disable preemption while checking CPU
@@ -32,12 +32,13 @@ Fixes: 09a972d16209 (cpufreq: powernv: Report cpu frequency throttling)
 Reviewed-by: Gautham R. Shenoy <ego@linux.vnet.ibm.com>
 Signed-off-by: Denis Kirjanov <kda@linux-powerpc.org>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/powernv-cpufreq.c b/drivers/cpufreq/powernv-cpufreq.c
-index c5c5bc35eece..37671b545880 100644
+index d3ffde806629..a84724eabfb8 100644
 --- a/drivers/cpufreq/powernv-cpufreq.c
 +++ b/drivers/cpufreq/powernv-cpufreq.c
-@@ -664,8 +664,14 @@ static int powernv_cpufreq_target_index(struct cpufreq_policy *policy,
+@@ -647,8 +647,14 @@ static int powernv_cpufreq_target_index(struct cpufreq_policy *policy,
  	if (unlikely(rebooting) && new_index != get_nominal_index())
  		return 0;
  

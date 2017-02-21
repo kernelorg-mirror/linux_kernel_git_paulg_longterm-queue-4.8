@@ -1,4 +1,4 @@
-From 077b1e8069b9b74477b01d28f6b83774dc19a142 Mon Sep 17 00:00:00 2001
+From a14d6dad30aa65acffbd5b9321fcdc796129576d Mon Sep 17 00:00:00 2001
 From: Maor Gottlieb <maorg@mellanox.com>
 Date: Wed, 28 Dec 2016 14:58:35 +0200
 Subject: [PATCH] net/mlx5: Mask destination mac value in ethtool steering
@@ -13,9 +13,10 @@ Fixes: 1174fce8d1410 ('net/mlx5e: Support l3/l4 flow type specs in ethtool flow 
 Signed-off-by: Maor Gottlieb <maorg@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_fs_ethtool.c b/drivers/net/ethernet/mellanox/mlx5/core/en_fs_ethtool.c
-index 3691451c728c..d088effd7160 100644
+index d17c24227900..90e81ae9f3bc 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_fs_ethtool.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_fs_ethtool.c
 @@ -247,6 +247,7 @@ static int set_flow_attrs(u32 *match_c, u32 *match_v,
@@ -27,5 +28,5 @@ index 3691451c728c..d088effd7160 100644
  					     outer_headers_c, dmac_47_16),
  				fs->m_ext.h_dest);
 -- 
-2.5.0
+2.10.1
 

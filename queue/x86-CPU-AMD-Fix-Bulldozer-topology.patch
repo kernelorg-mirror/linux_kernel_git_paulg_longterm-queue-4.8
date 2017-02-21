@@ -1,4 +1,4 @@
-From a33d331761bc5dd330499ca5ceceb67f0640a8e6 Mon Sep 17 00:00:00 2001
+From 40a280c3cfdc75ffdaca6dd90423550095560c19 Mon Sep 17 00:00:00 2001
 From: Borislav Petkov <bp@suse.de>
 Date: Thu, 5 Jan 2017 10:26:38 +0100
 Subject: [PATCH] x86/CPU/AMD: Fix Bulldozer topology
@@ -33,6 +33,7 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: 8196dab4fc15 ("x86/cpu: Get rid of compute_unit_id")
 Link: http://lkml.kernel.org/r/20170105092638.5247-1-bp@alien8.de
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/amd.c b/arch/x86/kernel/cpu/amd.c
 index 71cae73a5076..1d3167269a67 100644

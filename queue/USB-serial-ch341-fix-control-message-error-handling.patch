@@ -1,4 +1,4 @@
-From 94e9546d3e075d9b1b40c684cae395c6c833df8c Mon Sep 17 00:00:00 2001
+From 63f53835c157f690431dca0600fd1049588367aa Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Fri, 6 Jan 2017 19:15:18 +0100
 Subject: [PATCH] USB: serial: ch341: fix control-message error handling
@@ -16,9 +16,7 @@ and the remote device (break control).
 Fixes: 6ce76104781a ("USB: Driver for CH341 USB-serial adaptor")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
----
- drivers/usb/serial/ch341.c | 32 +++++++++++++++++++++-----------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
 index 0a2420063098..517671522fe8 100644

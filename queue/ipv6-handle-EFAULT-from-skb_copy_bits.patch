@@ -1,4 +1,4 @@
-From a98f91758995cb59611e61318dddd8a6956b52c3 Mon Sep 17 00:00:00 2001
+From af7277268176f14c759fe2bf86258e69f9a2dd61 Mon Sep 17 00:00:00 2001
 From: Dave Jones <davej@codemonkey.org.uk>
 Date: Thu, 22 Dec 2016 11:16:22 -0500
 Subject: [PATCH] ipv6: handle -EFAULT from skb_copy_bits
@@ -57,12 +57,13 @@ int main(int argc, char* argv[])
 
 Signed-off-by: Dave Jones <davej@codemonkey.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/raw.c b/net/ipv6/raw.c
-index 291ebc260e70..ea89073c8247 100644
+index 590dd1f7746f..dc6dfa7ab3d3 100644
 --- a/net/ipv6/raw.c
 +++ b/net/ipv6/raw.c
-@@ -591,7 +591,11 @@ static int rawv6_push_pending_frames(struct sock *sk, struct flowi6 *fl6,
+@@ -589,7 +589,11 @@ static int rawv6_push_pending_frames(struct sock *sk, struct flowi6 *fl6,
  	}
  
  	offset += skb_transport_offset(skb);
@@ -76,5 +77,5 @@ index 291ebc260e70..ea89073c8247 100644
  	/* in case cksum was not initialized */
  	if (unlikely(csum))
 -- 
-2.5.0
+2.10.1
 

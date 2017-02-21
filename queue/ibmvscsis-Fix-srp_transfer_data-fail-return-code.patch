@@ -1,4 +1,4 @@
-From 7c9d8d0c41b3e24473ac7648a7fc2d644ccf08ff Mon Sep 17 00:00:00 2001
+From 324517a49695bf3dc89ea78aaa0814a6deb36130 Mon Sep 17 00:00:00 2001
 From: "Bryant G. Ly" <bgly@us.ibm.com>
 Date: Mon, 9 Jan 2017 10:21:20 -0600
 Subject: [PATCH] ibmvscsis: Fix srp_transfer_data fail return code
@@ -16,12 +16,13 @@ Reported-by: Steven Royer <seroyer@linux.vnet.ibm.com>
 Tested-by: Steven Royer <seroyer@linux.vnet.ibm.com>
 Signed-off-by: Bryant G. Ly <bgly@us.ibm.com>
 Signed-off-by: Bart Van Assche <bart.vanassche@sandisk.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-index 3d3768aaab4f..8fb5c54c7dd3 100644
+index b29fef9d0f27..0c4c5b0c40b5 100644
 --- a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
 +++ b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-@@ -3585,7 +3585,7 @@ static int ibmvscsis_write_pending(struct se_cmd *se_cmd)
+@@ -3722,7 +3722,7 @@ static int ibmvscsis_write_pending(struct se_cmd *se_cmd)
  			       1, 1);
  	if (rc) {
  		pr_err("srp_transfer_data() failed: %d\n", rc);

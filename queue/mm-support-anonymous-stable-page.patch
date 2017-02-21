@@ -1,4 +1,4 @@
-From f05714293a591038304ddae7cb0dd747bb3786cc Mon Sep 17 00:00:00 2001
+From 1e073ba1583d92754bd2e2c6d45561eb0709dc3b Mon Sep 17 00:00:00 2001
 From: Minchan Kim <minchan@kernel.org>
 Date: Tue, 10 Jan 2017 16:58:15 -0800
 Subject: [PATCH] mm: support anonymous stable page
@@ -75,9 +75,10 @@ Cc: Sangseok Lee <sangseok.lee@lge.com>
 Cc: <stable@vger.kernel.org> [4.7+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/swap.h b/include/linux/swap.h
-index 09f4be179ff3..7f47b7098b1b 100644
+index e1d761463243..3c9e1a4dc1a1 100644
 --- a/include/linux/swap.h
 +++ b/include/linux/swap.h
 @@ -150,8 +150,9 @@ enum {
@@ -92,10 +93,10 @@ index 09f4be179ff3..7f47b7098b1b 100644
  
  #define SWAP_CLUSTER_MAX 32UL
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 1c6e0321205d..4761701d1721 100644
+index bf262e494f68..98d34db89df4 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -943,11 +943,25 @@ bool reuse_swap_page(struct page *page, int *total_mapcount)
+@@ -937,11 +937,25 @@ bool reuse_swap_page(struct page *page, int *total_mapcount)
  	count = page_trans_huge_mapcount(page, total_mapcount);
  	if (count <= 1 && PageSwapCache(page)) {
  		count += page_swapcount(page);
@@ -122,7 +123,7 @@ index 1c6e0321205d..4761701d1721 100644
  	return count <= 1;
  }
  
-@@ -2448,6 +2462,10 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
+@@ -2456,6 +2470,10 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
  		error = -ENOMEM;
  		goto bad_swap;
  	}

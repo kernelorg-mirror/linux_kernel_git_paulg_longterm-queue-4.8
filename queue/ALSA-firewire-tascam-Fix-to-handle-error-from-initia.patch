@@ -1,4 +1,4 @@
-From 6a2a2f45560a9cb7bc49820883b042e44f83726c Mon Sep 17 00:00:00 2001
+From 7b6fbb7325bcf0c98ebf6f7f9e1002663a55ee4d Mon Sep 17 00:00:00 2001
 From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Date: Tue, 3 Jan 2017 11:58:33 +0900
 Subject: [PATCH] ALSA: firewire-tascam: Fix to handle error from
@@ -14,6 +14,7 @@ This commit fixes the bug.
 Fixes: 35efa5c489de ("ALSA: firewire-tascam: add streaming functionality")
 Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/firewire/tascam/tascam-stream.c b/sound/firewire/tascam/tascam-stream.c
 index 4ad3bd7fd445..f1657a4e0621 100644
@@ -29,5 +30,5 @@ index 4ad3bd7fd445..f1657a4e0621 100644
  
  /* At bus reset, streaming is stopped and some registers are clear. */
 -- 
-2.5.0
+2.10.1
 

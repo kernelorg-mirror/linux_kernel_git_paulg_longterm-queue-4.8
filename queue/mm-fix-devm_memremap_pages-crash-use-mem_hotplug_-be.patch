@@ -1,4 +1,4 @@
-From f931ab479dd24cf7a2c6e2df19778406892591fb Mon Sep 17 00:00:00 2001
+From eb36ff41b3edd130a09114cde28bb18d60425c7b Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Tue, 10 Jan 2017 16:57:36 -0800
 Subject: [PATCH] mm: fix devm_memremap_pages crash, use mem_hotplug_{begin,
@@ -53,6 +53,7 @@ Cc: Christoph Hellwig <hch@lst.de>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/memremap.c b/kernel/memremap.c
 index b501e390bb34..9ecedc28b928 100644

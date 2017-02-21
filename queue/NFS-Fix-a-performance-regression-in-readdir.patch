@@ -1,4 +1,4 @@
-From 79f687a3de9e3ba2518b4ea33f38ca6cbe9133eb Mon Sep 17 00:00:00 2001
+From 0f3ab2bf84a06062db9b59adcd65f352d9cf7720 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@primarydata.com>
 Date: Sat, 19 Nov 2016 10:54:55 -0500
 Subject: [PATCH] NFS: Fix a performance regression in readdir
@@ -24,9 +24,10 @@ Fixes: 311324ad1713 ("NFS: Be more aggressive in using readdirplus...")
 Reviewed-by: Benjamin Coddington <bcodding@redhat.com>
 Tested-by: Benjamin Coddington <bcodding@redhat.com>
 Signed-off-by: Trond Myklebust <trond.myklebust@primarydata.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
-index f1ecfcc632eb..9220bc7b9cd7 100644
+index 6bc5a68e39f1..daca69b6b42b 100644
 --- a/fs/nfs/dir.c
 +++ b/fs/nfs/dir.c
 @@ -477,7 +477,7 @@ void nfs_force_use_readdirplus(struct inode *dir)
@@ -38,7 +39,7 @@ index f1ecfcc632eb..9220bc7b9cd7 100644
  	}
  }
  
-@@ -886,17 +886,6 @@ int uncached_readdir(nfs_readdir_descriptor_t *desc)
+@@ -878,17 +878,6 @@ int uncached_readdir(nfs_readdir_descriptor_t *desc)
  	goto out;
  }
  
@@ -56,7 +57,7 @@ index f1ecfcc632eb..9220bc7b9cd7 100644
  /* The file offset position represents the dirent entry number.  A
     last cookie cache takes care of the common case of reading the
     whole directory.
-@@ -928,7 +917,7 @@ static int nfs_readdir(struct file *file, struct dir_context *ctx)
+@@ -920,7 +909,7 @@ static int nfs_readdir(struct file *file, struct dir_context *ctx)
  	desc->decode = NFS_PROTO(inode)->decode_dirent;
  	desc->plus = nfs_use_readdirplus(inode, ctx) ? 1 : 0;
  

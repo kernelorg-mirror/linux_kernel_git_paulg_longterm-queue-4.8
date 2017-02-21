@@ -1,4 +1,4 @@
-From d49fac0a0c7b96ee8e8ff5f0419cf9720eb4b23a Mon Sep 17 00:00:00 2001
+From 5f29df654063f472b3c871a3eff75d1f2cd3da33 Mon Sep 17 00:00:00 2001
 From: Jeff Mahoney <jeffm@suse.com>
 Date: Tue, 20 Dec 2016 13:28:27 -0500
 Subject: [PATCH] btrfs: fix error handling when run_delayed_extent_op fails
@@ -15,9 +15,7 @@ Reported-by: Jon Nelson <jnelson-suse@jamponi.net>
 Signed-off-by: Jeff Mahoney <jeffm@suse.com>
 Reviewed-by: Liu Bo <bo.li.liu@oracle.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
----
- fs/btrfs/extent-tree.c | 3 +++
- 1 file changed, 3 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/extent-tree.c b/fs/btrfs/extent-tree.c
 index 6bd151c328e5..dfa22a7dc9f6 100644

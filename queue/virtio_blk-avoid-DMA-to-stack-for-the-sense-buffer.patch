@@ -1,4 +1,4 @@
-From a14d749fcebe97ddf6af6db3d1f6ece85c9ddcb9 Mon Sep 17 00:00:00 2001
+From ae5f8a26835808775940270237013c4a82693db7 Mon Sep 17 00:00:00 2001
 From: Christoph Hellwig <hch@lst.de>
 Date: Mon, 9 Jan 2017 08:56:23 -0700
 Subject: [PATCH] virtio_blk: avoid DMA to stack for the sense buffer
@@ -15,9 +15,10 @@ SCSI passthrough enabled.
 Signed-off-by: Christoph Hellwig <hch@lst.de>
 Cc: stable@vger.kernel.org # v4.9+
 Signed-off-by: Jens Axboe <axboe@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index 5545a679abd8..3c3b8f601469 100644
+index 93b1aaa5ba3b..6a62ef22db36 100644
 --- a/drivers/block/virtio_blk.c
 +++ b/drivers/block/virtio_blk.c
 @@ -56,6 +56,7 @@ struct virtblk_req {

@@ -1,4 +1,4 @@
-From b6369487091f405287d98697a526a9501bed834d Mon Sep 17 00:00:00 2001
+From 12d2a17208505631dd7e74e6268e47596dcb908f Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Thu, 15 Dec 2016 23:05:52 +0800
 Subject: [PATCH] sctp: sctp_transport_lookup_process should rcu_read_unlock
@@ -16,6 +16,7 @@ Fixes: 1cceda784980 ("sctp: fix the issue sctp_diag uses lock_sock in rcu_read_l
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/socket.c b/net/sctp/socket.c
 index 7b0e059bf13b..236088007e62 100644
@@ -47,5 +48,5 @@ index 7b0e059bf13b..236088007e62 100644
  }
  EXPORT_SYMBOL_GPL(sctp_transport_lookup_process);
 -- 
-2.5.0
+2.10.1
 

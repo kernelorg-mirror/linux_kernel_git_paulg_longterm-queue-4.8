@@ -1,4 +1,4 @@
-From 815a7141c4d1b11610dccb7fcbb38633759824f2 Mon Sep 17 00:00:00 2001
+From 70f274c2b5bb705166353b0d71264a131ac98bd7 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 1 Nov 2016 16:26:01 +0100
 Subject: [PATCH] powerpc/ibmebus: Fix further device reference leaks
@@ -11,9 +11,10 @@ devices during init and driver registration.
 Fixes: 55347cc9962f ("[POWERPC] ibmebus: Add device creation and bus probing based on of_device")
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/ibmebus.c b/arch/powerpc/kernel/ibmebus.c
-index c7d3ff7e101c..35f5244782d9 100644
+index c1ca9282f4a0..fa391738909b 100644
 --- a/arch/powerpc/kernel/ibmebus.c
 +++ b/arch/powerpc/kernel/ibmebus.c
 @@ -180,6 +180,7 @@ static int ibmebus_create_device(struct device_node *dn)

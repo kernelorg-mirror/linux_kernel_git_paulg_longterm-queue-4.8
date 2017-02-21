@@ -1,4 +1,4 @@
-From c02ebfdddbafa9a6a0f52fbd715e6bfa229af9d3 Mon Sep 17 00:00:00 2001
+From 110d2e125d65ae4b765aaed7d22b4353bb9f7c00 Mon Sep 17 00:00:00 2001
 From: Gabriel Krisman Bertazi <krisman@linux.vnet.ibm.com>
 Date: Wed, 28 Sep 2016 00:24:24 -0300
 Subject: [PATCH] blk-mq: Always schedule hctx->next_cpu
@@ -21,12 +21,13 @@ BLK_MQ_CPU_WORK_BATCH times in a row before switching to another CPU.
 Fixes: 0e87e58bf60e ("blk-mq: improve warning for running a queue on the wrong CPU")
 Signed-off-by: Gabriel Krisman Bertazi <krisman@linux.vnet.ibm.com>
 Signed-off-by: Jens Axboe <axboe@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/blk-mq.c b/block/blk-mq.c
-index 077c2416a955..6f5cb3f3dcac 100644
+index 494e0d800976..1f8413eebde8 100644
 --- a/block/blk-mq.c
 +++ b/block/blk-mq.c
-@@ -929,7 +929,7 @@ static int blk_mq_hctx_next_cpu(struct blk_mq_hw_ctx *hctx)
+@@ -916,7 +916,7 @@ static int blk_mq_hctx_next_cpu(struct blk_mq_hw_ctx *hctx)
  		return WORK_CPU_UNBOUND;
  
  	if (--hctx->next_cpu_batch <= 0) {
@@ -35,7 +36,7 @@ index 077c2416a955..6f5cb3f3dcac 100644
  
  		next_cpu = cpumask_next(hctx->next_cpu, hctx->cpumask);
  		if (next_cpu >= nr_cpu_ids)
-@@ -937,8 +937,6 @@ static int blk_mq_hctx_next_cpu(struct blk_mq_hw_ctx *hctx)
+@@ -924,8 +924,6 @@ static int blk_mq_hctx_next_cpu(struct blk_mq_hw_ctx *hctx)
  
  		hctx->next_cpu = next_cpu;
  		hctx->next_cpu_batch = BLK_MQ_CPU_WORK_BATCH;

@@ -1,4 +1,4 @@
-From 89d8232411a85b9a6b12fd5da4d07d8a138a8e0c Mon Sep 17 00:00:00 2001
+From 304d1d9ada09803d0b7d0ce259bc02944389ae0e Mon Sep 17 00:00:00 2001
 From: Richard Genoud <richard.genoud@gmail.com>
 Date: Tue, 13 Dec 2016 17:27:56 +0100
 Subject: [PATCH] tty/serial: atmel_serial: BUG: stop DMA from transmitting in
@@ -20,12 +20,13 @@ Cc: <stable@vger.kernel.org> (beware, this won't apply before 4.3)
 Signed-off-by: Richard Genoud <richard.genoud@gmail.com>
 Acked-by: Nicolas Ferre <nicolas.ferre@atmel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel_serial.c
-index 168b10cad47b..f9d42de5ab2d 100644
+index dd8fceb246a5..6deae1824894 100644
 --- a/drivers/tty/serial/atmel_serial.c
 +++ b/drivers/tty/serial/atmel_serial.c
-@@ -481,6 +481,14 @@ static void atmel_stop_tx(struct uart_port *port)
+@@ -480,6 +480,14 @@ static void atmel_stop_tx(struct uart_port *port)
  		/* disable PDC transmit */
  		atmel_uart_writel(port, ATMEL_PDC_PTCR, ATMEL_PDC_TXTDIS);
  	}
@@ -40,7 +41,7 @@ index 168b10cad47b..f9d42de5ab2d 100644
  	/* Disable interrupts */
  	atmel_uart_writel(port, ATMEL_US_IDR, atmel_port->tx_done_mask);
  
-@@ -513,6 +521,9 @@ static void atmel_start_tx(struct uart_port *port)
+@@ -512,6 +520,9 @@ static void atmel_start_tx(struct uart_port *port)
  
  	/* Enable interrupts */
  	atmel_uart_writel(port, ATMEL_US_IER, atmel_port->tx_done_mask);

@@ -1,4 +1,4 @@
-From e7ee2c089e94067d68475990bdeed211c8852917 Mon Sep 17 00:00:00 2001
+From 4592a0f5f3cfbb49fe8142b1ef89635720b507bb Mon Sep 17 00:00:00 2001
 From: Eric Ren <zren@suse.com>
 Date: Tue, 10 Jan 2017 16:57:33 -0800
 Subject: [PATCH] ocfs2: fix crash caused by stale lvb with fsdlm plugin
@@ -117,6 +117,7 @@ Cc: Junxiao Bi <junxiao.bi@oracle.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ocfs2/dlmglue.c b/fs/ocfs2/dlmglue.c
 index 83d576f6a287..77d1632e905d 100644

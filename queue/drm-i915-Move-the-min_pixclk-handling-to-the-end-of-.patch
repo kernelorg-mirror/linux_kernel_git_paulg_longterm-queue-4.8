@@ -1,4 +1,4 @@
-From 00b2b7288299a8c73c0c37b531a075ba5c849e67 Mon Sep 17 00:00:00 2001
+From 0012e265ff4a8ba257250bd3f8c0c6b49804c472 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
 Date: Tue, 20 Dec 2016 17:39:02 +0200
 Subject: [PATCH] drm/i915: Move the min_pixclk[] handling to the end of
@@ -25,12 +25,13 @@ Reviewed-by: Ander Conselvan de Oliveira <conselvan2@gmail.com>
 Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 (cherry picked from commit aca1ebf491518910df156f3dab6a66306bb52e28)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_display.c b/drivers/gpu/drm/i915/intel_display.c
-index 6daad8613760..3dc8724df400 100644
+index be9ed45f1c22..380427d52218 100644
 --- a/drivers/gpu/drm/i915/intel_display.c
 +++ b/drivers/gpu/drm/i915/intel_display.c
-@@ -16791,7 +16791,6 @@ static void intel_modeset_readout_hw_state(struct drm_device *dev)
+@@ -16194,7 +16194,6 @@ static void intel_modeset_readout_hw_state(struct drm_device *dev)
  
  	for_each_intel_crtc(dev, crtc) {
  		struct intel_crtc_state *crtc_state = crtc->config;
@@ -38,7 +39,7 @@ index 6daad8613760..3dc8724df400 100644
  
  		__drm_atomic_helper_crtc_destroy_state(&crtc_state->base);
  		memset(crtc_state, 0, sizeof(*crtc_state));
-@@ -16803,23 +16802,9 @@ static void intel_modeset_readout_hw_state(struct drm_device *dev)
+@@ -16206,23 +16205,9 @@ static void intel_modeset_readout_hw_state(struct drm_device *dev)
  		crtc->base.enabled = crtc_state->base.enable;
  		crtc->active = crtc_state->base.active;
  
@@ -63,7 +64,7 @@ index 6daad8613760..3dc8724df400 100644
  		readout_plane_state(crtc);
  
  		DRM_DEBUG_KMS("[CRTC:%d:%s] hw state readout: %s\n",
-@@ -16892,6 +16877,8 @@ static void intel_modeset_readout_hw_state(struct drm_device *dev)
+@@ -16296,6 +16281,8 @@ static void intel_modeset_readout_hw_state(struct drm_device *dev)
  	}
  
  	for_each_intel_crtc(dev, crtc) {
@@ -72,7 +73,7 @@ index 6daad8613760..3dc8724df400 100644
  		crtc->base.hwmode = crtc->config->base.adjusted_mode;
  
  		memset(&crtc->base.mode, 0, sizeof(crtc->base.mode));
-@@ -16919,10 +16906,23 @@ static void intel_modeset_readout_hw_state(struct drm_device *dev)
+@@ -16323,10 +16310,23 @@ static void intel_modeset_readout_hw_state(struct drm_device *dev)
  			 */
  			crtc->base.state->mode.private_flags = I915_MODE_FLAG_INHERITED;
  

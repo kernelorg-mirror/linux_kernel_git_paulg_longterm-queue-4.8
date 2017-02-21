@@ -1,4 +1,4 @@
-From f2950b78547ffb8475297ada6b92bc2d774d5461 Mon Sep 17 00:00:00 2001
+From ebd5f2c925c68db06a9b6d65a47bd644c8f6fb8c Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Fri, 6 Jan 2017 19:15:13 +0100
 Subject: [PATCH] USB: serial: ch341: fix open error handling
@@ -11,12 +11,13 @@ open.
 Fixes: 664d5df92e88 ("USB: usb-serial ch341: support for DTR/RTS/CTS")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
-index 0cc5056b304d..8f41d4385f1c 100644
+index a7a16c6ced62..0a2420063098 100644
 --- a/drivers/usb/serial/ch341.c
 +++ b/drivers/usb/serial/ch341.c
-@@ -319,7 +319,7 @@ static int ch341_open(struct tty_struct *tty, struct usb_serial_port *port)
+@@ -314,7 +314,7 @@ static int ch341_open(struct tty_struct *tty, struct usb_serial_port *port)
  
  	r = ch341_configure(serial->dev, priv);
  	if (r)
@@ -25,7 +26,7 @@ index 0cc5056b304d..8f41d4385f1c 100644
  
  	if (tty)
  		ch341_set_termios(tty, port, NULL);
-@@ -329,12 +329,19 @@ static int ch341_open(struct tty_struct *tty, struct usb_serial_port *port)
+@@ -324,12 +324,19 @@ static int ch341_open(struct tty_struct *tty, struct usb_serial_port *port)
  	if (r) {
  		dev_err(&port->dev, "%s - failed to submit interrupt urb: %d\n",
  			__func__, r);

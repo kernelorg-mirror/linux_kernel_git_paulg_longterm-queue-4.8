@@ -1,4 +1,4 @@
-From 926d93a33e59b2729afdbad357233c17184de9d2 Mon Sep 17 00:00:00 2001
+From 0869f98784c0bbce4cdd3d56acceb0758f0d2e68 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsa@cumulusnetworks.com>
 Date: Tue, 3 Jan 2017 09:37:55 -0800
 Subject: [PATCH] net: vrf: Add missing Rx counters
@@ -12,12 +12,13 @@ Fixes: 74b20582ac38 ("net: l3mdev: Add hook in ip and ipv6")
 Reported-by: Dinesh Dutt <ddutt@cumulusnetworks.com>
 Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
-index 7532646c3b7b..23dfb0eac098 100644
+index e823fcb94c66..45510c78c9f0 100644
 --- a/drivers/net/vrf.c
 +++ b/drivers/net/vrf.c
-@@ -967,6 +967,7 @@ static struct sk_buff *vrf_ip6_rcv(struct net_device *vrf_dev,
+@@ -907,6 +907,7 @@ static struct sk_buff *vrf_ip6_rcv(struct net_device *vrf_dev,
  	 */
  	need_strict = rt6_need_strict(&ipv6_hdr(skb)->daddr);
  	if (!ipv6_ndisc_frame(skb) && !need_strict) {
@@ -25,7 +26,7 @@ index 7532646c3b7b..23dfb0eac098 100644
  		skb->dev = vrf_dev;
  		skb->skb_iif = vrf_dev->ifindex;
  
-@@ -1011,6 +1012,8 @@ static struct sk_buff *vrf_ip_rcv(struct net_device *vrf_dev,
+@@ -947,6 +948,8 @@ static struct sk_buff *vrf_ip_rcv(struct net_device *vrf_dev,
  		goto out;
  	}
  
@@ -35,5 +36,5 @@ index 7532646c3b7b..23dfb0eac098 100644
  	dev_queue_xmit_nit(skb, vrf_dev);
  	skb_pull(skb, skb->mac_len);
 -- 
-2.5.0
+2.10.1
 

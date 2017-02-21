@@ -1,4 +1,4 @@
-From 93362fa47fe98b62e4a34ab408c4a418432e7939 Mon Sep 17 00:00:00 2001
+From e86352cda9ea4f2ef8a74f042fa1073cfc3aedfc Mon Sep 17 00:00:00 2001
 From: Zhou Chengming <zhouchengming1@huawei.com>
 Date: Fri, 6 Jan 2017 09:32:32 +0800
 Subject: [PATCH] sysctl: Drop reference added by grab_header in
@@ -60,12 +60,13 @@ Tested-by: Yang Shukui <yangshukui@huawei.com>
 Signed-off-by: Zhou Chengming <zhouchengming1@huawei.com>
 Acked-by: Al Viro <viro@ZenIV.linux.org.uk>
 Signed-off-by: Eric W. Biederman <ebiederm@xmission.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/proc/proc_sysctl.c b/fs/proc/proc_sysctl.c
-index 55313d994895..d4e37acd4821 100644
+index 1b93650dda2f..8b10a8f480ae 100644
 --- a/fs/proc/proc_sysctl.c
 +++ b/fs/proc/proc_sysctl.c
-@@ -709,7 +709,7 @@ static int proc_sys_readdir(struct file *file, struct dir_context *ctx)
+@@ -704,7 +704,7 @@ static int proc_sys_readdir(struct file *file, struct dir_context *ctx)
  	ctl_dir = container_of(head, struct ctl_dir, header);
  
  	if (!dir_emit_dots(file, ctx))
@@ -74,7 +75,7 @@ index 55313d994895..d4e37acd4821 100644
  
  	pos = 2;
  
-@@ -719,6 +719,7 @@ static int proc_sys_readdir(struct file *file, struct dir_context *ctx)
+@@ -714,6 +714,7 @@ static int proc_sys_readdir(struct file *file, struct dir_context *ctx)
  			break;
  		}
  	}

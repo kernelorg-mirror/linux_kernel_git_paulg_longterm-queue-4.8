@@ -1,4 +1,4 @@
-From cff52e5fc4cfc978b7df898dc14a0492c7ef0ae8 Mon Sep 17 00:00:00 2001
+From 8525cf74c17e80b87f47a060aed9f5bbb700d788 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 18 Oct 2016 00:13:39 +0200
 Subject: [PATCH] drm: avoid uninitialized timestamp use in wait_vblank
@@ -25,9 +25,10 @@ Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Reviewed-by: Mario Kleiner <mario.kleiner.de@gmail.com>
 Signed-off-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Link: http://patchwork.freedesktop.org/patch/msgid/20161017221355.1861551-6-arnd@arndb.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_irq.c b/drivers/gpu/drm/drm_irq.c
-index b969a64a1514..48a6167f5e7b 100644
+index 77f357b2c386..e02ab9dc4e25 100644
 --- a/drivers/gpu/drm/drm_irq.c
 +++ b/drivers/gpu/drm/drm_irq.c
 @@ -952,8 +952,10 @@ static u32 drm_vblank_count_and_time(struct drm_device *dev, unsigned int pipe,

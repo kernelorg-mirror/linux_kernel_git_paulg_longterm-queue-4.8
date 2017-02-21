@@ -1,4 +1,4 @@
-From b6a50cddbcbda7105355898ead18f1a647c22520 Mon Sep 17 00:00:00 2001
+From 010dd84dd158569f45893be75d4e271aaf5c13c8 Mon Sep 17 00:00:00 2001
 From: Yazen Ghannam <Yazen.Ghannam@amd.com>
 Date: Tue, 8 Nov 2016 16:30:54 +0100
 Subject: [PATCH] x86/cpu/AMD: Clean up cpu_llc_id assignment per topology
@@ -49,6 +49,7 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Link: http://lkml.kernel.org/r/20161108153054.bs3sajbyevq6a6uu@pd.tnic
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/amd.c b/arch/x86/kernel/cpu/amd.c
 index 1e81a37c034e..4daad1e39352 100644

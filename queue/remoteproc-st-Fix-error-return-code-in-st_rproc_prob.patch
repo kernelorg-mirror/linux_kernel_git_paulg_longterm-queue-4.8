@@ -1,4 +1,4 @@
-From 1d701d3dd8caf6660ff33c3c23a115b4649c5cdb Mon Sep 17 00:00:00 2001
+From be1ddf214576d24d67eacad7dd8aeb4d2067fe8f Mon Sep 17 00:00:00 2001
 From: Wei Yongjun <weiyongjun1@huawei.com>
 Date: Mon, 17 Oct 2016 16:23:35 +0000
 Subject: [PATCH] remoteproc: st: Fix error return code in st_rproc_probe()
@@ -11,9 +11,10 @@ handling case instead of 0, as done elsewhere in this function.
 Fixes: 63edb0310a5c ("remoteproc: Supply controller driver for ST's Remote Processors")
 Signed-off-by: Wei Yongjun <weiyongjun1@huawei.com>
 Signed-off-by: Bjorn Andersson <bjorn.andersson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/remoteproc/st_remoteproc.c b/drivers/remoteproc/st_remoteproc.c
-index ae8963fcc8c8..da4e152e9733 100644
+index 6f056caa8a56..3ca136e017ad 100644
 --- a/drivers/remoteproc/st_remoteproc.c
 +++ b/drivers/remoteproc/st_remoteproc.c
 @@ -245,8 +245,10 @@ static int st_rproc_probe(struct platform_device *pdev)

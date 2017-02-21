@@ -1,4 +1,4 @@
-From 3344ed30791af66dbbad5f375008f3d1863b6c99 Mon Sep 17 00:00:00 2001
+From c857fe972f5df3da3f228e3387cbfa929be21b1d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 9 Dec 2016 19:29:09 +0100
 Subject: [PATCH] x86/bugs: Separate AMD E400 erratum and C1E bug
@@ -39,12 +39,13 @@ Signed-off-by: Borislav Petkov <bp@suse.de>
 Cc: Jiri Olsa <jolsa@redhat.com>
 Link: http://lkml.kernel.org/r/20161209182912.2726-3-bp@alien8.de
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/cpufeatures.h b/arch/x86/include/asm/cpufeatures.h
-index a39629206864..ed10b5bf9b93 100644
+index 92a8308b96f6..74c0f8544ccf 100644
 --- a/arch/x86/include/asm/cpufeatures.h
 +++ b/arch/x86/include/asm/cpufeatures.h
-@@ -311,4 +311,6 @@
+@@ -310,4 +310,6 @@
  #define X86_BUG_NULL_SEG	X86_BUG(10) /* Nulling a selector preserves the base */
  #define X86_BUG_SWAPGS_FENCE	X86_BUG(11) /* SWAPGS without input dep on GS */
  #define X86_BUG_MONITOR		X86_BUG(12) /* IPI required to wake up remote CPU */
@@ -52,7 +53,7 @@ index a39629206864..ed10b5bf9b93 100644
 +
  #endif /* _ASM_X86_CPUFEATURES_H */
 diff --git a/arch/x86/kernel/cpu/amd.c b/arch/x86/kernel/cpu/amd.c
-index b81fe2d63e15..ae26c282f5d3 100644
+index 4daad1e39352..71cae73a5076 100644
 --- a/arch/x86/kernel/cpu/amd.c
 +++ b/arch/x86/kernel/cpu/amd.c
 @@ -20,6 +20,10 @@
@@ -66,7 +67,7 @@ index b81fe2d63e15..ae26c282f5d3 100644
  /*
   * nodes_per_socket: Stores the number of nodes per socket.
   * Refer to Fam15h Models 00-0fh BKDG - CPUID Fn8000_001E_ECX
-@@ -589,11 +593,16 @@ static void early_init_amd(struct cpuinfo_x86 *c)
+@@ -592,11 +596,16 @@ static void early_init_amd(struct cpuinfo_x86 *c)
  	/* F16h erratum 793, CVE-2013-6885 */
  	if (c->x86 == 0x16 && c->x86_model <= 0xf)
  		msr_set_bit(MSR_AMD64_LS_CFG, 15);
@@ -87,7 +88,7 @@ index b81fe2d63e15..ae26c282f5d3 100644
  
  static void init_amd_k8(struct cpuinfo_x86 *c)
  {
-@@ -774,9 +783,6 @@ static void init_amd(struct cpuinfo_x86 *c)
+@@ -777,9 +786,6 @@ static void init_amd(struct cpuinfo_x86 *c)
  	if (c->x86 > 0x11)
  		set_cpu_cap(c, X86_FEATURE_ARAT);
  
@@ -98,10 +99,10 @@ index b81fe2d63e15..ae26c282f5d3 100644
  
  	/* 3DNow or LM implies PREFETCHW */
 diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
-index ee023919e476..29bbbce4f2fd 100644
+index 62c0b0ea2ce4..936b2504cc9d 100644
 --- a/arch/x86/kernel/process.c
 +++ b/arch/x86/kernel/process.c
-@@ -401,8 +401,7 @@ void select_idle_routine(const struct cpuinfo_x86 *c)
+@@ -447,8 +447,7 @@ void select_idle_routine(const struct cpuinfo_x86 *c)
  	if (x86_idle || boot_option_idle_override == IDLE_POLL)
  		return;
  

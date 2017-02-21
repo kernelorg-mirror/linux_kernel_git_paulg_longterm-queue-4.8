@@ -1,4 +1,4 @@
-From 9376cad2073d2c122864754ea5f80025c8507b0b Mon Sep 17 00:00:00 2001
+From af4dfc6daaa5b54c0c1c38811d6fd4b0f972e16b Mon Sep 17 00:00:00 2001
 From: Christophe Jaillet <christophe.jaillet@wanadoo.fr>
 Date: Fri, 28 Oct 2016 11:09:45 +0200
 Subject: [PATCH] drm/tegra: dpaux: Fix error handling
@@ -15,6 +15,7 @@ Fixes: 0751bb5c44fe ("drm/tegra: dpaux: Add pinctrl support")
 Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
 Acked-by: Jon Hunter <jonathanh@nvidia.com>
 Signed-off-by: Thierry Reding <treding@nvidia.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/tegra/dpaux.c b/drivers/gpu/drm/tegra/dpaux.c
 index 059f409556d5..2fde44c3a1b3 100644

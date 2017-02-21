@@ -1,4 +1,4 @@
-From e7ccfc4ccb703e0f033bd4617580039898e912dd Mon Sep 17 00:00:00 2001
+From 36a3b580268cb105be604f62241958b215a4769c Mon Sep 17 00:00:00 2001
 From: Minchan Kim <minchan@kernel.org>
 Date: Tue, 10 Jan 2017 16:58:18 -0800
 Subject: [PATCH] zram: revalidate disk under init_lock
@@ -27,12 +27,13 @@ Cc: Darrick J. Wong <darrick.wong@oracle.com>
 Cc: <stable@vger.kernel.org> [4.7+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 15f58ab44d0b..195376b4472b 100644
+index 5497f7fc44d0..c0b95dd36101 100644
 --- a/drivers/block/zram/zram_drv.c
 +++ b/drivers/block/zram/zram_drv.c
-@@ -1095,14 +1095,8 @@ static ssize_t disksize_store(struct device *dev,
+@@ -1094,14 +1094,8 @@ static ssize_t disksize_store(struct device *dev,
  	zram->comp = comp;
  	zram->disksize = disksize;
  	set_capacity(zram->disk, zram->disksize >> SECTOR_SHIFT);

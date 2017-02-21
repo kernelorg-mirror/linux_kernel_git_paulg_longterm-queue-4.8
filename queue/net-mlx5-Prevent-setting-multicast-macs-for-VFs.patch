@@ -1,4 +1,4 @@
-From 78b9fcd7c95b051d9d4ae0450a18eba1d3c80b37 Mon Sep 17 00:00:00 2001
+From 1269da40758b88ce6cd30fb27a60739c05a70701 Mon Sep 17 00:00:00 2001
 From: Mohamad Haj Yahia <mohamad@mellanox.com>
 Date: Wed, 28 Dec 2016 14:58:37 +0200
 Subject: [PATCH] net/mlx5: Prevent setting multicast macs for VFs
@@ -13,9 +13,7 @@ Fixes: 77256579c6b4 ('net/mlx5: E-Switch, Introduce Vport administration functio
 Signed-off-by: Mohamad Haj Yahia <mohamad@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
----
- drivers/net/ethernet/mellanox/mlx5/core/eswitch.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
 index b247949df135..d0c0e39a1dd0 100644

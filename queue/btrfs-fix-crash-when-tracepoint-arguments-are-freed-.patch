@@ -1,4 +1,4 @@
-From ac0c7cf8be00f269f82964cf7b144ca3edc5dbc4 Mon Sep 17 00:00:00 2001
+From 2ae881799e48e279ef3f22847dd23f0ba8edbe03 Mon Sep 17 00:00:00 2001
 From: David Sterba <dsterba@suse.com>
 Date: Fri, 6 Jan 2017 14:12:51 +0100
 Subject: [PATCH] btrfs: fix crash when tracepoint arguments are freed by wq
@@ -19,6 +19,7 @@ CC: stable@vger.kernel.org # 4.8+
 Reported-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Reviewed-by: Qu Wenruo <quwenruo@cn.fujitsu.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/async-thread.c b/fs/btrfs/async-thread.c
 index 63d197724519..ff0b0be92d61 100644
@@ -77,10 +78,10 @@ index 63d197724519..ff0b0be92d61 100644
  
  void btrfs_init_work(struct btrfs_work *work, btrfs_work_func_t uniq_func,
 diff --git a/include/trace/events/btrfs.h b/include/trace/events/btrfs.h
-index c14bed4ab097..b09225c77676 100644
+index e030d6f6c19a..6d7fe1169956 100644
 --- a/include/trace/events/btrfs.h
 +++ b/include/trace/events/btrfs.h
-@@ -1157,22 +1157,26 @@ DECLARE_EVENT_CLASS(btrfs__work,
+@@ -1162,22 +1162,26 @@ DECLARE_EVENT_CLASS(btrfs__work,
  		   __entry->func, __entry->ordered_func, __entry->ordered_free)
  );
  
@@ -114,7 +115,7 @@ index c14bed4ab097..b09225c77676 100644
  );
  
  DEFINE_EVENT(btrfs__work, btrfs_work_queued,
-@@ -1191,9 +1195,9 @@ DEFINE_EVENT(btrfs__work, btrfs_work_sched,
+@@ -1196,9 +1200,9 @@ DEFINE_EVENT(btrfs__work, btrfs_work_sched,
  
  DEFINE_EVENT(btrfs__work__done, btrfs_all_work_done,
  

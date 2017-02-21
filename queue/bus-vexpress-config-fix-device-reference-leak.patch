@@ -1,4 +1,4 @@
-From c090959b9dd8c87703e275079aa4b4a824ba3f8e Mon Sep 17 00:00:00 2001
+From 646e512cbeba9c7e049ff450d66cfc4719c6d725 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Wed, 16 Nov 2016 17:31:30 +0000
 Subject: [PATCH] bus: vexpress-config: fix device reference leak
@@ -12,6 +12,7 @@ Fixes: 3b9334ac835b ("mfd: vexpress: Convert custom func API to regmap")
 Acked-by: Sudeep Holla <sudeep.holla@arm.com>
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/bus/vexpress-config.c b/drivers/bus/vexpress-config.c
 index 9efdf1de4035..493e7b9fc813 100644

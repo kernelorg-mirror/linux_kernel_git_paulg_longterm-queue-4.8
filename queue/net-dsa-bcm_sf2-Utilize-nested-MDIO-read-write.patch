@@ -1,4 +1,4 @@
-From 2cfe8f8290bd28cf1ee67db914a6e76cf8e6437b Mon Sep 17 00:00:00 2001
+From f184f611208cd592ae2dfb2da70800523e980eba Mon Sep 17 00:00:00 2001
 From: Florian Fainelli <f.fainelli@gmail.com>
 Date: Sat, 7 Jan 2017 21:01:57 -0800
 Subject: [PATCH] net: dsa: bcm_sf2: Utilize nested MDIO read/write
@@ -12,12 +12,13 @@ Fixes: 461cd1b03e32 ("net: dsa: bcm_sf2: Register our slave MDIO bus")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
-index 2f9f910c0e40..2ce7ae97ac91 100644
+index 4036865b7c08..9ae14552cae6 100644
 --- a/drivers/net/dsa/bcm_sf2.c
 +++ b/drivers/net/dsa/bcm_sf2.c
-@@ -393,7 +393,7 @@ static int bcm_sf2_sw_mdio_read(struct mii_bus *bus, int addr, int regnum)
+@@ -965,7 +965,7 @@ static int bcm_sf2_sw_mdio_read(struct mii_bus *bus, int addr, int regnum)
  	if (addr == BRCM_PSEUDO_PHY_ADDR && priv->indir_phy_mask & BIT(addr))
  		return bcm_sf2_sw_indir_rw(priv, 1, addr, regnum, 0);
  	else
@@ -26,7 +27,7 @@ index 2f9f910c0e40..2ce7ae97ac91 100644
  }
  
  static int bcm_sf2_sw_mdio_write(struct mii_bus *bus, int addr, int regnum,
-@@ -407,7 +407,7 @@ static int bcm_sf2_sw_mdio_write(struct mii_bus *bus, int addr, int regnum,
+@@ -979,7 +979,7 @@ static int bcm_sf2_sw_mdio_write(struct mii_bus *bus, int addr, int regnum,
  	if (addr == BRCM_PSEUDO_PHY_ADDR && priv->indir_phy_mask & BIT(addr))
  		bcm_sf2_sw_indir_rw(priv, 0, addr, regnum, val);
  	else
@@ -36,5 +37,5 @@ index 2f9f910c0e40..2ce7ae97ac91 100644
  	return 0;
  }
 -- 
-2.5.0
+2.10.1
 

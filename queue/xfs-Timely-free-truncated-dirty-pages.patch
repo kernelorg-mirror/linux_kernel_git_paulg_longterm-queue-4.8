@@ -1,4 +1,4 @@
-From 0a417b8dc1f10b03e8f558b8a831f07ec4c23795 Mon Sep 17 00:00:00 2001
+From d4e1593a4759737394977ee86b260cfdb15392c7 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Wed, 11 Jan 2017 10:20:04 -0800
 Subject: [PATCH] xfs: Timely free truncated dirty pages
@@ -39,12 +39,13 @@ Fixes: 99579ccec4e271c3d4d4e7c946058766812afdab
 Signed-off-by: Jan Kara <jack@suse.cz>
 Reviewed-by: Brian Foster <bfoster@redhat.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
-index 0f56fcd3a5d5..631e7c0e0a29 100644
+index c7ebaf172950..fa15390d9692 100644
 --- a/fs/xfs/xfs_aops.c
 +++ b/fs/xfs/xfs_aops.c
-@@ -1152,19 +1152,22 @@ xfs_vm_releasepage(
+@@ -1057,19 +1057,22 @@ xfs_vm_releasepage(
  	 * block_invalidatepage() can send pages that are still marked dirty
  	 * but otherwise have invalidated buffers.
  	 *

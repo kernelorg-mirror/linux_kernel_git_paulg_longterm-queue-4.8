@@ -1,4 +1,4 @@
-From 283c95d0e3891b64087706b344a4b545d04a6e62 Mon Sep 17 00:00:00 2001
+From 012ce7802acea90caed55ea8f6f034d2d62d6b35 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Radim=20Kr=C4=8Dm=C3=A1=C5=99?= <rkrcmar@redhat.com>
 Date: Wed, 9 Nov 2016 19:07:06 +0100
 Subject: [PATCH] KVM: x86: emulate FXSAVE and FXRSTOR
@@ -32,12 +32,13 @@ fxsave/fxrstor will only be emulated on early Intels, so KVM can't do
 much to improve the situation.
 
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
-index 6af3cac6ec89..7d4f9b7f06ee 100644
+index a1427f740998..8994d23bc45d 100644
 --- a/arch/x86/kvm/emulate.c
 +++ b/arch/x86/kvm/emulate.c
-@@ -3883,6 +3883,131 @@ static int em_movsxd(struct x86_emulate_ctxt *ctxt)
+@@ -3894,6 +3894,131 @@ static int em_movsxd(struct x86_emulate_ctxt *ctxt)
  	return X86EMUL_CONTINUE;
  }
  
@@ -169,7 +170,7 @@ index 6af3cac6ec89..7d4f9b7f06ee 100644
  static bool valid_cr(int nr)
  {
  	switch (nr) {
-@@ -4235,7 +4360,9 @@ static const struct gprefix pfx_0f_ae_7 = {
+@@ -4246,7 +4371,9 @@ static const struct gprefix pfx_0f_ae_7 = {
  };
  
  static const struct group_dual group15 = { {

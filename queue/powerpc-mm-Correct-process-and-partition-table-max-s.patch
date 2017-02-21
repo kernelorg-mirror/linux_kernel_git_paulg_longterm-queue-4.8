@@ -1,4 +1,4 @@
-From 555c16328ae6d75a90e234eac9b51998d68f185b Mon Sep 17 00:00:00 2001
+From aaa697ca4579fab40ef1e05e45c05355b5406d1b Mon Sep 17 00:00:00 2001
 From: Suraj Jitindar Singh <sjitindarsingh@gmail.com>
 Date: Wed, 9 Nov 2016 16:36:33 +1100
 Subject: [PATCH] powerpc/mm: Correct process and partition table max size
@@ -22,12 +22,13 @@ Signed-off-by: Suraj Jitindar Singh <sjitindarsingh@gmail.com>
 Reviewed-by: Balbir Singh <bsingharora@gmail.com>
 Reviewed-by: Aneesh Kumar K.V <aneesh.kumar@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/pgtable-radix.c b/arch/powerpc/mm/pgtable-radix.c
-index 525c36ebbc8d..e93e38455d59 100644
+index af897d91d09f..4948713fae8e 100644
 --- a/arch/powerpc/mm/pgtable-radix.c
 +++ b/arch/powerpc/mm/pgtable-radix.c
-@@ -159,7 +159,7 @@ static void __init radix_init_pgtable(void)
+@@ -159,7 +159,7 @@ redo:
  	 * Allocate Partition table and process table for the
  	 * host.
  	 */

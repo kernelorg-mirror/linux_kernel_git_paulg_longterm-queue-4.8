@@ -1,4 +1,4 @@
-From d3fe959f81024072068e9ed86b39c2acfd7462a9 Mon Sep 17 00:00:00 2001
+From 39bbdbc258bfb4e08f2323a064d86f635ed0e685 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Radim=20Kr=C4=8Dm=C3=A1=C5=99?= <rkrcmar@redhat.com>
 Date: Tue, 8 Nov 2016 20:54:16 +0100
 Subject: [PATCH] KVM: x86: add Align16 instruction flag
@@ -12,9 +12,10 @@ Needed for FXSAVE and FXRSTOR.
 
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
-index cbd7b92585bb..eb74d3b56e1c 100644
+index 40364cd03c6b..7a6f9fa20485 100644
 --- a/arch/x86/kvm/emulate.c
 +++ b/arch/x86/kvm/emulate.c
 @@ -171,6 +171,7 @@

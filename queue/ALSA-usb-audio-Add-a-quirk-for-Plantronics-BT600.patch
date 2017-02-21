@@ -1,4 +1,4 @@
-From 2e40795c3bf344cfb5220d94566205796e3ef19a Mon Sep 17 00:00:00 2001
+From f62dce9f38eacb1dcfaca695884c6350be4c4d4d Mon Sep 17 00:00:00 2001
 From: Dennis Kadioglu <denk@post.com>
 Date: Mon, 9 Jan 2017 17:10:46 +0100
 Subject: [PATCH] ALSA: usb-audio: Add a quirk for Plantronics BT600
@@ -13,9 +13,10 @@ avoids those error messages.
 Signed-off-by: Dennis Kadioglu <denk@post.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index b3fd2382fdd9..eb4b9f7a571e 100644
+index 152292e5ee2b..8323d60a0e14 100644
 --- a/sound/usb/quirks.c
 +++ b/sound/usb/quirks.c
 @@ -1135,6 +1135,7 @@ bool snd_usb_get_sample_rate_quirk(struct snd_usb_audio *chip)
@@ -27,5 +28,5 @@ index b3fd2382fdd9..eb4b9f7a571e 100644
  	case USB_ID(0x047F, 0xAA05): /* Plantronics DA45 */
  	case USB_ID(0x04D8, 0xFEEA): /* Benchmark DAC1 Pre */
 -- 
-2.5.0
+2.10.1
 

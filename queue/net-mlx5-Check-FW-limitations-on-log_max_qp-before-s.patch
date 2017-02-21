@@ -1,4 +1,4 @@
-From 54b3602ba4c3d529a18c8897a208e3e6a225f58e Mon Sep 17 00:00:00 2001
+From ec6e339c47f74ed9a9fcdc27ea89b8252e97aa63 Mon Sep 17 00:00:00 2001
 From: Noa Osherovich <noaos@mellanox.com>
 Date: Wed, 28 Dec 2016 14:58:32 +0200
 Subject: [PATCH] net/mlx5: Check FW limitations on log_max_qp before setting
@@ -13,6 +13,7 @@ Fixes: 938fe83c8dcb ('net/mlx5_core: New device capabilities...')
 Signed-off-by: Noa Osherovich <noaos@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
 index 2385bae92672..35307e2e0cab 100644
@@ -33,5 +34,5 @@ index 2385bae92672..35307e2e0cab 100644
  		MLX5_SET(cmd_hca_cap, set_hca_cap, log_max_qp,
  			 prof->log_max_qp);
 -- 
-2.5.0
+2.10.1
 

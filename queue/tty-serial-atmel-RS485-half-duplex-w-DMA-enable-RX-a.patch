@@ -1,4 +1,4 @@
-From b389f173aaa1204d6dc1f299082a162eb0491545 Mon Sep 17 00:00:00 2001
+From 57eaf84ab643c57e683bfaf46fb9792bc3267fce Mon Sep 17 00:00:00 2001
 From: Richard Genoud <richard.genoud@gmail.com>
 Date: Tue, 6 Dec 2016 13:05:33 +0100
 Subject: [PATCH] tty/serial: atmel: RS485 half duplex w/DMA: enable RX after
@@ -31,12 +31,13 @@ Tested-by: Gil Weber <webergil@gmail.com>
 Signed-off-by: Richard Genoud <richard.genoud@gmail.com>
 Acked-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel_serial.c
-index f9d42de5ab2d..fabbe76203bb 100644
+index 21aeac59df48..dd8fceb246a5 100644
 --- a/drivers/tty/serial/atmel_serial.c
 +++ b/drivers/tty/serial/atmel_serial.c
-@@ -809,6 +809,11 @@ static void atmel_complete_tx_dma(void *arg)
+@@ -797,6 +797,11 @@ static void atmel_complete_tx_dma(void *arg)
  	 */
  	if (!uart_circ_empty(xmit))
  		atmel_tasklet_schedule(atmel_port, &atmel_port->tasklet_tx);
@@ -48,7 +49,7 @@ index f9d42de5ab2d..fabbe76203bb 100644
  
  	spin_unlock_irqrestore(&port->lock, flags);
  }
-@@ -911,12 +916,6 @@ static void atmel_tx_dma(struct uart_port *port)
+@@ -899,12 +904,6 @@ static void atmel_tx_dma(struct uart_port *port)
  		desc->callback = atmel_complete_tx_dma;
  		desc->callback_param = atmel_port;
  		atmel_port->cookie_tx = dmaengine_submit(desc);

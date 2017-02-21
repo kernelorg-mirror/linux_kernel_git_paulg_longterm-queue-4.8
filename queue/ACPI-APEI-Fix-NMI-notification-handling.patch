@@ -1,4 +1,4 @@
-From a545715d2dae8d071c5b06af947b07ffa846b288 Mon Sep 17 00:00:00 2001
+From c3fbdb66039296b776d3bbf80c3460fa519894c5 Mon Sep 17 00:00:00 2001
 From: Prarit Bhargava <prarit@redhat.com>
 Date: Wed, 30 Nov 2016 08:19:39 -0500
 Subject: [PATCH] ACPI / APEI: Fix NMI notification handling
@@ -45,9 +45,10 @@ Fixes: 2383844d4850 (GHES: Elliminate double-loop in the NMI handler)
 Signed-off-by: Prarit Bhargava <prarit@redhat.com>
 Reviewed-by: Borislav Petkov <bp@suse.de>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index 0d099a24f776..e53bef6cf53c 100644
+index caea575f25f8..88ed1535ed5e 100644
 --- a/drivers/acpi/apei/ghes.c
 +++ b/drivers/acpi/apei/ghes.c
 @@ -852,6 +852,8 @@ static int ghes_notify_nmi(unsigned int cmd, struct pt_regs *regs)

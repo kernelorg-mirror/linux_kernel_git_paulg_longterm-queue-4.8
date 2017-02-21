@@ -1,4 +1,4 @@
-From b6fc513da50c5dbc457a8ad6b58b046a6a68fd9d Mon Sep 17 00:00:00 2001
+From bf198b67e9bbbe5b7bf773f021643f99a2dac3e9 Mon Sep 17 00:00:00 2001
 From: Pavel Rojtberg <rojtberg@gmail.com>
 Date: Tue, 27 Dec 2016 11:44:51 -0800
 Subject: [PATCH] Input: xpad - use correct product id for x360w controllers
@@ -17,12 +17,13 @@ see https://github.com/paroj/xpad/issues/54
 
 Signed-off-by: Pavel Rojtberg <rojtberg@gmail.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-index 6d9499658671..c7d5b2b643d1 100644
+index 83af17ad0f1f..bbe15243b8e7 100644
 --- a/drivers/input/joystick/xpad.c
 +++ b/drivers/input/joystick/xpad.c
-@@ -1377,6 +1377,12 @@ static int xpad_init_input(struct usb_xpad *xpad)
+@@ -1376,6 +1376,12 @@ static int xpad_init_input(struct usb_xpad *xpad)
  	input_dev->name = xpad->name;
  	input_dev->phys = xpad->phys;
  	usb_to_input_id(xpad->udev, &input_dev->id);

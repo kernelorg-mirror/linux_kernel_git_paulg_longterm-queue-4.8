@@ -1,4 +1,4 @@
-From b5a10c5f7532b7473776da87e67f8301bbc32693 Mon Sep 17 00:00:00 2001
+From f01a87597917075888b854b4fb30cd687a01d623 Mon Sep 17 00:00:00 2001
 From: "Guilherme G. Piccoli" <gpiccoli@linux.vnet.ibm.com>
 Date: Wed, 28 Dec 2016 22:13:15 -0200
 Subject: [PATCH] nvme: apply DELAY_BEFORE_CHK_RDY quirk at probe time too
@@ -34,12 +34,13 @@ Reported-by: Zachary D. Myers <zdmyers@us.ibm.com>
 Signed-off-by: Guilherme G. Piccoli <gpiccoli@linux.vnet.ibm.com>
 Acked-by: Jeffrey Lien <Jeff.Lien@wdc.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 2fc86dc7a8df..8a3c3e32a704 100644
+index 2feacc70bf61..f56fa1cff25d 100644
 --- a/drivers/nvme/host/core.c
 +++ b/drivers/nvme/host/core.c
-@@ -1106,12 +1106,7 @@ int nvme_disable_ctrl(struct nvme_ctrl *ctrl, u64 cap)
+@@ -1112,12 +1112,7 @@ int nvme_disable_ctrl(struct nvme_ctrl *ctrl, u64 cap)
  	if (ret)
  		return ret;
  

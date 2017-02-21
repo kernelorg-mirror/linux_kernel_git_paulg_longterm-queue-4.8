@@ -1,4 +1,4 @@
-From 5da889c795b1fbefc9d8f058b54717ab8ab17891 Mon Sep 17 00:00:00 2001
+From 016473d12792b0add849cd3acec62014d3687dc8 Mon Sep 17 00:00:00 2001
 From: Mark Rutland <mark.rutland@arm.com>
 Date: Thu, 24 Nov 2016 10:25:12 +0000
 Subject: [PATCH] tools/virtio: fix READ_ONCE()
@@ -20,6 +20,7 @@ Cc: virtualization@lists.linux-foundation.org
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Reviewed-by: Cornelia Huck <cornelia.huck@de.ibm.com>
 Reviewed-by: Jason Wang <jasowang@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/virtio/linux/compiler.h b/tools/virtio/linux/compiler.h
 index 845960e1cbf2..c9ccfd42ec13 100644
@@ -34,5 +35,5 @@ index 845960e1cbf2..c9ccfd42ec13 100644
  
  #endif
 -- 
-2.5.0
+2.10.1
 

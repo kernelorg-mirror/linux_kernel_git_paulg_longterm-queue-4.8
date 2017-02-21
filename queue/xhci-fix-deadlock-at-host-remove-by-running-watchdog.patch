@@ -1,4 +1,4 @@
-From d6169d04097fd9ddf811e63eae4e5cd71e6666e2 Mon Sep 17 00:00:00 2001
+From 688d6e2dce21300107ab688740a276217471b9f7 Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Wed, 11 Jan 2017 17:10:34 +0200
 Subject: [PATCH] xhci: fix deadlock at host remove by running watchdog
@@ -31,12 +31,13 @@ issue that we can then send to stable before any major rework.
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 25f522b09dd9..e32029a31ca4 100644
+index 76ecce0be488..2b0ba75da067 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -913,17 +913,6 @@ void xhci_stop_endpoint_command_watchdog(unsigned long arg)
+@@ -916,17 +916,6 @@ void xhci_stop_endpoint_command_watchdog(unsigned long arg)
  	spin_lock_irqsave(&xhci->lock, flags);
  
  	ep->stop_cmds_pending--;
@@ -55,10 +56,10 @@ index 25f522b09dd9..e32029a31ca4 100644
  		xhci_dbg_trace(xhci, trace_xhci_dbg_cancel_urb,
  				"Stop EP timer ran, but no command pending, "
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 0c8deb9ed42d..9a0ec116654a 100644
+index 3e66e735cff3..c15125d33ffc 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
-@@ -1534,19 +1534,6 @@ int xhci_urb_dequeue(struct usb_hcd *hcd, struct urb *urb, int status)
+@@ -1531,19 +1531,6 @@ int xhci_urb_dequeue(struct usb_hcd *hcd, struct urb *urb, int status)
  		xhci_urb_free_priv(urb_priv);
  		return ret;
  	}

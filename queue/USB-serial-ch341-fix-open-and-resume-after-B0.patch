@@ -1,4 +1,4 @@
-From 6a44124fede2565bc4bd9831572253375eee5a6f Mon Sep 17 00:00:00 2001
+From 541a46ea8b7534d7624a827a7456b787366759be Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Fri, 6 Jan 2017 19:15:11 +0100
 Subject: [PATCH] USB: serial: ch341: fix open and resume after B0
@@ -14,9 +14,7 @@ struct")
 Fixes: 664d5df92e88 ("USB: usb-serial ch341: support for DTR/RTS/CTS")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
----
- drivers/usb/serial/ch341.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
 index 517671522fe8..764d3fc2b1a6 100644

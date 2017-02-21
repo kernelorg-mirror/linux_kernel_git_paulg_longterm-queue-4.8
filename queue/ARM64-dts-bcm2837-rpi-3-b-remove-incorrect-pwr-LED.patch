@@ -1,4 +1,4 @@
-From a44e87b47148c6ee6b78509f47e6a15c0fae890a Mon Sep 17 00:00:00 2001
+From 1d6e9686624963ad4c8d08966c460d40432b683b Mon Sep 17 00:00:00 2001
 From: Andrea Merello <andrea.merello@gmail.com>
 Date: Fri, 11 Nov 2016 09:38:21 -0800
 Subject: [PATCH] ARM64: dts: bcm2837-rpi-3-b: remove incorrect pwr LED
@@ -15,12 +15,13 @@ Fixes: 9d56c22a7861 ("ARM: bcm2835: Add devicetree for the Raspberry Pi 3.")
 Thanks-to: Eric Anholt <eric@anholt.net> [for clarifying we can't control the LED]
 Signed-off-by: Andrea Merello <andrea.merello@gmail.com>
 Signed-off-by: Eric Anholt <eric@anholt.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/broadcom/bcm2837-rpi-3-b.dts b/arch/arm64/boot/dts/broadcom/bcm2837-rpi-3-b.dts
-index 7625e57a64b5..c309633a1e87 100644
+index 7841b724e340..4617759670da 100644
 --- a/arch/arm64/boot/dts/broadcom/bcm2837-rpi-3-b.dts
 +++ b/arch/arm64/boot/dts/broadcom/bcm2837-rpi-3-b.dts
-@@ -16,13 +16,6 @@
+@@ -15,13 +15,6 @@
  		act {
  			gpios = <&gpio 47 0>;
  		};
@@ -35,5 +36,5 @@ index 7625e57a64b5..c309633a1e87 100644
  };
  
 -- 
-2.5.0
+2.10.1
 

@@ -1,4 +1,4 @@
-From 33ab91103b3415e12457e3104f0e4517ce12d0f3 Mon Sep 17 00:00:00 2001
+From 7b22b1ca67a4293eef86108786050221050a6f8c Mon Sep 17 00:00:00 2001
 From: Paolo Bonzini <pbonzini@redhat.com>
 Date: Thu, 12 Jan 2017 15:02:32 +0100
 Subject: [PATCH] KVM: x86: fix emulation of "MOV SS, null selector"
@@ -22,12 +22,13 @@ Reported-by: Xiaohan Zhang <zhangxiaohan1@huawei.com>
 Fixes: 79d5b4c3cd809c770d4bf9812635647016c56011
 Cc: stable@nongnu.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
-index f36d0fa6b885..cedbba0f3402 100644
+index a3ce9d260d68..40364cd03c6b 100644
 --- a/arch/x86/kvm/emulate.c
 +++ b/arch/x86/kvm/emulate.c
-@@ -1585,7 +1585,6 @@ static int write_segment_descriptor(struct x86_emulate_ctxt *ctxt,
+@@ -1544,7 +1544,6 @@ static int write_segment_descriptor(struct x86_emulate_ctxt *ctxt,
  				    &ctxt->exception);
  }
  
@@ -35,7 +36,7 @@ index f36d0fa6b885..cedbba0f3402 100644
  static int __load_segment_descriptor(struct x86_emulate_ctxt *ctxt,
  				     u16 selector, int seg, u8 cpl,
  				     enum x86_transfer_type transfer,
-@@ -1622,20 +1621,34 @@ static int __load_segment_descriptor(struct x86_emulate_ctxt *ctxt,
+@@ -1581,20 +1580,34 @@ static int __load_segment_descriptor(struct x86_emulate_ctxt *ctxt,
  
  	rpl = selector & 3;
  
@@ -79,7 +80,7 @@ index f36d0fa6b885..cedbba0f3402 100644
  
  	ret = read_segment_descriptor(ctxt, selector, &seg_desc, &desc_addr);
  	if (ret != X86EMUL_CONTINUE)
-@@ -1751,6 +1764,21 @@ static int load_segment_descriptor(struct x86_emulate_ctxt *ctxt,
+@@ -1710,6 +1723,21 @@ static int load_segment_descriptor(struct x86_emulate_ctxt *ctxt,
  				   u16 selector, int seg)
  {
  	u8 cpl = ctxt->ops->cpl(ctxt);

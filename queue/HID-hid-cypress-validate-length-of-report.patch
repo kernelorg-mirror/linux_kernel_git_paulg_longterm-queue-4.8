@@ -1,4 +1,4 @@
-From 1ebb71143758f45dc0fa76e2f48429e13b16d110 Mon Sep 17 00:00:00 2001
+From d022fa2f96f49f593b76f9fabfb9df23d7bfdcdd Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Fri, 6 Jan 2017 15:33:36 +0100
 Subject: [PATCH] HID: hid-cypress: validate length of report
@@ -13,6 +13,7 @@ Tested-by: Benoit Camredon <benoit.camredon@airbus.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-cypress.c b/drivers/hid/hid-cypress.c
 index 1b764d1745f3..1689568b597d 100644
@@ -29,5 +30,5 @@ index 1b764d1745f3..1689568b597d 100644
  		if (rdesc[i] == 0x29 && rdesc[i + 2] == 0x19) {
  			rdesc[i] = 0x19;
 -- 
-2.5.0
+2.10.1
 

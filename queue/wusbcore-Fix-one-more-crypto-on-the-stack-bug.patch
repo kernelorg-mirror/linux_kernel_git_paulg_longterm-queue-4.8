@@ -1,4 +1,4 @@
-From d196a475385514ed35a9cacd50340900ef14cba6 Mon Sep 17 00:00:00 2001
+From 137709e1a6b9980cb7c8b6b00c935c4b8e49c019 Mon Sep 17 00:00:00 2001
 From: Andy Lutomirski <luto@kernel.org>
 Date: Tue, 13 Dec 2016 18:50:13 -0800
 Subject: [PATCH] wusbcore: Fix one more crypto-on-the-stack bug
@@ -13,9 +13,7 @@ Cc: stable@vger.kernel.org # 4.9 only
 Reported-by: Eric Biggers <ebiggers3@gmail.com>
 Signed-off-by: Andy Lutomirski <luto@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/usb/wusbcore/crypto.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/wusbcore/crypto.c b/drivers/usb/wusbcore/crypto.c
 index 33acd1599e99..5d51756f118c 100644

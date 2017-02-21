@@ -1,4 +1,4 @@
-From ee284e35d8c71bf5d4d807eaff6f67a17134b359 Mon Sep 17 00:00:00 2001
+From 33bb59d73c0a2517897d1b5946854dde82b32183 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@primarydata.com>
 Date: Fri, 18 Nov 2016 15:21:30 -0500
 Subject: [PATCH] pNFS: Fix race in pnfs_wait_on_layoutreturn
@@ -10,12 +10,13 @@ to ensure atomicity with the test for NFS_LAYOUT_RETURN.
 
 Fixes: 500d701f336b ("NFS41: make close wait for layoutreturn")
 Signed-off-by: Trond Myklebust <trond.myklebust@primarydata.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
-index 06bfcd277006..e17d9ec82ca7 100644
+index eb8edb3d52e1..12ea210f51ce 100644
 --- a/fs/nfs/pnfs.c
 +++ b/fs/nfs/pnfs.c
-@@ -1257,13 +1257,11 @@ bool pnfs_wait_on_layoutreturn(struct inode *ino, struct rpc_task *task)
+@@ -1210,13 +1210,11 @@ bool pnfs_wait_on_layoutreturn(struct inode *ino, struct rpc_task *task)
  	 * i_lock */
          spin_lock(&ino->i_lock);
          lo = nfsi->layout;

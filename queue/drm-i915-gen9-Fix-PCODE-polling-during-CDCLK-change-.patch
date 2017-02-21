@@ -1,4 +1,4 @@
-From 96a1501ab6633279e9bcffdd19e2418b20226fda Mon Sep 17 00:00:00 2001
+From 10f3f0a74f6977cb03f50d0493d8a54d5b83ab3b Mon Sep 17 00:00:00 2001
 From: Imre Deak <imre.deak@intel.com>
 Date: Mon, 5 Dec 2016 18:27:37 +0200
 Subject: [PATCH] drm/i915/gen9: Fix PCODE polling during CDCLK change
@@ -67,6 +67,7 @@ Reviewed-by: Chris Wilson <chris@chris-wilson.co.uk>
 Link: http://patchwork.freedesktop.org/patch/msgid/1480955258-26311-1-git-send-email-imre.deak@intel.com
 (cherry picked from commit a0b8a1fe34430c3a82258e8cb45f5968bdf31afd)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/i915_drv.h b/drivers/gpu/drm/i915/i915_drv.h
 index 84a00105871d..6b52ce8e21d9 100644
@@ -219,5 +220,5 @@ index e8a579623c13..9e6488fe88f9 100644
  {
  	/*
 -- 
-2.5.0
+2.10.1
 

@@ -1,4 +1,4 @@
-From 618c808968852609d2d9f0e5cfc351a4807ef8d0 Mon Sep 17 00:00:00 2001
+From 25ecdc07c7cf2efc826dbcef498f6464a29acaf8 Mon Sep 17 00:00:00 2001
 From: Chen-Yu Tsai <wens@csie.org>
 Date: Fri, 11 Nov 2016 11:12:43 +0800
 Subject: [PATCH] regulator: axp20x: Fix axp809 ldo_io registration error on
@@ -34,12 +34,13 @@ PMICs.
 Fixes: a51f9f4622a3 ("regulator: axp20x: support AXP809 variant")
 Signed-off-by: Chen-Yu Tsai <wens@csie.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/regulator/axp20x-regulator.c b/drivers/regulator/axp20x-regulator.c
-index 54382ef902c6..e6a512ebeae2 100644
+index 6d9ac76a772f..a3e146420384 100644
 --- a/drivers/regulator/axp20x-regulator.c
 +++ b/drivers/regulator/axp20x-regulator.c
-@@ -337,10 +337,18 @@ static const struct regulator_desc axp809_regulators[] = {
+@@ -289,10 +289,18 @@ static const struct regulator_desc axp809_regulators[] = {
  		 AXP22X_ELDO2_V_OUT, 0x1f, AXP22X_PWR_OUT_CTRL2, BIT(1)),
  	AXP_DESC(AXP809, ELDO3, "eldo3", "eldoin", 700, 3300, 100,
  		 AXP22X_ELDO3_V_OUT, 0x1f, AXP22X_PWR_OUT_CTRL2, BIT(2)),

@@ -1,4 +1,4 @@
-From 26242b330093fd14c2e94fb6cbdf0f482ab26576 Mon Sep 17 00:00:00 2001
+From 6d60a61e0953b9cfdb3dfebcde452a91d4315e04 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 22 Dec 2016 11:14:06 +0100
 Subject: [PATCH] bus: arm-ccn: Prevent hotplug callback leak
@@ -18,12 +18,13 @@ Cc: Pawel Moll <pawel.moll@arm.com>
 Cc: Suzuki K Poulose <suzuki.poulose@arm.com>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/bus/arm-ccn.c b/drivers/bus/arm-ccn.c
-index d1074d9b38ba..aee83462b796 100644
+index 884c0305e290..10841399c086 100644
 --- a/drivers/bus/arm-ccn.c
 +++ b/drivers/bus/arm-ccn.c
-@@ -1570,7 +1570,10 @@ static int __init arm_ccn_init(void)
+@@ -1582,7 +1582,10 @@ static int __init arm_ccn_init(void)
  	for (i = 0; i < ARRAY_SIZE(arm_ccn_pmu_events); i++)
  		arm_ccn_pmu_events_attrs[i] = &arm_ccn_pmu_events[i].attr.attr;
  
@@ -36,5 +37,5 @@ index d1074d9b38ba..aee83462b796 100644
  
  static void __exit arm_ccn_exit(void)
 -- 
-2.5.0
+2.10.1
 

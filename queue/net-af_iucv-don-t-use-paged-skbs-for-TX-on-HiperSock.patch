@@ -1,4 +1,4 @@
-From dc5367bcc556e97555fc94a32cd1aadbebdff47e Mon Sep 17 00:00:00 2001
+From 69fa343a1b26bb8ebb122dc4548213c8db3c7730 Mon Sep 17 00:00:00 2001
 From: Julian Wiedmann <jwi@linux.vnet.ibm.com>
 Date: Tue, 10 Jan 2017 17:10:34 +0100
 Subject: [PATCH] net/af_iucv: don't use paged skbs for TX on HiperSockets
@@ -22,12 +22,13 @@ Signed-off-by: Ursula Braun <ubraun@linux.vnet.ibm.com>
 Cc: <stable@vger.kernel.org> # v4.8+
 Fixes: e53743994e21 ("af_iucv: use paged SKBs for big outbound messages")
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index cfb9e5f4e28f..13190b38f22e 100644
+index 02b45a8e8b35..91cbbf1c3f82 100644
 --- a/net/iucv/af_iucv.c
 +++ b/net/iucv/af_iucv.c
-@@ -1044,7 +1044,8 @@ static int iucv_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+@@ -1036,7 +1036,8 @@ static int iucv_sock_sendmsg(struct socket *sock, struct msghdr *msg,
  {
  	struct sock *sk = sock->sk;
  	struct iucv_sock *iucv = iucv_sk(sk);
@@ -37,7 +38,7 @@ index cfb9e5f4e28f..13190b38f22e 100644
  	struct sk_buff *skb;
  	struct iucv_message txmsg = {0};
  	struct cmsghdr *cmsg;
-@@ -1122,18 +1123,20 @@ static int iucv_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+@@ -1114,18 +1115,20 @@ static int iucv_sock_sendmsg(struct socket *sock, struct msghdr *msg,
  	 * this is fine for SOCK_SEQPACKET (unless we want to support
  	 * segmented records using the MSG_EOR flag), but
  	 * for SOCK_STREAM we might want to improve it in future */

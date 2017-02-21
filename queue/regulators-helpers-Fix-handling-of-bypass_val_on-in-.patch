@@ -1,4 +1,4 @@
-From 85b037442e3f0e84296ab1010fd6b057eee18496 Mon Sep 17 00:00:00 2001
+From 8ced272d74e035410b930cbb3ea0accc7e9696e2 Mon Sep 17 00:00:00 2001
 From: Charles Keepax <ckeepax@opensource.wolfsonmicro.com>
 Date: Thu, 10 Nov 2016 10:45:18 +0000
 Subject: [PATCH] regulators: helpers: Fix handling of bypass_val_on in
@@ -17,6 +17,7 @@ regulator_get_bypass_regmap.
 Fixes: commit dd1a571daee7 ("regulator: helpers: Ensure bypass register field matches ON value")
 Signed-off-by: Charles Keepax <ckeepax@opensource.wolfsonmicro.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/regulator/helpers.c b/drivers/regulator/helpers.c
 index bcf38fd5106a..379cdacc05d8 100644

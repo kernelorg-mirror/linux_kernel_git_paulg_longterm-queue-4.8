@@ -1,4 +1,4 @@
-From 2bed8a8e70729f996af92042d3ad0f11870acc1f Mon Sep 17 00:00:00 2001
+From a5eb5ea62303947ba69a01baf843da2214eee563 Mon Sep 17 00:00:00 2001
 From: Daniel Jedrychowski <avistel@gmail.com>
 Date: Mon, 12 Dec 2016 09:18:28 +1100
 Subject: [PATCH] Clearing FIFOs in RS485 emulation mode causes subsequent
@@ -26,12 +26,13 @@ flag is disabled.
 Signed-off-by: Daniel Jedrychowski <avistel@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index fe4399b41df6..c13fec451d03 100644
+index 858a54633664..922c32137cd7 100644
 --- a/drivers/tty/serial/8250/8250_port.c
 +++ b/drivers/tty/serial/8250/8250_port.c
-@@ -1413,7 +1413,7 @@ static void __do_stop_tx_rs485(struct uart_8250_port *p)
+@@ -1412,7 +1412,7 @@ static void __do_stop_tx_rs485(struct uart_8250_port *p)
  	 * Enable previously disabled RX interrupts.
  	 */
  	if (!(p->port.rs485.flags & SER_RS485_RX_DURING_TX)) {

@@ -1,4 +1,4 @@
-From 6741f551a0b26479de2532ffa43a366747e6dbf3 Mon Sep 17 00:00:00 2001
+From 2dfa2530321466690fe944bd3d5141908a4dfaef Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Sun, 11 Dec 2016 10:05:49 +0800
 Subject: [PATCH] Revert "tty: serial: 8250: add CON_CONSDEV to flags"
@@ -20,9 +20,10 @@ Fixes: d03516df8375 ("tty: serial: 8250: add CON_CONSDEV to flags")
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
-index 61569a765d9e..76e03a7de9cc 100644
+index dcf43f66404f..fa823a54cf35 100644
 --- a/drivers/tty/serial/8250/8250_core.c
 +++ b/drivers/tty/serial/8250/8250_core.c
 @@ -675,7 +675,7 @@ static struct console univ8250_console = {

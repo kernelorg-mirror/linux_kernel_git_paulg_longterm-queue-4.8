@@ -1,4 +1,4 @@
-From fe0f3168169f7c34c29b0cf0c489f126a7f29643 Mon Sep 17 00:00:00 2001
+From f8c120492a625389ad373b8052ffcd8f953be3a6 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 1 Nov 2016 16:26:00 +0100
 Subject: [PATCH] powerpc/ibmebus: Fix device reference leaks in sysfs
@@ -13,12 +13,13 @@ device-tree entries.
 Fixes: 6bccf755ff53 ("[POWERPC] ibmebus: dynamic addition/removal of adapters, some code cleanup")
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/ibmebus.c b/arch/powerpc/kernel/ibmebus.c
-index 6ca9a2ffaac7..c7d3ff7e101c 100644
+index fa391738909b..c6e519f307d5 100644
 --- a/arch/powerpc/kernel/ibmebus.c
 +++ b/arch/powerpc/kernel/ibmebus.c
-@@ -262,6 +262,7 @@ static ssize_t ibmebus_store_probe(struct bus_type *bus,
+@@ -266,6 +266,7 @@ static ssize_t ibmebus_store_probe(struct bus_type *bus,
  				   const char *buf, size_t count)
  {
  	struct device_node *dn = NULL;
@@ -26,7 +27,7 @@ index 6ca9a2ffaac7..c7d3ff7e101c 100644
  	char *path;
  	ssize_t rc = 0;
  
-@@ -269,8 +270,10 @@ static ssize_t ibmebus_store_probe(struct bus_type *bus,
+@@ -273,8 +274,10 @@ static ssize_t ibmebus_store_probe(struct bus_type *bus,
  	if (!path)
  		return -ENOMEM;
  
@@ -39,7 +40,7 @@ index 6ca9a2ffaac7..c7d3ff7e101c 100644
  		printk(KERN_WARNING "%s: %s has already been probed\n",
  		       __func__, path);
  		rc = -EEXIST;
-@@ -307,6 +310,7 @@ static ssize_t ibmebus_store_remove(struct bus_type *bus,
+@@ -311,6 +314,7 @@ static ssize_t ibmebus_store_remove(struct bus_type *bus,
  	if ((dev = bus_find_device(&ibmebus_bus_type, NULL, path,
  				   ibmebus_match_path))) {
  		of_device_unregister(to_platform_device(dev));

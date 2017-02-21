@@ -1,4 +1,4 @@
-From 7b6c1b4c0e1e44544aa18161dba6a741c080a7ef Mon Sep 17 00:00:00 2001
+From d67d84b10109529a7f30e095fd2884724270f22a Mon Sep 17 00:00:00 2001
 From: Bin Liu <b-liu@ti.com>
 Date: Tue, 10 Jan 2017 10:46:00 -0600
 Subject: [PATCH] usb: musb: fix runtime PM in debugfs
@@ -13,9 +13,10 @@ Cc: stable@vger.kernel.org # 4.9+
 Acked-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/musb/musb_debugfs.c b/drivers/usb/musb/musb_debugfs.c
-index 4fef50e5c8c1..dd70c88419d2 100644
+index 9b22d946c089..534a3f6fa89c 100644
 --- a/drivers/usb/musb/musb_debugfs.c
 +++ b/drivers/usb/musb/musb_debugfs.c
 @@ -114,6 +114,7 @@ static int musb_regdump_show(struct seq_file *s, void *unused)

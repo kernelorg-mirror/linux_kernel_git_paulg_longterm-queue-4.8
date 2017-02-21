@@ -1,4 +1,4 @@
-From adfda12075b965d52f81d156108f9986c6a83e2b Mon Sep 17 00:00:00 2001
+From 2708125bb4c5166ca4dab42e1be21daf1b66f0d8 Mon Sep 17 00:00:00 2001
 From: NeilBrown <neilb@suse.com>
 Date: Mon, 19 Dec 2016 11:19:31 +1100
 Subject: [PATCH] NFSv4.1: nfs4_fl_prepare_ds must be careful about reporting
@@ -21,9 +21,7 @@ Signed-off-by: NeilBrown <neilb@suse.com>
 Acked-by: Olga Kornievskaia <aglo@umich.edu>
 Acked-by: Adamson, Andy <William.Adamson@netapp.com>
 Signed-off-by: Trond Myklebust <trond.myklebust@primarydata.com>
----
- fs/nfs/filelayout/filelayoutdev.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/filelayout/filelayoutdev.c b/fs/nfs/filelayout/filelayoutdev.c
 index 4946ef40ba87..85ef38f9765f 100644

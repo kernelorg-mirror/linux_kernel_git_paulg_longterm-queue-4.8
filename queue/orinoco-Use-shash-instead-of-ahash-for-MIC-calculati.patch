@@ -1,4 +1,4 @@
-From 570b90fa230b8021f51a67fab2245fe8df6fe37d Mon Sep 17 00:00:00 2001
+From f3989280013e22caa7da7ff0fafdda1f00f22699 Mon Sep 17 00:00:00 2001
 From: Andrew Lutomirski <luto@kernel.org>
 Date: Mon, 12 Dec 2016 12:55:55 -0800
 Subject: [PATCH] orinoco: Use shash instead of ahash for MIC calculations
@@ -19,6 +19,7 @@ Cc: stable@vger.kernel.org # 4.9 only
 Reported-by: Eric Biggers <ebiggers3@gmail.com>
 Signed-off-by: Andy Lutomirski <luto@kernel.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intersil/orinoco/mic.c b/drivers/net/wireless/intersil/orinoco/mic.c
 index bc7397d709d3..08bc7822f820 100644

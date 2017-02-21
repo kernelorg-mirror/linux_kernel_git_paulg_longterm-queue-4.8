@@ -1,4 +1,4 @@
-From 0bbcc0a8fc394d01988fe0263ccf7fddb77a12c3 Mon Sep 17 00:00:00 2001
+From 4a49b550618921f07bec8d5c9043416a06265628 Mon Sep 17 00:00:00 2001
 From: Gil Rockah <gilr@mellanox.com>
 Date: Tue, 10 Jan 2017 22:33:38 +0200
 Subject: [PATCH] net/mlx5e: Remove WARN_ONCE from adaptive moderation code
@@ -16,6 +16,7 @@ Fixes: cb3c7fd4f839 ("net/mlx5e: Support adaptive RX coalescing")
 Signed-off-by: Gil Rockah <gilr@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx_am.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx_am.c
 index 1fffe48a93cc..cbfac06b7ffd 100644
@@ -58,5 +59,5 @@ index 1fffe48a93cc..cbfac06b7ffd 100644
  	curr_stats->ppms =            (npkts * USEC_PER_MSEC) / delta_us;
  	curr_stats->epms = (MLX5E_AM_NEVENTS * USEC_PER_MSEC) / delta_us;
 -- 
-2.5.0
+2.10.1
 

@@ -1,4 +1,4 @@
-From 753aacfd2e95df6a0caf23c03dc309020765bea9 Mon Sep 17 00:00:00 2001
+From 6d130732055e3b8cde4f82f9d60e2f66ee592bdb Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Thu, 5 Jan 2017 10:57:14 +0100
 Subject: [PATCH] nl80211: fix sched scan netlink socket owner destruction
@@ -16,12 +16,13 @@ right now, with a single work taking care of all interfaces.
 Cc: stable@vger.kernel.org
 Fixes: 93a1e86ce10e4 ("nl80211: Stop scheduled scan if netlink client disappears")
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index 3df85a751a85..ef5eff93a8b8 100644
+index 7e6703ea0a8e..a317baa4f380 100644
 --- a/net/wireless/nl80211.c
 +++ b/net/wireless/nl80211.c
-@@ -14502,13 +14502,17 @@ static int nl80211_netlink_notify(struct notifier_block * nb,
+@@ -13601,13 +13601,17 @@ static int nl80211_netlink_notify(struct notifier_block * nb,
  
  	list_for_each_entry_rcu(rdev, &cfg80211_rdev_list, list) {
  		bool schedule_destroy_work = false;
@@ -42,7 +43,7 @@ index 3df85a751a85..ef5eff93a8b8 100644
  
  		list_for_each_entry_rcu(wdev, &rdev->wiphy.wdev_list, list) {
  			cfg80211_mlme_unregister_socket(wdev, notify->portid);
-@@ -14539,12 +14543,6 @@ static int nl80211_netlink_notify(struct notifier_block * nb,
+@@ -13638,12 +13642,6 @@ static int nl80211_netlink_notify(struct notifier_block * nb,
  				spin_unlock(&rdev->destroy_list_lock);
  				schedule_work(&rdev->destroy_work);
  			}

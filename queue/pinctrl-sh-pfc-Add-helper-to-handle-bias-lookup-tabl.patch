@@ -1,4 +1,4 @@
-From c314c9f15aa5f43f0e5c0e2602cc65798dbd1598 Mon Sep 17 00:00:00 2001
+From 849d85f6404c19ce3aacc68caf57b52c5bdd46bc Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Niklas=20S=C3=B6derlund?=
  <niklas.soderlund+renesas@ragnatech.se>
 Date: Sat, 12 Nov 2016 17:04:25 +0100
@@ -22,9 +22,10 @@ WARN() would incorrectly be triggered if the register offset is 0.
 Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
 Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/sh-pfc/core.c b/drivers/pinctrl/sh-pfc/core.c
-index f3a8897d4e8f..cf80ce1dd7ce 100644
+index a3b82041b6a2..a431e9ff3070 100644
 --- a/drivers/pinctrl/sh-pfc/core.c
 +++ b/drivers/pinctrl/sh-pfc/core.c
 @@ -389,6 +389,21 @@ int sh_pfc_config_mux(struct sh_pfc *pfc, unsigned mark, int pinmux_type)
@@ -63,7 +64,7 @@ index 0bbdea5849f4..6d598dd63720 100644
 +
  #endif /* __SH_PFC_CORE_H__ */
 diff --git a/drivers/pinctrl/sh-pfc/sh_pfc.h b/drivers/pinctrl/sh-pfc/sh_pfc.h
-index 2345421103db..9556c172e3d2 100644
+index 5e966c09434d..ea3731f7cafc 100644
 --- a/drivers/pinctrl/sh-pfc/sh_pfc.h
 +++ b/drivers/pinctrl/sh-pfc/sh_pfc.h
 @@ -189,6 +189,12 @@ struct sh_pfc_window {

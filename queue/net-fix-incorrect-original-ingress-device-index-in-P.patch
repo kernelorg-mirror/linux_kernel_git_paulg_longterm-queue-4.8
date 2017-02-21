@@ -1,4 +1,4 @@
-From f0c16ba8933ed217c2688b277410b2a37ba81591 Mon Sep 17 00:00:00 2001
+From 4b70d3092ce687fb903a901f6a20ff94b6a29048 Mon Sep 17 00:00:00 2001
 From: Wei Zhang <asuka.com@163.com>
 Date: Thu, 29 Dec 2016 16:45:04 +0800
 Subject: [PATCH] net: fix incorrect original ingress device index in PKTINFO
@@ -19,12 +19,13 @@ Fixes: 0b922b7a829c ("net: original ingress device index in PKTINFO")
 Acked-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: Wei Zhang <asuka.com@163.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-index 57e1405e8282..53ae0c6315ad 100644
+index 4964d1bdb390..193ee7ba3e22 100644
 --- a/net/ipv4/ip_sockglue.c
 +++ b/net/ipv4/ip_sockglue.c
-@@ -1225,8 +1225,14 @@ void ipv4_pktinfo_prepare(const struct sock *sk, struct sk_buff *skb)
+@@ -1199,8 +1199,14 @@ void ipv4_pktinfo_prepare(const struct sock *sk, struct sk_buff *skb)
  		 * which has interface index (iif) as the first member of the
  		 * underlying inet{6}_skb_parm struct. This code then overlays
  		 * PKTINFO_SKB_CB and in_pktinfo also has iif as the first
@@ -41,5 +42,5 @@ index 57e1405e8282..53ae0c6315ad 100644
  	} else {
  		pktinfo->ipi_ifindex = 0;
 -- 
-2.5.0
+2.10.1
 

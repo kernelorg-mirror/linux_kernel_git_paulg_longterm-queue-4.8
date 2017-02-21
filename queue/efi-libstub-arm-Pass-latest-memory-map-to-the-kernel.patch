@@ -1,4 +1,4 @@
-From abfb7b686a3e5be27bf81db62f9c5c895b76f5d1 Mon Sep 17 00:00:00 2001
+From bf48cbc6e90e67810a7a2a40e8324bfa9f99e39e Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Sat, 24 Dec 2016 13:59:23 +0000
 Subject: [PATCH] efi/libstub/arm*: Pass latest memory map to the kernel
@@ -29,12 +29,13 @@ Cc: linux-efi@vger.kernel.org
 Fixes: ed9cc156c42f ("efi/libstub: Use efi_exit_boot_services() in FDT")
 Link: http://lkml.kernel.org/r/1482587963-20183-2-git-send-email-ard.biesheuvel@linaro.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
-index b98824e3800a..0e2a96b12cb3 100644
+index ee49cd23ee63..fac67992bede 100644
 --- a/drivers/firmware/efi/libstub/efistub.h
 +++ b/drivers/firmware/efi/libstub/efistub.h
-@@ -39,14 +39,6 @@ efi_status_t efi_file_close(void *handle);
+@@ -30,14 +30,6 @@ efi_status_t efi_file_close(void *handle);
  
  unsigned long get_dram_base(efi_system_table_t *sys_table_arg);
  
@@ -99,7 +100,7 @@ index a6a93116a8f0..921dfa047202 100644
  	status = fdt_setprop(fdt, node, "linux,uefi-mmap-desc-ver",
  			     &fdt_val32, sizeof(fdt_val32));
  	if (status)
-@@ -148,6 +143,43 @@ efi_status_t update_fdt(efi_system_table_t *sys_table, void *orig_fdt,
+@@ -148,6 +143,43 @@ fdt_set_fail:
  	return EFI_LOAD_ERROR;
  }
  

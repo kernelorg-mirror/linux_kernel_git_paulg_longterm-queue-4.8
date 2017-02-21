@@ -1,4 +1,4 @@
-From 9e4d59ada4d602e78eee9fb5f898ce61fdddb446 Mon Sep 17 00:00:00 2001
+From dd624102cafb6092070502d7793d30aca6cc0990 Mon Sep 17 00:00:00 2001
 From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Date: Fri, 16 Dec 2016 18:26:54 +0900
 Subject: [PATCH] ASoC: hdmi-codec: use unsigned type to structure members with
@@ -47,6 +47,7 @@ Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Acked-by: Arnaud Pouliquen <arnaud.pouliquen@st.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 CC: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/sound/hdmi-codec.h b/include/sound/hdmi-codec.h
 index 530c57bdefa0..915c4357945c 100644

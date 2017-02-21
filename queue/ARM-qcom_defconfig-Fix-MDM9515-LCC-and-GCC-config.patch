@@ -1,4 +1,4 @@
-From 206787737e308bb447d18adef7da7749188212f5 Mon Sep 17 00:00:00 2001
+From 709d6eab957be3baf17704890034badff454cf80 Mon Sep 17 00:00:00 2001
 From: Neil Armstrong <narmstrong@baylibre.com>
 Date: Wed, 7 Sep 2016 10:18:42 +0200
 Subject: [PATCH] ARM: qcom_defconfig: Fix MDM9515 LCC and GCC config
@@ -11,6 +11,7 @@ Fixes: 8aa788d3e59a ("ARM: configs: qualcomm: Add MDM9615 missing defconfigs")
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Reviewed-by: Stephen Boyd <sboyd@codeaurora.org>
 Signed-off-by: Andy Gross <andy.gross@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/configs/qcom_defconfig b/arch/arm/configs/qcom_defconfig
 index c2dff4fd5fc4..9f6d2a69a6f7 100644
@@ -28,5 +29,5 @@ index c2dff4fd5fc4..9f6d2a69a6f7 100644
  CONFIG_MSM_MMCC_8974=y
  CONFIG_HWSPINLOCK_QCOM=y
 -- 
-2.5.0
+2.10.1
 

@@ -1,4 +1,4 @@
-From 701dc207bf551d9fe6defa36e84a911e880398c3 Mon Sep 17 00:00:00 2001
+From 5191d11e8cd91d4fc713b2776d0d68114d48d004 Mon Sep 17 00:00:00 2001
 From: Ricardo Ribalda <ricardo.ribalda@gmail.com>
 Date: Wed, 11 Jan 2017 10:11:44 +0100
 Subject: [PATCH] i2c: piix4: Avoid race conditions with IMC
@@ -19,9 +19,10 @@ Reported-by: Alexandre Desnoyers <alex@qtec.com>
 Signed-off-by: Ricardo Ribalda Delgado <ricardo.ribalda@gmail.com>
 Reviewed-by: Andy Shevchenko <andy.shevchenko@gmail.com>:
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-piix4.c b/drivers/i2c/busses/i2c-piix4.c
-index c2268cdf38e8..e34d82e79b98 100644
+index 23d1c167b5d7..e00c779d80ad 100644
 --- a/drivers/i2c/busses/i2c-piix4.c
 +++ b/drivers/i2c/busses/i2c-piix4.c
 @@ -585,10 +585,29 @@ static s32 piix4_access_sb800(struct i2c_adapter *adap, u16 addr,

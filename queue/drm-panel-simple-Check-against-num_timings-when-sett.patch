@@ -1,4 +1,4 @@
-From 230c5b44233ff0543c0b5ccf4ff9400057010fbe Mon Sep 17 00:00:00 2001
+From 6f89f0b4fc82f8e9b5153a6aaaffc48aa4e18c16 Mon Sep 17 00:00:00 2001
 From: Chen-Yu Tsai <wens@csie.org>
 Date: Mon, 24 Oct 2016 21:21:15 +0800
 Subject: [PATCH] drm/panel: simple: Check against num_timings when setting
@@ -12,9 +12,10 @@ only mode specified, not .num_modes, which should be used with .modes.
 Fixes: cda553725c92 ("drm/panel: simple: Set appropriate mode type")
 Signed-off-by: Chen-Yu Tsai <wens@csie.org>
 Signed-off-by: Thierry Reding <treding@nvidia.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index 261b0083ba40..d545834e5d2c 100644
+index 85143d1b9b31..d8330f48c583 100644
 --- a/drivers/gpu/drm/panel/panel-simple.c
 +++ b/drivers/gpu/drm/panel/panel-simple.c
 @@ -120,7 +120,7 @@ static int panel_simple_get_fixed_modes(struct panel_simple *panel)

@@ -1,4 +1,4 @@
-From 5d722b3024f6762addb8642ffddc9f275b5107ae Mon Sep 17 00:00:00 2001
+From c81c1d2456522ba07683e96064d3e64f1e4f9561 Mon Sep 17 00:00:00 2001
 From: "Anna, Suman" <s-anna@ti.com>
 Date: Mon, 9 Jan 2017 21:48:56 -0600
 Subject: [PATCH] net: add the AF_QIPCRTR entries to family name tables
@@ -14,9 +14,10 @@ Cc: Courtney Cavin <courtney.cavin@sonymobile.com>
 Cc: Bjorn Andersson <bjorn.andersson@linaro.org>
 Signed-off-by: Suman Anna <s-anna@ti.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/sock.c b/net/core/sock.c
-index f560e0826009..4eca27dc5c94 100644
+index ba27920b6bbc..aa583ac84744 100644
 --- a/net/core/sock.c
 +++ b/net/core/sock.c
 @@ -222,7 +222,7 @@ static const char *const af_family_key_strings[AF_MAX+1] = {
@@ -47,5 +48,5 @@ index f560e0826009..4eca27dc5c94 100644
  
  /*
 -- 
-2.5.0
+2.10.1
 

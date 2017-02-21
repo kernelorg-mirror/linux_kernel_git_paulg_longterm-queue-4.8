@@ -1,4 +1,4 @@
-From 24c63bbc18e25d5d8439422aa5fd2d66390b88eb Mon Sep 17 00:00:00 2001
+From 24a0c4fbafa2b47fb8b713a9db580f0c170cc462 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsa@cumulusnetworks.com>
 Date: Tue, 10 Jan 2017 15:22:25 -0800
 Subject: [PATCH] net: vrf: do not allow table id 0
@@ -13,12 +13,13 @@ Fixes: 193125dbd8eb ("net: Introduce VRF device driver")
 Reported-by: Frank Kellermann <frank.kellermann@atos.net>
 Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
-index 0a067708aa39..454f907d419a 100644
+index 9254aa145eda..aef025e4b178 100644
 --- a/drivers/net/vrf.c
 +++ b/drivers/net/vrf.c
-@@ -1252,6 +1252,8 @@ static int vrf_newlink(struct net *src_net, struct net_device *dev,
+@@ -1239,6 +1239,8 @@ static int vrf_newlink(struct net *src_net, struct net_device *dev,
  		return -EINVAL;
  
  	vrf->tb_id = nla_get_u32(data[IFLA_VRF_TABLE]);
@@ -28,5 +29,5 @@ index 0a067708aa39..454f907d419a 100644
  	dev->priv_flags |= IFF_L3MDEV_MASTER;
  
 -- 
-2.5.0
+2.10.1
 

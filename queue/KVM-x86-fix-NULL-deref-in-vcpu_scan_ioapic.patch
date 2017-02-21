@@ -1,4 +1,4 @@
-From 546d87e5c903a7f3ee7b9f998949a94729fbc65b Mon Sep 17 00:00:00 2001
+From 80abdd7bd3547e7265f78bf80a8959e06049e76e Mon Sep 17 00:00:00 2001
 From: Wanpeng Li <wanpeng.li@hotmail.com>
 Date: Tue, 3 Jan 2017 18:56:19 -0800
 Subject: [PATCH] KVM: x86: fix NULL deref in vcpu_scan_ioapic
@@ -106,12 +106,13 @@ Cc: Radim Krčmář <rkrcmar@redhat.com>
 Cc: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: Wanpeng Li <wanpeng.li@hotmail.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index a0ac6e0060fb..57d8a856cdc5 100644
+index a375adafe5bf..18ddbaf49d47 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -3342,6 +3342,8 @@ static int kvm_vcpu_ioctl_enable_cap(struct kvm_vcpu *vcpu,
+@@ -3258,6 +3258,8 @@ static int kvm_vcpu_ioctl_enable_cap(struct kvm_vcpu *vcpu,
  
  	switch (cap->cap) {
  	case KVM_CAP_HYPERV_SYNIC:

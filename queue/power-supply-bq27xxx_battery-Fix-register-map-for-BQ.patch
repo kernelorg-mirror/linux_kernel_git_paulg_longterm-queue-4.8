@@ -1,4 +1,4 @@
-From b86eb937e1cbe7036eda00c8900487077546458e Mon Sep 17 00:00:00 2001
+From abd95bc72d6b60a8e4e383a0812932b7654c63a4 Mon Sep 17 00:00:00 2001
 From: "Andrew F. Davis" <afd@ti.com>
 Date: Fri, 4 Nov 2016 13:33:13 -0500
 Subject: [PATCH] power: supply: bq27xxx_battery: Fix register map for BQ27510
@@ -15,11 +15,6 @@ Signed-off-by: Andrew F. Davis <afd@ti.com>
 Signed-off-by: Sebastian Reichel <sre@kernel.org>
 [PG: drop "supply" from path prefix.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- drivers/power/bq27xxx_battery.c       | 41 ++++++++++++++++++++++++++++++++++-
- drivers/power/bq27xxx_battery_i2c.c   |  4 ++--
- include/linux/power/bq27xxx_battery.h |  3 ++-
- 3 files changed, 44 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/power/bq27xxx_battery.c b/drivers/power/bq27xxx_battery.c
 index 323d05a12f9b..2beae91161bf 100644

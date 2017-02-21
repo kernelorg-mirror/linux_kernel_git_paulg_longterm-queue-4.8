@@ -1,4 +1,4 @@
-From ebc4ff661fbe76781c6b16dfb7b754a5d5073f8e Mon Sep 17 00:00:00 2001
+From 1b6827ddc518ef69b4ef7fb2b846ff10d9569b35 Mon Sep 17 00:00:00 2001
 From: Tejun Heo <tj@kernel.org>
 Date: Thu, 10 Nov 2016 11:16:37 -0500
 Subject: [PATCH] block: cfq_cpd_alloc() should use @gfp
@@ -14,12 +14,13 @@ Signed-off-by: Tejun Heo <tj@kernel.org>
 Reported-by: Dan Carpenter <dan.carpenter@oracle.com>
 Fixes: e4a9bde9589f ("blkcg: replace blkcg_policy->cpd_size with ->cpd_alloc/free_fn() methods")
 Signed-off-by: Jens Axboe <axboe@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/cfq-iosched.c b/block/cfq-iosched.c
-index dcbed8c9c82c..61010511c5a0 100644
+index 5e24d880306c..3ab6807773ee 100644
 --- a/block/cfq-iosched.c
 +++ b/block/cfq-iosched.c
-@@ -1586,7 +1586,7 @@ static struct blkcg_policy_data *cfq_cpd_alloc(gfp_t gfp)
+@@ -1596,7 +1596,7 @@ static struct blkcg_policy_data *cfq_cpd_alloc(gfp_t gfp)
  {
  	struct cfq_group_data *cgd;
  

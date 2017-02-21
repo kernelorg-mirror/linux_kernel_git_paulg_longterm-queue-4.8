@@ -1,4 +1,4 @@
-From 628185cfddf1dfb701c4efe2cfd72cf5b09f5702 Mon Sep 17 00:00:00 2001
+From ad46111974622afe83b9a73a0d3804555da7364f Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Wed, 21 Dec 2016 18:04:11 +0100
 Subject: [PATCH] net, sched: fix soft lockup in tc_classify
@@ -52,9 +52,10 @@ Cc: Cong Wang <xiyou.wangcong@gmail.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Tested-by: Shahar Klein <shahark@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
-index 3fbba79a4ef0..1ecdf809b5fa 100644
+index 74bed5e9bb89..581b2ffd38cf 100644
 --- a/net/sched/cls_api.c
 +++ b/net/sched/cls_api.c
 @@ -148,13 +148,15 @@ static int tc_ctl_tfilter(struct sk_buff *skb, struct nlmsghdr *n)
@@ -75,5 +76,5 @@ index 3fbba79a4ef0..1ecdf809b5fa 100644
  	if (err < 0)
  		return err;
 -- 
-2.5.0
+2.10.1
 

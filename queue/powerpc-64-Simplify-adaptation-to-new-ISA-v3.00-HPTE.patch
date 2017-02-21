@@ -1,4 +1,4 @@
-From ae33312cd24a2fa5108cbd4696c8aec93034b389 Mon Sep 17 00:00:00 2001
+From f52e5ff97b484aec8db2ba7384deb7dacf00be0c Mon Sep 17 00:00:00 2001
 From: Paul Mackerras <paulus@ozlabs.org>
 Date: Fri, 11 Nov 2016 16:55:03 +1100
 Subject: [PATCH] powerpc/64: Simplify adaptation to new ISA v3.00 HPTE format
@@ -27,12 +27,7 @@ Fixes: 50de596de8be ("powerpc/mm/hash: Add support for Power9 Hash")
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
 Reviewed-by: Aneesh Kumar K.V <aneesh.kumar@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
----
- arch/powerpc/include/asm/book3s/64/mmu-hash.h | 47 ++++++++++++++++++++++-----
- arch/powerpc/mm/hash_native_64.c              | 30 +++++++++++++----
- arch/powerpc/platforms/ps3/htab.c             |  2 +-
- arch/powerpc/platforms/pseries/lpar.c         |  2 +-
- 4 files changed, 65 insertions(+), 16 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/book3s/64/mmu-hash.h b/arch/powerpc/include/asm/book3s/64/mmu-hash.h
 index 287a656ceb57..e506af50cb15 100644

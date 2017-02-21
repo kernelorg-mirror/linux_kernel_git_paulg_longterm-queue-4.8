@@ -1,4 +1,4 @@
-From aabba3c6abd50b05b1fc2c6ec44244aa6bcda576 Mon Sep 17 00:00:00 2001
+From c18f0e5b772b3b9059203a5a80fc495daa536520 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Radim=20Kr=C4=8Dm=C3=A1=C5=99?= <rkrcmar@redhat.com>
 Date: Tue, 8 Nov 2016 20:54:18 +0100
 Subject: [PATCH] KVM: x86: add asm_safe wrapper
@@ -13,12 +13,13 @@ and switch its return values to X86EMUL type.
 
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
-index 14624d6bf112..6af3cac6ec89 100644
+index 7a6f9fa20485..a1427f740998 100644
 --- a/arch/x86/kvm/emulate.c
 +++ b/arch/x86/kvm/emulate.c
-@@ -448,6 +448,26 @@ FOP_END;
+@@ -447,6 +447,26 @@ FOP_END;
  FOP_START(salc) "pushf; sbb %al, %al; popf \n\t" FOP_RET
  FOP_END;
  
@@ -45,7 +46,7 @@ index 14624d6bf112..6af3cac6ec89 100644
  static int emulator_check_intercept(struct x86_emulate_ctxt *ctxt,
  				    enum x86_intercept intercept,
  				    enum x86_intercept_stage stage)
-@@ -5087,21 +5107,13 @@ static bool string_insn_completed(struct x86_emulate_ctxt *ctxt)
+@@ -5098,21 +5118,13 @@ static bool string_insn_completed(struct x86_emulate_ctxt *ctxt)
  
  static int flush_pending_x87_faults(struct x86_emulate_ctxt *ctxt)
  {

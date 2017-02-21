@@ -1,4 +1,4 @@
-From 7a3cc2a7b2c723aa552028f4e66841cec183756d Mon Sep 17 00:00:00 2001
+From 6d194a4077231954621d70f2396ff4c5ad7a99ff Mon Sep 17 00:00:00 2001
 From: Kyle Roeschley <kyle.roeschley@ni.com>
 Date: Mon, 31 Oct 2016 11:26:17 -0500
 Subject: [PATCH] ARM: zynq: Reserve correct amount of non-DMA RAM
@@ -18,6 +18,7 @@ kernel")
 Signed-off-by: Kyle Roeschley <kyle.roeschley@ni.com>
 Tested-by: Nathan Rossi <nathan@nathanrossi.com>
 Signed-off-by: Michal Simek <michal.simek@xilinx.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-zynq/common.c b/arch/arm/mach-zynq/common.c
 index d12002cd63bc..ed118648313f 100644
@@ -33,5 +34,5 @@ index d12002cd63bc..ed118648313f 100644
  
  static struct platform_device zynq_cpuidle_device = {
 -- 
-2.5.0
+2.10.1
 

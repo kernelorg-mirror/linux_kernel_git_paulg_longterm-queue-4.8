@@ -1,4 +1,4 @@
-From 6feefea95f7d59bb235ea6eb971b8d59144f769d Mon Sep 17 00:00:00 2001
+From 31ae47c440d054c12740a4c05f428dd1ad57e743 Mon Sep 17 00:00:00 2001
 From: Minchan Kim <minchan@kernel.org>
 Date: Tue, 10 Jan 2017 16:57:51 -0800
 Subject: [PATCH] mm: pmd dirty emulation in page fault handler
@@ -40,12 +40,9 @@ Cc: <stable@vger.kernel.org> [4.5+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 [PG: update for vmf vs. fe struct name on older baseline.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- mm/huge_memory.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 53ae6d00656a..290e6825e1f4 100644
+index 53ae6d00656a..5b296013d484 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
 @@ -811,15 +811,17 @@ void huge_pmd_set_accessed(struct fault_env *fe, pmd_t orig_pmd)

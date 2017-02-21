@@ -1,4 +1,4 @@
-From 4f3dbdf47e150016aacd734e663347fcaa768303 Mon Sep 17 00:00:00 2001
+From a7bca3ae9be0c4fc2b081df66421eb7cd0846212 Mon Sep 17 00:00:00 2001
 From: Wanpeng Li <wanpeng.li@hotmail.com>
 Date: Thu, 5 Jan 2017 17:39:42 -0800
 Subject: [PATCH] KVM: eventfd: fix NULL deref irqbypass consumer
@@ -54,6 +54,7 @@ Cc: Dmitry Vyukov <dvyukov@google.com>
 Cc: Alex Williamson <alex.williamson@redhat.com>
 Signed-off-by: Wanpeng Li <wanpeng.li@hotmail.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/lib/irqbypass.c b/virt/lib/irqbypass.c
 index 52abac4bb6a2..6d2fcd6fcb25 100644

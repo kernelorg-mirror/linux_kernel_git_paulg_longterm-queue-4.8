@@ -1,4 +1,4 @@
-From 9a05e7541c39680d28ecf91892338e074738d5fd Mon Sep 17 00:00:00 2001
+From c3cec2948cc94caa2d61dc3ae9bff87f751b0fe0 Mon Sep 17 00:00:00 2001
 From: Tobias Klauser <tklauser@distanz.ch>
 Date: Fri, 18 Nov 2016 15:16:06 +0100
 Subject: [PATCH] block: Change extern inline to static inline
@@ -24,12 +24,13 @@ Fixes: d07ab6d11477 ("block: Add blk_set_runtime_active()")
 Reviewed-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
 Signed-off-by: Jens Axboe <axboe@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-index 85699bc90a51..541fdd8787a5 100644
+index e79055c8b577..9cab0ba048b9 100644
 --- a/include/linux/blkdev.h
 +++ b/include/linux/blkdev.h
-@@ -1174,7 +1174,7 @@ static inline int blk_pre_runtime_suspend(struct request_queue *q)
+@@ -1057,7 +1057,7 @@ static inline int blk_pre_runtime_suspend(struct request_queue *q)
  static inline void blk_post_runtime_suspend(struct request_queue *q, int err) {}
  static inline void blk_pre_runtime_resume(struct request_queue *q) {}
  static inline void blk_post_runtime_resume(struct request_queue *q, int err) {}

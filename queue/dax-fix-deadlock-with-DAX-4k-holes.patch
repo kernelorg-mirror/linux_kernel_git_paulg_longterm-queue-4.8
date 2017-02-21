@@ -1,4 +1,4 @@
-From 410eff257613be0052eb92984b951f49220117bf Mon Sep 17 00:00:00 2001
+From 523033b143a1956a7662e369bf327267e8ff2301 Mon Sep 17 00:00:00 2001
 From: Ross Zwisler <ross.zwisler@linux.intel.com>
 Date: Tue, 10 Jan 2017 16:57:15 -0800
 Subject: [PATCH] dax: fix deadlock with DAX 4k holes
@@ -66,9 +66,7 @@ Reviewed-by: Jan Kara <jack@suse.cz>
 Cc: <stable@vger.kernel.org>	[4.7+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
----
- mm/filemap.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/filemap.c b/mm/filemap.c
 index f1da48d1f95f..a237ec5bf8be 100644

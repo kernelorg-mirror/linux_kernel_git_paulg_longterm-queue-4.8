@@ -1,4 +1,4 @@
-From 57ea52a865144aedbcd619ee0081155e658b6f7d Mon Sep 17 00:00:00 2001
+From a07154963ae35fe5e2043a9c40086cda1b5963ef Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Tue, 10 Jan 2017 12:24:15 -0800
 Subject: [PATCH] gro: Disable frag0 optimization on IPv6 ext headers
@@ -22,12 +22,13 @@ Reported-by: Slava Shwartsman <slavash@mellanox.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 994f7423a74b..9bde9558b596 100644
+index e942c67ea230..280a9e701161 100644
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
-@@ -2477,14 +2477,19 @@ static inline int skb_gro_header_hard(struct sk_buff *skb, unsigned int hlen)
+@@ -2487,14 +2487,19 @@ static inline int skb_gro_header_hard(struct sk_buff *skb, unsigned int hlen)
  	return NAPI_GRO_CB(skb)->frag0_len < hlen;
  }
  
@@ -50,10 +51,10 @@ index 994f7423a74b..9bde9558b596 100644
  }
  
 diff --git a/net/ipv6/ip6_offload.c b/net/ipv6/ip6_offload.c
-index 89c59e656f44..fc7b4017ba24 100644
+index 93294cf4525c..fdf875270f97 100644
 --- a/net/ipv6/ip6_offload.c
 +++ b/net/ipv6/ip6_offload.c
-@@ -191,6 +191,7 @@ static struct sk_buff **ipv6_gro_receive(struct sk_buff **head,
+@@ -188,6 +188,7 @@ static struct sk_buff **ipv6_gro_receive(struct sk_buff **head,
  	ops = rcu_dereference(inet6_offloads[proto]);
  	if (!ops || !ops->callbacks.gro_receive) {
  		__pskb_pull(skb, skb_gro_offset(skb));
@@ -62,5 +63,5 @@ index 89c59e656f44..fc7b4017ba24 100644
  		skb_gro_pull(skb, -skb_transport_offset(skb));
  		skb_reset_transport_header(skb);
 -- 
-2.5.0
+2.10.1
 

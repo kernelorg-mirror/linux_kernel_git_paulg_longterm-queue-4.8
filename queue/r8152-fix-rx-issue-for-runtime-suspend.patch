@@ -1,4 +1,4 @@
-From 75dc692eda114cb234a46cb11893a9c3ea520934 Mon Sep 17 00:00:00 2001
+From 8a712c059e993e86bf7ad0b0bbb0e41703190c0f Mon Sep 17 00:00:00 2001
 From: hayeswang <hayeswang@realtek.com>
 Date: Tue, 10 Jan 2017 17:04:07 +0800
 Subject: [PATCH] r8152: fix rx issue for runtime suspend
@@ -16,12 +16,13 @@ data as a rx descriptor, and unexpected behavior happens.
 
 Signed-off-by: Hayes Wang <hayeswang@realtek.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-index c5e6d88de4e4..be418563cb18 100644
+index abb683ef913f..56647f79a7bb 100644
 --- a/drivers/net/usb/r8152.c
 +++ b/drivers/net/usb/r8152.c
-@@ -3582,17 +3582,42 @@ static int rtl8152_rumtime_suspend(struct r8152 *tp)
+@@ -3580,17 +3580,42 @@ static int rtl8152_rumtime_suspend(struct r8152 *tp)
  	int ret = 0;
  
  	if (netif_running(netdev) && test_bit(WORK_ENABLE, &tp->flags)) {
@@ -68,5 +69,5 @@ index c5e6d88de4e4..be418563cb18 100644
  
  	set_bit(SELECTIVE_SUSPEND, &tp->flags);
 -- 
-2.5.0
+2.10.1
 
