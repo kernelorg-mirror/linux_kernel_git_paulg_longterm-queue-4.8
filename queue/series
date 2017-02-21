@@ -37,7 +37,6 @@ libnvdimm-namespace-fix-pmem-namespace-leak-delete-w.patch
 ARC-module-Fix-CONFIG_ARC_DW2_UNWIND-builds.patch
 fuse-clear-FR_PENDING-flag-when-moving-requests-out-.patch
 fuse-fix-time_to_jiffies-nsec-sanity-check.patch
-PCI-designware-Check-for-iATU-unroll-only-on-platfor.patch
 PCI-Enumerate-switches-below-PCI-to-PCIe-bridges.patch
 HID-corsair-fix-DMA-buffers-on-stack.patch
 HID-corsair-fix-control-transfer-error-handling.patch
@@ -50,7 +49,6 @@ mtd-nand-xway-fix-build-because-of-module-functions.patch
 KVM-s390-do-not-expose-random-data-via-facility-bitm.patch
 KVM-arm-arm64-vgic-Fix-deadlock-on-error-handling.patch
 powerpc-icp-opal-Fix-missing-KVM-case-and-harden-rep.patch
-powerpc-perf-Fix-PM_BRU_CMPL-event-code-for-power9.patch
 powerpc-ptrace-Preserve-previous-fprs-vsrs-on-short-.patch
 powerpc-ptrace-Preserve-previous-TM-fprs-vsrs-on-sho.patch
 powerpc-Ignore-reserved-field-in-DCSR-and-PVR-reads-.patch
@@ -174,12 +172,8 @@ media-pctv452e-move-buffer-to-heap-no-mutex.patch
 media-v4l-tvp5150-Reset-device-at-probe-time-not-in-.patch
 media-v4l-tvp5150-Fix-comment-regarding-output-pin-m.patch
 media-v4l-tvp5150-Don-t-override-output-pinmuxing-at.patch
-drm-i915-Clear-ret-before-unbinding-in-i915_gem_evic.patch
 drm-i915-prevent-crash-with-.disable_display-paramet.patch
 drm-i915-Don-t-leak-edid-in-intel_crt_detect_ddc.patch
-drm-i915-Don-t-init-hpd-polling-for-vlv-and-chv-from.patch
-drm-i915-Fix-calculation-of-rotated-x-and-y-offsets-.patch
-drm-i915-Check-for-NULL-atomic-state-in-intel_crtc_d.patch
 IB-umem-Release-pid-in-error-and-ODP-flow.patch
 IB-rxe-Fix-rxe-dev-insertion-to-rxe_dev_list.patch
 IB-rxe-Prevent-from-completer-to-operate-on-non-vali.patch
