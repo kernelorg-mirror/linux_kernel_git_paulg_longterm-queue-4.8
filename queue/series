@@ -82,8 +82,6 @@ xfs-Timely-free-truncated-dirty-pages.patch
 x86-cpu-AMD-Clean-up-cpu_llc_id-assignment-per-topol.patch
 x86-bugs-Separate-AMD-E400-erratum-and-C1E-bug.patch
 x86-CPU-AMD-Fix-Bulldozer-topology.patch
-wusbcore-Fix-one-more-crypto-on-the-stack-bug.patch
-usb-musb-fix-runtime-PM-in-debugfs.patch
 USB-serial-kl5kusb105-fix-line-state-error-handling.patch
 USB-serial-ch341-fix-initial-modem-control-state.patch
 USB-serial-ch341-fix-resume-after-reset.patch
@@ -99,11 +97,9 @@ ASoC-hdmi-codec-use-unsigned-type-to-structure-membe.patch
 Revert-tty-serial-8250-add-CON_CONSDEV-to-flags.patch
 vme-Fix-wrong-pointer-utilization-in-ca91cx42_slave_.patch
 mnt-Protect-the-mountpoint-hashtable-with-mount_lock.patch
-virtio_blk-avoid-DMA-to-stack-for-the-sense-buffer.patch
 tty-serial-atmel-RS485-half-duplex-w-DMA-enable-RX-a.patch
 tty-serial-atmel_serial-BUG-stop-DMA-from-transmitti.patch
 ibmvscsis-Fix-srp_transfer_data-fail-return-code.patch
-orinoco-Use-shash-instead-of-ahash-for-MIC-calculati.patch
 sysrq-attach-sysrq-handler-correctly-for-32-bit-kern.patch
 Clearing-FIFOs-in-RS485-emulation-mode-causes-subseq.patch
 sysctl-Drop-reference-added-by-grab_header-in-proc_s.patch
