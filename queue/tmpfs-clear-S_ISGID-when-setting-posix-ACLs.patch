@@ -1,4 +1,4 @@
-From 497de07d89c1410d76a15bec2bb41f24a2a89f31 Mon Sep 17 00:00:00 2001
+From a7fcfa01dcd584a632d3cb9b88e18ed64fbf287a Mon Sep 17 00:00:00 2001
 From: Gu Zheng <guzheng1@huawei.com>
 Date: Mon, 9 Jan 2017 09:34:48 +0800
 Subject: [PATCH] tmpfs: clear S_ISGID when setting posix ACLs
@@ -18,12 +18,15 @@ setgid bit in the following test case on tmpfs:
 
 Signed-off-by: Gu Zheng <guzheng1@huawei.com>
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+---
+ fs/posix_acl.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/fs/posix_acl.c b/fs/posix_acl.c
-index 595522022aca..c9d48dc78495 100644
+index bfc3ec388322..a3f86cef7647 100644
 --- a/fs/posix_acl.c
 +++ b/fs/posix_acl.c
-@@ -922,11 +922,10 @@ int simple_set_acl(struct inode *inode, struct posix_acl *acl, int type)
+@@ -921,11 +921,10 @@ int simple_set_acl(struct inode *inode, struct posix_acl *acl, int type)
  	int error;
  
  	if (type == ACL_TYPE_ACCESS) {
@@ -38,7 +41,7 @@ index 595522022aca..c9d48dc78495 100644
 +			return error;
  	}
  
- 	inode->i_ctime = current_time(inode);
+ 	inode->i_ctime = CURRENT_TIME;
 -- 
 2.10.1
 
