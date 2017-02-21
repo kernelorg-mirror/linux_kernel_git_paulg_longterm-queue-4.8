@@ -37,7 +37,6 @@ ARM64-dts-bcm2835-Fix-bcm2837-compatible-string.patch
 ARM-zynq-Reserve-correct-amount-of-non-DMA-RAM.patch
 ARM-qcom_defconfig-Fix-MDM9515-LCC-and-GCC-config.patch
 svcrdma-Clear-xpt_bc_xps-in-xprt_setup_rdma_bc-error.patch
-bus-arm-ccn-Prevent-hotplug-callback-leak.patch
 ARM-OMAP5-Fix-mpuss_early_init.patch
 ARM-OMAP5-Fix-build-for-PM-code.patch
 ARM-OMAP4-Fix-bad-fallthrough-for-cpuidle.patch
