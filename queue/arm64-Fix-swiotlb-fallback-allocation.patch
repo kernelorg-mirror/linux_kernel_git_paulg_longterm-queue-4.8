@@ -1,4 +1,4 @@
-From 524dabe1c68e0bca25ce7b108099e5d89472a101 Mon Sep 17 00:00:00 2001
+From 6921122d3e043cb60f785839a782b45058d37f27 Mon Sep 17 00:00:00 2001
 From: Alexander Graf <agraf@suse.de>
 Date: Mon, 16 Jan 2017 12:46:33 +0100
 Subject: [PATCH] arm64: Fix swiotlb fallback allocation
@@ -40,14 +40,17 @@ CC: Jisheng Zhang <jszhang@marvell.com>
 CC: Geert Uytterhoeven <geert+renesas@glider.be>
 CC: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+---
+ arch/arm64/mm/init.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
-index 716d1226ba69..380ebe705093 100644
+index bbb7ee76e319..e1162a072307 100644
 --- a/arch/arm64/mm/init.c
 +++ b/arch/arm64/mm/init.c
-@@ -404,6 +404,8 @@ void __init mem_init(void)
- 	if (swiotlb_force == SWIOTLB_FORCE ||
- 	    max_pfn > (arm64_dma_phys_limit >> PAGE_SHIFT))
+@@ -403,6 +403,8 @@ void __init mem_init(void)
+ {
+ 	if (swiotlb_force || max_pfn > (arm64_dma_phys_limit >> PAGE_SHIFT))
  		swiotlb_init(1);
 +	else
 +		swiotlb_force = SWIOTLB_NO_FORCE;
