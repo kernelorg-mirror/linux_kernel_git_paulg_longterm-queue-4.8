@@ -1,4 +1,4 @@
-From ae7871be189cb41184f1e05742b4a99e2c59774d Mon Sep 17 00:00:00 2001
+From d3f33d34a1388e81e4863fef4d2245b1ddd88901 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Fri, 16 Dec 2016 14:28:41 +0100
 Subject: [PATCH] swiotlb: Convert swiotlb_force from int to enum
@@ -11,12 +11,22 @@ the advent of more possible values.
 Suggested-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+---
+ arch/arm64/mm/dma-mapping.c    |  3 ++-
+ arch/arm64/mm/init.c           |  3 ++-
+ arch/x86/kernel/pci-swiotlb.c  |  2 +-
+ arch/x86/xen/pci-swiotlb-xen.c |  2 +-
+ drivers/xen/swiotlb-xen.c      |  4 ++--
+ include/linux/swiotlb.h        |  7 ++++++-
+ include/trace/events/swiotlb.h | 16 +++++++++-------
+ lib/swiotlb.c                  |  8 ++++----
+ 8 files changed, 27 insertions(+), 18 deletions(-)
 
 diff --git a/arch/arm64/mm/dma-mapping.c b/arch/arm64/mm/dma-mapping.c
-index 3f74d0d98de6..02265a589ef5 100644
+index c4284c432ae8..c5416925a23c 100644
 --- a/arch/arm64/mm/dma-mapping.c
 +++ b/arch/arm64/mm/dma-mapping.c
-@@ -524,7 +524,8 @@ EXPORT_SYMBOL(dummy_dma_ops);
+@@ -523,7 +523,8 @@ EXPORT_SYMBOL(dummy_dma_ops);
  
  static int __init arm64_dma_init(void)
  {
@@ -27,7 +37,7 @@ index 3f74d0d98de6..02265a589ef5 100644
  
  	return atomic_pool_init();
 diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
-index 212c4d1e2f26..716d1226ba69 100644
+index e1162a072307..447558463e13 100644
 --- a/arch/arm64/mm/init.c
 +++ b/arch/arm64/mm/init.c
 @@ -401,7 +401,8 @@ static void __init free_unused_memmap(void)
@@ -38,26 +48,26 @@ index 212c4d1e2f26..716d1226ba69 100644
 +	if (swiotlb_force == SWIOTLB_FORCE ||
 +	    max_pfn > (arm64_dma_phys_limit >> PAGE_SHIFT))
  		swiotlb_init(1);
- 
- 	set_max_mapnr(pfn_to_page(max_pfn) - mem_map);
+ 	else
+ 		swiotlb_force = SWIOTLB_NO_FORCE;
 diff --git a/arch/x86/kernel/pci-swiotlb.c b/arch/x86/kernel/pci-swiotlb.c
-index 36049af2715e..410efb2c7b80 100644
+index b47edb8f5256..8da13d4e77cc 100644
 --- a/arch/x86/kernel/pci-swiotlb.c
 +++ b/arch/x86/kernel/pci-swiotlb.c
-@@ -68,7 +68,7 @@ static struct dma_map_ops swiotlb_dma_ops = {
-  */
- int __init pci_swiotlb_detect_override(void)
+@@ -70,7 +70,7 @@ int __init pci_swiotlb_detect_override(void)
  {
+ 	int use_swiotlb = swiotlb | swiotlb_force;
+ 
 -	if (swiotlb_force)
 +	if (swiotlb_force == SWIOTLB_FORCE)
  		swiotlb = 1;
  
- 	return swiotlb;
+ 	return use_swiotlb;
 diff --git a/arch/x86/xen/pci-swiotlb-xen.c b/arch/x86/xen/pci-swiotlb-xen.c
-index a9fafb5c8738..a0b36a9d5df1 100644
+index 0e98e5d241d0..5f8b4b0302b6 100644
 --- a/arch/x86/xen/pci-swiotlb-xen.c
 +++ b/arch/x86/xen/pci-swiotlb-xen.c
-@@ -48,7 +48,7 @@ int __init pci_xen_swiotlb_detect(void)
+@@ -49,7 +49,7 @@ int __init pci_xen_swiotlb_detect(void)
  	 * activate this IOMMU. If running as PV privileged, activate it
  	 * irregardless.
  	 */
@@ -67,7 +77,7 @@ index a9fafb5c8738..a0b36a9d5df1 100644
  
  	/* If we are running under Xen, we MUST disable the native SWIOTLB.
 diff --git a/drivers/xen/swiotlb-xen.c b/drivers/xen/swiotlb-xen.c
-index 478fb91e3df2..aba12009422e 100644
+index 87e6035c9e81..8e7a3d646531 100644
 --- a/drivers/xen/swiotlb-xen.c
 +++ b/drivers/xen/swiotlb-xen.c
 @@ -392,7 +392,7 @@ dma_addr_t xen_swiotlb_map_page(struct device *dev, struct page *page,
@@ -79,7 +89,7 @@ index 478fb91e3df2..aba12009422e 100644
  		/* we are not interested in the dma_addr returned by
  		 * xen_dma_map_page, only in the potential cache flushes executed
  		 * by the function. */
-@@ -552,7 +552,7 @@ xen_swiotlb_map_sg_attrs(struct device *hwdev, struct scatterlist *sgl,
+@@ -549,7 +549,7 @@ xen_swiotlb_map_sg_attrs(struct device *hwdev, struct scatterlist *sgl,
  		phys_addr_t paddr = sg_phys(sg);
  		dma_addr_t dev_addr = xen_phys_to_bus(paddr);
  
@@ -89,7 +99,7 @@ index 478fb91e3df2..aba12009422e 100644
  		    !dma_capable(hwdev, dev_addr, sg->length) ||
  		    range_straddles_page_boundary(paddr, sg->length)) {
 diff --git a/include/linux/swiotlb.h b/include/linux/swiotlb.h
-index 183f37c8a5e1..71d104e4c849 100644
+index 5f81f8a187f2..746ecebbd4ca 100644
 --- a/include/linux/swiotlb.h
 +++ b/include/linux/swiotlb.h
 @@ -9,7 +9,12 @@ struct device;
@@ -145,7 +155,7 @@ index 7ea4c5e7c448..5e2e30a7efce 100644
  
  #endif /*  _TRACE_SWIOTLB_H */
 diff --git a/lib/swiotlb.c b/lib/swiotlb.c
-index cb1b54ee8527..a32dce6d5101 100644
+index 22e13a0e19d7..68e8f49c7e06 100644
 --- a/lib/swiotlb.c
 +++ b/lib/swiotlb.c
 @@ -53,7 +53,7 @@
@@ -166,7 +176,7 @@ index cb1b54ee8527..a32dce6d5101 100644
  
  	return 0;
  }
-@@ -763,7 +763,7 @@ dma_addr_t swiotlb_map_page(struct device *dev, struct page *page,
+@@ -749,7 +749,7 @@ dma_addr_t swiotlb_map_page(struct device *dev, struct page *page,
  	 * we can safely return the device addr and not worry about bounce
  	 * buffering it.
  	 */
@@ -175,7 +185,7 @@ index cb1b54ee8527..a32dce6d5101 100644
  		return dev_addr;
  
  	trace_swiotlb_bounced(dev, dev_addr, size, swiotlb_force);
-@@ -904,7 +904,7 @@ swiotlb_map_sg_attrs(struct device *hwdev, struct scatterlist *sgl, int nelems,
+@@ -888,7 +888,7 @@ swiotlb_map_sg_attrs(struct device *hwdev, struct scatterlist *sgl, int nelems,
  		phys_addr_t paddr = sg_phys(sg);
  		dma_addr_t dev_addr = phys_to_dma(hwdev, paddr);
  
@@ -183,7 +193,7 @@ index cb1b54ee8527..a32dce6d5101 100644
 +		if (swiotlb_force == SWIOTLB_FORCE ||
  		    !dma_capable(hwdev, dev_addr, sg->length)) {
  			phys_addr_t map = map_single(hwdev, sg_phys(sg),
- 						     sg->length, dir, attrs);
+ 						     sg->length, dir);
 -- 
 2.10.1
 
