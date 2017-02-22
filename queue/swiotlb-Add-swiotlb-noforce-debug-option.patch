@@ -1,4 +1,4 @@
-From fff5d99225107f5f13fe4a9805adc2a1c4b5fb00 Mon Sep 17 00:00:00 2001
+From 365ed58609617ca62152673d7c6cc41c492e46b5 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Fri, 16 Dec 2016 14:28:42 +0100
 Subject: [PATCH] swiotlb: Add swiotlb=noforce debug option
@@ -19,12 +19,18 @@ value.
 
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+---
+ Documentation/kernel-parameters.txt |  3 ++-
+ include/linux/swiotlb.h             |  1 +
+ include/trace/events/swiotlb.h      |  3 ++-
+ lib/swiotlb.c                       | 18 ++++++++++++++++--
+ 4 files changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index be2d6d0a03a4..7d5f4f4cecfa 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -3807,10 +3807,11 @@
+diff --git a/Documentation/kernel-parameters.txt b/Documentation/kernel-parameters.txt
+index 46726d4899fe..760cb4340067 100644
+--- a/Documentation/kernel-parameters.txt
++++ b/Documentation/kernel-parameters.txt
+@@ -3932,10 +3932,11 @@ bytes respectively. Such letter suffixes can also be entirely omitted.
  			it if 0 is given (See Documentation/cgroup-v1/memory.txt)
  
  	swiotlb=	[ARM,IA-64,PPC,MIPS,X86]
@@ -38,7 +44,7 @@ index be2d6d0a03a4..7d5f4f4cecfa 100644
  	switches=	[HW,M68k]
  
 diff --git a/include/linux/swiotlb.h b/include/linux/swiotlb.h
-index 71d104e4c849..d9c84a9cde3d 100644
+index 746ecebbd4ca..d2613536fd03 100644
 --- a/include/linux/swiotlb.h
 +++ b/include/linux/swiotlb.h
 @@ -12,6 +12,7 @@ struct scatterlist;
@@ -64,7 +70,7 @@ index 5e2e30a7efce..288c0c54a2b4 100644
  
  #endif /*  _TRACE_SWIOTLB_H */
 diff --git a/lib/swiotlb.c b/lib/swiotlb.c
-index a32dce6d5101..9def738af4f4 100644
+index 68e8f49c7e06..ad1d2962d129 100644
 --- a/lib/swiotlb.c
 +++ b/lib/swiotlb.c
 @@ -106,8 +106,12 @@ setup_io_tlb_npages(char *str)
@@ -81,9 +87,9 @@ index a32dce6d5101..9def738af4f4 100644
  
  	return 0;
  }
-@@ -543,8 +547,15 @@ static phys_addr_t
+@@ -541,8 +545,15 @@ static phys_addr_t
  map_single(struct device *hwdev, phys_addr_t phys, size_t size,
- 	   enum dma_data_direction dir, unsigned long attrs)
+ 	   enum dma_data_direction dir)
  {
 -	dma_addr_t start_dma_addr = phys_to_dma(hwdev, io_tlb_start);
 +	dma_addr_t start_dma_addr;
@@ -95,10 +101,10 @@ index a32dce6d5101..9def738af4f4 100644
 +	}
  
 +	start_dma_addr = phys_to_dma(hwdev, io_tlb_start);
- 	return swiotlb_tbl_map_single(hwdev, start_dma_addr, phys, size,
- 				      dir, attrs);
+ 	return swiotlb_tbl_map_single(hwdev, start_dma_addr, phys, size, dir);
  }
-@@ -721,6 +732,9 @@ static void
+ 
+@@ -707,6 +718,9 @@ static void
  swiotlb_full(struct device *dev, size_t size, enum dma_data_direction dir,
  	     int do_panic)
  {
