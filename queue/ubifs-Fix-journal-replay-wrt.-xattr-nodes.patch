@@ -1,4 +1,4 @@
-From 1cb51a15b576ee325d527726afff40947218fd5e Mon Sep 17 00:00:00 2001
+From 13fea4f3ce96ad61703942ed6acc4d1b1b761bca Mon Sep 17 00:00:00 2001
 From: Richard Weinberger <richard@nod.at>
 Date: Tue, 10 Jan 2017 11:49:40 +0100
 Subject: [PATCH] ubifs: Fix journal replay wrt. xattr nodes
@@ -28,9 +28,12 @@ Fixes: 1e51764a3c2ac05a ("UBIFS: add new flash file system")
 Reported-by: Rock Lee <rockdotlee@gmail.com>
 Reviewed-by: David Gstir <david@sigma-star.at>
 Signed-off-by: Richard Weinberger <richard@nod.at>
+---
+ fs/ubifs/tnc.c | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
 diff --git a/fs/ubifs/tnc.c b/fs/ubifs/tnc.c
-index 74ae2de949df..709aa098dd46 100644
+index fa9a20cc60d6..fe5e8d4970ae 100644
 --- a/fs/ubifs/tnc.c
 +++ b/fs/ubifs/tnc.c
 @@ -34,6 +34,11 @@
@@ -45,7 +48,7 @@ index 74ae2de949df..709aa098dd46 100644
  /*
   * Returned codes of 'matches_name()' and 'fallible_matches_name()' functions.
   * @NAME_LESS: name corresponding to the first argument is less than second
-@@ -402,7 +407,19 @@ static int tnc_read_hashed_node(struct ubifs_info *c, struct ubifs_zbranch *zbr,
+@@ -402,7 +407,19 @@ static int tnc_read_node_nm(struct ubifs_info *c, struct ubifs_zbranch *zbr,
  		return 0;
  	}
  
@@ -66,8 +69,8 @@ index 74ae2de949df..709aa098dd46 100644
  	if (err)
  		return err;
  
-@@ -2857,7 +2874,11 @@ struct ubifs_dent_node *ubifs_tnc_next_ent(struct ubifs_info *c,
- 	if (fname_len(nm) > 0) {
+@@ -2766,7 +2783,11 @@ struct ubifs_dent_node *ubifs_tnc_next_ent(struct ubifs_info *c,
+ 	if (nm->name) {
  		if (err) {
  			/* Handle collisions */
 -			err = resolve_collision(c, key, &znode, &n, nm);
