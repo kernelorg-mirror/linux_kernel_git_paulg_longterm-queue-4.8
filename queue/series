@@ -62,7 +62,6 @@ arm64-ptrace-Preserve-previous-registers-for-short-r2.patch
 arm64-ptrace-Preserve-previous-registers-for-short-r3.patch
 arm64-ptrace-Avoid-uninitialised-struct-padding-in-f.patch
 arm64-ptrace-Reject-attempts-to-set-incomplete-hardw.patch
-Input-ALPS-fix-TrackStick-support-for-SS5-hardware.patch
 libceph-ceph_x_encrypt_buflen-takes-in_len.patch
 libceph-old_key-in-process_one_ticket-is-redundant.patch
 libceph-introduce-ceph_x_encrypt_offset.patch
