@@ -1,4 +1,4 @@
-From 8d38de65644d900199f035277aa5f3da4aa9fc17 Mon Sep 17 00:00:00 2001
+From 7c3d5217e5befb96399d2c4c1eb76a0e96d31f50 Mon Sep 17 00:00:00 2001
 From: Chuck Lever <chuck.lever@oracle.com>
 Date: Tue, 29 Nov 2016 10:52:16 -0500
 Subject: [PATCH] xprtrdma: Make FRWR send queue entry accounting more accurate
@@ -33,12 +33,19 @@ preferred kernel coding style, which is inline functions.
 Fixes: c9918ff56dfb ("xprtrdma: Add ro_unmap_sync method for FRWR")
 Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+[PG: adjust for struct in 4.8 vs. struct pointer in original.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+---
+ net/sunrpc/xprtrdma/frwr_ops.c  | 13 ++++++++++---
+ net/sunrpc/xprtrdma/verbs.c     | 10 ++--------
+ net/sunrpc/xprtrdma/xprt_rdma.h | 20 ++++++++++++++++++--
+ 3 files changed, 30 insertions(+), 13 deletions(-)
 
 diff --git a/net/sunrpc/xprtrdma/frwr_ops.c b/net/sunrpc/xprtrdma/frwr_ops.c
-index 26b26beef2d4..adbf52c6df83 100644
+index 2761377dcc17..81c4dd939eeb 100644
 --- a/net/sunrpc/xprtrdma/frwr_ops.c
 +++ b/net/sunrpc/xprtrdma/frwr_ops.c
-@@ -421,7 +421,7 @@ frwr_op_map(struct rpcrdma_xprt *r_xprt, struct rpcrdma_mr_seg *seg,
+@@ -420,7 +420,7 @@ frwr_op_map(struct rpcrdma_xprt *r_xprt, struct rpcrdma_mr_seg *seg,
  			 IB_ACCESS_REMOTE_WRITE | IB_ACCESS_LOCAL_WRITE :
  			 IB_ACCESS_REMOTE_READ;
  
@@ -47,7 +54,7 @@ index 26b26beef2d4..adbf52c6df83 100644
  	rc = ib_post_send(ia->ri_id->qp, &reg_wr->wr, &bad_wr);
  	if (rc)
  		goto out_senderr;
-@@ -486,7 +486,7 @@ frwr_op_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
+@@ -482,7 +482,7 @@ frwr_op_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
  	struct rpcrdma_ia *ia = &r_xprt->rx_ia;
  	struct rpcrdma_mw *mw, *tmp;
  	struct rpcrdma_frmr *f;
@@ -56,23 +63,19 @@ index 26b26beef2d4..adbf52c6df83 100644
  
  	dprintk("RPC:       %s: req %p\n", __func__, req);
  
-@@ -496,6 +496,7 @@ frwr_op_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
+@@ -492,9 +492,11 @@ frwr_op_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
  	 * a single ib_post_send() call.
  	 */
  	f = NULL;
 +	count = 0;
  	invalidate_wrs = pos = prev = NULL;
  	list_for_each_entry(mw, &req->rl_registered, mw_list) {
- 		if ((rep->rr_wc_flags & IB_WC_WITH_INVALIDATE) &&
-@@ -505,6 +506,7 @@ frwr_op_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
- 		}
- 
  		pos = __frwr_prepare_linv_wr(mw);
 +		count++;
  
  		if (!invalidate_wrs)
  			invalidate_wrs = pos;
-@@ -523,7 +525,12 @@ frwr_op_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
+@@ -511,7 +513,12 @@ frwr_op_unmap_sync(struct rpcrdma_xprt *r_xprt, struct rpcrdma_req *req)
  	f->fr_invwr.send_flags = IB_SEND_SIGNALED;
  	f->fr_cqe.done = frwr_wc_localinv_wake;
  	reinit_completion(&f->fr_linv_done);
@@ -87,10 +90,10 @@ index 26b26beef2d4..adbf52c6df83 100644
  	/* Transport disconnect drains the receive CQ before it
  	 * replaces the QP. The RPC reply handler won't call us
 diff --git a/net/sunrpc/xprtrdma/verbs.c b/net/sunrpc/xprtrdma/verbs.c
-index ec74289af7ec..451f5f27d8af 100644
+index 799cce6cbe45..62f5523d108e 100644
 --- a/net/sunrpc/xprtrdma/verbs.c
 +++ b/net/sunrpc/xprtrdma/verbs.c
-@@ -532,7 +532,7 @@ rpcrdma_ep_create(struct rpcrdma_ep *ep, struct rpcrdma_ia *ia,
+@@ -506,7 +506,7 @@ rpcrdma_ep_create(struct rpcrdma_ep *ep, struct rpcrdma_ia *ia,
  	ep->rep_cqinit = ep->rep_attr.cap.max_send_wr/2 - 1;
  	if (ep->rep_cqinit <= 2)
  		ep->rep_cqinit = 0;	/* always signal? */
@@ -99,26 +102,26 @@ index ec74289af7ec..451f5f27d8af 100644
  	init_waitqueue_head(&ep->rep_connect_wait);
  	INIT_DELAYED_WORK(&ep->rep_connect_worker, rpcrdma_connect_worker);
  
-@@ -1311,13 +1311,7 @@ rpcrdma_ep_post(struct rpcrdma_ia *ia,
+@@ -1273,13 +1273,7 @@ rpcrdma_ep_post(struct rpcrdma_ia *ia,
  	dprintk("RPC:       %s: posting %d s/g entries\n",
- 		__func__, send_wr->num_sge);
+ 		__func__, send_wr.num_sge);
  
 -	if (DECR_CQCOUNT(ep) > 0)
--		send_wr->send_flags = 0;
+-		send_wr.send_flags = 0;
 -	else { /* Provider must take a send completion every now and then */
 -		INIT_CQCOUNT(ep);
--		send_wr->send_flags = IB_SEND_SIGNALED;
+-		send_wr.send_flags = IB_SEND_SIGNALED;
 -	}
 -
-+	rpcrdma_set_signaled(ep, send_wr);
- 	rc = ib_post_send(ia->ri_id->qp, send_wr, &send_wr_fail);
++	rpcrdma_set_signaled(ep, &send_wr);
+ 	rc = ib_post_send(ia->ri_id->qp, &send_wr, &send_wr_fail);
  	if (rc)
  		goto out_postsend_err;
 diff --git a/net/sunrpc/xprtrdma/xprt_rdma.h b/net/sunrpc/xprtrdma/xprt_rdma.h
-index 6e1bba358203..f6ae1b22da47 100644
+index edc03445beed..48b0a3edf66c 100644
 --- a/net/sunrpc/xprtrdma/xprt_rdma.h
 +++ b/net/sunrpc/xprtrdma/xprt_rdma.h
-@@ -95,8 +95,24 @@ struct rpcrdma_ep {
+@@ -92,8 +92,24 @@ struct rpcrdma_ep {
  	struct delayed_work	rep_connect_worker;
  };
  
