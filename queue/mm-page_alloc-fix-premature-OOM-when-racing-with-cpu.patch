@@ -1,4 +1,4 @@
-From e47483bca2cc59a4593b37a270b16ee42b1d9f08 Mon Sep 17 00:00:00 2001
+From 5a487cf8be25636d2d4da94b5e80a8fb55940a6b Mon Sep 17 00:00:00 2001
 From: Vlastimil Babka <vbabka@suse.cz>
 Date: Tue, 24 Jan 2017 15:18:41 -0800
 Subject: [PATCH] mm, page_alloc: fix premature OOM when racing with cpuset
@@ -38,12 +38,15 @@ Cc: Michal Hocko <mhocko@suse.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+---
+ mm/page_alloc.c | 35 ++++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 0df3c089d3af..f3e0c69a97b7 100644
+index 6d319633432b..ecfec7091c31 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -3555,6 +3555,17 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+@@ -3454,6 +3454,17 @@ retry_cpuset:
  	no_progress_loops = 0;
  	compact_priority = DEF_COMPACT_PRIORITY;
  	cpuset_mems_cookie = read_mems_allowed_begin();
@@ -61,8 +64,8 @@ index 0df3c089d3af..f3e0c69a97b7 100644
  
  	/*
  	 * The fast path uses conservative alloc_flags to succeed only until
-@@ -3715,6 +3726,13 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
- 				&compaction_retries))
+@@ -3619,6 +3630,13 @@ retry:
+ 				compaction_retries))
  		goto retry;
  
 +	/*
@@ -75,7 +78,7 @@ index 0df3c089d3af..f3e0c69a97b7 100644
  	/* Reclaim has failed us, start killing things */
  	page = __alloc_pages_may_oom(gfp_mask, order, ac, &did_some_progress);
  	if (page)
-@@ -3728,10 +3746,11 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+@@ -3632,10 +3650,11 @@ retry:
  
  nopage:
  	/*
@@ -91,7 +94,7 @@ index 0df3c089d3af..f3e0c69a97b7 100644
  	 */
  	if (read_mems_allowed_retry(cpuset_mems_cookie))
  		goto retry_cpuset;
-@@ -3822,15 +3841,9 @@ __alloc_pages_nodemask(gfp_t gfp_mask, unsigned int order,
+@@ -3725,15 +3744,9 @@ no_zone:
  	/*
  	 * Restore the original nodemask if it was potentially replaced with
  	 * &cpuset_current_mems_allowed to optimize the fast-path attempt.
