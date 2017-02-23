@@ -1,4 +1,4 @@
-From c12a67fec8d99bb554e8d4e99120d418f1a39c87 Mon Sep 17 00:00:00 2001
+From aae6ca51f65454a8477cc69aa65054d33d3a93be Mon Sep 17 00:00:00 2001
 From: Steve Wise <swise@opengridcomputing.com>
 Date: Thu, 22 Dec 2016 07:40:36 -0800
 Subject: [PATCH] iw_cxgb4: free EQ queue memory on last deref
@@ -22,12 +22,18 @@ Fixes: ad61a4c7a9b7 ("iw_cxgb4: don't block in destroy_qp awaiting the last dere
 Cc: stable@vger.kernel.org
 Signed-off-by: Steve Wise <swise@opengridcomputing.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+---
+ drivers/infiniband/hw/cxgb4/device.c   |  9 +++++++++
+ drivers/infiniband/hw/cxgb4/iw_cxgb4.h | 18 +++++++++++++++++
+ drivers/infiniband/hw/cxgb4/provider.c | 20 +++++++++++++++----
+ drivers/infiniband/hw/cxgb4/qp.c       | 35 +++++++++++++++++++++++++---------
+ 4 files changed, 69 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/infiniband/hw/cxgb4/device.c b/drivers/infiniband/hw/cxgb4/device.c
-index 516b0ae6dc3f..40c0e7b9fc6e 100644
+index 3f7f869ddcba..b27e467bdaa5 100644
 --- a/drivers/infiniband/hw/cxgb4/device.c
 +++ b/drivers/infiniband/hw/cxgb4/device.c
-@@ -846,9 +846,17 @@ static int c4iw_rdev_open(struct c4iw_rdev *rdev)
+@@ -848,9 +848,17 @@ static int c4iw_rdev_open(struct c4iw_rdev *rdev)
  		}
  	}
  
@@ -45,7 +51,7 @@ index 516b0ae6dc3f..40c0e7b9fc6e 100644
  destroy_ocqp_pool:
  	c4iw_ocqp_pool_destroy(rdev);
  destroy_rqtpool:
-@@ -862,6 +870,7 @@ static int c4iw_rdev_open(struct c4iw_rdev *rdev)
+@@ -864,6 +872,7 @@ destroy_resource:
  
  static void c4iw_rdev_close(struct c4iw_rdev *rdev)
  {
@@ -54,7 +60,7 @@ index 516b0ae6dc3f..40c0e7b9fc6e 100644
  	free_page((unsigned long)rdev->status_page);
  	c4iw_pblpool_destroy(rdev);
 diff --git a/drivers/infiniband/hw/cxgb4/iw_cxgb4.h b/drivers/infiniband/hw/cxgb4/iw_cxgb4.h
-index 7b1e465b2a5e..8cd4d054a87e 100644
+index 4b83b84f7ddf..afc7c3f81663 100644
 --- a/drivers/infiniband/hw/cxgb4/iw_cxgb4.h
 +++ b/drivers/infiniband/hw/cxgb4/iw_cxgb4.h
 @@ -45,6 +45,7 @@
@@ -81,16 +87,16 @@ index 7b1e465b2a5e..8cd4d054a87e 100644
  };
  
  static inline int c4iw_fatal_error(struct c4iw_rdev *rdev)
-@@ -480,6 +483,8 @@ struct c4iw_qp {
- 	wait_queue_head_t wait;
- 	struct timer_list timer;
+@@ -482,6 +485,8 @@ struct c4iw_qp {
  	int sq_sig_all;
+ 	struct completion rq_drained;
+ 	struct completion sq_drained;
 +	struct work_struct free_work;
 +	struct c4iw_ucontext *ucontext;
  };
  
  static inline struct c4iw_qp *to_c4iw_qp(struct ib_qp *ibqp)
-@@ -493,6 +498,7 @@ struct c4iw_ucontext {
+@@ -495,6 +500,7 @@ struct c4iw_ucontext {
  	u32 key;
  	spinlock_t mmap_lock;
  	struct list_head mmaps;
@@ -98,7 +104,7 @@ index 7b1e465b2a5e..8cd4d054a87e 100644
  };
  
  static inline struct c4iw_ucontext *to_c4iw_ucontext(struct ib_ucontext *c)
-@@ -500,6 +506,18 @@ static inline struct c4iw_ucontext *to_c4iw_ucontext(struct ib_ucontext *c)
+@@ -502,6 +508,18 @@ static inline struct c4iw_ucontext *to_c4iw_ucontext(struct ib_ucontext *c)
  	return container_of(c, struct c4iw_ucontext, ibucontext);
  }
  
@@ -118,10 +124,10 @@ index 7b1e465b2a5e..8cd4d054a87e 100644
  	struct list_head entry;
  	u64 addr;
 diff --git a/drivers/infiniband/hw/cxgb4/provider.c b/drivers/infiniband/hw/cxgb4/provider.c
-index c156413515b1..fa64f5d93b11 100644
+index df127ce6b6ec..adbd4e69cbf5 100644
 --- a/drivers/infiniband/hw/cxgb4/provider.c
 +++ b/drivers/infiniband/hw/cxgb4/provider.c
-@@ -93,17 +93,28 @@ static int c4iw_process_mad(struct ib_device *ibdev, int mad_flags,
+@@ -91,17 +91,28 @@ static int c4iw_process_mad(struct ib_device *ibdev, int mad_flags,
  	return -ENOSYS;
  }
  
@@ -154,7 +160,7 @@ index c156413515b1..fa64f5d93b11 100644
  	return 0;
  }
  
-@@ -127,6 +138,7 @@ static struct ib_ucontext *c4iw_alloc_ucontext(struct ib_device *ibdev,
+@@ -125,6 +136,7 @@ static struct ib_ucontext *c4iw_alloc_ucontext(struct ib_device *ibdev,
  	c4iw_init_dev_ucontext(&rhp->rdev, &context->uctx);
  	INIT_LIST_HEAD(&context->mmaps);
  	spin_lock_init(&context->mmap_lock);
@@ -163,10 +169,10 @@ index c156413515b1..fa64f5d93b11 100644
  	if (udata->outlen < sizeof(uresp) - sizeof(uresp.reserved)) {
  		if (!warned++)
 diff --git a/drivers/infiniband/hw/cxgb4/qp.c b/drivers/infiniband/hw/cxgb4/qp.c
-index 31ab4512f827..04c1c382dedb 100644
+index 690435229be7..362e577669bb 100644
 --- a/drivers/infiniband/hw/cxgb4/qp.c
 +++ b/drivers/infiniband/hw/cxgb4/qp.c
-@@ -715,13 +715,32 @@ static int build_inv_stag(union t4_wr *wqe, struct ib_send_wr *wr, u8 *len16)
+@@ -683,13 +683,32 @@ static int build_inv_stag(union t4_wr *wqe, struct ib_send_wr *wr,
  	return 0;
  }
  
@@ -201,7 +207,7 @@ index 31ab4512f827..04c1c382dedb 100644
  }
  
  void c4iw_qp_add_ref(struct ib_qp *qp)
-@@ -733,7 +752,7 @@ void c4iw_qp_add_ref(struct ib_qp *qp)
+@@ -701,7 +720,7 @@ void c4iw_qp_add_ref(struct ib_qp *qp)
  void c4iw_qp_rem_ref(struct ib_qp *qp)
  {
  	PDBG("%s ib_qp %p\n", __func__, qp);
@@ -210,7 +216,7 @@ index 31ab4512f827..04c1c382dedb 100644
  }
  
  static void add_to_fc_list(struct list_head *head, struct list_head *entry)
-@@ -1706,7 +1725,6 @@ int c4iw_destroy_qp(struct ib_qp *ib_qp)
+@@ -1589,7 +1608,6 @@ int c4iw_destroy_qp(struct ib_qp *ib_qp)
  	struct c4iw_dev *rhp;
  	struct c4iw_qp *qhp;
  	struct c4iw_qp_attributes attrs;
@@ -218,7 +224,7 @@ index 31ab4512f827..04c1c382dedb 100644
  
  	qhp = to_c4iw_qp(ib_qp);
  	rhp = qhp->rhp;
-@@ -1726,11 +1744,6 @@ int c4iw_destroy_qp(struct ib_qp *ib_qp)
+@@ -1609,11 +1627,6 @@ int c4iw_destroy_qp(struct ib_qp *ib_qp)
  	spin_unlock_irq(&rhp->lock);
  	free_ird(rhp, qhp->attr.max_ird);
  
@@ -230,7 +236,7 @@ index 31ab4512f827..04c1c382dedb 100644
  	c4iw_qp_rem_ref(ib_qp);
  
  	PDBG("%s ib_qp %p qpid 0x%0x\n", __func__, ib_qp, qhp->wq.sq.qid);
-@@ -1829,6 +1842,7 @@ struct ib_qp *c4iw_create_qp(struct ib_pd *pd, struct ib_qp_init_attr *attrs,
+@@ -1714,6 +1727,7 @@ struct ib_qp *c4iw_create_qp(struct ib_pd *pd, struct ib_qp_init_attr *attrs,
  	mutex_init(&qhp->mutex);
  	init_waitqueue_head(&qhp->wait);
  	kref_init(&qhp->kref);
@@ -238,7 +244,7 @@ index 31ab4512f827..04c1c382dedb 100644
  
  	ret = insert_handle(rhp, &rhp->qpidr, qhp, qhp->wq.sq.qid);
  	if (ret)
-@@ -1915,6 +1929,9 @@ struct ib_qp *c4iw_create_qp(struct ib_pd *pd, struct ib_qp_init_attr *attrs,
+@@ -1800,6 +1814,9 @@ struct ib_qp *c4iw_create_qp(struct ib_pd *pd, struct ib_qp_init_attr *attrs,
  			ma_sync_key_mm->len = PAGE_SIZE;
  			insert_mmap(ucontext, ma_sync_key_mm);
  		}
