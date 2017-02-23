@@ -92,7 +92,6 @@ mtd-spi-nor-Fix-some-error-codes-in-cqspi_setup_flas.patch
 media-blackfin-check-devm_pinctrl_get-for-errors.patch
 media-ite-cir-initialize-use_demodulator-before-usin.patch
 dmaengine-pl330-Fix-runtime-PM-support-for-terminate.patch
-spi-pxa2xx-add-missed-break.patch
 soc-ti-wkup_m3_ipc-Fix-error-return-code-in-wkup_m3_.patch
 selftest-powerpc-Wrong-PMC-initialized-in-pmc56_over.patch
 tools-virtio-ringtest-fix-run-on-all.sh-for-offline-.patch
