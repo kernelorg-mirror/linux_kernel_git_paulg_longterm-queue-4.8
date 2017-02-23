@@ -104,7 +104,6 @@ drm-vc4-Fix-memory-leak-of-the-CRTC-state.patch
 drm-vc4-Fix-an-integer-overflow-in-temporary-allocat.patch
 drm-vc4-Return-EINVAL-on-the-overflow-checks-failing.patch
 drm-vc4-fix-a-bounds-check.patch
-Revert-drm-radeon-always-apply-pci-shutdown-callback.patch
 drm-atomic-clear-out-fence-when-duplicating-state.patch
 mm-huge_memory.c-respect-FOLL_FORCE-FOLL_COW-for-thp.patch
 mm-mempolicy.c-do-not-put-mempolicy-before-using-its.patch
