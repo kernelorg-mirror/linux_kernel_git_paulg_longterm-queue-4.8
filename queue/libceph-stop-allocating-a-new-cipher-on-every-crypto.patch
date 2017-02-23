@@ -1,4 +1,4 @@
-From 7af3ea189a9a13f090de51c97f676215dabc1205 Mon Sep 17 00:00:00 2001
+From d788180ffcb311fd2df4a4f00ee43a88b3e70053 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:08 +0100
 Subject: [PATCH] libceph: stop allocating a new cipher on every crypto request
@@ -75,9 +75,13 @@ GFP_NOFS context, so resort to memalloc_noio_{save,restore}() here.
 Reported-by: Lucas Stach <l.stach@pengutronix.de>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+---
+ net/ceph/crypto.c | 85 +++++++++++++++++++++++++++++++++++++++----------------
+ net/ceph/crypto.h |  1 +
+ 2 files changed, 61 insertions(+), 25 deletions(-)
 
 diff --git a/net/ceph/crypto.c b/net/ceph/crypto.c
-index c4d8f68e0b18..3949ce70be07 100644
+index f19f31eeeef9..292e33bd916e 100644
 --- a/net/ceph/crypto.c
 +++ b/net/ceph/crypto.c
 @@ -13,14 +13,60 @@
@@ -193,7 +197,7 @@ index c4d8f68e0b18..3949ce70be07 100644
 +	SKCIPHER_REQUEST_ON_STACK(req, key->tfm);
  	struct sg_table sgt;
  	struct scatterlist prealloc_sg;
- 	char iv[AES_BLOCK_SIZE];
+ 	char iv[AES_BLOCK_SIZE] __aligned(8);
 @@ -177,20 +219,15 @@ static int ceph_aes_crypt(const struct ceph_crypto_key *key, bool encrypt,
  	int crypt_len = encrypt ? in_len + pad_byte : in_len;
  	int ret;
