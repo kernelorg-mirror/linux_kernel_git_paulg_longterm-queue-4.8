@@ -1,4 +1,4 @@
-From ad8e66b4a80182174f73487ed25fd2140cf43361 Mon Sep 17 00:00:00 2001
+From 91be2da62ef31718ca3c120589b7ef0c5bfd43f3 Mon Sep 17 00:00:00 2001
 From: Israel Rukshin <israelr@mellanox.com>
 Date: Wed, 28 Dec 2016 12:48:28 +0200
 Subject: [PATCH] IB/srp: fix mr allocation when the device supports sg gaps
@@ -18,12 +18,15 @@ Reviewed-by: Mark Bloch <markb@mellanox.com>
 Reviewed-by: Yuval Shaia <yuval.shaia@oracle.com>
 Reviewed-by: Bart Van Assche <bart.vanassche@sandisk.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+---
+ drivers/infiniband/ulp/srp/ib_srp.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/infiniband/ulp/srp/ib_srp.c b/drivers/infiniband/ulp/srp/ib_srp.c
-index 8ddc07123193..0f67cf909462 100644
+index 6b07d4bca764..0f07cf5e7435 100644
 --- a/drivers/infiniband/ulp/srp/ib_srp.c
 +++ b/drivers/infiniband/ulp/srp/ib_srp.c
-@@ -371,6 +371,7 @@ static struct srp_fr_pool *srp_create_fr_pool(struct ib_device *device,
+@@ -366,6 +366,7 @@ static struct srp_fr_pool *srp_create_fr_pool(struct ib_device *device,
  	struct srp_fr_desc *d;
  	struct ib_mr *mr;
  	int i, ret = -EINVAL;
@@ -31,7 +34,7 @@ index 8ddc07123193..0f67cf909462 100644
  
  	if (pool_size <= 0)
  		goto err;
-@@ -384,9 +385,13 @@ static struct srp_fr_pool *srp_create_fr_pool(struct ib_device *device,
+@@ -379,9 +380,13 @@ static struct srp_fr_pool *srp_create_fr_pool(struct ib_device *device,
  	spin_lock_init(&pool->lock);
  	INIT_LIST_HEAD(&pool->free_list);
  
@@ -46,7 +49,7 @@ index 8ddc07123193..0f67cf909462 100644
 +		mr = ib_alloc_mr(pd, mr_type, max_page_list_len);
  		if (IS_ERR(mr)) {
  			ret = PTR_ERR(mr);
- 			if (ret == -ENOMEM)
+ 			goto destroy_pool;
 -- 
 2.10.1
 
