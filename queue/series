@@ -132,7 +132,6 @@ NFSv4.1-Fix-a-deadlock-in-layoutget.patch
 NFSv4.0-always-send-mode-in-SETATTR-after-EXCLUSIVE4.patch
 SUNRPC-cleanup-ida-information-when-removing-sunrpc-.patch
 iw_cxgb4-free-EQ-queue-memory-on-last-deref.patch
-media-pctv452e-move-buffer-to-heap-no-mutex.patch
 media-v4l-tvp5150-Reset-device-at-probe-time-not-in-.patch
 media-v4l-tvp5150-Fix-comment-regarding-output-pin-m.patch
 media-v4l-tvp5150-Don-t-override-output-pinmuxing-at.patch
