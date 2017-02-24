@@ -1,4 +1,4 @@
-From 4fc020d864647ea3ae8cb8f17d63e48e87ebd0bf Mon Sep 17 00:00:00 2001
+From 746d7e8e4c43b3063f333e140aa36cea13359a40 Mon Sep 17 00:00:00 2001
 From: Francisco Jerez <currojerez@riseup.net>
 Date: Thu, 12 Jan 2017 12:44:54 +0200
 Subject: [PATCH] drm/i915: Remove WaDisableLSQCROPERFforOCL KBL workaround.
@@ -53,35 +53,42 @@ Signed-off-by: Mika Kuoppala <mika.kuoppala@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1484217894-20505-1-git-send-email-mika.kuoppala@intel.com
 (cherry picked from commit 8726f2faa371514fba2f594d799db95203dfeee0)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+[PG: 4.8 baseline also checks IS_SKL_REVID in removed code block.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+---
+ drivers/gpu/drm/i915/intel_lrc.c        | 11 -----------
+ drivers/gpu/drm/i915/intel_ringbuffer.c |  8 --------
+ 2 files changed, 19 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/intel_lrc.c b/drivers/gpu/drm/i915/intel_lrc.c
-index d4961fa20c73..beabc17e7c8a 100644
+index 414ddda43922..51141bb9dccf 100644
 --- a/drivers/gpu/drm/i915/intel_lrc.c
 +++ b/drivers/gpu/drm/i915/intel_lrc.c
-@@ -979,18 +979,8 @@ static inline int gen8_emit_flush_coherentl3_wa(struct intel_engine_cs *engine,
- 						uint32_t *batch,
+@@ -1097,19 +1097,8 @@ static inline int gen8_emit_flush_coherentl3_wa(struct intel_engine_cs *engine,
+ 						uint32_t *const batch,
  						uint32_t index)
  {
 -	struct drm_i915_private *dev_priv = engine->i915;
  	uint32_t l3sqc4_flush = (0x40400000 | GEN8_LQSC_FLUSH_COHERENT_LINES);
  
 -	/*
--	 * WaDisableLSQCROPERFforOCL:kbl
+-	 * WaDisableLSQCROPERFforOCL:skl,kbl
 -	 * This WA is implemented in skl_init_clock_gating() but since
 -	 * this batch updates GEN8_L3SQCREG4 with default value we need to
 -	 * set this bit here to retain the WA during flush.
 -	 */
--	if (IS_KBL_REVID(dev_priv, 0, KBL_REVID_E0))
+-	if (IS_SKL_REVID(dev_priv, 0, SKL_REVID_E0) ||
+-	    IS_KBL_REVID(dev_priv, 0, KBL_REVID_E0))
 -		l3sqc4_flush |= GEN8_LQSC_RO_PERF_DIS;
 -
  	wa_ctx_emit(batch, index, (MI_STORE_REGISTER_MEM_GEN8 |
  				   MI_SRM_LRM_GLOBAL_GTT));
  	wa_ctx_emit_reg(batch, index, GEN8_L3SQCREG4);
 diff --git a/drivers/gpu/drm/i915/intel_ringbuffer.c b/drivers/gpu/drm/i915/intel_ringbuffer.c
-index aeb637dc1fdf..91cb4c422ad5 100644
+index 1d3161bbea24..6e69e2d71181 100644
 --- a/drivers/gpu/drm/i915/intel_ringbuffer.c
 +++ b/drivers/gpu/drm/i915/intel_ringbuffer.c
-@@ -1095,14 +1095,6 @@ static int kbl_init_workarounds(struct intel_engine_cs *engine)
+@@ -1214,14 +1214,6 @@ static int kbl_init_workarounds(struct intel_engine_cs *engine)
  		WA_SET_BIT_MASKED(HDC_CHICKEN0,
  				  HDC_FENCE_DEST_SLM_DISABLE);
  
