@@ -1,4 +1,4 @@
-From a45f795c65b479b4ba107b6ccde29b896d51ee98 Mon Sep 17 00:00:00 2001
+From 1ec5298dc6d525d481954c05f19919eb6157703b Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:07 +0100
 Subject: [PATCH] libceph: introduce ceph_crypt() for in-place en/decryption
@@ -25,6 +25,7 @@ buffer.  This is explicitly supported by the crypto API:
 
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/crypto.c b/net/ceph/crypto.c
 index db2847ac5f12..32099c5c4c75 100644

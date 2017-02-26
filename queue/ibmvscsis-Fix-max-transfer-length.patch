@@ -1,4 +1,4 @@
-From 387b978cb0d12cf3720ecb17e652e0a9991a08e2 Mon Sep 17 00:00:00 2001
+From 15f5d2e7c6d4f2d9e83ff383b201af31fb5fa80a Mon Sep 17 00:00:00 2001
 From: "Bryant G. Ly" <bryantly@linux.vnet.ibm.com>
 Date: Wed, 11 Jan 2017 13:52:27 -0600
 Subject: [PATCH] ibmvscsis: Fix max transfer length
@@ -13,12 +13,13 @@ Reported-by: Steven Royer <seroyer@linux.vnet.ibm.com>
 Tested-by: Steven Royer <seroyer@linux.vnet.ibm.com>
 Signed-off-by: Bryant G. Ly <bryantly@linux.vnet.ibm.com>
 Signed-off-by: Bart Van Assche <bart.vanassche@sandisk.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-index 8fb5c54c7dd3..9c91e757c2ef 100644
+index 69befc22e83a..785d236f9a3b 100644
 --- a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
 +++ b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-@@ -46,6 +46,7 @@
+@@ -45,6 +45,7 @@
  
  #define	INITIAL_SRP_LIMIT	800
  #define	DEFAULT_MAX_SECTORS	256
@@ -26,7 +27,7 @@ index 8fb5c54c7dd3..9c91e757c2ef 100644
  
  static uint max_vdma_size = MAX_H_COPY_RDMA;
  
-@@ -1443,7 +1444,7 @@ static long ibmvscsis_adapter_info(struct scsi_info *vscsi,
+@@ -1291,7 +1292,7 @@ static long ibmvscsis_adapter_info(struct scsi_info *vscsi,
  	info->mad_version = cpu_to_be32(MAD_VERSION_1);
  	info->os_type = cpu_to_be32(LINUX);
  	memset(&info->port_max_txu[0], 0, sizeof(info->port_max_txu));

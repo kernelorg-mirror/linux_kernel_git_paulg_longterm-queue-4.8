@@ -1,4 +1,4 @@
-From 04478197416e3a302e9ebc917ba1aa884ef9bfab Mon Sep 17 00:00:00 2001
+From d2a8ea2a900664eb5e03e1dbe089de7f0fdb0e84 Mon Sep 17 00:00:00 2001
 From: Christian Borntraeger <borntraeger@de.ibm.com>
 Date: Thu, 12 Jan 2017 16:25:15 +0100
 Subject: [PATCH] KVM: s390: do not expose random data via facility bitmap
@@ -25,12 +25,13 @@ Reported-by: Heiko Carstens <heiko.carstens@de.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@de.ibm.com>
 CC: stable@vger.kernel.org
 Acked-by: Cornelia Huck <cornelia.huck@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kvm/kvm-s390.c b/arch/s390/kvm/kvm-s390.c
-index bec71e902be3..6484a250021e 100644
+index 607ec91966c7..31fc6408b374 100644
 --- a/arch/s390/kvm/kvm-s390.c
 +++ b/arch/s390/kvm/kvm-s390.c
-@@ -916,7 +916,7 @@ static int kvm_s390_get_machine(struct kvm *kvm, struct kvm_device_attr *attr)
+@@ -906,7 +906,7 @@ static int kvm_s390_get_machine(struct kvm *kvm, struct kvm_device_attr *attr)
  	memcpy(&mach->fac_mask, kvm->arch.model.fac_mask,
  	       S390_ARCH_FAC_LIST_SIZE_BYTE);
  	memcpy((unsigned long *)&mach->fac_list, S390_lowcore.stfle_fac_list,
@@ -39,7 +40,7 @@ index bec71e902be3..6484a250021e 100644
  	if (copy_to_user((void __user *)attr->addr, mach, sizeof(*mach)))
  		ret = -EFAULT;
  	kfree(mach);
-@@ -1437,7 +1437,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+@@ -1427,7 +1427,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
  
  	/* Populate the facility mask initially. */
  	memcpy(kvm->arch.model.fac_mask, S390_lowcore.stfle_fac_list,

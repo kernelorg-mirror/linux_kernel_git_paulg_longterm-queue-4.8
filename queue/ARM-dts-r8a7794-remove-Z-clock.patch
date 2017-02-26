@@ -1,4 +1,4 @@
-From 68cc085a4daaa32f7138de1e918331c05165a484 Mon Sep 17 00:00:00 2001
+From 8b74cc78233a01fbf233a157028d49bba38d5af9 Mon Sep 17 00:00:00 2001
 From: Sergei Shtylyov <sergei.shtylyov@cogentembedded.com>
 Date: Sun, 30 Oct 2016 00:31:27 +0300
 Subject: [PATCH] ARM: dts: r8a7794: remove Z clock
@@ -11,12 +11,13 @@ Fixes: 0dce5454d5c2 ("ARM: shmobile: Initial r8a7794 SoC device tree")
 Signed-off-by: Sergei Shtylyov <sergei.shtylyov@cogentembedded.com>
 Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Simon Horman <horms+renesas@verge.net.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/r8a7794.dtsi b/arch/arm/boot/dts/r8a7794.dtsi
-index 44ce62938417..01816ac775a8 100644
+index 89c4f623b5a8..154b1522e808 100644
 --- a/arch/arm/boot/dts/r8a7794.dtsi
 +++ b/arch/arm/boot/dts/r8a7794.dtsi
-@@ -1028,8 +1028,7 @@
+@@ -960,8 +960,7 @@
  			clocks = <&extal_clk &usb_extal_clk>;
  			#clock-cells = <1>;
  			clock-output-names = "main", "pll0", "pll1", "pll3",
@@ -27,7 +28,7 @@ index 44ce62938417..01816ac775a8 100644
  		};
  		/* Variable factor clocks */
 diff --git a/include/dt-bindings/clock/r8a7794-clock.h b/include/dt-bindings/clock/r8a7794-clock.h
-index 9d02f5317c7c..88e64846cf37 100644
+index a3491ba2f6ec..8ba732e4a39f 100644
 --- a/include/dt-bindings/clock/r8a7794-clock.h
 +++ b/include/dt-bindings/clock/r8a7794-clock.h
 @@ -20,8 +20,7 @@

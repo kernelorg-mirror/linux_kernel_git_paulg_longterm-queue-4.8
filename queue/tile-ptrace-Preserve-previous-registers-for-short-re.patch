@@ -1,4 +1,4 @@
-From fd7c99142d77dc4a851879a66715abf12a3193fb Mon Sep 17 00:00:00 2001
+From 2771bfd12299a2f600ef39aa26a64e7303d87374 Mon Sep 17 00:00:00 2001
 From: Dave Martin <Dave.Martin@arm.com>
 Date: Fri, 6 Jan 2017 17:54:51 +0000
 Subject: [PATCH] tile/ptrace: Preserve previous registers for short regset
@@ -13,6 +13,7 @@ registers are preserved.
 Cc: stable@vger.kernel.org
 Signed-off-by: Dave Martin <Dave.Martin@arm.com>
 Signed-off-by: Chris Metcalf <cmetcalf@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/tile/kernel/ptrace.c b/arch/tile/kernel/ptrace.c
 index d89b7011667c..e279572824b1 100644

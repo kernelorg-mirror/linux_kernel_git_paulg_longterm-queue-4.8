@@ -1,4 +1,4 @@
-From ddc37832a1349f474c4532de381498020ed71d31 Mon Sep 17 00:00:00 2001
+From a92c743378f5eda9fc8bc723fb1ddcabc842625a Mon Sep 17 00:00:00 2001
 From: Mark Rutland <mark.rutland@arm.com>
 Date: Fri, 6 Jan 2017 13:12:47 +0100
 Subject: [PATCH] ARM: 8634/1: hw_breakpoint: blacklist Scorpion CPUs
@@ -27,12 +27,13 @@ Acked-by: Will Deacon <will.deacon@arm.com>
 Cc: Russell King <linux@armlinux.org.uk>
 Cc: stable@vger.kernel.org
 Signed-off-by: Russell King <rmk+kernel@arm.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/cputype.h b/arch/arm/include/asm/cputype.h
-index 522b5feb4eaa..b62eaeb147aa 100644
+index 1ee94c716a7f..bee86fcfba2b 100644
 --- a/arch/arm/include/asm/cputype.h
 +++ b/arch/arm/include/asm/cputype.h
-@@ -94,6 +94,9 @@
+@@ -81,6 +81,9 @@
  #define ARM_CPU_XSCALE_ARCH_V2		0x4000
  #define ARM_CPU_XSCALE_ARCH_V3		0x6000
  
@@ -43,10 +44,10 @@ index 522b5feb4eaa..b62eaeb147aa 100644
  
  #ifdef CONFIG_CPU_CP15
 diff --git a/arch/arm/kernel/hw_breakpoint.c b/arch/arm/kernel/hw_breakpoint.c
-index 188180b5523d..be3b3fbd382f 100644
+index b8df45883cf7..25538a935874 100644
 --- a/arch/arm/kernel/hw_breakpoint.c
 +++ b/arch/arm/kernel/hw_breakpoint.c
-@@ -1063,6 +1063,22 @@ static int __init arch_hw_breakpoint_init(void)
+@@ -1066,6 +1066,22 @@ static int __init arch_hw_breakpoint_init(void)
  		return 0;
  	}
  

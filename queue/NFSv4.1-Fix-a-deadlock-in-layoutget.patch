@@ -1,4 +1,4 @@
-From 8ac092519ad91931c96d306c4bfae2c6587c325f Mon Sep 17 00:00:00 2001
+From 103170cad33ec00e191b839360b3b897dc17ec0b Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@primarydata.com>
 Date: Mon, 23 Jan 2017 22:44:12 -0500
 Subject: [PATCH] NFSv4.1: Fix a deadlock in layoutget
@@ -13,12 +13,13 @@ table to drain.
 Fixes: 2e80dbe7ac51 ("NFSv4.1: Close callback races for OPEN, LAYOUTGET...")
 Cc: stable@vger.kernel.org # v4.8+
 Signed-off-by: Trond Myklebust <trond.myklebust@primarydata.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index ecc151697fd4..59bb574d7d7c 100644
+index a9dec32ba9ba..d3a49044fa28 100644
 --- a/fs/nfs/nfs4proc.c
 +++ b/fs/nfs/nfs4proc.c
-@@ -8490,6 +8490,7 @@ nfs4_layoutget_handle_exception(struct rpc_task *task,
+@@ -8006,6 +8006,7 @@ nfs4_layoutget_handle_exception(struct rpc_task *task,
  		goto out;
  	}
  

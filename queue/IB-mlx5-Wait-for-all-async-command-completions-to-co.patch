@@ -1,4 +1,4 @@
-From acbda523884dcf45613bf6818d8ead5180df35c2 Mon Sep 17 00:00:00 2001
+From 83ef1170c12c1c833f66199c5a9c86a286d69d00 Mon Sep 17 00:00:00 2001
 From: Eli Cohen <eli@mellanox.com>
 Date: Thu, 27 Oct 2016 16:36:43 +0300
 Subject: [PATCH] IB/mlx5: Wait for all async command completions to complete
@@ -13,12 +13,13 @@ Signed-off-by: Eli Cohen <eli@mellanox.com>
 Signed-off-by: Maor Gottlieb <maorg@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx5/mr.c b/drivers/infiniband/hw/mlx5/mr.c
-index d4ad672b905b..881166a9d868 100644
+index a9ffcae57d46..222a2dfaa816 100644
 --- a/drivers/infiniband/hw/mlx5/mr.c
 +++ b/drivers/infiniband/hw/mlx5/mr.c
-@@ -645,6 +645,33 @@ int mlx5_mr_cache_init(struct mlx5_ib_dev *dev)
+@@ -650,6 +650,33 @@ int mlx5_mr_cache_init(struct mlx5_ib_dev *dev)
  	return 0;
  }
  
@@ -52,7 +53,7 @@ index d4ad672b905b..881166a9d868 100644
  int mlx5_mr_cache_cleanup(struct mlx5_ib_dev *dev)
  {
  	int i;
-@@ -658,6 +685,7 @@ int mlx5_mr_cache_cleanup(struct mlx5_ib_dev *dev)
+@@ -663,6 +690,7 @@ int mlx5_mr_cache_cleanup(struct mlx5_ib_dev *dev)
  		clean_keys(dev, i);
  
  	destroy_workqueue(dev->cache.wq);

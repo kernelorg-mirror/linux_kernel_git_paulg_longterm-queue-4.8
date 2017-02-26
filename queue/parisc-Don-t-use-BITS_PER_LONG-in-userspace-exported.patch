@@ -1,4 +1,4 @@
-From 2ad5d52d42810bed95100a3d912679d8864421ec Mon Sep 17 00:00:00 2001
+From 646306b269e717df9705c64b26d423e705eb5f1a Mon Sep 17 00:00:00 2001
 From: Helge Deller <deller@gmx.de>
 Date: Sat, 28 Jan 2017 11:52:02 +0100
 Subject: [PATCH] parisc: Don't use BITS_PER_LONG in userspace-exported swab.h
@@ -18,6 +18,7 @@ This patch unbreaks compiling qemu on hppa/parisc.
 
 Signed-off-by: Helge Deller <deller@gmx.de>
 Cc: <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/parisc/include/asm/bitops.h b/arch/parisc/include/asm/bitops.h
 index 3f9406d9b9d6..da87943328a5 100644

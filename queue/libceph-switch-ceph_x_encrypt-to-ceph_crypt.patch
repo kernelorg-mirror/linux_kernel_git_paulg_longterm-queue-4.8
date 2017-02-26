@@ -1,4 +1,4 @@
-From d03857c63bb036edff0aa7a107276360173aca4e Mon Sep 17 00:00:00 2001
+From 48be5e04d5b8b3a6d3aff05371336eb2c3df3c92 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:07 +0100
 Subject: [PATCH] libceph: switch ceph_x_encrypt() to ceph_crypt()
@@ -7,6 +7,7 @@ commit d03857c63bb036edff0aa7a107276360173aca4e upstream.
 
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/auth_x.c b/net/ceph/auth_x.c
 index 78c1675b0df7..a13ce443073b 100644

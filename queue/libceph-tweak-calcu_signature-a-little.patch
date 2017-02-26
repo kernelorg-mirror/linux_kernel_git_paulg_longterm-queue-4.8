@@ -1,4 +1,4 @@
-From 4eb4517ce7c9c573b6c823de403aeccb40018cfc Mon Sep 17 00:00:00 2001
+From 940afdcebbaa361163cd471474c0e713b3e2aaf9 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:07 +0100
 Subject: [PATCH] libceph: tweak calcu_signature() a little
@@ -10,6 +10,7 @@ commit 4eb4517ce7c9c573b6c823de403aeccb40018cfc upstream.
 
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/auth_x.c b/net/ceph/auth_x.c
 index ef1423294517..78c1675b0df7 100644

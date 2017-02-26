@@ -1,4 +1,4 @@
-From b4cfe3971f6eab542dd7ecc398bfa1aeec889934 Mon Sep 17 00:00:00 2001
+From 75484b7297c7979727e53a254fa6e92cd5331d6f Mon Sep 17 00:00:00 2001
 From: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Date: Sun, 15 Jan 2017 20:15:00 +0200
 Subject: [PATCH] RDMA/cma: Fix unknown symbol when CONFIG_IPV6 is not enabled
@@ -22,12 +22,13 @@ Signed-off-by: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Reviewed-by: Moni Shoua <monis@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
-index e7dcfac877ca..3e70a9c5d79d 100644
+index 5f65a78b27c9..e048d7269659 100644
 --- a/drivers/infiniband/core/cma.c
 +++ b/drivers/infiniband/core/cma.c
-@@ -2811,7 +2811,8 @@ static int cma_bind_addr(struct rdma_cm_id *id, struct sockaddr *src_addr,
+@@ -2747,7 +2747,8 @@ static int cma_bind_addr(struct rdma_cm_id *id, struct sockaddr *src_addr,
  	if (!src_addr || !src_addr->sa_family) {
  		src_addr = (struct sockaddr *) &id->route.addr.src_addr;
  		src_addr->sa_family = dst_addr->sa_family;

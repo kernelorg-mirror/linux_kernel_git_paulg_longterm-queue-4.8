@@ -1,4 +1,4 @@
-From 5c341ee32881c554727ec14b71ec3e8832f01989 Mon Sep 17 00:00:00 2001
+From 6512928ea69c602142553c8db3a203b813fa9865 Mon Sep 17 00:00:00 2001
 From: Nikolay Borisov <kernel@kyup.com>
 Date: Tue, 11 Oct 2016 12:04:09 +0300
 Subject: [PATCH] ceph: fix scheduler warning due to nested blocking
@@ -54,6 +54,7 @@ nested blocking")
 Link: https://lwn.net/Articles/628628/
 Signed-off-by: Nikolay Borisov <kernel@kyup.com>
 Signed-off-by: Yan, Zheng <zyan@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
 index 16e6ded0b7f2..4037b389a7e9 100644

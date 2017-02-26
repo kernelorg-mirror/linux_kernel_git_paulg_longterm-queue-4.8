@@ -1,4 +1,4 @@
-From ea57485af8f4221312a5a95d63c382b45e7840dc Mon Sep 17 00:00:00 2001
+From 710471ac9447ddc698ed9466b7aa7b60ad4805d2 Mon Sep 17 00:00:00 2001
 From: Vlastimil Babka <vbabka@suse.cz>
 Date: Tue, 24 Jan 2017 15:18:32 -0800
 Subject: [PATCH] mm, page_alloc: fix check for NULL preferred_zone
@@ -51,12 +51,13 @@ Cc: Michal Hocko <mhocko@suse.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 36d9896fbc1e..f4aac87adcc3 100644
+index 7f2ae99e5daf..3a73b3b73dcc 100644
 --- a/include/linux/mmzone.h
 +++ b/include/linux/mmzone.h
-@@ -972,12 +972,16 @@ static __always_inline struct zoneref *next_zones_zonelist(struct zoneref *z,
+@@ -998,12 +998,16 @@ static __always_inline struct zoneref *next_zones_zonelist(struct zoneref *z,
   * @zonelist - The zonelist to search for a suitable zone
   * @highest_zoneidx - The zone index of the highest zone to return
   * @nodes - An optional nodemask to filter the zonelist with
@@ -75,10 +76,10 @@ index 36d9896fbc1e..f4aac87adcc3 100644
  static inline struct zoneref *first_zones_zonelist(struct zonelist *zonelist,
  					enum zone_type highest_zoneidx,
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 41d5e2e2d8ce..85cf0f715eb0 100644
+index 212a017a2f02..6fa120e8e9a1 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -3784,7 +3784,7 @@ __alloc_pages_nodemask(gfp_t gfp_mask, unsigned int order,
+@@ -3687,7 +3687,7 @@ retry_cpuset:
  	 */
  	ac.preferred_zoneref = first_zones_zonelist(ac.zonelist,
  					ac.high_zoneidx, ac.nodemask);

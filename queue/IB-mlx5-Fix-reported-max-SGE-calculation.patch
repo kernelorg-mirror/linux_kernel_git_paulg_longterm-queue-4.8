@@ -1,4 +1,4 @@
-From 288c01b746aab484651391ca6d64b585d3eb5ec6 Mon Sep 17 00:00:00 2001
+From 9c083f285e8b91ae55a87f51a57582da6138a19f Mon Sep 17 00:00:00 2001
 From: Eli Cohen <eli@mellanox.com>
 Date: Thu, 27 Oct 2016 16:36:45 +0300
 Subject: [PATCH] IB/mlx5: Fix reported max SGE calculation
@@ -13,12 +13,13 @@ Signed-off-by: Eli Cohen <eli@mellanox.com>
 Signed-off-by: Maor Gottlieb <maorg@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx5/main.c b/drivers/infiniband/hw/mlx5/main.c
-index 16ac41d89dfc..46facd30e672 100644
+index 19f8820b4e92..05e9a5fc8159 100644
 --- a/drivers/infiniband/hw/mlx5/main.c
 +++ b/drivers/infiniband/hw/mlx5/main.c
-@@ -496,6 +496,7 @@ static int mlx5_ib_query_device(struct ib_device *ibdev,
+@@ -457,6 +457,7 @@ static int mlx5_ib_query_device(struct ib_device *ibdev,
  	struct mlx5_ib_dev *dev = to_mdev(ibdev);
  	struct mlx5_core_dev *mdev = dev->mdev;
  	int err = -ENOMEM;
@@ -26,7 +27,7 @@ index 16ac41d89dfc..46facd30e672 100644
  	int max_rq_sg;
  	int max_sq_sg;
  	u64 min_page_size = 1ull << MLX5_CAP_GEN(mdev, log_pg_sz);
-@@ -618,9 +619,10 @@ static int mlx5_ib_query_device(struct ib_device *ibdev,
+@@ -559,9 +560,10 @@ static int mlx5_ib_query_device(struct ib_device *ibdev,
  	props->max_qp_wr	   = 1 << MLX5_CAP_GEN(mdev, log_max_qp_sz);
  	max_rq_sg =  MLX5_CAP_GEN(mdev, max_wqe_sz_rq) /
  		     sizeof(struct mlx5_wqe_data_seg);
@@ -41,10 +42,10 @@ index 16ac41d89dfc..46facd30e672 100644
  	props->max_sge_rd	   = MLX5_MAX_SGE_RD;
  	props->max_cq		   = 1 << MLX5_CAP_GEN(mdev, log_max_cq);
 diff --git a/drivers/infiniband/hw/mlx5/qp.c b/drivers/infiniband/hw/mlx5/qp.c
-index 5bdf20c676fe..c84b07f9f111 100644
+index 19d590d39484..d7e94cec3e53 100644
 --- a/drivers/infiniband/hw/mlx5/qp.c
 +++ b/drivers/infiniband/hw/mlx5/qp.c
-@@ -352,6 +352,29 @@ static int calc_send_wqe(struct ib_qp_init_attr *attr)
+@@ -342,6 +342,29 @@ static int calc_send_wqe(struct ib_qp_init_attr *attr)
  		return ALIGN(max_t(int, inl_size, size), MLX5_SEND_WQE_BB);
  }
  
@@ -74,7 +75,7 @@ index 5bdf20c676fe..c84b07f9f111 100644
  static int calc_sq_size(struct mlx5_ib_dev *dev, struct ib_qp_init_attr *attr,
  			struct mlx5_ib_qp *qp)
  {
-@@ -388,7 +411,11 @@ static int calc_sq_size(struct mlx5_ib_dev *dev, struct ib_qp_init_attr *attr,
+@@ -378,7 +401,11 @@ static int calc_sq_size(struct mlx5_ib_dev *dev, struct ib_qp_init_attr *attr,
  		return -ENOMEM;
  	}
  	qp->sq.wqe_shift = ilog2(MLX5_SEND_WQE_BB);

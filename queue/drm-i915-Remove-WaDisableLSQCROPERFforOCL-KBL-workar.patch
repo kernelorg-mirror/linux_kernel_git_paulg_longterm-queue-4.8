@@ -1,4 +1,4 @@
-From 746d7e8e4c43b3063f333e140aa36cea13359a40 Mon Sep 17 00:00:00 2001
+From 8da90aae226dd4d63188e061433ad003116efea0 Mon Sep 17 00:00:00 2001
 From: Francisco Jerez <currojerez@riseup.net>
 Date: Thu, 12 Jan 2017 12:44:54 +0200
 Subject: [PATCH] drm/i915: Remove WaDisableLSQCROPERFforOCL KBL workaround.
@@ -55,10 +55,6 @@ Link: http://patchwork.freedesktop.org/patch/msgid/1484217894-20505-1-git-send-e
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 [PG: 4.8 baseline also checks IS_SKL_REVID in removed code block.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- drivers/gpu/drm/i915/intel_lrc.c        | 11 -----------
- drivers/gpu/drm/i915/intel_ringbuffer.c |  8 --------
- 2 files changed, 19 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/intel_lrc.c b/drivers/gpu/drm/i915/intel_lrc.c
 index 414ddda43922..51141bb9dccf 100644

@@ -1,4 +1,4 @@
-From eeb0d56fab4cd7848cf2be6704fa48900dbc1381 Mon Sep 17 00:00:00 2001
+From 82cdeb3a6eebb78841f74683c6995990d86bc4cf Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Wed, 14 Dec 2016 16:47:43 +0100
 Subject: [PATCH] mac80211: implement multicast forwarding on fast-RX path
@@ -20,12 +20,13 @@ to enable well-performing parallel RX.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index 3e289a64ed43..c037c5bb6167 100644
+index 59a96034979b..1474882187a6 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -3942,21 +3942,31 @@ static bool ieee80211_invoke_fast_rx(struct ieee80211_rx_data *rx,
+@@ -3850,21 +3850,31 @@ static bool ieee80211_invoke_fast_rx(struct ieee80211_rx_data *rx,
  	u64_stats_update_end(&stats->syncp);
  
  	if (fast_rx->internal_forward) {

@@ -1,4 +1,4 @@
-From 16096c25bf0ca5d87e4fa6ec6108ba53feead212 Mon Sep 17 00:00:00 2001
+From 5637f452bdd4771c8766bad2db2345120b3989f4 Mon Sep 17 00:00:00 2001
 From: Vlastimil Babka <vbabka@suse.cz>
 Date: Tue, 24 Jan 2017 15:18:35 -0800
 Subject: [PATCH] mm, page_alloc: fix fast-path race with cpuset update or
@@ -35,12 +35,13 @@ Acked-by: Hillf Danton <hillf.zj@alibaba-inc.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 85cf0f715eb0..6f28b7e926d1 100644
+index 6fa120e8e9a1..4dac768c796c 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -3804,9 +3804,17 @@ __alloc_pages_nodemask(gfp_t gfp_mask, unsigned int order,
+@@ -3707,9 +3707,17 @@ retry_cpuset:
  	/*
  	 * Restore the original nodemask if it was potentially replaced with
  	 * &cpuset_current_mems_allowed to optimize the fast-path attempt.

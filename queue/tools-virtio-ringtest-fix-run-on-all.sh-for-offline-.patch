@@ -1,4 +1,4 @@
-From 21f5eda9b8671744539c8295b9df62991fffb2ce Mon Sep 17 00:00:00 2001
+From ae5f32f803376955fab750010aa214f3d864bfb2 Mon Sep 17 00:00:00 2001
 From: Halil Pasic <pasic@linux.vnet.ibm.com>
 Date: Mon, 29 Aug 2016 18:25:22 +0200
 Subject: [PATCH] tools/virtio/ringtest: fix run-on-all.sh for offline cpus
@@ -19,6 +19,7 @@ Fixes: ef1b144d ("tools/virtio/ringtest: fix run-on-all.sh to work without
 /dev/cpu")
 Reviewed-by: Sascha Silbe <silbe@linux.vnet.ibm.com>
 Signed-off-by: Cornelia Huck <cornelia.huck@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/virtio/ringtest/run-on-all.sh b/tools/virtio/ringtest/run-on-all.sh
 index 2e69ca812b4c..29b0d3920bfc 100755

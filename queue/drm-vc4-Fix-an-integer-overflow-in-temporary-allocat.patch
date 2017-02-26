@@ -1,4 +1,4 @@
-From 0f2ff82e11c86c05d051cae32b58226392d33bbf Mon Sep 17 00:00:00 2001
+From ccb096b7762efb91b3bb0c3056ecc4b03a2f2e75 Mon Sep 17 00:00:00 2001
 From: Eric Anholt <eric@anholt.net>
 Date: Tue, 17 Jan 2017 21:42:53 +1100
 Subject: [PATCH] drm/vc4: Fix an integer overflow in temporary allocation
@@ -20,12 +20,13 @@ then copy_from_user into.
 Reported-by: Murray McAllister <murray.mcallister@insomniasec.com>
 Signed-off-by: Eric Anholt <eric@anholt.net>
 Fixes: d5b1a78a772f ("drm/vc4: Add support for drawing 3D frames.")
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vc4/vc4_gem.c b/drivers/gpu/drm/vc4/vc4_gem.c
-index db920771bfb5..c5fe3554858e 100644
+index 405054050fae..9105332a33b6 100644
 --- a/drivers/gpu/drm/vc4/vc4_gem.c
 +++ b/drivers/gpu/drm/vc4/vc4_gem.c
-@@ -594,7 +594,8 @@ vc4_get_bcl(struct drm_device *dev, struct vc4_exec_info *exec)
+@@ -598,7 +598,8 @@ vc4_get_bcl(struct drm_device *dev, struct vc4_exec_info *exec)
  					  args->shader_rec_count);
  	struct vc4_bo *bo;
  

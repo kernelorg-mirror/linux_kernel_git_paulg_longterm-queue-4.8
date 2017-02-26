@@ -1,4 +1,4 @@
-From 90f92c631b210c1e97080b53a9d863783281a932 Mon Sep 17 00:00:00 2001
+From e9aac4f1cba34a235ace105f0e6252587efaa32e Mon Sep 17 00:00:00 2001
 From: Linus Walleij <linus.walleij@linaro.org>
 Date: Tue, 13 Sep 2016 12:31:17 +0100
 Subject: [PATCH] ARM: 8613/1: Fix the uaccess crash on PB11MPCore
@@ -26,6 +26,7 @@ Fixes: a5e090acbf54 ("ARM: software-based priviledged-no-access support")
 Tested-by: Neil Armstrong <narmstrong@baylibre.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
 Signed-off-by: Russell King <rmk+kernel@arm.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kernel/smp_tlb.c b/arch/arm/kernel/smp_tlb.c
 index 22313cb53362..9af0701f7094 100644

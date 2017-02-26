@@ -1,4 +1,4 @@
-From 1193e6aeecb36c74c48c7cd0f641acbbed9ddeef Mon Sep 17 00:00:00 2001
+From 9c41ab2fe446d6a5d110360418386716118e7931 Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Thu, 12 Jan 2017 09:21:56 +0000
 Subject: [PATCH] KVM: arm/arm64: vgic: Fix deadlock on error handling
@@ -18,9 +18,10 @@ Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Reviewed-by: Christoffer Dall <christoffer.dall@linaro.org>
 Reviewed-by: Eric Auger <eric.auger@redhat.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/vgic/vgic-init.c b/virt/kvm/arm/vgic/vgic-init.c
-index 5114391b7e5a..c737ea0a310a 100644
+index 83777c1cbae0..dac9542ac735 100644
 --- a/virt/kvm/arm/vgic/vgic-init.c
 +++ b/virt/kvm/arm/vgic/vgic-init.c
 @@ -268,15 +268,11 @@ static void kvm_vgic_dist_destroy(struct kvm *kvm)
@@ -75,10 +76,10 @@ index 5114391b7e5a..c737ea0a310a 100644
  	mutex_unlock(&kvm->lock);
  	return ret;
 diff --git a/virt/kvm/arm/vgic/vgic-v2.c b/virt/kvm/arm/vgic/vgic-v2.c
-index 9bab86757fa4..834137e7b83f 100644
+index 6fb4314cec49..4ff4cdd9146c 100644
 --- a/virt/kvm/arm/vgic/vgic-v2.c
 +++ b/virt/kvm/arm/vgic/vgic-v2.c
-@@ -293,8 +293,6 @@ int vgic_v2_map_resources(struct kvm *kvm)
+@@ -291,8 +291,6 @@ int vgic_v2_map_resources(struct kvm *kvm)
  	dist->ready = true;
  
  out:

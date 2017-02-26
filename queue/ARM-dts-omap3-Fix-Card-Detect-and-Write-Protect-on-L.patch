@@ -1,4 +1,4 @@
-From 1ea6af3216b092ec97129ac81bd95cf254c4b140 Mon Sep 17 00:00:00 2001
+From 2561b40b5680e6b3dd4582efb0309b1abe8728a2 Mon Sep 17 00:00:00 2001
 From: Adam Ford <aford173@gmail.com>
 Date: Tue, 17 Jan 2017 13:34:06 -0600
 Subject: [PATCH] ARM: dts: omap3: Fix Card Detect and Write Protect on Logic
@@ -14,6 +14,7 @@ Fixes: ab8dd3aed011 ("ARM: DTS: Add minimal Support for
 Logic PD DM3730 SOM-LV")
 Signed-off-by: Adam Ford <aford173@gmail.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/logicpd-som-lv-37xx-devkit.dts b/arch/arm/boot/dts/logicpd-som-lv-37xx-devkit.dts
 index da8598402ab8..38faa90007d7 100644

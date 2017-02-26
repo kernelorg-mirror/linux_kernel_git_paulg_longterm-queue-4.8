@@ -1,4 +1,4 @@
-From 3674534b775354516e5c148ea48f51d4d1909a78 Mon Sep 17 00:00:00 2001
+From 1a62d16f34837f544e959965201e282962e9d4ab Mon Sep 17 00:00:00 2001
 From: David Rientjes <rientjes@google.com>
 Date: Tue, 24 Jan 2017 15:18:10 -0800
 Subject: [PATCH] mm, memcg: do not retry precharge charges
@@ -21,12 +21,13 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Vladimir Davydov <vdavydov.dev@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index a63a8f832664..b822e158b319 100644
+index 7e4a3c534440..8bdb49e3b625 100644
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
-@@ -4353,9 +4353,9 @@ static int mem_cgroup_do_precharge(unsigned long count)
+@@ -4386,9 +4386,9 @@ static int mem_cgroup_do_precharge(unsigned long count)
  		return ret;
  	}
  

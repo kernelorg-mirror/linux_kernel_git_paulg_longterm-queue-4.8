@@ -1,4 +1,4 @@
-From aff808e813fc2d311137754165cf53d4ee6ddcc2 Mon Sep 17 00:00:00 2001
+From aa14e2b36f4c4ce65a51674d2a7458bb948ce50a Mon Sep 17 00:00:00 2001
 From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Date: Fri, 9 Dec 2016 09:47:17 -0200
 Subject: [PATCH] [media] v4l: tvp5150: Reset device at probe time, not in
@@ -30,12 +30,13 @@ the format handlers to the probe function.
 Cc: stable@vger.kernel.org # For Kernel 4.5 and upper
 Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/tvp5150.c b/drivers/media/i2c/tvp5150.c
-index 3a0fe8cc64e9..a30bfcb4eec6 100644
+index 02a8f511443a..cfe4e263f6aa 100644
 --- a/drivers/media/i2c/tvp5150.c
 +++ b/drivers/media/i2c/tvp5150.c
-@@ -861,8 +861,6 @@ static int tvp5150_fill_fmt(struct v4l2_subdev *sd,
+@@ -858,8 +858,6 @@ static int tvp5150_fill_fmt(struct v4l2_subdev *sd,
  
  	f = &format->format;
  
@@ -44,7 +45,7 @@ index 3a0fe8cc64e9..a30bfcb4eec6 100644
  	f->width = decoder->rect.width;
  	f->height = decoder->rect.height / 2;
  
-@@ -1524,7 +1522,6 @@ static int tvp5150_probe(struct i2c_client *c,
+@@ -1520,7 +1518,6 @@ static int tvp5150_probe(struct i2c_client *c,
  		res = core->hdl.error;
  		goto err;
  	}
@@ -52,7 +53,7 @@ index 3a0fe8cc64e9..a30bfcb4eec6 100644
  
  	/* Default is no cropping */
  	core->rect.top = 0;
-@@ -1535,6 +1532,8 @@ static int tvp5150_probe(struct i2c_client *c,
+@@ -1531,6 +1528,8 @@ static int tvp5150_probe(struct i2c_client *c,
  	core->rect.left = 0;
  	core->rect.width = TVP5150_H_MAX;
  

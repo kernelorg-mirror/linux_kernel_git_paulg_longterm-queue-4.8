@@ -1,4 +1,4 @@
-From b8a8afa53c268efddd868951afe12f5f961cbb06 Mon Sep 17 00:00:00 2001
+From e44be1a94d8558e23a1efbb72eb725add56edc88 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Mon, 16 Jan 2017 19:16:46 +0100
 Subject: [PATCH] libceph: make sure ceph_aes_crypt() IV is aligned
@@ -9,9 +9,7 @@ commit 124f930b8cbc4ac11236e6eb1c5f008318864588 upstream.
 allocation and a memcpy() -- see skcipher_walk_first().
 
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
----
- net/ceph/crypto.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/crypto.c b/net/ceph/crypto.c
 index 38936e1fd644..c48510385900 100644

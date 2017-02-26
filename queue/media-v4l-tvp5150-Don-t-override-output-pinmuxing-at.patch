@@ -1,4 +1,4 @@
-From 79d6205a3f741c9fb89cfc47dfa0eddb1526726d Mon Sep 17 00:00:00 2001
+From d766e8be2a7958bf050b291fc34de8cb1fdcf6c1 Mon Sep 17 00:00:00 2001
 From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Date: Fri, 9 Dec 2016 09:47:19 -0200
 Subject: [PATCH] [media] v4l: tvp5150: Don't override output pinmuxing at
@@ -19,12 +19,13 @@ removing the write.
 Cc: stable@vger.kernel.org # For Kernel	4.5 and	upper
 Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/tvp5150.c b/drivers/media/i2c/tvp5150.c
-index 8852fa8c957b..48646a7f3fb0 100644
+index 04de8c1789cc..0d246625d9e2 100644
 --- a/drivers/media/i2c/tvp5150.c
 +++ b/drivers/media/i2c/tvp5150.c
-@@ -1058,22 +1058,27 @@ static const struct media_entity_operations tvp5150_sd_media_ops = {
+@@ -1057,22 +1057,27 @@ static const struct media_entity_operations tvp5150_sd_media_ops = {
  static int tvp5150_s_stream(struct v4l2_subdev *sd, int enable)
  {
  	struct tvp5150 *decoder = to_tvp5150(sd);

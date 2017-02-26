@@ -1,4 +1,4 @@
-From 7622b25543665567d8830a63210385b7d705924b Mon Sep 17 00:00:00 2001
+From df34e01794aeef179b655b777c4aa50ad84fe7c8 Mon Sep 17 00:00:00 2001
 From: Eric Anholt <eric@anholt.net>
 Date: Mon, 10 Oct 2016 09:44:06 -0700
 Subject: [PATCH] drm/vc4: Fix memory leak of the CRTC state.
@@ -11,12 +11,13 @@ no-underscores variant calls underscores and then frees the struct.
 Signed-off-by: Eric Anholt <eric@anholt.net>
 Fixes: d8dbf44f13b9 ("drm/vc4: Make the CRTCs cooperate on allocating display lists.")
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index a0fd3e66bc4b..7aadce1f7e7a 100644
+index 8fc2b731b59a..e8ffabbab9e8 100644
 --- a/drivers/gpu/drm/vc4/vc4_crtc.c
 +++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -839,7 +839,7 @@ static void vc4_crtc_destroy_state(struct drm_crtc *crtc,
+@@ -799,7 +799,7 @@ static void vc4_crtc_destroy_state(struct drm_crtc *crtc,
  
  	}
  

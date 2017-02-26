@@ -1,4 +1,4 @@
-From 6921122d3e043cb60f785839a782b45058d37f27 Mon Sep 17 00:00:00 2001
+From de7f0698ff531f38db93ef969577dffa982e0ab2 Mon Sep 17 00:00:00 2001
 From: Alexander Graf <agraf@suse.de>
 Date: Mon, 16 Jan 2017 12:46:33 +0100
 Subject: [PATCH] arm64: Fix swiotlb fallback allocation
@@ -40,9 +40,7 @@ CC: Jisheng Zhang <jszhang@marvell.com>
 CC: Geert Uytterhoeven <geert+renesas@glider.be>
 CC: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
----
- arch/arm64/mm/init.c | 2 ++
- 1 file changed, 2 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
 index bbb7ee76e319..e1162a072307 100644

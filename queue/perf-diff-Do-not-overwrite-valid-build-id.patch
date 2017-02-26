@@ -1,4 +1,4 @@
-From ed6c166cc7dc329736cace3affd2df984fb22ec8 Mon Sep 17 00:00:00 2001
+From 31c396ff5da057d789136da1fa520b76f9ab4294 Mon Sep 17 00:00:00 2001
 From: Kan Liang <kan.liang@intel.com>
 Date: Tue, 13 Dec 2016 10:29:44 -0500
 Subject: [PATCH] perf diff: Do not overwrite valid build id
@@ -48,12 +48,13 @@ Cc: Namhyung Kim <namhyung@kernel.org>
 Fixes: 5baecbcd9c9a ("perf symbols: we can now read separate debug-info files based on a build ID")
 Link: http://lkml.kernel.org/r/1481642984-13593-1-git-send-email-kan.liang@intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index df2482b2ba45..dc93940de351 100644
+index f29f336ed17b..713f18eba9e8 100644
 --- a/tools/perf/util/symbol.c
 +++ b/tools/perf/util/symbol.c
-@@ -1459,7 +1459,8 @@ int dso__load(struct dso *dso, struct map *map)
+@@ -1433,7 +1433,8 @@ int dso__load(struct dso *dso, struct map *map, symbol_filter_t filter)
  	 * Read the build id if possible. This is required for
  	 * DSO_BINARY_TYPE__BUILDID_DEBUGINFO to work
  	 */

@@ -1,4 +1,4 @@
-From 178f358208ceb8b38e5cff3f815e0db4a6a70a07 Mon Sep 17 00:00:00 2001
+From c3e700edf7076f394eaaa3de7cbada4736fcc182 Mon Sep 17 00:00:00 2001
 From: Anton Blanchard <anton@samba.org>
 Date: Thu, 19 Jan 2017 14:19:10 +1100
 Subject: [PATCH] powerpc: Ignore reserved field in DCSR and PVR reads and
@@ -23,12 +23,13 @@ matching of mfspr PVR too.
 Cc: stable@vger.kernel.org
 Signed-off-by: Anton Blanchard <anton@samba.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/ppc-opcode.h b/arch/powerpc/include/asm/ppc-opcode.h
-index c56ea8c84abb..c4ced1d01d57 100644
+index 127ebf5862b4..d17370ad5d80 100644
 --- a/arch/powerpc/include/asm/ppc-opcode.h
 +++ b/arch/powerpc/include/asm/ppc-opcode.h
-@@ -157,7 +157,7 @@
+@@ -156,7 +156,7 @@
  #define PPC_INST_MCRXR			0x7c000400
  #define PPC_INST_MCRXR_MASK		0xfc0007fe
  #define PPC_INST_MFSPR_PVR		0x7c1f42a6
@@ -37,7 +38,7 @@ index c56ea8c84abb..c4ced1d01d57 100644
  #define PPC_INST_MFTMR			0x7c0002dc
  #define PPC_INST_MSGSND			0x7c00019c
  #define PPC_INST_MSGCLR			0x7c0001dc
-@@ -174,13 +174,13 @@
+@@ -173,13 +173,13 @@
  #define PPC_INST_RFDI			0x4c00004e
  #define PPC_INST_RFMCI			0x4c00004c
  #define PPC_INST_MFSPR_DSCR		0x7c1102a6

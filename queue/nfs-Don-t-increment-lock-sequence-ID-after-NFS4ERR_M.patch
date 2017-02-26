@@ -1,4 +1,4 @@
-From 059aa734824165507c65fd30a55ff000afd14983 Mon Sep 17 00:00:00 2001
+From e4a893e8189b6427a44327a8d46cd79d975eaf2b Mon Sep 17 00:00:00 2001
 From: Chuck Lever <chuck.lever@oracle.com>
 Date: Sun, 22 Jan 2017 14:04:29 -0500
 Subject: [PATCH] nfs: Don't increment lock sequence ID after NFS4ERR_MOVED
@@ -26,12 +26,13 @@ Reported-by: Xuan Qi <xuan.qi@oracle.com>
 Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
 Cc: stable@vger.kernel.org # v3.7+
 Signed-off-by: Trond Myklebust <trond.myklebust@primarydata.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/nfs4.h b/include/linux/nfs4.h
-index bca536341d1a..1b1ca04820a3 100644
+index c6564ada9beb..badfb82dba08 100644
 --- a/include/linux/nfs4.h
 +++ b/include/linux/nfs4.h
-@@ -282,7 +282,7 @@ enum nfsstat4 {
+@@ -281,7 +281,7 @@ enum nfsstat4 {
  
  static inline bool seqid_mutating_err(u32 err)
  {
@@ -40,7 +41,7 @@ index bca536341d1a..1b1ca04820a3 100644
  	switch (err) {
  	case NFS4ERR_STALE_CLIENTID:
  	case NFS4ERR_STALE_STATEID:
-@@ -291,6 +291,7 @@ static inline bool seqid_mutating_err(u32 err)
+@@ -290,6 +290,7 @@ static inline bool seqid_mutating_err(u32 err)
  	case NFS4ERR_BADXDR:
  	case NFS4ERR_RESOURCE:
  	case NFS4ERR_NOFILEHANDLE:

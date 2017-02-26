@@ -1,4 +1,4 @@
-From 6db2304aabb070261ad34923bfd83c43dfb000e3 Mon Sep 17 00:00:00 2001
+From 3d427596c7127b6cf0353956db90877c92204667 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:08 +0100
 Subject: [PATCH] libceph: uninline ceph_crypto_key_destroy()
@@ -7,9 +7,10 @@ commit 6db2304aabb070261ad34923bfd83c43dfb000e3 upstream.
 
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/crypto.c b/net/ceph/crypto.c
-index 38936e1fd644..c4d8f68e0b18 100644
+index c48510385900..f19f31eeeef9 100644
 --- a/net/ceph/crypto.c
 +++ b/net/ceph/crypto.c
 @@ -80,6 +80,14 @@ int ceph_crypto_key_unarmor(struct ceph_crypto_key *key, const char *inkey)

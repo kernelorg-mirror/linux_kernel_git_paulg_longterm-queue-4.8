@@ -1,4 +1,4 @@
-From 8310d48b125d19fcd9521d83b8293e63eb1646aa Mon Sep 17 00:00:00 2001
+From c6a7c2559761199bf904beaa7bc262e2be6092f8 Mon Sep 17 00:00:00 2001
 From: Keno Fischer <keno@juliacomputing.com>
 Date: Tue, 24 Jan 2017 15:17:48 -0800
 Subject: [PATCH] mm/huge_memory.c: respect FOLL_FORCE/FOLL_COW for thp
@@ -77,12 +77,13 @@ Cc: Hugh Dickins <hughd@google.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 9a6bd6c8d55a..5f3ad65c85de 100644
+index 5b296013d484..9036d6067df4 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -783,6 +783,12 @@ struct page *follow_devmap_pmd(struct vm_area_struct *vma, unsigned long addr,
+@@ -711,6 +711,12 @@ struct page *follow_devmap_pmd(struct vm_area_struct *vma, unsigned long addr,
  
  	assert_spin_locked(pmd_lockptr(mm, pmd));
  
@@ -95,7 +96,7 @@ index 9a6bd6c8d55a..5f3ad65c85de 100644
  	if (flags & FOLL_WRITE && !pmd_write(*pmd))
  		return NULL;
  
-@@ -1128,6 +1134,16 @@ int do_huge_pmd_wp_page(struct vm_fault *vmf, pmd_t orig_pmd)
+@@ -1058,6 +1064,16 @@ out_unlock:
  	return ret;
  }
  
@@ -112,7 +113,7 @@ index 9a6bd6c8d55a..5f3ad65c85de 100644
  struct page *follow_trans_huge_pmd(struct vm_area_struct *vma,
  				   unsigned long addr,
  				   pmd_t *pmd,
-@@ -1138,7 +1154,7 @@ struct page *follow_trans_huge_pmd(struct vm_area_struct *vma,
+@@ -1068,7 +1084,7 @@ struct page *follow_trans_huge_pmd(struct vm_area_struct *vma,
  
  	assert_spin_locked(pmd_lockptr(mm, pmd));
  

@@ -1,4 +1,4 @@
-From d680ebed91e0b45c43ae03a880a0b43211096161 Mon Sep 17 00:00:00 2001
+From 6c0424c321ac67ab012424fd17ff7d90866ba24f Mon Sep 17 00:00:00 2001
 From: Yonatan Cohen <yonatanc@mellanox.com>
 Date: Wed, 16 Nov 2016 10:39:16 +0200
 Subject: [PATCH] IB/rxe: Increase max number of completions to 32k
@@ -14,6 +14,7 @@ Signed-off-by: Yonatan Cohen <yonatanc@mellanox.com>
 Reviewed-by: Moni Shoua <monis@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/sw/rxe/rxe_param.h b/drivers/infiniband/sw/rxe/rxe_param.h
 index f459c43a77c8..13ed2cc6eaa2 100644

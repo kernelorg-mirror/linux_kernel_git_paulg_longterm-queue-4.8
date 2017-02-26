@@ -1,4 +1,4 @@
-From bf08e884bfd5be068fd2ccf2bc450f085d8dd853 Mon Sep 17 00:00:00 2001
+From 271b266d1d421154be9e2bb76875fdbf15292bcf Mon Sep 17 00:00:00 2001
 From: Eran Ben Elisha <eranbe@mellanox.com>
 Date: Thu, 10 Nov 2016 11:31:01 +0200
 Subject: [PATCH] IB/mlx4: Check if GRH is available before using it
@@ -14,12 +14,13 @@ Signed-off-by: Daniel Jurgens <danielj@mellanox.com>
 Reviewed-by: Mark Bloch <markb@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx4/qp.c b/drivers/infiniband/hw/mlx4/qp.c
-index 570bc866b1d6..0914731c9aac 100644
+index 9d3a92a0a6c3..80ef54276664 100644
 --- a/drivers/infiniband/hw/mlx4/qp.c
 +++ b/drivers/infiniband/hw/mlx4/qp.c
-@@ -1764,14 +1764,14 @@ static int __mlx4_ib_modify_qp(struct ib_qp *ibqp,
+@@ -1765,14 +1765,14 @@ static int __mlx4_ib_modify_qp(struct ib_qp *ibqp,
  		u8 port_num = mlx4_is_bonded(to_mdev(ibqp->device)->dev) ? 1 :
  			attr_mask & IB_QP_PORT ? attr->port_num : qp->port;
  		union ib_gid gid;

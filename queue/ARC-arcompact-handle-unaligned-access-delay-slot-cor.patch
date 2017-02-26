@@ -1,4 +1,4 @@
-From 9aed02feae57bf7a40cb04ea0e3017cb7a998db4 Mon Sep 17 00:00:00 2001
+From 03cf88ab113d639f3a138ff6194faa72c0cafc92 Mon Sep 17 00:00:00 2001
 From: Vineet Gupta <vgupta@synopsys.com>
 Date: Fri, 27 Jan 2017 10:45:27 -0800
 Subject: [PATCH] ARC: [arcompact] handle unaligned access delay slot corner
@@ -20,6 +20,7 @@ for kernel mode accesses as well
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arc/kernel/unaligned.c b/arch/arc/kernel/unaligned.c
 index abd961f3e763..91ebe382147f 100644

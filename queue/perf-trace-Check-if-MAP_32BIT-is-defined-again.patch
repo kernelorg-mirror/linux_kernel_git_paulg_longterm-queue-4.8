@@ -1,4 +1,4 @@
-From 2bd42f3aaa53ebe78b9be6f898b7945dd61f9773 Mon Sep 17 00:00:00 2001
+From 38d5de29df123fd9d1b75d13d4eda40f5255ecb7 Mon Sep 17 00:00:00 2001
 From: Jiri Olsa <jolsa@kernel.org>
 Date: Thu, 15 Dec 2016 20:56:54 +0100
 Subject: [PATCH] perf trace: Check if MAP_32BIT is defined (again)
@@ -17,12 +17,13 @@ Fixes: 256763b01741 ("perf trace beauty mmap: Add more conditional defines")
 Link: http://lkml.kernel.org/r/1481831814-23683-1-git-send-email-jolsa@kernel.org
 [ Changed the Fixme cset to the one removing the conditional switch case for MAP_32BIT ]
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/trace/beauty/mmap.c b/tools/perf/trace/beauty/mmap.c
-index fd710ab33684..af1cfde6b97b 100644
+index d0a3a8e402e7..acda3f51a489 100644
 --- a/tools/perf/trace/beauty/mmap.c
 +++ b/tools/perf/trace/beauty/mmap.c
-@@ -42,7 +42,9 @@ static size_t syscall_arg__scnprintf_mmap_flags(char *bf, size_t size,
+@@ -71,7 +71,9 @@ static size_t syscall_arg__scnprintf_mmap_flags(char *bf, size_t size,
  
  	P_MMAP_FLAG(SHARED);
  	P_MMAP_FLAG(PRIVATE);

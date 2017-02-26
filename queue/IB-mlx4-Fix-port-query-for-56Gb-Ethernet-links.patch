@@ -1,4 +1,4 @@
-From 6fa26208206c406fa529cd73f7ae6bf4181e270b Mon Sep 17 00:00:00 2001
+From c9c401ae119f311cdd32f90d2df053de703c7406 Mon Sep 17 00:00:00 2001
 From: Saeed Mahameed <saeedm@mellanox.com>
 Date: Thu, 10 Nov 2016 11:30:59 +0200
 Subject: [PATCH] IB/mlx4: Fix port query for 56Gb Ethernet links
@@ -15,12 +15,13 @@ Signed-off-by: Yishai Hadas <yishaih@mellanox.com>
 Signed-off-by: Daniel Jurgens <danielj@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx4/main.c b/drivers/infiniband/hw/mlx4/main.c
-index 05ab3cb34cb3..4054a1bfabb5 100644
+index 87ba9bca4181..cefc98503081 100644
 --- a/drivers/infiniband/hw/mlx4/main.c
 +++ b/drivers/infiniband/hw/mlx4/main.c
-@@ -698,9 +698,11 @@ static int eth_link_query_port(struct ib_device *ibdev, u8 port,
+@@ -697,9 +697,11 @@ static int eth_link_query_port(struct ib_device *ibdev, u8 port,
  	if (err)
  		goto out;
  

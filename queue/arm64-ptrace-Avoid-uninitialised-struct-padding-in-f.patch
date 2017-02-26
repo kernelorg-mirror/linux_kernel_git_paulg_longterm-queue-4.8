@@ -1,4 +1,4 @@
-From aeb1f39d814b2e21e5e5706a48834bfd553d0059 Mon Sep 17 00:00:00 2001
+From 0ceb1d0da71a9f1c8806aae3b73dcb5ec86575e0 Mon Sep 17 00:00:00 2001
 From: Dave Martin <Dave.Martin@arm.com>
 Date: Wed, 18 Jan 2017 16:25:23 +0000
 Subject: [PATCH] arm64/ptrace: Avoid uninitialised struct padding in fpr_set()
@@ -17,6 +17,7 @@ Fixes: 60ffc30d5652 ("arm64: Exception handling")
 Signed-off-by: Dave Martin <Dave.Martin@arm.com>
 Acked-by: Will Deacon <Will.Deacon@arm.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/uapi/asm/ptrace.h b/arch/arm64/include/uapi/asm/ptrace.h
 index b5c3933ed441..d1ff83dfe5de 100644

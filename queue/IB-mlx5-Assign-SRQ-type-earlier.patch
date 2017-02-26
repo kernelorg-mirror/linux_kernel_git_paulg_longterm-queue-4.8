@@ -1,4 +1,4 @@
-From c73b7911de97fad3ab9032a110af48d6ab2da48f Mon Sep 17 00:00:00 2001
+From df5e4f1b7634b5acef2d628f4aadd021b8610774 Mon Sep 17 00:00:00 2001
 From: Maor Gottlieb <maorg@mellanox.com>
 Date: Sun, 27 Nov 2016 15:18:20 +0200
 Subject: [PATCH] IB/mlx5: Assign SRQ type earlier
@@ -13,12 +13,13 @@ Signed-off-by: Maor Gottlieb <maorg@mellanox.com>
 Reviewed-by: Majd Dibbiny <majd@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx5/srq.c b/drivers/infiniband/hw/mlx5/srq.c
-index f384db5367fb..83588db2785f 100644
+index ed6ac52355f1..7d078a4bade9 100644
 --- a/drivers/infiniband/hw/mlx5/srq.c
 +++ b/drivers/infiniband/hw/mlx5/srq.c
-@@ -282,6 +282,7 @@ struct ib_srq *mlx5_ib_create_srq(struct ib_pd *pd,
+@@ -283,6 +283,7 @@ struct ib_srq *mlx5_ib_create_srq(struct ib_pd *pd,
  	mlx5_ib_dbg(dev, "desc_size 0x%x, req wr 0x%x, srq size 0x%x, max_gs 0x%x, max_avail_gather 0x%x\n",
  		    desc_size, init_attr->attr.max_wr, srq->msrq.max, srq->msrq.max_gs,
  		    srq->msrq.max_avail_gather);
@@ -26,7 +27,7 @@ index f384db5367fb..83588db2785f 100644
  
  	if (pd->uobject)
  		err = create_srq_user(pd, srq, &in, udata, buf_size);
-@@ -294,7 +295,6 @@ struct ib_srq *mlx5_ib_create_srq(struct ib_pd *pd,
+@@ -295,7 +296,6 @@ struct ib_srq *mlx5_ib_create_srq(struct ib_pd *pd,
  		goto err_srq;
  	}
  

@@ -1,4 +1,4 @@
-From c56cb33b56c13493eeb95612f80e4dd6e35cd109 Mon Sep 17 00:00:00 2001
+From f60f2550745232afb85e2444b11b68cdf73d2b02 Mon Sep 17 00:00:00 2001
 From: Rabin Vincent <rabinv@axis.com>
 Date: Wed, 10 Aug 2016 15:52:28 +0200
 Subject: [PATCH] perf callchain: Fixup help/config for no-unwinding
@@ -16,6 +16,7 @@ Cc: He Kuang <hekuang@huawei.com>
 Fixes: 841e3558b2de ("perf callchain: Recording 'dwarf' callchains do not need DWARF unwinding support")
 Link: http://lkml.kernel.org/r/1470837148-7642-1-git-send-email-rabin.vincent@axis.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/callchain.c b/tools/perf/util/callchain.c
 index 07fd30bc2f81..ae58b493af45 100644

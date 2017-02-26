@@ -1,4 +1,4 @@
-From 7c3d5217e5befb96399d2c4c1eb76a0e96d31f50 Mon Sep 17 00:00:00 2001
+From e2142d83ef0e342156a456cc2e0aa463d6189bae Mon Sep 17 00:00:00 2001
 From: Chuck Lever <chuck.lever@oracle.com>
 Date: Tue, 29 Nov 2016 10:52:16 -0500
 Subject: [PATCH] xprtrdma: Make FRWR send queue entry accounting more accurate
@@ -35,11 +35,6 @@ Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
 [PG: adjust for struct in 4.8 vs. struct pointer in original.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- net/sunrpc/xprtrdma/frwr_ops.c  | 13 ++++++++++---
- net/sunrpc/xprtrdma/verbs.c     | 10 ++--------
- net/sunrpc/xprtrdma/xprt_rdma.h | 20 ++++++++++++++++++--
- 3 files changed, 30 insertions(+), 13 deletions(-)
 
 diff --git a/net/sunrpc/xprtrdma/frwr_ops.c b/net/sunrpc/xprtrdma/frwr_ops.c
 index 2761377dcc17..81c4dd939eeb 100644

@@ -1,4 +1,4 @@
-From 2b1e1a7cd0a615d57455567a549f9965023321b5 Mon Sep 17 00:00:00 2001
+From c84f1098512ac80211a413009956d4583072b4cc Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:08 +0100
 Subject: [PATCH] libceph: remove now unused ceph_*{en,de}crypt*() functions
@@ -7,6 +7,7 @@ commit 2b1e1a7cd0a615d57455567a549f9965023321b5 upstream.
 
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/crypto.c b/net/ceph/crypto.c
 index 32099c5c4c75..38936e1fd644 100644

@@ -1,4 +1,4 @@
-From 0a475ef4226e305bdcffe12b401ca1eab06c4913 Mon Sep 17 00:00:00 2001
+From c4f486b691448690e5f2d5e59eb3715e2a66792e Mon Sep 17 00:00:00 2001
 From: Israel Rukshin <israelr@mellanox.com>
 Date: Wed, 4 Jan 2017 15:59:37 +0200
 Subject: [PATCH] IB/srp: fix invalid indirect_sg_entries parameter value
@@ -19,12 +19,13 @@ Signed-off-by: Max Gurtovoy <maxg@mellanox.com>
 Reviewed-by: Laurence Oberman <loberman@redhat.com>
 Reviewed-by: Bart Van Assche <bart.vanassche@sandisk.com>--
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/srp/ib_srp.c b/drivers/infiniband/ulp/srp/ib_srp.c
-index 0f67cf909462..79bf48477ddb 100644
+index 0f07cf5e7435..4eb40a07fc7f 100644
 --- a/drivers/infiniband/ulp/srp/ib_srp.c
 +++ b/drivers/infiniband/ulp/srp/ib_srp.c
-@@ -3699,6 +3699,12 @@ static int __init srp_init_module(void)
+@@ -3689,6 +3689,12 @@ static int __init srp_init_module(void)
  		indirect_sg_entries = cmd_sg_entries;
  	}
  

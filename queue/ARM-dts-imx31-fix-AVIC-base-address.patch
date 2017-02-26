@@ -1,4 +1,4 @@
-From af92305e567b7f4c9cf48b9e46c1f48ec9ffb1fb Mon Sep 17 00:00:00 2001
+From 771eeb21f7fd762781a967e16f45619df5b59bd1 Mon Sep 17 00:00:00 2001
 From: Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>
 Date: Thu, 17 Nov 2016 03:30:51 +0200
 Subject: [PATCH] ARM: dts: imx31: fix AVIC base address
@@ -14,12 +14,13 @@ Fixes: d2a37b3d91f4 ("ARM i.MX31: Add devicetree support")
 Signed-off-by: Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>
 Reviewed-by: Fabio Estevam <fabio.estevam@nxp.com>
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx31.dtsi b/arch/arm/boot/dts/imx31.dtsi
-index 685916e3d8a1..85cd8be22f71 100644
+index 8d4c0e3533fa..11e9e6bd8abb 100644
 --- a/arch/arm/boot/dts/imx31.dtsi
 +++ b/arch/arm/boot/dts/imx31.dtsi
-@@ -31,11 +31,11 @@
+@@ -30,11 +30,11 @@
  		};
  	};
  

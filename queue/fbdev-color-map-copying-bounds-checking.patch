@@ -1,4 +1,4 @@
-From 2dc705a9930b4806250fbf5a76e55266e59389f2 Mon Sep 17 00:00:00 2001
+From ea2dcbfc7b61adae5d5c19d0eac45dea4515a10f Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Tue, 24 Jan 2017 15:18:24 -0800
 Subject: [PATCH] fbdev: color map copying bounds checking
@@ -21,6 +21,7 @@ Cc: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/core/fbcmap.c b/drivers/video/fbdev/core/fbcmap.c
 index f89245b8ba8e..68a113594808 100644

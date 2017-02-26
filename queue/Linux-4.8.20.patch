@@ -1,12 +1,9 @@
-From 769fc0db690ed3771e476437da0f4b0acaa0344a Mon Sep 17 00:00:00 2001
+From 9766625f50ac7907ef81e59d8afdc5d6aad6eec4 Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Sun, 26 Feb 2017 12:17:12 -0500
 Subject: [PATCH] Linux 4.8.20
 
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
----
- Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/Makefile b/Makefile
 index 91a9efe8adff..e75ae4ce8394 100644

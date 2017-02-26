@@ -1,4 +1,4 @@
-From c739c0a7c3c2472d7562b8f802cdce44d2597c8b Mon Sep 17 00:00:00 2001
+From c5dd8d89fb7803adba013bdfcb2e72a8d1d7eb28 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 9 Dec 2016 09:41:29 -0200
 Subject: [PATCH] [media] s5k4ecgx: select CRC32 helper
@@ -17,12 +17,13 @@ Fixes: 8b99312b7214 ("[media] Add v4l2 subdev driver for S5K4ECGX sensor")
 
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-index b31fa6fae009..b979ea148251 100644
+index ce9006e10a30..bae3498bef1b 100644
 --- a/drivers/media/i2c/Kconfig
 +++ b/drivers/media/i2c/Kconfig
-@@ -655,6 +655,7 @@ config VIDEO_S5K6A3
+@@ -641,6 +641,7 @@ config VIDEO_S5K6A3
  config VIDEO_S5K4ECGX
          tristate "Samsung S5K4ECGX sensor support"
          depends on I2C && VIDEO_V4L2 && VIDEO_V4L2_SUBDEV_API

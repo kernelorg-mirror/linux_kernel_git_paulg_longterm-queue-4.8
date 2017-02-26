@@ -1,4 +1,4 @@
-From 9dce990d2cf57b5ed4e71a9cdbd7eae4335111ff Mon Sep 17 00:00:00 2001
+From 21c8160e4221f4f6449cf22824693b45b95f1fe1 Mon Sep 17 00:00:00 2001
 From: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Date: Tue, 24 Jan 2017 08:05:52 +0100
 Subject: [PATCH] s390/ptrace: Preserve previous registers for short regset
@@ -19,9 +19,10 @@ Based on an initial patch by Dave Martin.
 Cc: stable@vger.kernel.org
 Reported-by: Dave Martin <Dave.Martin@arm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/ptrace.c b/arch/s390/kernel/ptrace.c
-index 7447ba509c30..12020b55887b 100644
+index 9336e824e2db..fc2974b929c3 100644
 --- a/arch/s390/kernel/ptrace.c
 +++ b/arch/s390/kernel/ptrace.c
 @@ -963,6 +963,11 @@ static int s390_fpregs_set(struct task_struct *target,

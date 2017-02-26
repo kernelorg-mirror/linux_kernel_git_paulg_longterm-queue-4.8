@@ -1,4 +1,4 @@
-From a7fcfa01dcd584a632d3cb9b88e18ed64fbf287a Mon Sep 17 00:00:00 2001
+From ff4bec7d043f387478084b834264e4beb326b1ef Mon Sep 17 00:00:00 2001
 From: Gu Zheng <guzheng1@huawei.com>
 Date: Mon, 9 Jan 2017 09:34:48 +0800
 Subject: [PATCH] tmpfs: clear S_ISGID when setting posix ACLs
@@ -18,9 +18,7 @@ setgid bit in the following test case on tmpfs:
 
 Signed-off-by: Gu Zheng <guzheng1@huawei.com>
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
----
- fs/posix_acl.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/posix_acl.c b/fs/posix_acl.c
 index bfc3ec388322..a3f86cef7647 100644

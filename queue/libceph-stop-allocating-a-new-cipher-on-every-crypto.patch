@@ -1,4 +1,4 @@
-From d788180ffcb311fd2df4a4f00ee43a88b3e70053 Mon Sep 17 00:00:00 2001
+From b222bd271a295aed55f27f3751157f9a8008c496 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:08 +0100
 Subject: [PATCH] libceph: stop allocating a new cipher on every crypto request
@@ -75,10 +75,7 @@ GFP_NOFS context, so resort to memalloc_noio_{save,restore}() here.
 Reported-by: Lucas Stach <l.stach@pengutronix.de>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
----
- net/ceph/crypto.c | 85 +++++++++++++++++++++++++++++++++++++++----------------
- net/ceph/crypto.h |  1 +
- 2 files changed, 61 insertions(+), 25 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/crypto.c b/net/ceph/crypto.c
 index f19f31eeeef9..292e33bd916e 100644

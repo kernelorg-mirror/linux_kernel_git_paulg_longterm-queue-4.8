@@ -1,4 +1,4 @@
-From aae6ca51f65454a8477cc69aa65054d33d3a93be Mon Sep 17 00:00:00 2001
+From 9055d7e30c50e1758c000e74f046baa75068d5a0 Mon Sep 17 00:00:00 2001
 From: Steve Wise <swise@opengridcomputing.com>
 Date: Thu, 22 Dec 2016 07:40:36 -0800
 Subject: [PATCH] iw_cxgb4: free EQ queue memory on last deref
@@ -22,12 +22,7 @@ Fixes: ad61a4c7a9b7 ("iw_cxgb4: don't block in destroy_qp awaiting the last dere
 Cc: stable@vger.kernel.org
 Signed-off-by: Steve Wise <swise@opengridcomputing.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
----
- drivers/infiniband/hw/cxgb4/device.c   |  9 +++++++++
- drivers/infiniband/hw/cxgb4/iw_cxgb4.h | 18 +++++++++++++++++
- drivers/infiniband/hw/cxgb4/provider.c | 20 +++++++++++++++----
- drivers/infiniband/hw/cxgb4/qp.c       | 35 +++++++++++++++++++++++++---------
- 4 files changed, 69 insertions(+), 13 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/cxgb4/device.c b/drivers/infiniband/hw/cxgb4/device.c
 index 3f7f869ddcba..b27e467bdaa5 100644

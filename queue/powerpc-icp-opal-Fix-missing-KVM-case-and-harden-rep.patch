@@ -1,4 +1,4 @@
-From 5f62f17dd63285fb0f5c94d5c6a1809169968190 Mon Sep 17 00:00:00 2001
+From d755dec105ff227b87a599c7e7b1f5c0b3111074 Mon Sep 17 00:00:00 2001
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Date: Mon, 16 Jan 2017 11:58:53 -0600
 Subject: [PATCH] powerpc/icp-opal: Fix missing KVM case and harden replay
@@ -16,9 +16,7 @@ Fixes: d74361881f0d ("powerpc/xics: Add ICP OPAL backend")
 Cc: stable@vger.kernel.org # v4.8+
 Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
----
- arch/powerpc/sysdev/xics/icp-opal.c | 31 ++++++++++++++++++++++++-------
- 1 file changed, 24 insertions(+), 7 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/sysdev/xics/icp-opal.c b/arch/powerpc/sysdev/xics/icp-opal.c
 index 9114243fa1b5..a910cfd5a853 100644

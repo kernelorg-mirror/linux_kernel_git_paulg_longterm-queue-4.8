@@ -1,4 +1,4 @@
-From 91be2da62ef31718ca3c120589b7ef0c5bfd43f3 Mon Sep 17 00:00:00 2001
+From 2149dab61faa68a30827b652242416a7a31a10e0 Mon Sep 17 00:00:00 2001
 From: Israel Rukshin <israelr@mellanox.com>
 Date: Wed, 28 Dec 2016 12:48:28 +0200
 Subject: [PATCH] IB/srp: fix mr allocation when the device supports sg gaps
@@ -18,9 +18,7 @@ Reviewed-by: Mark Bloch <markb@mellanox.com>
 Reviewed-by: Yuval Shaia <yuval.shaia@oracle.com>
 Reviewed-by: Bart Van Assche <bart.vanassche@sandisk.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
----
- drivers/infiniband/ulp/srp/ib_srp.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/srp/ib_srp.c b/drivers/infiniband/ulp/srp/ib_srp.c
 index 6b07d4bca764..0f07cf5e7435 100644

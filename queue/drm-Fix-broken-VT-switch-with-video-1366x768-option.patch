@@ -1,4 +1,4 @@
-From fdf35a6b22247746a7053fc764d04218a9306f82 Mon Sep 17 00:00:00 2001
+From bec098f7daace9fb80ab091ba2ed3545c89ee84e Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Mon, 9 Jan 2017 15:56:14 +0100
 Subject: [PATCH] drm: Fix broken VT switch with video=1366x768 option
@@ -46,12 +46,13 @@ Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Link: http://patchwork.freedesktop.org/patch/msgid/20170109145614.29454-1-tiwai@suse.de
 Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_modes.c b/drivers/gpu/drm/drm_modes.c
-index ac6a35212501..e6b19bc9021a 100644
+index fc5040ae5f25..b55fad07ff87 100644
 --- a/drivers/gpu/drm/drm_modes.c
 +++ b/drivers/gpu/drm/drm_modes.c
-@@ -1460,6 +1460,13 @@ drm_mode_create_from_cmdline_mode(struct drm_device *dev,
+@@ -1434,6 +1434,13 @@ drm_mode_create_from_cmdline_mode(struct drm_device *dev,
  		return NULL;
  
  	mode->type |= DRM_MODE_TYPE_USERDEF;

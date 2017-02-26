@@ -1,4 +1,4 @@
-From f0e8faa7a5e894b0fc99d24be1b18685a92ea466 Mon Sep 17 00:00:00 2001
+From 195d4d02038b4101054ea97af1bdee1d05b141cf Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Wed, 16 Nov 2016 16:20:37 +0100
 Subject: [PATCH] ARM: ux500: fix prcmu_is_cpu_in_wfi() calculation
@@ -19,6 +19,7 @@ Fixes: 34fe6f107eab ("mfd : Check if the other db8500 core is in WFI")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Acked-by: Daniel Lezcano <daniel.lezcano@linaro.org>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-ux500/pm.c b/arch/arm/mach-ux500/pm.c
 index 8538910db202..a970e7fcba9e 100644

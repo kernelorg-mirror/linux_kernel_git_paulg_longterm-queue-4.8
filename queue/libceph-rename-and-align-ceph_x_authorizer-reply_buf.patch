@@ -1,4 +1,4 @@
-From 7882a26d2e2e520099e2961d5e2e870f8e4172dc Mon Sep 17 00:00:00 2001
+From 4d2f01e4c0e9c1699a18befda7d4c2d9696e0b9f Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:07 +0100
 Subject: [PATCH] libceph: rename and align ceph_x_authorizer::reply_buf
@@ -11,6 +11,7 @@ Ensure alignment to avoid GFP_ATOMIC allocations in the crypto stack.
 
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/auth_x.c b/net/ceph/auth_x.c
 index de30c585c2a2..ef1423294517 100644

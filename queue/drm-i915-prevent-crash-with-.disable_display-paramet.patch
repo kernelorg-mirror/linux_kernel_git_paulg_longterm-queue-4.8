@@ -1,4 +1,4 @@
-From 27892bbdc9233f33bf0f44e08aab8f12e0dec142 Mon Sep 17 00:00:00 2001
+From 7a5bb5b091119dd3b2ec77688d9cc34c4a05661d Mon Sep 17 00:00:00 2001
 From: Clint Taylor <clinton.a.taylor@intel.com>
 Date: Wed, 18 Jan 2017 13:38:43 -0800
 Subject: [PATCH] drm/i915: prevent crash with .disable_display parameter
@@ -24,12 +24,13 @@ Cc: <stable@vger.kernel.org> # v4.8+
 Signed-off-by: Chris Wilson <chris@chris-wilson.co.uk>
 (cherry picked from commit 5b8cd0755f8a06a851c436a013e7be0823fb155a)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_fbdev.c b/drivers/gpu/drm/i915/intel_fbdev.c
-index beb08982dc0b..8cf2d80f2254 100644
+index 3e3632c18733..78b155847908 100644
 --- a/drivers/gpu/drm/i915/intel_fbdev.c
 +++ b/drivers/gpu/drm/i915/intel_fbdev.c
-@@ -742,6 +742,9 @@ void intel_fbdev_initial_config_async(struct drm_device *dev)
+@@ -747,6 +747,9 @@ void intel_fbdev_initial_config_async(struct drm_device *dev)
  {
  	struct intel_fbdev *ifbdev = to_i915(dev)->fbdev;
  

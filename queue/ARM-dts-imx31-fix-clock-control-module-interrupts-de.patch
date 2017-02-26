@@ -1,4 +1,4 @@
-From 2e575cbc930901718cc18e084566ecbb9a4b5ebb Mon Sep 17 00:00:00 2001
+From dc98ee8666e96b2fc2aecf05d8da2c2296744d5f Mon Sep 17 00:00:00 2001
 From: Vladimir Zapolskiy <vz@mleia.com>
 Date: Mon, 26 Sep 2016 03:03:40 +0300
 Subject: [PATCH] ARM: dts: imx31: fix clock control module interrupts
@@ -14,6 +14,7 @@ Fixes: ef0e4a606fb6 ("ARM: mx31: Replace clk_register_clkdev with clock DT looku
 Acked-by: Rob Herring <robh@kernel.org>
 Signed-off-by: Vladimir Zapolskiy <vz@mleia.com>
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/devicetree/bindings/clock/imx31-clock.txt b/Documentation/devicetree/bindings/clock/imx31-clock.txt
 index 19df842c694f..8163d565f697 100644

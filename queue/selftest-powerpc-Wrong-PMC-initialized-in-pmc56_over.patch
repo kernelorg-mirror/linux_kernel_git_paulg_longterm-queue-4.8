@@ -1,4 +1,4 @@
-From df21d2fa733035e4d414379960f94b2516b41296 Mon Sep 17 00:00:00 2001
+From 2324c005c5327214c6e0983617dbef2a192b09f3 Mon Sep 17 00:00:00 2001
 From: Madhavan Srinivasan <maddy@linux.vnet.ibm.com>
 Date: Mon, 19 Dec 2016 17:46:53 +0530
 Subject: [PATCH] selftest/powerpc: Wrong PMC initialized in pmc56_overflow
@@ -12,6 +12,7 @@ Patch to fix it.
 Fixes: 3752e453f6ba ('selftests/powerpc: Add tests of PMU EBBs')
 Signed-off-by: Madhavan Srinivasan <maddy@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/powerpc/pmu/ebb/pmc56_overflow_test.c b/tools/testing/selftests/powerpc/pmu/ebb/pmc56_overflow_test.c
 index c22860ab9733..30e1ac62e8cb 100644

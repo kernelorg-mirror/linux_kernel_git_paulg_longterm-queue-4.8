@@ -1,4 +1,4 @@
-From 7d891a685dd46b925cf25b74ada0280a2531c34f Mon Sep 17 00:00:00 2001
+From e8f9a2cd927a1d45d508ad1b5a7a6da1eec1c38e Mon Sep 17 00:00:00 2001
 From: Stefan Wahren <stefan.wahren@i2se.com>
 Date: Sun, 30 Oct 2016 17:22:19 +0000
 Subject: [PATCH] ARM: dts: bcm283x: fix typo in mailbox address
@@ -15,9 +15,10 @@ Signed-off-by: Stefan Wahren <stefan.wahren@i2se.com>
 Reviewed-by: Andreas Färber <afaerber@suse.de>
 Fixes: 05b682b7a3b2 ("ARM: bcm2835: dt: Add the mailbox to the device tree")
 Signed-off-by: Eric Anholt <eric@anholt.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/bcm283x.dtsi b/arch/arm/boot/dts/bcm283x.dtsi
-index 2123d0eb1890..eae6ab88d1a6 100644
+index 445624a1a1de..8a03ae42d0c1 100644
 --- a/arch/arm/boot/dts/bcm283x.dtsi
 +++ b/arch/arm/boot/dts/bcm283x.dtsi
 @@ -104,7 +104,7 @@

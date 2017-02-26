@@ -1,4 +1,4 @@
-From 5a00b6c2438460b870a451f14593fc40d3c7edf6 Mon Sep 17 00:00:00 2001
+From f1afb85e3a413e2c1456431c29aab3f303d244d2 Mon Sep 17 00:00:00 2001
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Date: Thu, 19 Jan 2017 18:39:40 +0200
 Subject: [PATCH] platform/x86: intel_mid_powerbtn: Set IRQ_ONESHOT
@@ -13,6 +13,7 @@ Add a mandatory flag to a threaded IRQ request in the driver.
 
 Fixes: 1c6c69525b40 ("genirq: Reject bogus threaded irq requests")
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/intel_mid_powerbtn.c b/drivers/platform/x86/intel_mid_powerbtn.c
 index 1fc0de870ff8..361770568ad0 100644

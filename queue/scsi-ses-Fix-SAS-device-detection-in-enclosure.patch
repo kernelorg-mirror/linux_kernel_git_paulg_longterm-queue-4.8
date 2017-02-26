@@ -1,4 +1,4 @@
-From 9373eba6cfae48911b977d14323032cd5d161aae Mon Sep 17 00:00:00 2001
+From bbdd6537c9db735447107d8c32aa9d006be69adc Mon Sep 17 00:00:00 2001
 From: "Ewan D. Milne" <emilne@redhat.com>
 Date: Mon, 9 Jan 2017 16:33:36 -0500
 Subject: [PATCH] scsi: ses: Fix SAS device detection in enclosure
@@ -13,6 +13,7 @@ Signed-off-by: Ewan D. Milne <emilne@redhat.com>
 Reviewed-by: Johannes Thumshirn <jthumshirn@suse.de>
 Reviewed-by: James Bottomley <James.Bottomley@HansenPartnership.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ses.c b/drivers/scsi/ses.c
 index 8c9a35c91705..50adabbb5808 100644

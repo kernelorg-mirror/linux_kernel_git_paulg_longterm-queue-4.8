@@ -1,4 +1,4 @@
-From 55d9cc834f933698fc864f0d36f3cca533d30a8d Mon Sep 17 00:00:00 2001
+From 09342268988d1b06683e488e4a38e798a79f86d7 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:07 +0100
 Subject: [PATCH] libceph: introduce ceph_x_encrypt_offset()
@@ -7,6 +7,7 @@ commit 55d9cc834f933698fc864f0d36f3cca533d30a8d upstream.
 
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/auth_x.c b/net/ceph/auth_x.c
 index 28bde937d58a..de30c585c2a2 100644

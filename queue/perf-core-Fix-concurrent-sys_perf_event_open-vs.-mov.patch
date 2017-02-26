@@ -1,4 +1,4 @@
-From 321027c1fe77f892f4ea07846aeae08cefbbb290 Mon Sep 17 00:00:00 2001
+From 1b855013cbd748130703cfd396a5108d1a41a628 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 11 Jan 2017 21:09:50 +0100
 Subject: [PATCH] perf/core: Fix concurrent sys_perf_event_open() vs.
@@ -47,12 +47,13 @@ Cc: Vince Weaver <vincent.weaver@maine.edu>
 Fixes: f63a8daa5812 ("perf: Fix event->ctx locking")
 Link: http://lkml.kernel.org/r/20170106131444.GZ3174@twins.programming.kicks-ass.net
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 72ce7d63e561..cbc5937265da 100644
+index f8c5f5ec666e..f43f6fa3d5a4 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -9529,6 +9529,37 @@ static int perf_event_set_clock(struct perf_event *event, clockid_t clk_id)
+@@ -9367,6 +9367,37 @@ static int perf_event_set_clock(struct perf_event *event, clockid_t clk_id)
  	return 0;
  }
  
@@ -90,7 +91,7 @@ index 72ce7d63e561..cbc5937265da 100644
  /**
   * sys_perf_event_open - open a performance event, associate it to a task/cpu
   *
-@@ -9772,12 +9803,31 @@ SYSCALL_DEFINE5(perf_event_open,
+@@ -9607,12 +9638,31 @@ SYSCALL_DEFINE5(perf_event_open,
  	}
  
  	if (move_group) {
@@ -124,7 +125,7 @@ index 72ce7d63e561..cbc5937265da 100644
  	} else {
  		mutex_lock(&ctx->mutex);
  	}
-@@ -9879,7 +9929,7 @@ SYSCALL_DEFINE5(perf_event_open,
+@@ -9714,7 +9764,7 @@ SYSCALL_DEFINE5(perf_event_open,
  	perf_unpin_context(ctx);
  
  	if (move_group)
@@ -133,7 +134,7 @@ index 72ce7d63e561..cbc5937265da 100644
  	mutex_unlock(&ctx->mutex);
  
  	if (task) {
-@@ -9905,7 +9955,7 @@ SYSCALL_DEFINE5(perf_event_open,
+@@ -9740,7 +9790,7 @@ SYSCALL_DEFINE5(perf_event_open,
  
  err_locked:
  	if (move_group)

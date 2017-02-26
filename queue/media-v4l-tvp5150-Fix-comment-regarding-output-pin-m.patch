@@ -1,4 +1,4 @@
-From b4b2de386bbb6589d81596999d4a924928dc119b Mon Sep 17 00:00:00 2001
+From aaf6f3c9974e49a1eb78832d4aff59e63ab9447e Mon Sep 17 00:00:00 2001
 From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Date: Fri, 9 Dec 2016 09:47:18 -0200
 Subject: [PATCH] [media] v4l: tvp5150: Fix comment regarding output pin muxing
@@ -17,12 +17,13 @@ too confusing with numerical values.
 Cc: stable@vger.kernel.org # For Kernel	4.5 and	upper
 Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/tvp5150.c b/drivers/media/i2c/tvp5150.c
-index a30bfcb4eec6..8852fa8c957b 100644
+index cfe4e263f6aa..04de8c1789cc 100644
 --- a/drivers/media/i2c/tvp5150.c
 +++ b/drivers/media/i2c/tvp5150.c
-@@ -291,8 +291,12 @@ static void tvp5150_selmux(struct v4l2_subdev *sd)
+@@ -288,8 +288,12 @@ static inline void tvp5150_selmux(struct v4l2_subdev *sd)
  	tvp5150_write(sd, TVP5150_OP_MODE_CTL, opmode);
  	tvp5150_write(sd, TVP5150_VD_IN_SRC_SEL_1, input);
  
@@ -37,7 +38,7 @@ index a30bfcb4eec6..8852fa8c957b 100644
  	 */
  	val = tvp5150_read(sd, TVP5150_MISC_CTL);
  	if (val < 0) {
-@@ -301,9 +305,9 @@ static void tvp5150_selmux(struct v4l2_subdev *sd)
+@@ -298,9 +302,9 @@ static inline void tvp5150_selmux(struct v4l2_subdev *sd)
  	}
  
  	if (decoder->input == TVP5150_SVIDEO)
@@ -49,7 +50,7 @@ index a30bfcb4eec6..8852fa8c957b 100644
  	tvp5150_write(sd, TVP5150_MISC_CTL, val);
  };
  
-@@ -455,7 +459,12 @@ static const struct i2c_reg_value tvp5150_init_enable[] = {
+@@ -452,7 +456,12 @@ static const struct i2c_reg_value tvp5150_init_enable[] = {
  	},{	/* Automatic offset and AGC enabled */
  		TVP5150_ANAL_CHL_CTL, 0x15
  	},{	/* Activate YCrCb output 0x9 or 0xd ? */
@@ -63,7 +64,7 @@ index a30bfcb4eec6..8852fa8c957b 100644
  	},{	/* Activates video std autodetection for all standards */
  		TVP5150_AUTOSW_MSK, 0x0
  	},{	/* Default format: 0x47. For 4:2:2: 0x40 */
-@@ -1050,11 +1059,12 @@ static int tvp5150_s_stream(struct v4l2_subdev *sd, int enable)
+@@ -1049,11 +1058,12 @@ static int tvp5150_s_stream(struct v4l2_subdev *sd, int enable)
  {
  	struct tvp5150 *decoder = to_tvp5150(sd);
  	/* Output format: 8-bit ITU-R BT.656 with embedded syncs */

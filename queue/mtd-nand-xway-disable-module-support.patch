@@ -1,4 +1,4 @@
-From 73529c872a189c747bdb528ce9b85b67b0e28dec Mon Sep 17 00:00:00 2001
+From 0f578a8dfc8b05a6d9ef31a68c7294e383ec1877 Mon Sep 17 00:00:00 2001
 From: Hauke Mehrtens <hauke@hauke-m.de>
 Date: Mon, 5 Dec 2016 22:14:36 +0100
 Subject: [PATCH] mtd: nand: xway: disable module support
@@ -14,12 +14,13 @@ Fixes: 99f2b107924c ("mtd: lantiq: Add NAND support on Lantiq XWAY SoC.")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hauke Mehrtens <hauke@hauke-m.de>
 Signed-off-by: Boris Brezillon <boris.brezillon@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/nand/Kconfig b/drivers/mtd/nand/Kconfig
-index 353a9ddf6b97..2f35ab5426f8 100644
+index 21ff58099f3b..4139b3952928 100644
 --- a/drivers/mtd/nand/Kconfig
 +++ b/drivers/mtd/nand/Kconfig
-@@ -540,7 +540,7 @@ config MTD_NAND_FSMC
+@@ -537,7 +537,7 @@ config MTD_NAND_FSMC
  	  Flexible Static Memory Controller (FSMC)
  
  config MTD_NAND_XWAY

@@ -1,4 +1,4 @@
-From 0b59970e7d96edcb3c7f651d9d48e1a59af3c3b0 Mon Sep 17 00:00:00 2001
+From 0077b252ed084711c9c38c5b218ab46ce98baeca Mon Sep 17 00:00:00 2001
 From: Kamal Heib <kamalh@mellanox.com>
 Date: Thu, 10 Nov 2016 10:16:48 +0200
 Subject: [PATCH] IB/IPoIB: Remove can't use GFP_NOIO warning
@@ -16,12 +16,13 @@ Signed-off-by: Kamal Heib <kamalh@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Reviewed-by: Yuval Shaia <yuval.shaia@oracle.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/ipoib/ipoib_cm.c b/drivers/infiniband/ulp/ipoib/ipoib_cm.c
-index 4ad297d3de89..50c9772bde32 100644
+index 339a1eecdfe3..81a8080c18b3 100644
 --- a/drivers/infiniband/ulp/ipoib/ipoib_cm.c
 +++ b/drivers/infiniband/ulp/ipoib/ipoib_cm.c
-@@ -1053,8 +1053,6 @@ static struct ib_qp *ipoib_cm_create_tx_qp(struct net_device *dev, struct ipoib_
+@@ -1054,8 +1054,6 @@ static struct ib_qp *ipoib_cm_create_tx_qp(struct net_device *dev, struct ipoib_
  
  	tx_qp = ib_create_qp(priv->pd, &attr);
  	if (PTR_ERR(tx_qp) == -EINVAL) {

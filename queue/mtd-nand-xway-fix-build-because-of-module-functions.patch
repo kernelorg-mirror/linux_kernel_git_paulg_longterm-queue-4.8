@@ -1,4 +1,4 @@
-From a2724663494f7313f53da10d8c0a729c5e3c4dea Mon Sep 17 00:00:00 2001
+From ebb6afe2139a71c648b071bafcf12b5198b46cf1 Mon Sep 17 00:00:00 2001
 From: Hauke Mehrtens <hauke@hauke-m.de>
 Date: Mon, 5 Dec 2016 22:14:37 +0100
 Subject: [PATCH] mtd: nand: xway: fix build because of module functions
@@ -12,6 +12,7 @@ Fixes: 024366750c2e ("mtd: nand: xway: convert to normal platform driver")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hauke Mehrtens <hauke@hauke-m.de>
 Signed-off-by: Boris Brezillon <boris.brezillon@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/nand/xway_nand.c b/drivers/mtd/nand/xway_nand.c
 index 1f2948c0c458..895101a5e686 100644

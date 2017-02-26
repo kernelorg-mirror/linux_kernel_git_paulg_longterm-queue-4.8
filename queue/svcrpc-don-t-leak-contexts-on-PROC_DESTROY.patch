@@ -1,4 +1,4 @@
-From 78794d1890708cf94e3961261e52dcec2cc34722 Mon Sep 17 00:00:00 2001
+From b2a311b47e07123127fe3d7bd3c16038b426c9b4 Mon Sep 17 00:00:00 2001
 From: "J. Bruce Fields" <bfields@redhat.com>
 Date: Mon, 9 Jan 2017 17:15:18 -0500
 Subject: [PATCH] svcrpc: don't leak contexts on PROC_DESTROY
@@ -17,12 +17,13 @@ Cc: stable@vger.kernel.org
 Fixes: c5b29f885afe "sunrpc: use seconds since boot in expiry cache"
 Reported-by: Andy Adamson <andros@netapp.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sunrpc/auth_gss/svcauth_gss.c b/net/sunrpc/auth_gss/svcauth_gss.c
-index 886e9d381771..153082598522 100644
+index d8582028b346..a16b5a3e983c 100644
 --- a/net/sunrpc/auth_gss/svcauth_gss.c
 +++ b/net/sunrpc/auth_gss/svcauth_gss.c
-@@ -1489,7 +1489,7 @@ svcauth_gss_accept(struct svc_rqst *rqstp, __be32 *authp)
+@@ -1482,7 +1482,7 @@ svcauth_gss_accept(struct svc_rqst *rqstp, __be32 *authp)
  	case RPC_GSS_PROC_DESTROY:
  		if (gss_write_verf(rqstp, rsci->mechctx, gc->gc_seq))
  			goto auth_err;

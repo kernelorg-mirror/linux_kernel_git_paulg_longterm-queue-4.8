@@ -1,4 +1,4 @@
-From 51ebfc92b72b4f7dac1ab45683bf56741e454b8c Mon Sep 17 00:00:00 2001
+From 5ce5653d4b63d167c22afbff2821654c1ec9c5b4 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Wed, 11 Jan 2017 09:11:53 -0600
 Subject: [PATCH] PCI: Enumerate switches below PCI-to-PCIe bridges
@@ -42,12 +42,13 @@ Fixes: d0751b98dfa3 ("PCI: Add dev->has_secondary_link to track downstream PCIe 
 Tested-by: Blake Moore <blake.moore@men.de>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 CC: stable@vger.kernel.org	# v4.2+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index e164b5c9f0f0..204960e70333 100644
+index f6eff4aaffd7..91699dbca446 100644
 --- a/drivers/pci/probe.c
 +++ b/drivers/pci/probe.c
-@@ -1169,6 +1169,7 @@ void set_pcie_port_type(struct pci_dev *pdev)
+@@ -1050,6 +1050,7 @@ void set_pcie_port_type(struct pci_dev *pdev)
  	pos = pci_find_capability(pdev, PCI_CAP_ID_EXP);
  	if (!pos)
  		return;
@@ -55,7 +56,7 @@ index e164b5c9f0f0..204960e70333 100644
  	pdev->pcie_cap = pos;
  	pci_read_config_word(pdev, pos + PCI_EXP_FLAGS, &reg16);
  	pdev->pcie_flags_reg = reg16;
-@@ -1176,13 +1177,14 @@ void set_pcie_port_type(struct pci_dev *pdev)
+@@ -1057,13 +1058,14 @@ void set_pcie_port_type(struct pci_dev *pdev)
  	pdev->pcie_mpss = reg16 & PCI_EXP_DEVCAP_PAYLOAD;
  
  	/*

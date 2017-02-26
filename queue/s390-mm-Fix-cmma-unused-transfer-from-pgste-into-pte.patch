@@ -1,4 +1,4 @@
-From 0d6da872d3e4a60f43c295386d7ff9a4cdcd57e9 Mon Sep 17 00:00:00 2001
+From d87210a9935f7e4bc33d0a3dbb0bae0cf96c1dcf Mon Sep 17 00:00:00 2001
 From: Christian Borntraeger <borntraeger@de.ibm.com>
 Date: Mon, 23 Jan 2017 22:59:44 +0100
 Subject: [PATCH] s390/mm: Fix cmma unused transfer from pgste into pte
@@ -15,9 +15,10 @@ Cc: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Cc: Claudio Imbrenda <imbrenda@linux.vnet.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/mm/pgtable.c b/arch/s390/mm/pgtable.c
-index 7a1897c51c54..d56ef26d4681 100644
+index 5f092015aaa7..38b70a3a0248 100644
 --- a/arch/s390/mm/pgtable.c
 +++ b/arch/s390/mm/pgtable.c
 @@ -202,7 +202,7 @@ static inline pgste_t ptep_xchg_start(struct mm_struct *mm,

@@ -1,4 +1,4 @@
-From e1d070c3793a2766122865a7c2142853b48808c5 Mon Sep 17 00:00:00 2001
+From 73f176b7b97494ba4cf333b429feb5673c03d242 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Wed, 21 Dec 2016 00:19:19 +0100
 Subject: [PATCH] mmc: sdhci-acpi: Only powered up enabled acpi child devices
@@ -26,12 +26,13 @@ Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-acpi.c b/drivers/mmc/host/sdhci-acpi.c
-index 160f695cc09c..278a5a435ab7 100644
+index 8fe0756c8e1e..e19f23aca2e9 100644
 --- a/drivers/mmc/host/sdhci-acpi.c
 +++ b/drivers/mmc/host/sdhci-acpi.c
-@@ -395,7 +395,8 @@ static int sdhci_acpi_probe(struct platform_device *pdev)
+@@ -394,7 +394,8 @@ static int sdhci_acpi_probe(struct platform_device *pdev)
  	/* Power on the SDHCI controller and its children */
  	acpi_device_fix_up_power(device);
  	list_for_each_entry(child, &device->children, node)

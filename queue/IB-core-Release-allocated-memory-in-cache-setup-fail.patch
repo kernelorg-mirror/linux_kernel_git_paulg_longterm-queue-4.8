@@ -1,4 +1,4 @@
-From aa6aae38f7fb2c030f326a6dd10b58fff1851dfa Mon Sep 17 00:00:00 2001
+From afd54d3735e6659653e6551bccd9ae4336d28042 Mon Sep 17 00:00:00 2001
 From: Leon Romanovsky <leon@kernel.org>
 Date: Thu, 3 Nov 2016 16:44:11 +0200
 Subject: [PATCH] IB/core: Release allocated memory in cache setup failure
@@ -11,6 +11,7 @@ ib_register_device will leave leaked allocated memory.
 Fixes: 03db3a2d81e6 ("IB/core: Add RoCE GID table management")
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/core/cache.c b/drivers/infiniband/core/cache.c
 index 1a2984c28b95..ae04826e82fc 100644

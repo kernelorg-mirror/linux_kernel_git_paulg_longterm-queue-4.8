@@ -1,4 +1,4 @@
-From 462e650451c577d15eeb4d883d70fa9e4e529fad Mon Sep 17 00:00:00 2001
+From d01f8f4c51881d3eb235da870d72415a83cb184c Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:06 +0100
 Subject: [PATCH] libceph: old_key in process_one_ticket() is redundant
@@ -10,6 +10,7 @@ th->session_key isn't assigned until everything is decoded.
 
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/auth_x.c b/net/ceph/auth_x.c
 index 4d14dc8c7746..28bde937d58a 100644

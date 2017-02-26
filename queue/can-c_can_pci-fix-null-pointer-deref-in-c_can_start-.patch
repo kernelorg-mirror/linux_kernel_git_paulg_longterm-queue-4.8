@@ -1,4 +1,4 @@
-From c97c52be78b8463ac5407f1cf1f22f8f6cf93a37 Mon Sep 17 00:00:00 2001
+From a84eb83e406b7b5857a0ace994932da342846055 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Einar=20J=C3=B3n?= <tolvupostur@gmail.com>
 Date: Fri, 12 Aug 2016 13:50:41 +0200
 Subject: [PATCH] can: c_can_pci: fix null-pointer-deref in c_can_start() - set
@@ -21,6 +21,7 @@ place where priv->device is used, but they all contain a null check.
 Signed-off-by: Einar Jón <tolvupostur@gmail.com>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/c_can/c_can_pci.c b/drivers/net/can/c_can/c_can_pci.c
 index 7be393c96b1a..cf7c18947189 100644

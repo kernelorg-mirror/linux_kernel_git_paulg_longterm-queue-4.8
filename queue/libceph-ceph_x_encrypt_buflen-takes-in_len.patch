@@ -1,4 +1,4 @@
-From 36721ece1e84a25130c4befb930509b3f96de020 Mon Sep 17 00:00:00 2001
+From 4e1224640d30854fb7fc136a6fd7392fab4ce7a6 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Fri, 2 Dec 2016 16:35:06 +0100
 Subject: [PATCH] libceph: ceph_x_encrypt_buflen() takes in_len
@@ -11,6 +11,7 @@ the maxlen calculation, but makes it a bit clearer.
 
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/auth_x.c b/net/ceph/auth_x.c
 index a0905f04bd13..4d14dc8c7746 100644

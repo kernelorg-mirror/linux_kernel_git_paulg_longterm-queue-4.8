@@ -1,4 +1,4 @@
-From cf346d5bd4b9d61656df2f72565c9b354ef3ca0d Mon Sep 17 00:00:00 2001
+From d89ddad0866d0761fe3ed12988b18c280f731d94 Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Tue, 25 Oct 2016 17:20:47 -0300
 Subject: [PATCH] perf scripting: Avoid leaking the scripting_context variable
@@ -17,6 +17,7 @@ Cc: Tom Zanussi <tzanussi@gmail.com>
 Cc: Wang Nan <wangnan0@huawei.com>
 Fixes: 7e4b21b84c43 ("perf/scripts: Add Python scripting engine")
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/trace-event-scripting.c b/tools/perf/util/trace-event-scripting.c
 index 9df61059a85d..a2fd6e79d5a5 100644

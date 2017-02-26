@@ -1,4 +1,4 @@
-From afd02cd3a9b6c04b41d946b5d7f6e17b3fc30c6b Mon Sep 17 00:00:00 2001
+From 415d34e4184adbb88b1b5b014c4fc6163f4871a2 Mon Sep 17 00:00:00 2001
 From: Eli Cohen <eli@mellanox.com>
 Date: Sun, 27 Nov 2016 15:18:21 +0200
 Subject: [PATCH] IB/mlx5: Avoid system crash when enabling many VFs
@@ -21,12 +21,13 @@ Signed-off-by: Eli Cohen <eli@mellanox.com>
 Signed-off-by: Maor Gottlieb <maorg@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx5/mr.c b/drivers/infiniband/hw/mlx5/mr.c
-index 6cbda901f259..5258ac870e6a 100644
+index 4b021305c321..a9ffcae57d46 100644
 --- a/drivers/infiniband/hw/mlx5/mr.c
 +++ b/drivers/infiniband/hw/mlx5/mr.c
-@@ -627,7 +627,8 @@ int mlx5_mr_cache_init(struct mlx5_ib_dev *dev)
+@@ -631,7 +631,8 @@ int mlx5_mr_cache_init(struct mlx5_ib_dev *dev)
  		ent->order = i + 2;
  		ent->dev = dev;
  

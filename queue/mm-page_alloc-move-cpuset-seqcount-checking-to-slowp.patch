@@ -1,4 +1,4 @@
-From 9fe6f822a0494da6c1140a2d4279aa039c5e7c84 Mon Sep 17 00:00:00 2001
+From 85287f782e971778e1b32059c571020a90e4ee88 Mon Sep 17 00:00:00 2001
 From: Vlastimil Babka <vbabka@suse.cz>
 Date: Tue, 24 Jan 2017 15:18:38 -0800
 Subject: [PATCH] mm, page_alloc: move cpuset seqcount checking to slowpath
@@ -18,9 +18,7 @@ Cc: Michal Hocko <mhocko@suse.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
----
- mm/page_alloc.c | 47 ++++++++++++++++++++++++++---------------------
- 1 file changed, 26 insertions(+), 21 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 index 4dac768c796c..6d319633432b 100644

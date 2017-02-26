@@ -1,4 +1,4 @@
-From 1e5db6c31ade4150c2e2b1a21e39f776c38fea39 Mon Sep 17 00:00:00 2001
+From b726b6ee32c90611c29cb29b9cc5967f5e883443 Mon Sep 17 00:00:00 2001
 From: Max Gurtovoy <maxg@mellanox.com>
 Date: Wed, 18 Jan 2017 00:40:39 +0200
 Subject: [PATCH] IB/iser: Fix sg_tablesize calculation
@@ -17,9 +17,10 @@ Cc: <stable@vger.kernel.org> # v4.5+
 Signed-off-by: Max Gurtovoy <maxg@mellanox.com>
 Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/iser/iscsi_iser.c b/drivers/infiniband/ulp/iser/iscsi_iser.c
-index 9104e6b8cac9..1c911876556e 100644
+index 64b3d11dcf1e..140f3f354cf3 100644
 --- a/drivers/infiniband/ulp/iser/iscsi_iser.c
 +++ b/drivers/infiniband/ulp/iser/iscsi_iser.c
 @@ -651,13 +651,6 @@ iscsi_iser_session_create(struct iscsi_endpoint *ep,

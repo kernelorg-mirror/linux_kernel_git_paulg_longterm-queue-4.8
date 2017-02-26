@@ -1,4 +1,4 @@
-From 1f87aee6a2e55eda466a43ba6248a8b75eede153 Mon Sep 17 00:00:00 2001
+From 393e1ee5c83691b93412e3540e831a633738294a Mon Sep 17 00:00:00 2001
 From: Vladimir Zapolskiy <vz@mleia.com>
 Date: Mon, 26 Sep 2016 03:03:41 +0300
 Subject: [PATCH] ARM: dts: imx31: move CCM device node to AIPS2 bus devices
@@ -15,6 +15,7 @@ Fixes: ef0e4a606fb6 ("ARM: mx31: Replace clk_register_clkdev with clock DT looku
 Signed-off-by: Vladimir Zapolskiy <vz@mleia.com>
 Acked-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx31.dtsi b/arch/arm/boot/dts/imx31.dtsi
 index 3e0893ea2581..8d4c0e3533fa 100644

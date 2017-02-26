@@ -1,4 +1,4 @@
-From 6d104af38b570d37aa32a5803b04c354f8ed513d Mon Sep 17 00:00:00 2001
+From 12e4c2d493e12b50f41d49d6e8f5cba81c9dd013 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 12 Jan 2017 18:17:42 +0100
 Subject: [PATCH] HID: corsair: fix DMA buffers on stack
@@ -14,6 +14,7 @@ Fixes: 6f78193ee9ea ("HID: corsair: Add Corsair Vengeance K90 driver")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-corsair.c b/drivers/hid/hid-corsair.c
 index 717704e9ae07..5971907a23b1 100644

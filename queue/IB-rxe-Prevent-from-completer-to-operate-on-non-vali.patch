@@ -1,4 +1,4 @@
-From 2d4b21e0a2913612274a69a3ba1bfee4cffc6e77 Mon Sep 17 00:00:00 2001
+From d25f9949efe2e19e341f9d57dee9c18e235de708 Mon Sep 17 00:00:00 2001
 From: Yonatan Cohen <yonatanc@mellanox.com>
 Date: Thu, 19 Jan 2017 15:25:59 +0200
 Subject: [PATCH] IB/rxe: Prevent from completer to operate on non valid QP
@@ -15,12 +15,13 @@ Signed-off-by: Yonatan Cohen <yonatanc@mellanox.com>
 Reviewed-by: Moni Shoua <monis@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/sw/rxe/rxe_qp.c b/drivers/infiniband/sw/rxe/rxe_qp.c
-index 486d576e55bc..44b2108253bd 100644
+index 979e445186cf..42c1fe0ab305 100644
 --- a/drivers/infiniband/sw/rxe/rxe_qp.c
 +++ b/drivers/infiniband/sw/rxe/rxe_qp.c
-@@ -813,8 +813,7 @@ void rxe_qp_destroy(struct rxe_qp *qp)
+@@ -808,8 +808,7 @@ void rxe_qp_destroy(struct rxe_qp *qp)
  	del_timer_sync(&qp->rnr_nak_timer);
  
  	rxe_cleanup_task(&qp->req.task);

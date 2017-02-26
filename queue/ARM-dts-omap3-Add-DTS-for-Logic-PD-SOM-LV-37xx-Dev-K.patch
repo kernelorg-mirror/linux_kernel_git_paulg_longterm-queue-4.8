@@ -1,4 +1,4 @@
-From 7245f67f86e847769f41dacad26bb8f5b5d74bf4 Mon Sep 17 00:00:00 2001
+From 0e02e6fa9866164454583cd82af848f4bbb0f497 Mon Sep 17 00:00:00 2001
 From: Adam Ford <aford173@gmail.com>
 Date: Sat, 3 Dec 2016 04:57:23 -0600
 Subject: [PATCH] ARM: dts: omap3: Add DTS for Logic PD SOM-LV 37xx Dev Kit
@@ -17,12 +17,13 @@ V1:  Original patch
 Reviewed-by: Javier Martinez Canillas <javier@osg.samsung.com>
 Signed-off-by: Adam Ford <aford173@gmail.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/Makefile b/arch/arm/boot/dts/Makefile
-index cccdbcb557b6..7327250f0bb6 100644
+index faacd52370d2..adfe8a0405dd 100644
 --- a/arch/arm/boot/dts/Makefile
 +++ b/arch/arm/boot/dts/Makefile
-@@ -501,6 +501,7 @@ dtb-$(CONFIG_ARCH_OMAP3) += \
+@@ -471,6 +471,7 @@ dtb-$(CONFIG_ARCH_OMAP3) += \
  	am3517-evm.dtb \
  	am3517_mt_ventoux.dtb \
  	logicpd-torpedo-37xx-devkit.dtb \

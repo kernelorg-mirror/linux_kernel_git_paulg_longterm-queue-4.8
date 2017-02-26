@@ -1,4 +1,4 @@
-From 8a1f780e7f28c7c1d640118242cf68d528c456cd Mon Sep 17 00:00:00 2001
+From 616574c25ab73c74295715d89ce48cf7bb1240ff Mon Sep 17 00:00:00 2001
 From: Yasuaki Ishimatsu <yasu.isimatu@gmail.com>
 Date: Tue, 24 Jan 2017 15:17:45 -0800
 Subject: [PATCH] memory_hotplug: make zone_can_shift() return a boolean value
@@ -75,12 +75,13 @@ Signed-off-by: Yasuaki Ishimatsu <isimatu.yasuaki@jp.fujitsu.com>
 Reviewed-by: Reza Arbab <arbab@linux.vnet.ibm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/base/memory.c b/drivers/base/memory.c
-index 8ab8ea1253e6..dacb6a8418aa 100644
+index dc75de9059cd..662baad85e01 100644
 --- a/drivers/base/memory.c
 +++ b/drivers/base/memory.c
-@@ -408,14 +408,14 @@ static ssize_t show_valid_zones(struct device *dev,
+@@ -407,14 +407,14 @@ static ssize_t show_valid_zones(struct device *dev,
  	sprintf(buf, "%s", zone->name);
  
  	/* MMOP_ONLINE_KERNEL */
@@ -112,10 +113,10 @@ index 01033fadea47..c1784c0b4f35 100644
  
  #endif /* __LINUX_MEMORY_HOTPLUG_H */
 diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index e43142c15631..ca2723d47338 100644
+index 962927309b6e..846b7ba95e5c 100644
 --- a/mm/memory_hotplug.c
 +++ b/mm/memory_hotplug.c
-@@ -1033,36 +1033,39 @@ static void node_states_set_node(int node, struct memory_notify *arg)
+@@ -1047,36 +1047,39 @@ static void node_states_set_node(int node, struct memory_notify *arg)
  	node_set_state(node, N_MEMORY);
  }
  
@@ -162,7 +163,7 @@ index e43142c15631..ca2723d47338 100644
  }
  
  /* Must be protected by mem_hotplug_begin() */
-@@ -1089,10 +1092,13 @@ int __ref online_pages(unsigned long pfn, unsigned long nr_pages, int online_typ
+@@ -1103,10 +1106,13 @@ int __ref online_pages(unsigned long pfn, unsigned long nr_pages, int online_typ
  	    !can_online_high_movable(zone))
  		return -EINVAL;
  

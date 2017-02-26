@@ -1,4 +1,4 @@
-From 365ed58609617ca62152673d7c6cc41c492e46b5 Mon Sep 17 00:00:00 2001
+From 49511b1dde80a86b5cb8df567d014b0c58863a89 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Fri, 16 Dec 2016 14:28:42 +0100
 Subject: [PATCH] swiotlb: Add swiotlb=noforce debug option
@@ -19,12 +19,7 @@ value.
 
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
----
- Documentation/kernel-parameters.txt |  3 ++-
- include/linux/swiotlb.h             |  1 +
- include/trace/events/swiotlb.h      |  3 ++-
- lib/swiotlb.c                       | 18 ++++++++++++++++--
- 4 files changed, 21 insertions(+), 4 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/kernel-parameters.txt b/Documentation/kernel-parameters.txt
 index 46726d4899fe..760cb4340067 100644

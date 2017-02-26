@@ -1,4 +1,4 @@
-From e0d76fa4475ef2cf4b52d18588b8ce95153d021b Mon Sep 17 00:00:00 2001
+From a9fef49df96274efb9ef159d7a13ffc1789dbc7b Mon Sep 17 00:00:00 2001
 From: Brian Foster <bfoster@redhat.com>
 Date: Thu, 26 Jan 2017 13:18:09 -0800
 Subject: [PATCH] xfs: prevent quotacheck from overloading inode lru
@@ -35,6 +35,7 @@ Signed-off-by: Brian Foster <bfoster@redhat.com>
 Reviewed-by: Eric Sandeen <sandeen@redhat.com>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_qm.c b/fs/xfs/xfs_qm.c
 index 45e50ea90769..b669b123287b 100644

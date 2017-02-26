@@ -1,4 +1,4 @@
-From befa60113ce7ea270cb51eada28443ca2756f480 Mon Sep 17 00:00:00 2001
+From 103793ed868440315ca1df5818ce08d195b33b13 Mon Sep 17 00:00:00 2001
 From: Yegor Yefremov <yegorslists@googlemail.com>
 Date: Wed, 18 Jan 2017 11:35:57 +0100
 Subject: [PATCH] can: ti_hecc: add missing prepare and unprepare of the clock
@@ -14,6 +14,7 @@ Also add error checking for clk_prepare_enable().
 Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/ti_hecc.c b/drivers/net/can/ti_hecc.c
 index 680d1ff07a55..6749b1829469 100644

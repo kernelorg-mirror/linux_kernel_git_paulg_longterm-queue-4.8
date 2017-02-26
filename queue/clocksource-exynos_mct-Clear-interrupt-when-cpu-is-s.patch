@@ -1,4 +1,4 @@
-From bc7c36eedb0c7004aa06c2afc3c5385adada8fa3 Mon Sep 17 00:00:00 2001
+From d9c6067e9a297172b790f4527b16f76b329f303a Mon Sep 17 00:00:00 2001
 From: Joonyoung Shim <jy0922.shim@samsung.com>
 Date: Tue, 17 Jan 2017 13:54:36 +0900
 Subject: [PATCH] clocksource/exynos_mct: Clear interrupt when cpu is shut down
@@ -30,12 +30,13 @@ Cc: krzk@kernel.org
 Cc: linux-arm-kernel@lists.infradead.org
 Link: http://lkml.kernel.org/r/1484628876-22065-1-git-send-email-jy0922.shim@samsung.com
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clocksource/exynos_mct.c b/drivers/clocksource/exynos_mct.c
-index 4da1dc2278bd..670ff0f25b67 100644
+index 41840d02c331..3845c9ab7e39 100644
 --- a/drivers/clocksource/exynos_mct.c
 +++ b/drivers/clocksource/exynos_mct.c
-@@ -495,6 +495,7 @@ static int exynos4_mct_dying_cpu(unsigned int cpu)
+@@ -491,6 +491,7 @@ static int exynos4_mct_dying_cpu(unsigned int cpu)
  	if (mct_int_type == MCT_INT_SPI) {
  		if (evt->irq != -1)
  			disable_irq_nosync(evt->irq);

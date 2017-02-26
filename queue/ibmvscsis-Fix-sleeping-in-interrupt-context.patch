@@ -1,4 +1,4 @@
-From a5b0e4062fb225155189e593699bbfcd0597f8b5 Mon Sep 17 00:00:00 2001
+From 0ff8d50939bcc3bf5acc9ed08160e2436ba91d5d Mon Sep 17 00:00:00 2001
 From: "Bryant G. Ly" <bryantly@linux.vnet.ibm.com>
 Date: Wed, 11 Jan 2017 13:16:42 -0600
 Subject: [PATCH] ibmvscsis: Fix sleeping in interrupt context
@@ -14,12 +14,13 @@ Tested-by: Steven Royer <seroyer@linux.vnet.ibm.com>
 Reviewed-by: Michael Cyr <mikecyr@linux.vnet.ibm.com>
 Signed-off-by: Bryant G. Ly <bryantly@linux.vnet.ibm.com>
 Signed-off-by: Bart Van Assche <bart.vanassche@sandisk.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-index 9c91e757c2ef..99b747cedbeb 100644
+index 0c4c5b0c40b5..69befc22e83a 100644
 --- a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
 +++ b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-@@ -1392,7 +1392,7 @@ static long ibmvscsis_adapter_info(struct scsi_info *vscsi,
+@@ -1239,7 +1239,7 @@ static long ibmvscsis_adapter_info(struct scsi_info *vscsi,
  	}
  
  	info = dma_alloc_coherent(&vscsi->dma_dev->dev, sizeof(*info), &token,
@@ -28,7 +29,7 @@ index 9c91e757c2ef..99b747cedbeb 100644
  	if (!info) {
  		dev_err(&vscsi->dev, "bad dma_alloc_coherent %p\n",
  			iue->target);
-@@ -1510,7 +1510,7 @@ static int ibmvscsis_cap_mad(struct scsi_info *vscsi, struct iu_entry *iue)
+@@ -1357,7 +1357,7 @@ static int ibmvscsis_cap_mad(struct scsi_info *vscsi, struct iu_entry *iue)
  	}
  
  	cap = dma_alloc_coherent(&vscsi->dma_dev->dev, olen, &token,

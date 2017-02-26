@@ -1,4 +1,4 @@
-From f39f775218a7520e3700de2003c84a042c3b5972 Mon Sep 17 00:00:00 2001
+From 10e5de5aba21ecd538872729a4fe501e4ce9ccfc Mon Sep 17 00:00:00 2001
 From: Maor Gottlieb <maorg@mellanox.com>
 Date: Thu, 19 Jan 2017 15:25:58 +0200
 Subject: [PATCH] IB/rxe: Fix rxe dev insertion to rxe_dev_list
@@ -15,12 +15,13 @@ Signed-off-by: Maor Gottlieb <maorg@mellanox.com>
 Reviewed-by: Moni Shoua <monis@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
-index 342e78163613..4abdeb359fb4 100644
+index 7f5d7358c99e..ea28115058ae 100644
 --- a/drivers/infiniband/sw/rxe/rxe_net.c
 +++ b/drivers/infiniband/sw/rxe/rxe_net.c
-@@ -555,7 +555,7 @@ struct rxe_dev *rxe_net_add(struct net_device *ndev)
+@@ -554,7 +554,7 @@ struct rxe_dev *rxe_net_add(struct net_device *ndev)
  	}
  
  	spin_lock_bh(&dev_list_lock);

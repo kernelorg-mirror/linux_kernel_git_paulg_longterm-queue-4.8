@@ -1,4 +1,4 @@
-From befcabcd530e4ffb6f016638f693b7d94986d2ba Mon Sep 17 00:00:00 2001
+From b758610d028ba2dd6e172d9db27bf9340aa931cc Mon Sep 17 00:00:00 2001
 From: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Date: Thu, 10 Nov 2016 11:30:57 +0200
 Subject: [PATCH] IB/mlx4: Handle well-known-gid in mad_demux processing
@@ -18,12 +18,13 @@ Signed-off-by: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Signed-off-by: Daniel Jurgens <danielj@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx4/mad.c b/drivers/infiniband/hw/mlx4/mad.c
-index b8e90130db37..7bcae4115408 100644
+index 0f21c3a25552..8a06992b1432 100644
 --- a/drivers/infiniband/hw/mlx4/mad.c
 +++ b/drivers/infiniband/hw/mlx4/mad.c
-@@ -729,10 +729,18 @@ static int mlx4_ib_demux_mad(struct ib_device *ibdev, u8 port,
+@@ -675,10 +675,18 @@ static int mlx4_ib_demux_mad(struct ib_device *ibdev, u8 port,
  
  	/* If a grh is present, we demux according to it */
  	if (wc->wc_flags & IB_WC_GRH) {

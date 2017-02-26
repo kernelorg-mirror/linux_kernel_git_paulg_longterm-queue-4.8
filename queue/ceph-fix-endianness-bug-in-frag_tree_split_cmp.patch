@@ -1,4 +1,4 @@
-From fe2ed42517533068ac03eed5630fffafff27eacf Mon Sep 17 00:00:00 2001
+From e2ca070217909fdfa3a3f8f125bcd76943d81431 Mon Sep 17 00:00:00 2001
 From: Jeff Layton <jlayton@redhat.com>
 Date: Thu, 12 Jan 2017 14:42:39 -0500
 Subject: [PATCH] ceph: fix endianness bug in frag_tree_split_cmp
@@ -21,12 +21,13 @@ Fixes: a407846ef7c6 ("ceph: don't assume frag tree splits in mds reply are sorte
 Signed-off-by: Jeff Layton <jlayton@redhat.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index 398e5328b309..5e659d054b40 100644
+index dd3a6dbf71eb..0beeec543329 100644
 --- a/fs/ceph/inode.c
 +++ b/fs/ceph/inode.c
-@@ -305,7 +305,8 @@ static int frag_tree_split_cmp(const void *l, const void *r)
+@@ -308,7 +308,8 @@ static int frag_tree_split_cmp(const void *l, const void *r)
  {
  	struct ceph_frag_tree_split *ls = (struct ceph_frag_tree_split*)l;
  	struct ceph_frag_tree_split *rs = (struct ceph_frag_tree_split*)r;

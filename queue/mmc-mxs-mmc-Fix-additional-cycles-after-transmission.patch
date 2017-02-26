@@ -1,4 +1,4 @@
-From 01167c7b9cbf099c69fe411a228e4e9c7104e123 Mon Sep 17 00:00:00 2001
+From a4c72d7881e48f929e572b35f413844792b35bc8 Mon Sep 17 00:00:00 2001
 From: Stefan Wahren <stefan.wahren@i2se.com>
 Date: Thu, 5 Jan 2017 19:24:04 +0000
 Subject: [PATCH] mmc: mxs-mmc: Fix additional cycles after transmission stop
@@ -14,6 +14,7 @@ Signed-off-by: Stefan Wahren <stefan.wahren@i2se.com>
 Fixes: e4243f13d10e (mmc: mxs-mmc: add mmc host driver for i.MX23/28)
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/mxs-mmc.c b/drivers/mmc/host/mxs-mmc.c
 index 44ecebd1ea8c..c8b8ac66ff7e 100644

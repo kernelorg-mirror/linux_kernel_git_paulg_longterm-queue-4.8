@@ -1,4 +1,4 @@
-From 89e9f7bcd8744ea25fcf0ac671b8d72c10d7d790 Mon Sep 17 00:00:00 2001
+From efd4a9b461290b295d56a1f7c5a5d893488ce7d6 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Wed, 28 Dec 2016 14:55:16 -0600
 Subject: [PATCH] x86/PCI: Ignore _CRS on Supermicro X8DTH-i/6/iF/6F
@@ -21,6 +21,7 @@ Link: https://bugzilla.kernel.org/show_bug.cgi?id=42606
 Reported-by: Martin Burnicki <martin.burnicki@meinberg.de>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 CC: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/pci/acpi.c b/arch/x86/pci/acpi.c
 index 3cd69832d7f4..3961103e9176 100644

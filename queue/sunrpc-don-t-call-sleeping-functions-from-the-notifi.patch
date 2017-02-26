@@ -1,4 +1,4 @@
-From 546125d1614264d26080817d0c8cddb9b25081fa Mon Sep 17 00:00:00 2001
+From ea9446725a99dbc88ab402f91a7b5e3f29aa9c29 Mon Sep 17 00:00:00 2001
 From: Scott Mayhew <smayhew@redhat.com>
 Date: Thu, 5 Jan 2017 16:34:51 -0500
 Subject: [PATCH] sunrpc: don't call sleeping functions from the notifier block
@@ -15,6 +15,7 @@ Cc: stable@vger.kernel.org
 Fixes: c3d4879e01be "sunrpc: Add a function to close..."
 Signed-off-by: Scott Mayhew <smayhew@redhat.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/sunrpc/svc_xprt.h b/include/linux/sunrpc/svc_xprt.h
 index e5d193440374..7440290f64ac 100644

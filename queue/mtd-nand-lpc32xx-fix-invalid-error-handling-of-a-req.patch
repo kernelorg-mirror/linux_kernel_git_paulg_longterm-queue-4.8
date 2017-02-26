@@ -1,4 +1,4 @@
-From cf9e1672a66c49ed8903c01b4c380a2f2dc91b40 Mon Sep 17 00:00:00 2001
+From 0d1f5bc3e47fd4cb1e660f3588c6a9b67ae4d382 Mon Sep 17 00:00:00 2001
 From: Vladimir Zapolskiy <vz@mleia.com>
 Date: Mon, 5 Dec 2016 03:47:10 +0200
 Subject: [PATCH] mtd: nand: lpc32xx: fix invalid error handling of a requested
@@ -20,12 +20,13 @@ Cc: stable@kernel.org # v4.7+
 Signed-off-by: Vladimir Zapolskiy <vz@mleia.com>
 Acked-by: Sylvain Lemieux <slemieux.tyco@gmail.com>
 Signed-off-by: Boris Brezillon <boris.brezillon@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/nand/lpc32xx_mlc.c b/drivers/mtd/nand/lpc32xx_mlc.c
-index 5553a5d9efd1..846a66c1b133 100644
+index 852388171f20..bc6e49af063a 100644
 --- a/drivers/mtd/nand/lpc32xx_mlc.c
 +++ b/drivers/mtd/nand/lpc32xx_mlc.c
-@@ -775,7 +775,7 @@ static int lpc32xx_nand_probe(struct platform_device *pdev)
+@@ -776,7 +776,7 @@ static int lpc32xx_nand_probe(struct platform_device *pdev)
  	init_completion(&host->comp_controller);
  
  	host->irq = platform_get_irq(pdev, 0);

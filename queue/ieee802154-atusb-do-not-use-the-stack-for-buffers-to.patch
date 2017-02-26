@@ -1,4 +1,4 @@
-From 05a974efa4bdf6e2a150e3f27dc6fcf0a9ad5655 Mon Sep 17 00:00:00 2001
+From ede4a5572b7fc1db17f87bb553d1bfe32b25ffd8 Mon Sep 17 00:00:00 2001
 From: Stefan Schmidt <stefan@osg.samsung.com>
 Date: Thu, 15 Dec 2016 18:40:14 +0100
 Subject: [PATCH] ieee802154: atusb: do not use the stack for buffers to make
@@ -14,12 +14,13 @@ Reported-by: Dan Carpenter <dan.carpenter@oracle.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Stefan Schmidt <stefan@osg.samsung.com>
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ieee802154/atusb.c b/drivers/net/ieee802154/atusb.c
-index 1253f864737a..fa3e8c34b26c 100644
+index 1056ed142411..f186e0460cde 100644
 --- a/drivers/net/ieee802154/atusb.c
 +++ b/drivers/net/ieee802154/atusb.c
-@@ -117,13 +117,26 @@ static int atusb_read_reg(struct atusb *atusb, uint8_t reg)
+@@ -112,13 +112,26 @@ static int atusb_read_reg(struct atusb *atusb, uint8_t reg)
  {
  	struct usb_device *usb_dev = atusb->usb_dev;
  	int ret;
@@ -48,7 +49,7 @@ index 1253f864737a..fa3e8c34b26c 100644
  }
  
  static int atusb_write_subreg(struct atusb *atusb, uint8_t reg, uint8_t mask,
-@@ -608,9 +621,13 @@ static const struct ieee802154_ops atusb_ops = {
+@@ -587,9 +600,13 @@ static struct ieee802154_ops atusb_ops = {
  static int atusb_get_and_show_revision(struct atusb *atusb)
  {
  	struct usb_device *usb_dev = atusb->usb_dev;
@@ -63,7 +64,7 @@ index 1253f864737a..fa3e8c34b26c 100644
  	/* Get a couple of the ATMega Firmware values */
  	ret = atusb_control_msg(atusb, usb_rcvctrlpipe(usb_dev, 0),
  				ATUSB_ID, ATUSB_REQ_FROM_DEV, 0, 0,
-@@ -631,15 +648,20 @@ static int atusb_get_and_show_revision(struct atusb *atusb)
+@@ -605,15 +622,20 @@ static int atusb_get_and_show_revision(struct atusb *atusb)
  		dev_info(&usb_dev->dev, "Please update to version 0.2 or newer");
  	}
  
@@ -85,7 +86,7 @@ index 1253f864737a..fa3e8c34b26c 100644
  	ret = atusb_control_msg(atusb, usb_rcvctrlpipe(usb_dev, 0),
  				ATUSB_BUILD, ATUSB_REQ_FROM_DEV, 0, 0,
  				build, ATUSB_BUILD_SIZE, 1000);
-@@ -648,6 +670,7 @@ static int atusb_get_and_show_build(struct atusb *atusb)
+@@ -622,6 +644,7 @@ static int atusb_get_and_show_build(struct atusb *atusb)
  		dev_info(&usb_dev->dev, "Firmware: build %s\n", build);
  	}
  

@@ -1,4 +1,4 @@
-From 31fe33a743d267161aef9e645e1e2b3b1f56952a Mon Sep 17 00:00:00 2001
+From 64bac170e87da51ca1b3a722b55aef0cf531e5e1 Mon Sep 17 00:00:00 2001
 From: Chanwoo Choi <cw00.choi@samsung.com>
 Date: Wed, 28 Dec 2016 20:52:35 +0900
 Subject: [PATCH] PM / devfreq: Fix the bug of devfreq_add_device when governor
@@ -13,9 +13,7 @@ devfreq_add_device() fail to add the devfreq instance.
 Fixes: 1b5c1be2c88e (PM / devfreq: map devfreq drivers to governor using name)
 Signed-off-by: Chanwoo Choi <cw00.choi@samsung.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
----
- drivers/devfreq/devfreq.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/devfreq/devfreq.c b/drivers/devfreq/devfreq.c
 index 478006b7764a..e842d1bd8241 100644

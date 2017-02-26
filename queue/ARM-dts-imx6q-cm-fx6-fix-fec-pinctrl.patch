@@ -1,4 +1,4 @@
-From 72649a46067903d00f46e2ebef6543768224f1a0 Mon Sep 17 00:00:00 2001
+From 47a2b01f042d2745f42739b39f6506dcdf956f5c Mon Sep 17 00:00:00 2001
 From: Christopher Spinrath <christopher.spinrath@rwth-aachen.de>
 Date: Fri, 11 Nov 2016 16:59:38 +0100
 Subject: [PATCH] ARM: dts: imx6q-cm-fx6: fix fec pinctrl
@@ -13,9 +13,10 @@ Remove the wrong pinctrl setting.
 Fixes: 682d055e6ac5 ("ARM: dts: Add initial support for cm-fx6.")
 Signed-off-by: Christopher Spinrath <christopher.spinrath@rwth-aachen.de>
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx6q-cm-fx6.dts b/arch/arm/boot/dts/imx6q-cm-fx6.dts
-index 59bc5a4dce17..a150bca84daa 100644
+index b5de7e620905..1786c801cd54 100644
 --- a/arch/arm/boot/dts/imx6q-cm-fx6.dts
 +++ b/arch/arm/boot/dts/imx6q-cm-fx6.dts
 @@ -183,7 +183,6 @@

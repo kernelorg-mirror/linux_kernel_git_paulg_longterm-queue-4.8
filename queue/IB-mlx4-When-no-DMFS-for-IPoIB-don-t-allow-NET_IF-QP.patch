@@ -1,4 +1,4 @@
-From 1f22e454df2eb99ba6b7ace3f594f6805cdf5cbc Mon Sep 17 00:00:00 2001
+From 2bc1729dba37bd37012955595d6de06336bb515f Mon Sep 17 00:00:00 2001
 From: Eran Ben Elisha <eranbe@mellanox.com>
 Date: Thu, 10 Nov 2016 11:31:00 +0200
 Subject: [PATCH] IB/mlx4: When no DMFS for IPoIB, don't allow NET_IF QPs
@@ -18,12 +18,13 @@ Signed-off-by: Daniel Jurgens <danielj@mellanox.com>
 Reviewed-by: Mark Bloch <markb@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx4/main.c b/drivers/infiniband/hw/mlx4/main.c
-index 4054a1bfabb5..4a67ffc1ddfb 100644
+index cefc98503081..3be261870c4e 100644
 --- a/drivers/infiniband/hw/mlx4/main.c
 +++ b/drivers/infiniband/hw/mlx4/main.c
-@@ -2823,14 +2823,19 @@ static void *mlx4_ib_add(struct mlx4_dev *dev)
+@@ -2736,14 +2736,19 @@ static void *mlx4_ib_add(struct mlx4_dev *dev)
  			goto err_steer_qp_release;
  		}
  

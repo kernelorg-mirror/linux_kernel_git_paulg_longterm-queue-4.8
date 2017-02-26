@@ -1,4 +1,4 @@
-From c7070619f3408d9a0dffbed9149e6f00479cf43b Mon Sep 17 00:00:00 2001
+From 28a0e105361ab9cc863f5a184d00ad8e3643bd2a Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Fri, 20 Jan 2017 10:33:32 +0000
 Subject: [PATCH] vring: Force use of DMA API for ARM-based systems with legacy
@@ -41,9 +41,10 @@ Fixes: 876945dbf649 ("arm64: Hook up IOMMU dma_ops")
 Signed-off-by: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Acked-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index 409aeaa49246..7e38ed79c3fc 100644
+index 6b2cd922d322..dd116fd8d759 100644
 --- a/drivers/virtio/virtio_ring.c
 +++ b/drivers/virtio/virtio_ring.c
 @@ -159,6 +159,13 @@ static bool vring_use_dma_api(struct virtio_device *vdev)

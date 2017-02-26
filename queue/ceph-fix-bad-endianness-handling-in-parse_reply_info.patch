@@ -1,4 +1,4 @@
-From 6df8c9d80a27cb587f61b4f06b57e248d8bc3f86 Mon Sep 17 00:00:00 2001
+From bdc068446290675bf2cdffeb4297aff9eb650331 Mon Sep 17 00:00:00 2001
 From: Jeff Layton <jlayton@redhat.com>
 Date: Thu, 12 Jan 2017 14:42:41 -0500
 Subject: [PATCH] ceph: fix bad endianness handling in parse_reply_info_extra
@@ -18,9 +18,10 @@ Cc: stable@vger.kernel.org # needs backporting for < 3.14
 Signed-off-by: Jeff Layton <jlayton@redhat.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index ec6b35e9f966..c9d2e553a6c4 100644
+index f72d4ae303b2..fe11afc15cdc 100644
 --- a/fs/ceph/mds_client.c
 +++ b/fs/ceph/mds_client.c
 @@ -288,12 +288,13 @@ static int parse_reply_info_extra(void **p, void *end,

@@ -1,4 +1,4 @@
-From f7f6634d23830ff74335734fbdb28ea109c1f349 Mon Sep 17 00:00:00 2001
+From 4e9052f43f7314518946cff9631a89a436fd25ef Mon Sep 17 00:00:00 2001
 From: Robin Murphy <robin.murphy@arm.com>
 Date: Tue, 10 Jan 2017 17:51:17 +0000
 Subject: [PATCH] virtio_mmio: Set DMA masks appropriately
@@ -20,9 +20,10 @@ Reported-by: Jean-Philippe Brucker <jean-philippe.brucker@arm.com>
 Fixes: b42111382f0e ("virtio_mmio: Use the DMA API if enabled")
 Signed-off-by: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/virtio/virtio_mmio.c b/drivers/virtio/virtio_mmio.c
-index d47a2fcef818..c71fde5fe835 100644
+index 48bfea91dbca..50840984fbfa 100644
 --- a/drivers/virtio/virtio_mmio.c
 +++ b/drivers/virtio/virtio_mmio.c
 @@ -59,6 +59,7 @@
@@ -33,7 +34,7 @@ index d47a2fcef818..c71fde5fe835 100644
  #include <linux/highmem.h>
  #include <linux/interrupt.h>
  #include <linux/io.h>
-@@ -498,6 +499,7 @@ static int virtio_mmio_probe(struct platform_device *pdev)
+@@ -497,6 +498,7 @@ static int virtio_mmio_probe(struct platform_device *pdev)
  	struct virtio_mmio_device *vm_dev;
  	struct resource *mem;
  	unsigned long magic;
@@ -41,7 +42,7 @@ index d47a2fcef818..c71fde5fe835 100644
  
  	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
  	if (!mem)
-@@ -547,9 +549,25 @@ static int virtio_mmio_probe(struct platform_device *pdev)
+@@ -545,9 +547,25 @@ static int virtio_mmio_probe(struct platform_device *pdev)
  	}
  	vm_dev->vdev.id.vendor = readl(vm_dev->base + VIRTIO_MMIO_VENDOR_ID);
  

@@ -1,4 +1,4 @@
-From a430607b2ef7c3be090f88c71cfcb1b3988aa7c0 Mon Sep 17 00:00:00 2001
+From bb40054f2aa73dd548086842ecab54c421761bfe Mon Sep 17 00:00:00 2001
 From: Benjamin Coddington <bcodding@redhat.com>
 Date: Tue, 24 Jan 2017 11:34:20 -0500
 Subject: [PATCH] NFSv4.0: always send mode in SETATTR after EXCLUSIVE4
@@ -14,12 +14,13 @@ Fixes: 5334c5bdac92 ("NFS: Send attributes in OPEN request for NFS4_CREATE_EXCLU
 Signed-off-by: Benjamin Coddington <bcodding@redhat.com>
 Cc: stable@vger.kernel.org # v4.3+
 Signed-off-by: Trond Myklebust <trond.myklebust@primarydata.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 59bb574d7d7c..0a0eaecf9676 100644
+index d3a49044fa28..7cd632d072db 100644
 --- a/fs/nfs/nfs4proc.c
 +++ b/fs/nfs/nfs4proc.c
-@@ -2700,7 +2700,8 @@ static inline void nfs4_exclusive_attrset(struct nfs4_opendata *opendata,
+@@ -2506,7 +2506,8 @@ static inline void nfs4_exclusive_attrset(struct nfs4_opendata *opendata,
  		sattr->ia_valid |= ATTR_MTIME;
  
  	/* Except MODE, it seems harmless of setting twice. */
