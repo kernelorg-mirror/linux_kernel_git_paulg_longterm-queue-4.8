@@ -150,3 +150,4 @@ platform-x86-intel_mid_powerbtn-Set-IRQ_ONESHOT.patch
 mm-memcg-do-not-retry-precharge-charges.patch
 perf-core-Fix-concurrent-sys_perf_event_open-vs.-mov.patch
 drm-i915-Remove-WaDisableLSQCROPERFforOCL-KBL-workar.patch
+Linux-4.8.20.patch
