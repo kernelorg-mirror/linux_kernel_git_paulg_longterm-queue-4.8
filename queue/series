@@ -10,7 +10,6 @@ ravb-do-not-use-zero-length-alignment-DMA-descriptor.patch
 ip6_tunnel-Account-for-tunnel-header-in-tunnel-MTU.patch
 ax25-Fix-segfault-after-sock-connection-timeout.patch
 virtio-don-t-set-VIRTIO_NET_HDR_F_DATA_VALID-on-xmit.patch
-virtio-net-restore-VIRTIO_HDR_F_DATA_VALID-on-receiv.patch
 vxlan-fix-byte-order-of-vxlan-gpe-port-number.patch
 net-fix-harmonize_features-vs-NETIF_F_HIGHDMA.patch
 net-phy-bcm63xx-Utilize-correct-config_intr-function.patch
