@@ -1,4 +1,4 @@
-From 0fb44559ffd67de8517098b81f675fa0210f13f0 Mon Sep 17 00:00:00 2001
+From 7a82fdd6e891cc3743c496f00c1ee34d13e6745b Mon Sep 17 00:00:00 2001
 From: WANG Cong <xiyou.wangcong@gmail.com>
 Date: Mon, 23 Jan 2017 11:17:35 -0800
 Subject: [PATCH] af_unix: move unix_mknod() out of bindlock
@@ -25,7 +25,7 @@ Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
-index 127656ebe7be..cef79873b09d 100644
+index 568f307afdcf..e45ab9fb8f8e 100644
 --- a/net/unix/af_unix.c
 +++ b/net/unix/af_unix.c
 @@ -995,6 +995,7 @@ static int unix_bind(struct socket *sock, struct sockaddr *uaddr, int addr_len)
@@ -73,7 +73,7 @@ index 127656ebe7be..cef79873b09d 100644
 -			goto out_up;
 -		}
  		addr->hash = UNIX_HASH_SIZE;
- 		hash = d_backing_inode(path.dentry)->i_ino & (UNIX_HASH_SIZE - 1);
+ 		hash = d_real_inode(path.dentry)->i_ino & (UNIX_HASH_SIZE - 1);
  		spin_lock(&unix_table_lock);
 @@ -1065,6 +1067,9 @@ out_unlock:
  	spin_unlock(&unix_table_lock);
