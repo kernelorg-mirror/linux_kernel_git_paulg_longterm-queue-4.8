@@ -21,7 +21,6 @@ net-mpls-Fix-multipath-selection-for-LSR-use-case.patch
 r8152-don-t-execute-runtime-suspend-if-the-tx-is-not.patch
 af_unix-move-unix_mknod-out-of-bindlock.patch
 qmi_wwan-cdc_ether-add-device-ID-for-HP-lt2523-Novat.patch
-net-Specify-the-owning-module-for-lwtunnel-ops.patch
 net-dsa-Bring-back-device-detaching-in-dsa_slave_sus.patch
 xfs-bump-up-reserved-blocks-in-xfs_alloc_set_aside.patch
 xfs-fix-bogus-minleft-manipulations.patch
