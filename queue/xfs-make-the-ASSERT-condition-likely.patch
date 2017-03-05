@@ -1,0 +1,45 @@
+From bf46ecc3d8cca05f2907cf482755c42c2b11a79d Mon Sep 17 00:00:00 2001
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Tue, 17 Jan 2017 11:41:41 -0800
+Subject: [PATCH] xfs: make the ASSERT() condition likely
+
+commit bf46ecc3d8cca05f2907cf482755c42c2b11a79d upstream.
+
+The ASSERT() condition is the normal case, not the exception,
+so testing the condition should be likely(), not unlikely().
+
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+
+diff --git a/fs/xfs/xfs_linux.h b/fs/xfs/xfs_linux.h
+index e467218c0098..7a989de224f4 100644
+--- a/fs/xfs/xfs_linux.h
++++ b/fs/xfs/xfs_linux.h
+@@ -331,11 +331,11 @@ static inline __uint64_t howmany_64(__uint64_t x, __uint32_t y)
+ }
+ 
+ #define ASSERT_ALWAYS(expr)	\
+-	(unlikely(expr) ? (void)0 : assfail(#expr, __FILE__, __LINE__))
++	(likely(expr) ? (void)0 : assfail(#expr, __FILE__, __LINE__))
+ 
+ #ifdef DEBUG
+ #define ASSERT(expr)	\
+-	(unlikely(expr) ? (void)0 : assfail(#expr, __FILE__, __LINE__))
++	(likely(expr) ? (void)0 : assfail(#expr, __FILE__, __LINE__))
+ 
+ #ifndef STATIC
+ # define STATIC noinline
+@@ -346,7 +346,7 @@ static inline __uint64_t howmany_64(__uint64_t x, __uint32_t y)
+ #ifdef XFS_WARN
+ 
+ #define ASSERT(expr)	\
+-	(unlikely(expr) ? (void)0 : asswarn(#expr, __FILE__, __LINE__))
++	(likely(expr) ? (void)0 : asswarn(#expr, __FILE__, __LINE__))
+ 
+ #ifndef STATIC
+ # define STATIC static noinline
+-- 
+2.12.0
+

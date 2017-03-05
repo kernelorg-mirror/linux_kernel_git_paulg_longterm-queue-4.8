@@ -1,0 +1,32 @@
+From d5ff72d9af73bc3cbaa3edb541333a851f8c7295 Mon Sep 17 00:00:00 2001
+From: Lance Richardson <lrichard@redhat.com>
+Date: Mon, 16 Jan 2017 18:37:58 -0500
+Subject: [PATCH] vxlan: fix byte order of vxlan-gpe port number
+
+commit d5ff72d9af73bc3cbaa3edb541333a851f8c7295 upstream.
+
+vxlan->cfg.dst_port is in network byte order, so an htons()
+is needed here. Also reduced comment length to stay closer
+to 80 column width (still slightly over, however).
+
+Fixes: e1e5314de08b ("vxlan: implement GPE")
+Signed-off-by: Lance Richardson <lrichard@redhat.com>
+Acked-by: Jiri Benc <jbenc@redhat.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/drivers/net/vxlan.c b/drivers/net/vxlan.c
+index ca7196c40060..8a79cfcac889 100644
+--- a/drivers/net/vxlan.c
++++ b/drivers/net/vxlan.c
+@@ -2890,7 +2890,7 @@ static int vxlan_dev_configure(struct net *src_net, struct net_device *dev,
+ 	memcpy(&vxlan->cfg, conf, sizeof(*conf));
+ 	if (!vxlan->cfg.dst_port) {
+ 		if (conf->flags & VXLAN_F_GPE)
+-			vxlan->cfg.dst_port = 4790; /* IANA assigned VXLAN-GPE port */
++			vxlan->cfg.dst_port = htons(4790); /* IANA VXLAN-GPE port */
+ 		else
+ 			vxlan->cfg.dst_port = default_port;
+ 	}
+-- 
+2.12.0
+
