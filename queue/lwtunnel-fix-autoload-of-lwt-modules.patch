@@ -1,4 +1,4 @@
-From 9ed59592e3e379b2e9557dc1d9e9ec8fcbb33f16 Mon Sep 17 00:00:00 2001
+From 2010bb7f2a4f1b747b9b31c6d27680855e0e7209 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsa@cumulusnetworks.com>
 Date: Tue, 17 Jan 2017 14:57:36 -0800
 Subject: [PATCH] lwtunnel: fix autoload of lwt modules
@@ -57,10 +57,10 @@ Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/include/net/lwtunnel.h b/include/net/lwtunnel.h
-index d4c1c75b8862..0b585f1fd340 100644
+index e9f116e29c22..134eec0a1b6b 100644
 --- a/include/net/lwtunnel.h
 +++ b/include/net/lwtunnel.h
-@@ -105,6 +105,8 @@ int lwtunnel_encap_add_ops(const struct lwtunnel_encap_ops *op,
+@@ -79,6 +79,8 @@ int lwtunnel_encap_add_ops(const struct lwtunnel_encap_ops *op,
  			   unsigned int num);
  int lwtunnel_encap_del_ops(const struct lwtunnel_encap_ops *op,
  			   unsigned int num);
@@ -69,7 +69,7 @@ index d4c1c75b8862..0b585f1fd340 100644
  int lwtunnel_build_state(struct net_device *dev, u16 encap_type,
  			 struct nlattr *encap,
  			 unsigned int family, const void *cfg,
-@@ -168,6 +170,15 @@ static inline int lwtunnel_encap_del_ops(const struct lwtunnel_encap_ops *op,
+@@ -130,6 +132,15 @@ static inline int lwtunnel_encap_del_ops(const struct lwtunnel_encap_ops *op,
  	return -EOPNOTSUPP;
  }
  
@@ -86,7 +86,7 @@ index d4c1c75b8862..0b585f1fd340 100644
  				       struct nlattr *encap,
  				       unsigned int family, const void *cfg,
 diff --git a/net/core/lwtunnel.c b/net/core/lwtunnel.c
-index a5d4e866ce88..47b1dd65947b 100644
+index 669ecc9f884e..4c8e80bcc61d 100644
 --- a/net/core/lwtunnel.c
 +++ b/net/core/lwtunnel.c
 @@ -26,6 +26,7 @@
@@ -97,7 +97,7 @@ index a5d4e866ce88..47b1dd65947b 100644
  
  #ifdef CONFIG_MODULES
  
-@@ -114,25 +115,74 @@ int lwtunnel_build_state(struct net_device *dev, u16 encap_type,
+@@ -110,25 +111,74 @@ int lwtunnel_build_state(struct net_device *dev, u16 encap_type,
  	ret = -EOPNOTSUPP;
  	rcu_read_lock();
  	ops = rcu_dereference(lwtun_encaps[encap_type]);
@@ -176,10 +176,10 @@ index a5d4e866ce88..47b1dd65947b 100644
 -EXPORT_SYMBOL(lwtunnel_build_state);
 +EXPORT_SYMBOL(lwtunnel_valid_encap_type_attr);
  
- void lwtstate_free(struct lwtunnel_state *lws)
+ int lwtunnel_fill_encap(struct sk_buff *skb, struct lwtunnel_state *lwtstate)
  {
 diff --git a/net/ipv4/fib_frontend.c b/net/ipv4/fib_frontend.c
-index eae0332b0e8c..7db2ad2e82d3 100644
+index 26b7e2da2b89..680043ee3c6f 100644
 --- a/net/ipv4/fib_frontend.c
 +++ b/net/ipv4/fib_frontend.c
 @@ -46,6 +46,7 @@
@@ -190,7 +190,7 @@ index eae0332b0e8c..7db2ad2e82d3 100644
  #include <trace/events/fib.h>
  
  #ifndef CONFIG_IP_MULTIPLE_TABLES
-@@ -677,6 +678,10 @@ static int rtm_to_fib_config(struct net *net, struct sk_buff *skb,
+@@ -695,6 +696,10 @@ static int rtm_to_fib_config(struct net *net, struct sk_buff *skb,
  			cfg->fc_mx_len = nla_len(attr);
  			break;
  		case RTA_MULTIPATH:
@@ -201,7 +201,7 @@ index eae0332b0e8c..7db2ad2e82d3 100644
  			cfg->fc_mp = nla_data(attr);
  			cfg->fc_mp_len = nla_len(attr);
  			break;
-@@ -691,6 +696,9 @@ static int rtm_to_fib_config(struct net *net, struct sk_buff *skb,
+@@ -709,6 +714,9 @@ static int rtm_to_fib_config(struct net *net, struct sk_buff *skb,
  			break;
  		case RTA_ENCAP_TYPE:
  			cfg->fc_encap_type = nla_get_u16(attr);
@@ -212,10 +212,10 @@ index eae0332b0e8c..7db2ad2e82d3 100644
  		}
  	}
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 4f6b067c8753..7ea85370c11c 100644
+index 9e815a36c7e9..a5351aa492b3 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -2896,6 +2896,11 @@ static int rtm_to_fib6_config(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -2839,6 +2839,11 @@ static int rtm_to_fib6_config(struct sk_buff *skb, struct nlmsghdr *nlh,
  	if (tb[RTA_MULTIPATH]) {
  		cfg->fc_mp = nla_data(tb[RTA_MULTIPATH]);
  		cfg->fc_mp_len = nla_len(tb[RTA_MULTIPATH]);
@@ -227,7 +227,7 @@ index 4f6b067c8753..7ea85370c11c 100644
  	}
  
  	if (tb[RTA_PREF]) {
-@@ -2909,9 +2914,14 @@ static int rtm_to_fib6_config(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -2852,9 +2857,14 @@ static int rtm_to_fib6_config(struct sk_buff *skb, struct nlmsghdr *nlh,
  	if (tb[RTA_ENCAP])
  		cfg->fc_encap = tb[RTA_ENCAP];
  
