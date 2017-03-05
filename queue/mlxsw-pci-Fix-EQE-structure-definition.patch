@@ -1,4 +1,4 @@
-From 28e46a0f2e03ab4ed0e23cace1ea89a68c8c115b Mon Sep 17 00:00:00 2001
+From 5027aa3bcc430c2cbe300f9de1e794ffb5ee041c Mon Sep 17 00:00:00 2001
 From: Elad Raz <eladr@mellanox.com>
 Date: Thu, 12 Jan 2017 09:10:39 +0100
 Subject: [PATCH] mlxsw: pci: Fix EQE structure definition
@@ -13,12 +13,14 @@ Fixes: eda6500a987a0 ("mlxsw: Add PCI bus implementation")
 Signed-off-by: Elad Raz <eladr@mellanox.com>
 Signed-off-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+[PG: fix paths for lack of 62e86f9e828128c in 4.8.x baseline.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
-diff --git a/drivers/net/ethernet/mellanox/mlxsw/pci_hw.h b/drivers/net/ethernet/mellanox/mlxsw/pci_hw.h
-index d147ddd97997..0af3338bfcb4 100644
---- a/drivers/net/ethernet/mellanox/mlxsw/pci_hw.h
-+++ b/drivers/net/ethernet/mellanox/mlxsw/pci_hw.h
-@@ -209,21 +209,21 @@ MLXSW_ITEM32(pci, eqe, owner, 0x0C, 0, 1);
+diff --git a/drivers/net/ethernet/mellanox/mlxsw/pci.h b/drivers/net/ethernet/mellanox/mlxsw/pci.h
+index d942a3e6fa41..846fd4df7dab 100644
+--- a/drivers/net/ethernet/mellanox/mlxsw/pci.h
++++ b/drivers/net/ethernet/mellanox/mlxsw/pci.h
+@@ -211,21 +211,21 @@ MLXSW_ITEM32(pci, eqe, owner, 0x0C, 0, 1);
  /* pci_eqe_cmd_token
   * Command completion event - token
   */
