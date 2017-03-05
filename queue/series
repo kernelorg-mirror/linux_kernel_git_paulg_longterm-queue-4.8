@@ -1,4 +1,3 @@
-r8152-fix-the-sw-rx-checksum-is-unavailable.patch
 mlxsw-spectrum-Fix-memory-leak-at-skb-reallocation.patch
 mlxsw-switchx2-Fix-memory-leak-at-skb-reallocation.patch
 mlxsw-pci-Fix-EQE-structure-definition.patch
