@@ -35,7 +35,6 @@ xfs-remove-racy-hasattr-check-from-attr-ops.patch
 xfs-clear-_XBF_PAGES-from-buffers-when-readahead-pag.patch
 ext4-validate-s_first_meta_bg-at-mount-time.patch
 x86-efi-Always-map-the-first-physical-page-into-the-.patch
-xtensa-fix-noMMU-build-on-cores-with-MMU.patch
 pinctrl-baytrail-Add-missing-spinlock-usage-in-byt_g.patch
 drm-amdgpu-si-fix-crash-on-headless-asics.patch
 drm-nouveau-disp-gt215-Fix-HDA-ELD-handling-thus-HDM.patch
