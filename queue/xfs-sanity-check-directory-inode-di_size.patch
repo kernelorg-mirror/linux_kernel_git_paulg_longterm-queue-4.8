@@ -1,4 +1,4 @@
-From 3c6f46eacd876bd723a9bad3c6882714c052fd8e Mon Sep 17 00:00:00 2001
+From 2e58df333e5d950792c13e32704129891baedb3c Mon Sep 17 00:00:00 2001
 From: Amir Goldstein <amir73il@gmail.com>
 Date: Tue, 17 Jan 2017 11:41:41 -0800
 Subject: [PATCH] xfs: sanity check directory inode di_size
@@ -25,7 +25,7 @@ Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 
 diff --git a/fs/xfs/libxfs/xfs_dir2.c b/fs/xfs/libxfs/xfs_dir2.c
-index c58d72c220f5..4f7913f84b28 100644
+index 20a96dd5af7e..ec326d272efb 100644
 --- a/fs/xfs/libxfs/xfs_dir2.c
 +++ b/fs/xfs/libxfs/xfs_dir2.c
 @@ -631,7 +631,8 @@ xfs_dir2_isblock(
@@ -39,18 +39,18 @@ index c58d72c220f5..4f7913f84b28 100644
  	return 0;
  }
 diff --git a/fs/xfs/libxfs/xfs_inode_buf.c b/fs/xfs/libxfs/xfs_inode_buf.c
-index dd483e2767f7..0091ac3f5241 100644
+index 46debfa50a0f..93f638c19a8e 100644
 --- a/fs/xfs/libxfs/xfs_inode_buf.c
 +++ b/fs/xfs/libxfs/xfs_inode_buf.c
-@@ -386,6 +386,7 @@ xfs_dinode_verify(
- 	xfs_ino_t		ino,
+@@ -373,6 +373,7 @@ xfs_dinode_verify(
+ 	struct xfs_inode	*ip,
  	struct xfs_dinode	*dip)
  {
 +	uint16_t		mode;
- 	uint16_t		flags;
- 	uint64_t		flags2;
+ 	if (dip->di_magic != cpu_to_be16(XFS_DINODE_MAGIC))
+ 		return false;
  
-@@ -396,8 +397,10 @@ xfs_dinode_verify(
+@@ -380,8 +381,10 @@ xfs_dinode_verify(
  	if (be64_to_cpu(dip->di_size) & (1ULL << 63))
  		return false;
  
