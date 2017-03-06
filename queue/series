@@ -22,10 +22,7 @@ r8152-don-t-execute-runtime-suspend-if-the-tx-is-not.patch
 af_unix-move-unix_mknod-out-of-bindlock.patch
 qmi_wwan-cdc_ether-add-device-ID-for-HP-lt2523-Novat.patch
 net-dsa-Bring-back-device-detaching-in-dsa_slave_sus.patch
-xfs-bump-up-reserved-blocks-in-xfs_alloc_set_aside.patch
 xfs-fix-bogus-minleft-manipulations.patch
-xfs-adjust-allocation-length-in-xfs_alloc_space_avai.patch
-xfs-don-t-rely-on-total-in-xfs_alloc_space_available.patch
 xfs-don-t-print-warnings-when-xfs_log_force-fails.patch
 xfs-make-the-ASSERT-condition-likely.patch
 xfs-sanity-check-directory-inode-di_size.patch
@@ -33,12 +30,9 @@ xfs-add-missing-include-dependencies-to-xfs_dir2.h.patch
 xfs-sanity-check-inode-mode-when-creating-new-dentry.patch
 xfs-sanity-check-inode-di_mode.patch
 xfs-don-t-wrap-ID-in-xfs_dq_get_next_id.patch
-xfs-fix-COW-writeback-race.patch
 xfs-verify-dirblocklog-correctly.patch
 xfs-remove-racy-hasattr-check-from-attr-ops.patch
-xfs-extsize-hints-are-not-unlikely-in-xfs_bmap_btall.patch
 xfs-clear-_XBF_PAGES-from-buffers-when-readahead-pag.patch
-xfs-fix-bmv_count-confusion-w-shared-extents.patch
 ext4-validate-s_first_meta_bg-at-mount-time.patch
 x86-efi-Always-map-the-first-physical-page-into-the-.patch
 xtensa-fix-noMMU-build-on-cores-with-MMU.patch
