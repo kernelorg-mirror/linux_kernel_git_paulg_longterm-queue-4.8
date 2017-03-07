@@ -1,4 +1,4 @@
-From 1aa6cfd33df492939b0be15ebdbcff1f8ae5ddb6 Mon Sep 17 00:00:00 2001
+From 9f8accc54c0cfb823b7edbb72647905b431e79fe Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 31 Jan 2017 23:58:39 +0100
 Subject: [PATCH] perf/x86/intel/uncore: Clean up hotplug conversion fallout
@@ -35,10 +35,10 @@ Link: http://lkml.kernel.org/r/20170131230141.298032324@linutronix.de
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 
 diff --git a/arch/x86/events/intel/uncore.c b/arch/x86/events/intel/uncore.c
-index 8c4ccdc3a3f3..56c5235dcc29 100644
+index 463dc7a5a6c3..e8a9ab7d209c 100644
 --- a/arch/x86/events/intel/uncore.c
 +++ b/arch/x86/events/intel/uncore.c
-@@ -764,30 +764,6 @@ static void uncore_pmu_unregister(struct intel_uncore_pmu *pmu)
+@@ -760,30 +760,6 @@ static void uncore_pmu_unregister(struct intel_uncore_pmu *pmu)
  	pmu->registered = false;
  }
  
@@ -69,7 +69,7 @@ index 8c4ccdc3a3f3..56c5235dcc29 100644
  static void uncore_free_boxes(struct intel_uncore_pmu *pmu)
  {
  	int pkg;
-@@ -1078,22 +1054,12 @@ static int uncore_cpu_dying(unsigned int cpu)
+@@ -1074,22 +1050,12 @@ static int uncore_cpu_dying(unsigned int cpu)
  	return 0;
  }
  
@@ -93,7 +93,7 @@ index 8c4ccdc3a3f3..56c5235dcc29 100644
  
  	pkg = topology_logical_package_id(cpu);
  	for (; *types; types++) {
-@@ -1104,7 +1070,7 @@ static int uncore_cpu_starting(unsigned int cpu)
+@@ -1100,7 +1066,7 @@ static int uncore_cpu_starting(unsigned int cpu)
  			if (!box)
  				continue;
  			/* The first cpu on a package activates the box */
@@ -102,19 +102,19 @@ index 8c4ccdc3a3f3..56c5235dcc29 100644
  				uncore_box_init(box);
  		}
  	}
-@@ -1408,19 +1374,17 @@ static int __init intel_uncore_init(void)
- 					  "perf/x86/intel/uncore:prepare",
+@@ -1397,19 +1363,17 @@ static int __init intel_uncore_init(void)
+ 					  "PERF_X86_UNCORE_PREP",
  					  uncore_cpu_prepare, NULL);
  	}
 -	first_init = 1;
 +
  	cpuhp_setup_state(CPUHP_AP_PERF_X86_UNCORE_STARTING,
- 			  "perf/x86/uncore:starting",
+ 			  "AP_PERF_X86_UNCORE_STARTING",
  			  uncore_cpu_starting, uncore_cpu_dying);
 -	first_init = 0;
 +
  	cpuhp_setup_state(CPUHP_AP_PERF_X86_UNCORE_ONLINE,
- 			  "perf/x86/uncore:online",
+ 			  "AP_PERF_X86_UNCORE_ONLINE",
  			  uncore_event_cpu_online, uncore_event_cpu_offline);
  	return 0;
  
