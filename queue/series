@@ -27,6 +27,8 @@ xfs-don-t-print-warnings-when-xfs_log_force-fails.patch
 xfs-make-the-ASSERT-condition-likely.patch
 xfs-sanity-check-directory-inode-di_size.patch
 xfs-add-missing-include-dependencies-to-xfs_dir2.h.patch
+xfs-replace-xfs_mode_to_ftype-table-with-switch-stat.patch
+xfs-fix-xfs_mode_to_ftype-prototype.patch
 xfs-sanity-check-inode-mode-when-creating-new-dentry.patch
 xfs-sanity-check-inode-di_mode.patch
 xfs-don-t-wrap-ID-in-xfs_dq_get_next_id.patch
