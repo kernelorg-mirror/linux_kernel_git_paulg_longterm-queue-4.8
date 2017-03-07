@@ -1,4 +1,4 @@
-From 877a021e08ccb6434718c0cc781fdf943c884cc0 Mon Sep 17 00:00:00 2001
+From d9ab33405950bda4d281892fced99085f60bd58f Mon Sep 17 00:00:00 2001
 From: Ardinartsev Nikita <pinguin255@gmail.com>
 Date: Thu, 26 Jan 2017 16:54:42 +0300
 Subject: [PATCH] HID: hid-lg: Fix immediate disconnection of Logitech
@@ -17,12 +17,12 @@ Acked-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
 
 diff --git a/drivers/hid/hid-lg.c b/drivers/hid/hid-lg.c
-index c5c5fbe9d605..52026dc94d5c 100644
+index feb2be71f77c..99434e8f05fc 100644
 --- a/drivers/hid/hid-lg.c
 +++ b/drivers/hid/hid-lg.c
-@@ -872,7 +872,7 @@ static const struct hid_device_id lg_devices[] = {
+@@ -811,7 +811,7 @@ static const struct hid_device_id lg_devices[] = {
  	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_WINGMAN_FFG),
- 		.driver_data = LG_NOGET | LG_FF4 },
+ 		.driver_data = LG_FF },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_RUMBLEPAD2),
 -		.driver_data = LG_FF2 },
 +		.driver_data = LG_NOGET | LG_FF2 },
