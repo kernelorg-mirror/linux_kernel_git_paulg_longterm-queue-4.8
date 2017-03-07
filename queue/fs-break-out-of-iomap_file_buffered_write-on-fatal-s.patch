@@ -1,4 +1,4 @@
-From d1908f52557b3230fbd63c0429f3b4b748bf2b6d Mon Sep 17 00:00:00 2001
+From 015305a22d8079a77bfa3851cae1d8ba68243ed8 Mon Sep 17 00:00:00 2001
 From: Michal Hocko <mhocko@suse.com>
 Date: Fri, 3 Feb 2017 13:13:26 -0800
 Subject: [PATCH] fs: break out of iomap_file_buffered_write on fatal signals
@@ -52,28 +52,14 @@ Cc: Al Viro <viro@zeniv.linux.org.uk>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+[PG: drop fs/dax.c chunk ; it actually doesn't apply to 4.8]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
-diff --git a/fs/dax.c b/fs/dax.c
-index 3af2da5e64ce..c45598b912e1 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -1031,6 +1031,11 @@ dax_iomap_actor(struct inode *inode, loff_t pos, loff_t length, void *data,
- 		struct blk_dax_ctl dax = { 0 };
- 		ssize_t map_len;
- 
-+		if (fatal_signal_pending(current)) {
-+			ret = -EINTR;
-+			break;
-+		}
-+
- 		dax.sector = dax_iomap_sector(iomap, pos);
- 		dax.size = (length + offset + PAGE_SIZE - 1) & PAGE_MASK;
- 		map_len = dax_map_atomic(iomap->bdev, &dax);
 diff --git a/fs/iomap.c b/fs/iomap.c
-index 354a123f170e..a51cb4c07d4d 100644
+index 706270f21b35..ee070451706f 100644
 --- a/fs/iomap.c
 +++ b/fs/iomap.c
-@@ -114,6 +114,9 @@ iomap_write_begin(struct inode *inode, loff_t pos, unsigned len, unsigned flags,
+@@ -116,6 +116,9 @@ iomap_write_begin(struct inode *inode, loff_t pos, unsigned len, unsigned flags,
  
  	BUG_ON(pos + len > iomap->offset + iomap->length);
  
