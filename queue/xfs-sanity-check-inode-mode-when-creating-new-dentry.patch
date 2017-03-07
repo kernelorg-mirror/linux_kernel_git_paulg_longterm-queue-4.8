@@ -1,4 +1,4 @@
-From 1fb6e62d87306fccf52668c90c10ab38315df06c Mon Sep 17 00:00:00 2001
+From 2ddaf36d2ae6e2d320aa3d5c75211fe019046f40 Mon Sep 17 00:00:00 2001
 From: Amir Goldstein <amir73il@gmail.com>
 Date: Tue, 17 Jan 2017 11:41:44 -0800
 Subject: [PATCH] xfs: sanity check inode mode when creating new dentry
@@ -26,7 +26,7 @@ Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 
 diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
-index b24c3102fa93..fd6ac3780d2a 100644
+index 714da47494bd..c43614d68ff1 100644
 --- a/fs/xfs/xfs_iops.c
 +++ b/fs/xfs/xfs_iops.c
 @@ -98,12 +98,27 @@ xfs_init_security(
@@ -48,7 +48,7 @@ index b24c3102fa93..fd6ac3780d2a 100644
  {
  	namep->name = dentry->d_name.name;
  	namep->len = dentry->d_name.len;
- 	namep->type = xfs_mode_to_ftype[(mode & S_IFMT) >> S_SHIFT];
+ 	namep->type = xfs_mode_to_ftype(mode);
 +
 +	if (unlikely(namep->type == XFS_DIR3_FT_UNKNOWN))
 +		return -EFSCORRUPTED;
