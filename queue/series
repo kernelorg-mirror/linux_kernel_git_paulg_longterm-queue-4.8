@@ -83,7 +83,6 @@ iio-dht11-Use-usleep_range-instead-of-msleep-for-sta.patch
 iio-health-max30100-fixed-parenthesis-around-FIFO-co.patch
 iw_cxgb4-set-correct-FetchBurstMax-for-QPs.patch
 fs-break-out-of-iomap_file_buffered_write-on-fatal-s.patch
-drm-i915-execlists-Reset-RING-registers-upon-resume.patch
 cpufreq-intel_pstate-Disable-energy-efficiency-optim.patch
 acpi-nfit-fix-acpi_nfit_flush_probe-crash.patch
 libnvdimm-pfn-fix-memmap-reservation-size-versus-4K-.patch
