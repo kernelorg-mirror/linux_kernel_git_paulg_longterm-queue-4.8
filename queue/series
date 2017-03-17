@@ -88,7 +88,6 @@ acpi-nfit-fix-acpi_nfit_flush_probe-crash.patch
 libnvdimm-pfn-fix-memmap-reservation-size-versus-4K-.patch
 dm-rq-cope-with-DM-device-destruction-while-in-dm_ol.patch
 crypto-algif_aead-Fix-kernel-panic-on-list_del.patch
-crypto-chcr-Check-device-is-allocated-before-use.patch
 crypto-qat-fix-bar-discovery-for-c62x.patch
 crypto-qat-zero-esram-only-for-DH85x-devices.patch
 crypto-ccp-Fix-DMA-operations-when-IOMMU-is-enabled.patch
