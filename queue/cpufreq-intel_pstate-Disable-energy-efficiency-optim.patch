@@ -1,4 +1,4 @@
-From 6e978b22efa1db9f6e71b24440b5f1d93e968ee3 Mon Sep 17 00:00:00 2001
+From 7ba06e10846d2641c7259519c9c90f05f30f776a Mon Sep 17 00:00:00 2001
 From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 Date: Fri, 3 Feb 2017 14:18:39 -0800
 Subject: [PATCH] cpufreq: intel_pstate: Disable energy efficiency optimization
@@ -48,11 +48,11 @@ Cc: 4.6+ <stable@vger.kernel.org> # 4.6+
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
 diff --git a/drivers/cpufreq/intel_pstate.c b/drivers/cpufreq/intel_pstate.c
-index f91c25718d16..86e36544925f 100644
+index 8c347f5c2562..263db70a8ffb 100644
 --- a/drivers/cpufreq/intel_pstate.c
 +++ b/drivers/cpufreq/intel_pstate.c
-@@ -1235,6 +1235,25 @@ static void intel_pstate_hwp_enable(struct cpudata *cpudata)
- 		cpudata->epp_default = intel_pstate_get_epp(cpudata, 0);
+@@ -812,6 +812,25 @@ static void intel_pstate_hwp_enable(struct cpudata *cpudata)
+ 	wrmsrl_on_cpu(cpudata->cpu, MSR_PM_ENABLE, 0x1);
  }
  
 +#define MSR_IA32_POWER_CTL_BIT_EE	19
@@ -77,7 +77,7 @@ index f91c25718d16..86e36544925f 100644
  static int atom_get_min_pstate(void)
  {
  	u64 value;
-@@ -1845,6 +1864,11 @@ static const struct x86_cpu_id intel_pstate_cpu_oob_ids[] __initconst = {
+@@ -1391,6 +1410,11 @@ static const struct x86_cpu_id intel_pstate_cpu_oob_ids[] __initconst = {
  	{}
  };
  
@@ -89,7 +89,7 @@ index f91c25718d16..86e36544925f 100644
  static int intel_pstate_init_cpu(unsigned int cpunum)
  {
  	struct cpudata *cpu;
-@@ -1875,6 +1899,12 @@ static int intel_pstate_init_cpu(unsigned int cpunum)
+@@ -1406,6 +1430,12 @@ static int intel_pstate_init_cpu(unsigned int cpunum)
  	cpu->cpu = cpunum;
  
  	if (hwp_active) {
