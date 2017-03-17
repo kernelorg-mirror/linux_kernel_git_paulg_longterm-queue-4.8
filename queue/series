@@ -110,10 +110,6 @@ drm-i915-Always-convert-incoming-exec-offsets-to-non.patch
 nl80211-Fix-mesh-HT-operation-check.patch
 mac80211-Fix-adding-of-mesh-vendor-IEs.patch
 net-mlx5e-Modify-TIRs-hash-only-when-it-s-needed.patch
-Drivers-hv-vmbus-Base-host-signaling-strictly-on-the.patch
-Drivers-hv-vmbus-On-write-cleanup-the-logic-to-inter.patch
-Drivers-hv-vmbus-On-the-read-path-cleanup-the-logic-.patch
-Drivers-hv-vmbus-finally-fix-hv_need_to_signal_on_re.patch
 scsi-aacraid-Fix-INTx-MSI-x-issue-with-older-control.patch
 scsi-mpt3sas-disable-ASPM-for-MPI2-controllers.patch
 btrfs-fix-btrfs_compat_ioctl-failures-on-non-compat-.patch
