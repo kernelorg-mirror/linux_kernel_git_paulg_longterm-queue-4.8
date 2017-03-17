@@ -90,7 +90,6 @@ dm-rq-cope-with-DM-device-destruction-while-in-dm_ol.patch
 crypto-algif_aead-Fix-kernel-panic-on-list_del.patch
 crypto-qat-fix-bar-discovery-for-c62x.patch
 crypto-qat-zero-esram-only-for-DH85x-devices.patch
-crypto-ccp-Fix-DMA-operations-when-IOMMU-is-enabled.patch
 crypto-ccp-Fix-double-add-when-creating-new-DMA-comm.patch
 Input-uinput-fix-crash-when-mixing-old-and-new-init-.patch
 selinux-fix-off-by-one-in-setprocattr.patch
