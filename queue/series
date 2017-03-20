@@ -154,4 +154,3 @@ l2tp-do-not-use-udp_ioctl.patch
 mld-do-not-remove-mld-souce-list-info-when-set-link-.patch
 tcp-fix-mark-propagation-with-fwmark_reflect-enabled.patch
 net-mlx5-Don-t-unlock-fte-while-still-using-it.patch
-x86-fpu-xstate-Fix-xcomp_bv-in-XSAVES-header.patch
