@@ -1,4 +1,4 @@
-From e1edab87faf6ca30cd137e0795bc73aa9a9a22ec Mon Sep 17 00:00:00 2001
+From 94043f45c1bee45c531d95d8c09aa6a452b5a7f5 Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Fri, 3 Feb 2017 18:20:48 -0500
 Subject: [PATCH] tun: read vnet_hdr_sz once
@@ -17,12 +17,13 @@ Reported-by: Dmitry Vyukov <dvyukov@google.com>
 CC: Eric Dumazet <edumazet@google.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 2cd10b26b650..bfabe180053e 100644
+index 6f9df375c5d4..c4e7c5c2117e 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -1170,9 +1170,11 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+@@ -1193,9 +1193,11 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
  	}
  
  	if (tun->flags & IFF_VNET_HDR) {
@@ -34,9 +35,9 @@ index 2cd10b26b650..bfabe180053e 100644
 -		len -= tun->vnet_hdr_sz;
 +		len -= vnet_hdr_sz;
  
- 		if (!copy_from_iter_full(&gso, sizeof(gso), from))
- 			return -EFAULT;
-@@ -1183,7 +1185,7 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		n = copy_from_iter(&gso, sizeof(gso), from);
+ 		if (n != sizeof(gso))
+@@ -1207,7 +1209,7 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
  
  		if (tun16_to_cpu(tun, gso.hdr_len) > len)
  			return -EINVAL;
@@ -45,7 +46,7 @@ index 2cd10b26b650..bfabe180053e 100644
  	}
  
  	if ((tun->flags & TUN_TYPE_MASK) == IFF_TAP) {
-@@ -1335,7 +1337,7 @@ static ssize_t tun_put_user(struct tun_struct *tun,
+@@ -1356,7 +1358,7 @@ static ssize_t tun_put_user(struct tun_struct *tun,
  		vlan_hlen = VLAN_HLEN;
  
  	if (tun->flags & IFF_VNET_HDR)
