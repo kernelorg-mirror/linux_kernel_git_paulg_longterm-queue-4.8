@@ -129,7 +129,6 @@ can-Fix-kernel-panic-at-security_sock_rcv_skb.patch
 net-mlx5e-Fix-update-of-hash-function-key-via-ethtoo.patch
 net-sched-matchall-Fix-configuration-race.patch
 ipv6-fix-ip6_tnl_parse_tlv_enc_lim.patch
-ipv6-pointer-math-error-in-ip6_tnl_parse_tlv_enc_lim.patch
 tcp-fix-0-divide-in-__tcp_select_window.patch
 stmmac-Discard-masked-flags-in-interrupt-status-regi.patch
 net-use-a-work-queue-to-defer-net_disable_timestamp-.patch
@@ -146,7 +145,6 @@ catc-Combine-failure-cleanup-code-in-catc_probe.patch
 catc-Use-heap-buffer-for-memory-size-test.patch
 mlx4-Invoke-softirqs-after-napi_reschedule.patch
 sctp-avoid-BUG_ON-on-sctp_wait_for_sndbuf.patch
-lwtunnel-valid-encap-attr-check-should-return-0-when.patch
 sit-fix-a-double-free-on-error-path.patch
 net-introduce-device-min_header_len.patch
 packet-round-up-linear-to-header-len.patch
@@ -154,8 +152,6 @@ ping-fix-a-null-pointer-dereference.patch
 net-dsa-Do-not-destroy-invalid-network-devices.patch
 l2tp-do-not-use-udp_ioctl.patch
 mld-do-not-remove-mld-souce-list-info-when-set-link-.patch
-igmp-mld-Fix-memory-leak-in-igmpv3-mld_del_delrec.patch
 tcp-fix-mark-propagation-with-fwmark_reflect-enabled.patch
 net-mlx5-Don-t-unlock-fte-while-still-using-it.patch
-tcp-don-t-annotate-mark-on-control-socket-from-tcp_v.patch
 x86-fpu-xstate-Fix-xcomp_bv-in-XSAVES-header.patch
