@@ -1,4 +1,4 @@
-From a100ff3eef193d2d79daf98dcd97a54776ffeb78 Mon Sep 17 00:00:00 2001
+From 69451045cce04fa0227a3b541b9baf496d25ecea Mon Sep 17 00:00:00 2001
 From: Gal Pressman <galp@mellanox.com>
 Date: Thu, 12 Jan 2017 16:25:46 +0200
 Subject: [PATCH] net/mlx5e: Fix update of hash function/key via ethtool
@@ -26,12 +26,13 @@ All cases are verified with TCP Multi-Stream traffic over IPv4 & IPv6.
 Fixes: bdfc028de1b3 ("net/mlx5e: Fix ethtool RX hash func configuration change")
 Signed-off-by: Gal Pressman <galp@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-index 1619147a63e8..d5ecb8f53fd4 100644
+index bf722aa88cf0..f4953e68a8e4 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-@@ -791,7 +791,8 @@ void mlx5e_disable_vlan_filter(struct mlx5e_priv *priv);
+@@ -766,7 +766,8 @@ void mlx5e_disable_vlan_filter(struct mlx5e_priv *priv);
  int mlx5e_modify_rqs_vsd(struct mlx5e_priv *priv, bool vsd);
  
  int mlx5e_redirect_rqt(struct mlx5e_priv *priv, u32 rqtn, int sz, int ix);
@@ -42,10 +43,10 @@ index 1619147a63e8..d5ecb8f53fd4 100644
  int mlx5e_open_locked(struct net_device *netdev);
  int mlx5e_close_locked(struct net_device *netdev);
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c b/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c
-index 6f4eb34259f0..bb67863aa361 100644
+index cbb381b996af..8f57208cd069 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c
-@@ -980,15 +980,18 @@ static int mlx5e_get_rxfh(struct net_device *netdev, u32 *indir, u8 *key,
+@@ -976,15 +976,18 @@ static int mlx5e_get_rxfh(struct net_device *netdev, u32 *indir, u8 *key,
  
  static void mlx5e_modify_tirs_hash(struct mlx5e_priv *priv, void *in, int inlen)
  {
@@ -70,11 +71,11 @@ index 6f4eb34259f0..bb67863aa361 100644
  
  static int mlx5e_set_rxfh(struct net_device *dev, const u32 *indir,
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 948351ae5bd2..f14ca3385fdd 100644
+index 2459c7f3db8d..e296ac9dfbcf 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -2022,8 +2022,23 @@ static void mlx5e_build_tir_ctx_lro(void *tirc, struct mlx5e_priv *priv)
- 	MLX5_SET(tirc, tirc, lro_timeout_period_usecs, priv->params.lro_timeout);
+@@ -1668,8 +1668,23 @@ static void mlx5e_build_tir_ctx_lro(void *tirc, struct mlx5e_priv *priv)
+ 			      lro_timer_supported_periods[2]));
  }
  
 -void mlx5e_build_tir_ctx_hash(void *tirc, struct mlx5e_priv *priv)
@@ -98,7 +99,7 @@ index 948351ae5bd2..f14ca3385fdd 100644
  	MLX5_SET(tirc, tirc, rx_hash_fn,
  		 mlx5e_rx_hash_fn(priv->params.rss_hfunc));
  	if (priv->params.rss_hfunc == ETH_RSS_HASH_TOP) {
-@@ -2035,6 +2050,88 @@ void mlx5e_build_tir_ctx_hash(void *tirc, struct mlx5e_priv *priv)
+@@ -1681,6 +1696,88 @@ void mlx5e_build_tir_ctx_hash(void *tirc, struct mlx5e_priv *priv)
  		MLX5_SET(tirc, tirc, rx_hash_symmetric, 1);
  		memcpy(rss_key, priv->params.toeplitz_hash_key, len);
  	}
@@ -187,7 +188,7 @@ index 948351ae5bd2..f14ca3385fdd 100644
  }
  
  static int mlx5e_modify_tirs_lro(struct mlx5e_priv *priv)
-@@ -2404,110 +2501,13 @@ void mlx5e_cleanup_nic_tx(struct mlx5e_priv *priv)
+@@ -2046,110 +2143,13 @@ void mlx5e_cleanup_nic_tx(struct mlx5e_priv *priv)
  static void mlx5e_build_indir_tir_ctx(struct mlx5e_priv *priv, u32 *tirc,
  				      enum mlx5e_traffic_types tt)
  {
