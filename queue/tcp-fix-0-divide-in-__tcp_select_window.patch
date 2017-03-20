@@ -1,4 +1,4 @@
-From 06425c308b92eaf60767bc71d359f4cbc7a561f8 Mon Sep 17 00:00:00 2001
+From 34661889f3848c93a27cfd4e03f128362da65837 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 1 Feb 2017 08:33:53 -0800
 Subject: [PATCH] tcp: fix 0 divide in __tcp_select_window()
@@ -17,12 +17,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Dmitry Vyukov  <dvyukov@google.com>
 Acked-by: Neal Cardwell <ncardwell@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index 1d5331a1b1dc..8ce50dc3ab8c 100644
+index d48d5571e62a..687c5e7a0287 100644
 --- a/net/ipv4/tcp_output.c
 +++ b/net/ipv4/tcp_output.c
-@@ -2518,9 +2518,11 @@ u32 __tcp_select_window(struct sock *sk)
+@@ -2398,9 +2398,11 @@ u32 __tcp_select_window(struct sock *sk)
  	int full_space = min_t(int, tp->window_clamp, allowed_space);
  	int window;
  

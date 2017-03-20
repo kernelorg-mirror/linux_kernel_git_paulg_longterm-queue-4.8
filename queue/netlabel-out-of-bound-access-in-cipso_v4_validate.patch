@@ -1,4 +1,4 @@
-From d71b7896886345c53ef1d84bda2bc758554f5d61 Mon Sep 17 00:00:00 2001
+From f8dae38f620aecd1b19502004dcb1793e88dea95 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 3 Feb 2017 00:03:26 -0800
 Subject: [PATCH] netlabel: out of bound access in cipso_v4_validate()
@@ -15,6 +15,7 @@ Reported-by: Dmitry Vyukov  <dvyukov@google.com>
 Cc: Paul Moore <paul@paul-moore.com>
 Acked-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/cipso_ipv4.h b/include/net/cipso_ipv4.h
 index 3ebb168b9afc..a34b141f125f 100644

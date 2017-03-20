@@ -1,4 +1,4 @@
-From f1712c73714088a7252d276a57126d56c7d37e64 Mon Sep 17 00:00:00 2001
+From c7de32e9e5623efbdfb9ee5dc9a4b88ee80185ef Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 27 Jan 2017 08:11:44 -0800
 Subject: [PATCH] can: Fix kernel panic at security_sock_rcv_skb
@@ -52,6 +52,7 @@ Reported-by: Zhang Yanmin <yanmin.zhang@intel.com>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Acked-by: Oliver Hartkopp <socketcan@hartkopp.net>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/can/core.h b/include/linux/can/core.h
 index a0875001b13c..df08a41d5be5 100644
@@ -146,10 +147,10 @@ index fca0fe9fc45a..b86f5129e838 100644
  
  #define CAN_SFF_RCV_ARRAY_SZ (1 << CAN_SFF_ID_BITS)
 diff --git a/net/can/bcm.c b/net/can/bcm.c
-index 21ac75390e3d..5c9407181918 100644
+index 5e9ed5ec2860..e4f694dfcf83 100644
 --- a/net/can/bcm.c
 +++ b/net/can/bcm.c
-@@ -1216,7 +1216,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+@@ -1225,7 +1225,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
  				err = can_rx_register(dev, op->can_id,
  						      REGMASK(op->can_id),
  						      bcm_rx_handler, op,
@@ -158,7 +159,7 @@ index 21ac75390e3d..5c9407181918 100644
  
  				op->rx_reg_dev = dev;
  				dev_put(dev);
-@@ -1225,7 +1225,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+@@ -1234,7 +1234,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
  		} else
  			err = can_rx_register(NULL, op->can_id,
  					      REGMASK(op->can_id),
@@ -168,7 +169,7 @@ index 21ac75390e3d..5c9407181918 100644
  			/* this bcm rx op is broken -> remove it */
  			list_del(&op->list);
 diff --git a/net/can/gw.c b/net/can/gw.c
-index a54ab0c82104..7056a1a2bb70 100644
+index 455168718c2e..77c8af4047ef 100644
 --- a/net/can/gw.c
 +++ b/net/can/gw.c
 @@ -442,7 +442,7 @@ static inline int cgw_register_filter(struct cgw_job *gwj)

@@ -1,4 +1,4 @@
-From 5593523f968bc86d42a035c6df47d5e0979b5ace Mon Sep 17 00:00:00 2001
+From ec1dcfb6b5c3cfbcd3e07cc6ea6bfa1008b1a32e Mon Sep 17 00:00:00 2001
 From: Ben Hutchings <ben@decadent.org.uk>
 Date: Sat, 4 Feb 2017 16:56:03 +0000
 Subject: [PATCH] pegasus: Use heap buffers for all register access
@@ -17,9 +17,10 @@ Reported-by: Lisandro Damián Nicanor Pérez Meyer <lisandro@debian.org>
 Tested-by: Lisandro Damián Nicanor Pérez Meyer <lisandro@debian.org>
 Signed-off-by: Ben Hutchings <ben@decadent.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/pegasus.c b/drivers/net/usb/pegasus.c
-index 24e803fe9a53..36674484c6fb 100644
+index 9bbe0161a2f4..e02cc5805e9d 100644
 --- a/drivers/net/usb/pegasus.c
 +++ b/drivers/net/usb/pegasus.c
 @@ -126,40 +126,61 @@ static void async_ctrl_callback(struct urb *urb)

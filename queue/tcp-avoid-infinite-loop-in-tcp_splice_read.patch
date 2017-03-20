@@ -1,4 +1,4 @@
-From ccf7abb93af09ad0868ae9033d1ca8108bdaec82 Mon Sep 17 00:00:00 2001
+From 857d9204554b485f7663c9e52b54da2b6b58a5ef Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 3 Feb 2017 14:59:38 -0800
 Subject: [PATCH] tcp: avoid infinite loop in tcp_splice_read()
@@ -21,12 +21,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Dmitry Vyukov  <dvyukov@google.com>
 Cc: Willy Tarreau <w@1wt.eu>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 4a044964da66..0efb4c7f6704 100644
+index c876f5ddc86c..02b5d1f8af2f 100644
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -770,6 +770,12 @@ ssize_t tcp_splice_read(struct socket *sock, loff_t *ppos,
+@@ -772,6 +772,12 @@ ssize_t tcp_splice_read(struct socket *sock, loff_t *ppos,
  				ret = -EAGAIN;
  				break;
  			}

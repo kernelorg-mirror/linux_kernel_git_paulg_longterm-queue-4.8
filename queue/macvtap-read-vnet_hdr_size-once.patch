@@ -1,4 +1,4 @@
-From 837585a5375c38d40361cfe64e6fd11e1addb936 Mon Sep 17 00:00:00 2001
+From a0a02714bd3a2e727fc3bfc406701f51b96290bd Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Fri, 3 Feb 2017 18:20:49 -0500
 Subject: [PATCH] macvtap: read vnet_hdr_size once
@@ -17,13 +17,14 @@ Signed-off-by: Willem de Bruijn <willemb@google.com>
 Suggested-by: Eric Dumazet <edumazet@google.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/macvtap.c b/drivers/net/macvtap.c
-index 402618565838..c27011bbe30c 100644
+index 070e3290aa6e..f4d7d9340b49 100644
 --- a/drivers/net/macvtap.c
 +++ b/drivers/net/macvtap.c
-@@ -681,7 +681,7 @@ static ssize_t macvtap_get_user(struct macvtap_queue *q, struct msghdr *m,
- 	size_t linear;
+@@ -676,7 +676,7 @@ static ssize_t macvtap_get_user(struct macvtap_queue *q, struct msghdr *m,
+ 	ssize_t n;
  
  	if (q->flags & IFF_VNET_HDR) {
 -		vnet_hdr_len = q->vnet_hdr_sz;
@@ -31,7 +32,7 @@ index 402618565838..c27011bbe30c 100644
  
  		err = -EINVAL;
  		if (len < vnet_hdr_len)
-@@ -820,7 +820,7 @@ static ssize_t macvtap_put_user(struct macvtap_queue *q,
+@@ -817,7 +817,7 @@ static ssize_t macvtap_put_user(struct macvtap_queue *q,
  
  	if (q->flags & IFF_VNET_HDR) {
  		struct virtio_net_hdr vnet_hdr;

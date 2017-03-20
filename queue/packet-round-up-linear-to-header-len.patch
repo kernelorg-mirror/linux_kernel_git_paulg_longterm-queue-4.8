@@ -1,4 +1,4 @@
-From 57031eb794906eea4e1c7b31dc1e2429c0af0c66 Mon Sep 17 00:00:00 2001
+From c3ad8ccb007c3b4d9daf33a80f13741a7be80653 Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Tue, 7 Feb 2017 15:57:21 -0500
 Subject: [PATCH] packet: round up linear to header len
@@ -20,12 +20,13 @@ Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 3d555c79a7b5..d56ee46b11fc 100644
+index dd2332390c45..b0a6ab30d8e2 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -2755,7 +2755,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+@@ -2813,7 +2813,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
  	struct virtio_net_hdr vnet_hdr = { 0 };
  	int offset = 0;
  	struct packet_sock *po = pkt_sk(sk);
@@ -34,7 +35,7 @@ index 3d555c79a7b5..d56ee46b11fc 100644
  	int extra_len = 0;
  
  	/*
-@@ -2816,8 +2816,9 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+@@ -2874,8 +2874,9 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
  	err = -ENOBUFS;
  	hlen = LL_RESERVED_SPACE(dev);
  	tlen = dev->needed_tailroom;

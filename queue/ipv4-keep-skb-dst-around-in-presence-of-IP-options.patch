@@ -1,4 +1,4 @@
-From 34b2cef20f19c87999fff3da4071e66937db9644 Mon Sep 17 00:00:00 2001
+From 5d08711e0189990cf3160489187e6086f9c43430 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 4 Feb 2017 11:16:52 -0800
 Subject: [PATCH] ipv4: keep skb->dst around in presence of IP options
@@ -20,12 +20,13 @@ Fixes: d826eb14ecef ("ipv4: PKTINFO doesnt need dst reference")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-index 53ae0c6315ad..900011709e3b 100644
+index 193ee7ba3e22..3cb3a290ed4c 100644
 --- a/net/ipv4/ip_sockglue.c
 +++ b/net/ipv4/ip_sockglue.c
-@@ -1238,7 +1238,14 @@ void ipv4_pktinfo_prepare(const struct sock *sk, struct sk_buff *skb)
+@@ -1212,7 +1212,14 @@ void ipv4_pktinfo_prepare(const struct sock *sk, struct sk_buff *skb)
  		pktinfo->ipi_ifindex = 0;
  		pktinfo->ipi_spec_dst.s_addr = 0;
  	}

@@ -1,4 +1,4 @@
-From 382e1eea2d983cd2343482c6a638f497bb44a636 Mon Sep 17 00:00:00 2001
+From e639fd86d36cd37770fc31a1e2dfe24cd868a16f Mon Sep 17 00:00:00 2001
 From: Florian Fainelli <f.fainelli@gmail.com>
 Date: Tue, 7 Feb 2017 23:10:13 -0800
 Subject: [PATCH] net: dsa: Do not destroy invalid network devices
@@ -14,9 +14,10 @@ unitialized network device, causing crashes in dsa_slave_destroy().
 Fixes: 83c0afaec7b7 ("net: dsa: Add new binding implementation")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/dsa/dsa2.c b/net/dsa/dsa2.c
-index da3862124545..0f99297b2fb3 100644
+index 4b72315ae704..b84ce4526ed8 100644
 --- a/net/dsa/dsa2.c
 +++ b/net/dsa/dsa2.c
 @@ -273,6 +273,7 @@ static int dsa_user_port_apply(struct device_node *port, u32 index,

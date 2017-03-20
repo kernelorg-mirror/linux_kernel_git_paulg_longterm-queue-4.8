@@ -1,4 +1,4 @@
-From 2d6a0e9de03ee658a9adc3bfb2f0ca55dff1e478 Mon Sep 17 00:00:00 2001
+From 62cbed252cf7830357e2bd7f5a15dc95e4bbaf31 Mon Sep 17 00:00:00 2001
 From: Ben Hutchings <ben@decadent.org.uk>
 Date: Sat, 4 Feb 2017 16:57:04 +0000
 Subject: [PATCH] catc: Use heap buffer for memory size test
@@ -11,12 +11,13 @@ works on x86_64 (with VMAP_STACK enabled as per default).
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Ben Hutchings <ben@decadent.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/catc.c b/drivers/net/usb/catc.c
-index 985909eab72c..0acc9b640419 100644
+index 5ce84c9c9255..40864159021d 100644
 --- a/drivers/net/usb/catc.c
 +++ b/drivers/net/usb/catc.c
-@@ -776,7 +776,7 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
+@@ -777,7 +777,7 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
  	struct net_device *netdev;
  	struct catc *catc;
  	u8 broadcast[ETH_ALEN];
@@ -25,7 +26,7 @@ index 985909eab72c..0acc9b640419 100644
  
  	if (usb_set_interface(usbdev,
  			intf->altsetting->desc.bInterfaceNumber, 1)) {
-@@ -840,15 +840,24 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
+@@ -841,15 +841,24 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
                  catc->irq_buf, 2, catc_irq_done, catc, 1);
  
  	if (!catc->is_f5u011) {
@@ -56,7 +57,7 @@ index 985909eab72c..0acc9b640419 100644
  		case 0x12345678:
  			catc_set_reg(catc, TxBufCount, 8);
  			catc_set_reg(catc, RxBufCount, 32);
-@@ -863,6 +872,8 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
+@@ -864,6 +873,8 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
  			dev_dbg(dev, "32k Memory\n");
  			break;
  		}

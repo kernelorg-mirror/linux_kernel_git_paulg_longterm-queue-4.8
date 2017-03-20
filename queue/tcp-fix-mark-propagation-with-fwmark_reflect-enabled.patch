@@ -1,4 +1,4 @@
-From bf99b4ded5f8a4767dbb9d180626f06c51f9881f Mon Sep 17 00:00:00 2001
+From 553ec463896af0cb872bff2880124935f2a5ebca Mon Sep 17 00:00:00 2001
 From: Pau Espin Pedrol <pespin.shar@gmail.com>
 Date: Fri, 6 Jan 2017 20:33:28 +0100
 Subject: [PATCH] tcp: fix mark propagation with fwmark_reflect enabled
@@ -15,12 +15,13 @@ Fixes: e110861f8609 ("net: add a sysctl to reflect the fwmark on replies")
 Cc: Lorenzo Colitti <lorenzo@google.com>
 Signed-off-by: Pau Espin Pedrol <pau.espin@tessares.net>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
-index fac275c48108..b67719f45953 100644
+index f4790c30c543..493d6f70e405 100644
 --- a/net/ipv4/ip_output.c
 +++ b/net/ipv4/ip_output.c
-@@ -1629,6 +1629,7 @@ void ip_send_unicast_reply(struct sock *sk, struct sk_buff *skb,
+@@ -1588,6 +1588,7 @@ void ip_send_unicast_reply(struct sock *sk, struct sk_buff *skb,
  	sk->sk_protocol = ip_hdr(skb)->protocol;
  	sk->sk_bound_dev_if = arg->bound_dev_if;
  	sk->sk_sndbuf = sysctl_wmem_default;
@@ -29,10 +30,10 @@ index fac275c48108..b67719f45953 100644
  			     len, 0, &ipc, &rt, MSG_DONTWAIT);
  	if (unlikely(err)) {
 diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 73bc8fc68acd..2b20622a5824 100644
+index 71e9fd9eac79..c8ed64694b4d 100644
 --- a/net/ipv6/tcp_ipv6.c
 +++ b/net/ipv6/tcp_ipv6.c
-@@ -840,6 +840,7 @@ static void tcp_v6_send_response(const struct sock *sk, struct sk_buff *skb, u32
+@@ -836,6 +836,7 @@ static void tcp_v6_send_response(const struct sock *sk, struct sk_buff *skb, u32
  	dst = ip6_dst_lookup_flow(ctl_sk, &fl6, NULL);
  	if (!IS_ERR(dst)) {
  		skb_dst_set(buff, dst);

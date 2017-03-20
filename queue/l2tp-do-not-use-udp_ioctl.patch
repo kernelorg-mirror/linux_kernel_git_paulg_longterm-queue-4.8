@@ -1,4 +1,4 @@
-From 72fb96e7bdbbdd4421b0726992496531060f3636 Mon Sep 17 00:00:00 2001
+From 1e13e2f5e2116fa075fabbe7189f87fe260e6d6f Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Thu, 9 Feb 2017 16:15:52 -0800
 Subject: [PATCH] l2tp: do not use udp_ioctl()
@@ -26,12 +26,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Acked-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/l2tp/l2tp_core.h b/net/l2tp/l2tp_core.h
-index 8f560f7140a0..aebf281d09ee 100644
+index 5871537af387..763e8e241ce3 100644
 --- a/net/l2tp/l2tp_core.h
 +++ b/net/l2tp/l2tp_core.h
-@@ -263,6 +263,7 @@ int l2tp_xmit_skb(struct l2tp_session *session, struct sk_buff *skb,
+@@ -273,6 +273,7 @@ int l2tp_xmit_skb(struct l2tp_session *session, struct sk_buff *skb,
  int l2tp_nl_register_ops(enum l2tp_pwtype pw_type,
  			 const struct l2tp_nl_cmd_ops *ops);
  void l2tp_nl_unregister_ops(enum l2tp_pwtype pw_type);
@@ -40,7 +41,7 @@ index 8f560f7140a0..aebf281d09ee 100644
  /* Session reference counts. Incremented when code obtains a reference
   * to a session.
 diff --git a/net/l2tp/l2tp_ip.c b/net/l2tp/l2tp_ip.c
-index 3d73278b86ca..28c21546d5b6 100644
+index d0e906d39642..445b7cd0826a 100644
 --- a/net/l2tp/l2tp_ip.c
 +++ b/net/l2tp/l2tp_ip.c
 @@ -11,6 +11,7 @@
@@ -51,7 +52,7 @@ index 3d73278b86ca..28c21546d5b6 100644
  #include <linux/icmp.h>
  #include <linux/module.h>
  #include <linux/skbuff.h>
-@@ -553,6 +554,30 @@ out:
+@@ -555,6 +556,30 @@ out:
  	return err ? err : copied;
  }
  
@@ -82,7 +83,7 @@ index 3d73278b86ca..28c21546d5b6 100644
  static struct proto l2tp_ip_prot = {
  	.name		   = "L2TP/IP",
  	.owner		   = THIS_MODULE,
-@@ -561,7 +586,7 @@ static struct proto l2tp_ip_prot = {
+@@ -563,7 +588,7 @@ static struct proto l2tp_ip_prot = {
  	.bind		   = l2tp_ip_bind,
  	.connect	   = l2tp_ip_connect,
  	.disconnect	   = l2tp_ip_disconnect,
@@ -92,10 +93,10 @@ index 3d73278b86ca..28c21546d5b6 100644
  	.setsockopt	   = ip_setsockopt,
  	.getsockopt	   = ip_getsockopt,
 diff --git a/net/l2tp/l2tp_ip6.c b/net/l2tp/l2tp_ip6.c
-index 331ccf5a7bad..f47c45250f86 100644
+index b9c6a412b806..397c2e8c0b55 100644
 --- a/net/l2tp/l2tp_ip6.c
 +++ b/net/l2tp/l2tp_ip6.c
-@@ -722,7 +722,7 @@ static struct proto l2tp_ip6_prot = {
+@@ -724,7 +724,7 @@ static struct proto l2tp_ip6_prot = {
  	.bind		   = l2tp_ip6_bind,
  	.connect	   = l2tp_ip6_connect,
  	.disconnect	   = l2tp_ip6_disconnect,

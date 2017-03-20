@@ -1,4 +1,4 @@
-From 0a764db103376cf69d04449b10688f3516cc0b88 Mon Sep 17 00:00:00 2001
+From b486cc59104782a51b9cf22641b71c01538d82d7 Mon Sep 17 00:00:00 2001
 From: Alexey Brodkin <Alexey.Brodkin@synopsys.com>
 Date: Fri, 27 Jan 2017 15:24:43 +0300
 Subject: [PATCH] stmmac: Discard masked flags in interrupt status register
@@ -40,9 +40,10 @@ Cc: David Miller <davem@davemloft.net>
 Cc: Alexandre Torgue <alexandre.torgue@gmail.com>
 Cc: Vineet Gupta <vgupta@synopsys.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
-index be3c91c7f211..5484fd726d5a 100644
+index 885a5e64519d..83c299eb3e19 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
 @@ -305,8 +305,12 @@ static int dwmac1000_irq_status(struct mac_device_info *hw,

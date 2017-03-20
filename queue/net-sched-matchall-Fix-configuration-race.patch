@@ -1,4 +1,4 @@
-From fd62d9f5c575f0792f150109f1fd24a0d4b3f854 Mon Sep 17 00:00:00 2001
+From 53ecacbd1965eb8d943433c8f53c5c6a7bf08f93 Mon Sep 17 00:00:00 2001
 From: Yotam Gigi <yotamg@mellanox.com>
 Date: Tue, 31 Jan 2017 15:14:29 +0200
 Subject: [PATCH] net/sched: matchall: Fix configuration race
@@ -21,6 +21,7 @@ Reported-by: Daniel Borkmann <daniel@iogearbox.net>
 Signed-off-by: Yotam Gigi <yotamg@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sched/cls_matchall.c b/net/sched/cls_matchall.c
 index f935429bd5ef..b12bc2abea93 100644

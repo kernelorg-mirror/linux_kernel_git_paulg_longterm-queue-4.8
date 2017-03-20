@@ -1,4 +1,4 @@
-From bd4ce941c8d5b862b2f83364be5dbe8fc8ab48f8 Mon Sep 17 00:00:00 2001
+From f75a9cfe1bb3c4131017e809c46e066a24d25ae3 Mon Sep 17 00:00:00 2001
 From: Benjamin Poirier <bpoirier@suse.com>
 Date: Mon, 6 Feb 2017 10:14:31 -0800
 Subject: [PATCH] mlx4: Invoke softirqs after napi_reschedule
@@ -19,12 +19,13 @@ Signed-off-by: Benjamin Poirier <bpoirier@suse.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Reviewed-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/en_rx.c b/drivers/net/ethernet/mellanox/mlx4/en_rx.c
-index eac527e25ec9..cc003fdf0ed9 100644
+index 2040dad8611d..134370869cef 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/en_rx.c
 +++ b/drivers/net/ethernet/mellanox/mlx4/en_rx.c
-@@ -514,8 +514,11 @@ void mlx4_en_recover_from_oom(struct mlx4_en_priv *priv)
+@@ -506,8 +506,11 @@ void mlx4_en_recover_from_oom(struct mlx4_en_priv *priv)
  		return;
  
  	for (ring = 0; ring < priv->rx_ring_num; ring++) {

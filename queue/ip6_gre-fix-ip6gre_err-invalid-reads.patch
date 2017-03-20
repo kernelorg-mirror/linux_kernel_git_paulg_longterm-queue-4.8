@@ -1,4 +1,4 @@
-From 7892032cfe67f4bde6fc2ee967e45a8fbaf33756 Mon Sep 17 00:00:00 2001
+From e63ada4e05959ced12e78792158c4959ea7f7f93 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 4 Feb 2017 23:18:55 -0800
 Subject: [PATCH] ip6_gre: fix ip6gre_err() invalid reads
@@ -23,9 +23,10 @@ Fixes: c12b395a4664 ("gre: Support GRE over IPv6")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 558631860d91..630b73be5999 100644
+index edc3daab354e..d4883d6a3d91 100644
 --- a/net/ipv6/ip6_gre.c
 +++ b/net/ipv6/ip6_gre.c
 @@ -367,35 +367,37 @@ static void ip6gre_tunnel_uninit(struct net_device *dev)

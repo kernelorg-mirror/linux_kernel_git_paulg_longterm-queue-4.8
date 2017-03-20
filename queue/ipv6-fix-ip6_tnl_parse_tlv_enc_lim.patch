@@ -1,4 +1,4 @@
-From fbfa743a9d2a0ffa24251764f10afc13eb21e739 Mon Sep 17 00:00:00 2001
+From c76fdc229a543572007c539f72ae1d89340e3e55 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Mon, 23 Jan 2017 16:43:06 -0800
 Subject: [PATCH] ipv6: fix ip6_tnl_parse_tlv_enc_lim()
@@ -20,12 +20,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Dmitry Vyukov  <dvyukov@google.com>
 Cc: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-index 02923f956ac8..ff8ee06491c3 100644
+index 4e0502818c27..f804e408a0ee 100644
 --- a/net/ipv6/ip6_tunnel.c
 +++ b/net/ipv6/ip6_tunnel.c
-@@ -400,18 +400,19 @@ ip6_tnl_dev_uninit(struct net_device *dev)
+@@ -389,18 +389,19 @@ ip6_tnl_dev_uninit(struct net_device *dev)
  
  __u16 ip6_tnl_parse_tlv_enc_lim(struct sk_buff *skb, __u8 *raw)
  {
@@ -52,7 +53,7 @@ index 02923f956ac8..ff8ee06491c3 100644
  		if (nexthdr == NEXTHDR_FRAGMENT) {
  			struct frag_hdr *frag_hdr = (struct frag_hdr *) hdr;
  			if (frag_hdr->frag_off)
-@@ -422,20 +423,29 @@ __u16 ip6_tnl_parse_tlv_enc_lim(struct sk_buff *skb, __u8 *raw)
+@@ -411,20 +412,29 @@ __u16 ip6_tnl_parse_tlv_enc_lim(struct sk_buff *skb, __u8 *raw)
  		} else {
  			optlen = ipv6_optlen(hdr);
  		}
@@ -86,7 +87,7 @@ index 02923f956ac8..ff8ee06491c3 100644
  				/* else jump to next option */
  				if (tel->type)
  					i += tel->length + 2;
-@@ -443,7 +453,7 @@ __u16 ip6_tnl_parse_tlv_enc_lim(struct sk_buff *skb, __u8 *raw)
+@@ -432,7 +442,7 @@ __u16 ip6_tnl_parse_tlv_enc_lim(struct sk_buff *skb, __u8 *raw)
  					i++;
  			}
  		}

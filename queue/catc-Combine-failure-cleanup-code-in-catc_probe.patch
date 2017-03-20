@@ -1,4 +1,4 @@
-From d41149145f98fe26dcd0bfd1d6cc095e6e041418 Mon Sep 17 00:00:00 2001
+From f5db3c52d46db31e0bb135c0c47f55152bd58f85 Mon Sep 17 00:00:00 2001
 From: Ben Hutchings <ben@decadent.org.uk>
 Date: Sat, 4 Feb 2017 16:56:56 +0000
 Subject: [PATCH] catc: Combine failure cleanup code in catc_probe()
@@ -7,12 +7,13 @@ commit d41149145f98fe26dcd0bfd1d6cc095e6e041418 upstream.
 
 Signed-off-by: Ben Hutchings <ben@decadent.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/catc.c b/drivers/net/usb/catc.c
-index 3daa41bdd4ea..985909eab72c 100644
+index d9ca05d3ac8e..5ce84c9c9255 100644
 --- a/drivers/net/usb/catc.c
 +++ b/drivers/net/usb/catc.c
-@@ -776,7 +776,7 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
+@@ -777,7 +777,7 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
  	struct net_device *netdev;
  	struct catc *catc;
  	u8 broadcast[ETH_ALEN];
@@ -21,7 +22,7 @@ index 3daa41bdd4ea..985909eab72c 100644
  
  	if (usb_set_interface(usbdev,
  			intf->altsetting->desc.bInterfaceNumber, 1)) {
-@@ -811,12 +811,8 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
+@@ -812,12 +812,8 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
  	if ((!catc->ctrl_urb) || (!catc->tx_urb) || 
  	    (!catc->rx_urb) || (!catc->irq_urb)) {
  		dev_err(&intf->dev, "No free urbs available.\n");
@@ -36,7 +37,7 @@ index 3daa41bdd4ea..985909eab72c 100644
  	}
  
  	/* The F5U011 has the same vendor/product as the netmate but a device version of 0x130 */
-@@ -913,16 +909,21 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
+@@ -914,16 +910,21 @@ static int catc_probe(struct usb_interface *intf, const struct usb_device_id *id
  	usb_set_intfdata(intf, catc);
  
  	SET_NETDEV_DEV(netdev, &intf->dev);

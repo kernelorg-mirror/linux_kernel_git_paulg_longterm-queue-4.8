@@ -1,4 +1,4 @@
-From 5fa8bbda38c668e56b0c6cdecced2eac2fe36dec Mon Sep 17 00:00:00 2001
+From 934ad2a456efd04ca3bcba695ea626e364a17153 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Thu, 2 Feb 2017 10:31:35 -0800
 Subject: [PATCH] net: use a work queue to defer net_disable_timestamp() work
@@ -155,12 +155,13 @@ Suggested-by: Cong Wang <xiyou.wangcong@gmail.com>
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 7f218e095361..29101c98399f 100644
+index 05c6cbad6d42..0913c32c0b9b 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -1695,24 +1695,19 @@ EXPORT_SYMBOL_GPL(net_dec_egress_queue);
+@@ -1696,24 +1696,19 @@ EXPORT_SYMBOL_GPL(net_dec_egress_queue);
  
  static struct static_key netstamp_needed __read_mostly;
  #ifdef HAVE_JUMP_LABEL
@@ -193,7 +194,7 @@ index 7f218e095361..29101c98399f 100644
  	static_key_slow_inc(&netstamp_needed);
  }
  EXPORT_SYMBOL(net_enable_timestamp);
-@@ -1720,12 +1715,12 @@ EXPORT_SYMBOL(net_enable_timestamp);
+@@ -1721,12 +1716,12 @@ EXPORT_SYMBOL(net_enable_timestamp);
  void net_disable_timestamp(void)
  {
  #ifdef HAVE_JUMP_LABEL

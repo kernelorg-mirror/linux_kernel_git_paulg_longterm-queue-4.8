@@ -1,4 +1,4 @@
-From 7926aff5c57b577ab0f43364ff0c59d968f6a414 Mon Sep 17 00:00:00 2001
+From 7d67d4f96425f29e2863bf34e01de88de05d1353 Mon Sep 17 00:00:00 2001
 From: Ben Hutchings <ben@decadent.org.uk>
 Date: Sat, 4 Feb 2017 16:56:32 +0000
 Subject: [PATCH] rtl8150: Use heap buffers for all register access
@@ -11,9 +11,10 @@ works on x86_64 (with VMAP_STACK enabled as per default).
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Ben Hutchings <ben@decadent.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/rtl8150.c b/drivers/net/usb/rtl8150.c
-index 95b7bd0d7abc..c81c79110cef 100644
+index 7c72bfac89d0..dc4f7ea95c9b 100644
 --- a/drivers/net/usb/rtl8150.c
 +++ b/drivers/net/usb/rtl8150.c
 @@ -155,16 +155,36 @@ static const char driver_name [] = "rtl8150";

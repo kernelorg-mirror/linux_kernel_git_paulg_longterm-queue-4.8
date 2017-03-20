@@ -1,4 +1,4 @@
-From 1666d49e1d416fcc2cce708242a52fe3317ea8ba Mon Sep 17 00:00:00 2001
+From 5a6f54510a5c2c2f6a100a963ffe1e7143bbea50 Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Thu, 12 Jan 2017 21:19:37 +0800
 Subject: [PATCH] mld: do not remove mld souce list info when set link down
@@ -19,9 +19,10 @@ because ipv6_mc_down() will call igmp6_group_dropped().
 
 Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-index 14a3903f1c82..7139fffd61b6 100644
+index d64ee7e83664..961455d995dc 100644
 --- a/net/ipv6/mcast.c
 +++ b/net/ipv6/mcast.c
 @@ -81,7 +81,7 @@ static void mld_gq_timer_expire(unsigned long data);
@@ -33,7 +34,7 @@ index 14a3903f1c82..7139fffd61b6 100644
  static void mld_clear_delrec(struct inet6_dev *idev);
  static bool mld_in_v1_mode(const struct inet6_dev *idev);
  static int sf_setstate(struct ifmcaddr6 *pmc);
-@@ -692,9 +692,9 @@ static void igmp6_group_dropped(struct ifmcaddr6 *mc)
+@@ -685,9 +685,9 @@ static void igmp6_group_dropped(struct ifmcaddr6 *mc)
  			dev_mc_del(dev, buf);
  	}
  
@@ -45,7 +46,7 @@ index 14a3903f1c82..7139fffd61b6 100644
  
  	if (!mc->idev->dead)
  		igmp6_leave_group(mc);
-@@ -702,8 +702,6 @@ static void igmp6_group_dropped(struct ifmcaddr6 *mc)
+@@ -695,8 +695,6 @@ static void igmp6_group_dropped(struct ifmcaddr6 *mc)
  	spin_lock_bh(&mc->mca_lock);
  	if (del_timer(&mc->mca_timer))
  		atomic_dec(&mc->mca_refcnt);
@@ -54,7 +55,7 @@ index 14a3903f1c82..7139fffd61b6 100644
  	spin_unlock_bh(&mc->mca_lock);
  }
  
-@@ -748,10 +746,11 @@ static void mld_add_delrec(struct inet6_dev *idev, struct ifmcaddr6 *im)
+@@ -741,10 +739,11 @@ static void mld_add_delrec(struct inet6_dev *idev, struct ifmcaddr6 *im)
  	spin_unlock_bh(&idev->mc_lock);
  }
  
@@ -68,7 +69,7 @@ index 14a3903f1c82..7139fffd61b6 100644
  
  	spin_lock_bh(&idev->mc_lock);
  	pmc_prev = NULL;
-@@ -768,14 +767,20 @@ static void mld_del_delrec(struct inet6_dev *idev, const struct in6_addr *pmca)
+@@ -761,14 +760,20 @@ static void mld_del_delrec(struct inet6_dev *idev, const struct in6_addr *pmca)
  	}
  	spin_unlock_bh(&idev->mc_lock);
  
@@ -93,7 +94,7 @@ index 14a3903f1c82..7139fffd61b6 100644
  }
  
  static void mld_clear_delrec(struct inet6_dev *idev)
-@@ -904,7 +909,7 @@ int ipv6_dev_mc_inc(struct net_device *dev, const struct in6_addr *addr)
+@@ -897,7 +902,7 @@ int ipv6_dev_mc_inc(struct net_device *dev, const struct in6_addr *addr)
  	mca_get(mc);
  	write_unlock_bh(&idev->lock);
  
@@ -102,7 +103,7 @@ index 14a3903f1c82..7139fffd61b6 100644
  	igmp6_group_added(mc);
  	ma_put(mc);
  	return 0;
-@@ -927,6 +932,7 @@ int __ipv6_dev_mc_dec(struct inet6_dev *idev, const struct in6_addr *addr)
+@@ -920,6 +925,7 @@ int __ipv6_dev_mc_dec(struct inet6_dev *idev, const struct in6_addr *addr)
  				write_unlock_bh(&idev->lock);
  
  				igmp6_group_dropped(ma);
@@ -110,7 +111,7 @@ index 14a3903f1c82..7139fffd61b6 100644
  
  				ma_put(ma);
  				return 0;
-@@ -2501,15 +2507,17 @@ void ipv6_mc_down(struct inet6_dev *idev)
+@@ -2484,15 +2490,17 @@ void ipv6_mc_down(struct inet6_dev *idev)
  	/* Withdraw multicast list */
  
  	read_lock_bh(&idev->lock);
@@ -133,7 +134,7 @@ index 14a3903f1c82..7139fffd61b6 100644
  }
  
  static void ipv6_mc_reset(struct inet6_dev *idev)
-@@ -2531,8 +2539,10 @@ void ipv6_mc_up(struct inet6_dev *idev)
+@@ -2514,8 +2522,10 @@ void ipv6_mc_up(struct inet6_dev *idev)
  
  	read_lock_bh(&idev->lock);
  	ipv6_mc_reset(idev);
@@ -145,7 +146,7 @@ index 14a3903f1c82..7139fffd61b6 100644
  	read_unlock_bh(&idev->lock);
  }
  
-@@ -2565,6 +2575,7 @@ void ipv6_mc_destroy_dev(struct inet6_dev *idev)
+@@ -2548,6 +2558,7 @@ void ipv6_mc_destroy_dev(struct inet6_dev *idev)
  
  	/* Deactivate timers */
  	ipv6_mc_down(idev);
@@ -153,7 +154,7 @@ index 14a3903f1c82..7139fffd61b6 100644
  
  	/* Delete all-nodes address. */
  	/* We cannot call ipv6_dev_mc_dec() directly, our caller in
-@@ -2579,11 +2590,9 @@ void ipv6_mc_destroy_dev(struct inet6_dev *idev)
+@@ -2562,11 +2573,9 @@ void ipv6_mc_destroy_dev(struct inet6_dev *idev)
  	write_lock_bh(&idev->lock);
  	while ((i = idev->mc_list) != NULL) {
  		idev->mc_list = i->next;
