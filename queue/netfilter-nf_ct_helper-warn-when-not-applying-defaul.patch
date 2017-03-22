@@ -1,4 +1,4 @@
-From dfe75ff8ca74f54b0fa5a326a1aa9afa485ed802 Mon Sep 17 00:00:00 2001
+From 206ee18d536a82a5e75ab2a6d3f2a6e09335ddae Mon Sep 17 00:00:00 2001
 From: Jiri Kosina <jkosina@suse.cz>
 Date: Wed, 1 Feb 2017 21:01:54 +0100
 Subject: [PATCH] netfilter: nf_ct_helper: warn when not applying default
@@ -29,12 +29,13 @@ duplication reduced.
 
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_conntrack_helper.c b/net/netfilter/nf_conntrack_helper.c
-index 7341adf7059d..6dc44d9b4190 100644
+index b989b81ac156..183afa681d37 100644
 --- a/net/netfilter/nf_conntrack_helper.c
 +++ b/net/netfilter/nf_conntrack_helper.c
-@@ -188,6 +188,26 @@ nf_ct_helper_ext_add(struct nf_conn *ct,
+@@ -183,6 +183,26 @@ nf_ct_helper_ext_add(struct nf_conn *ct,
  }
  EXPORT_SYMBOL_GPL(nf_ct_helper_ext_add);
  
@@ -61,7 +62,7 @@ index 7341adf7059d..6dc44d9b4190 100644
  int __nf_ct_try_assign_helper(struct nf_conn *ct, struct nf_conn *tmpl,
  			      gfp_t flags)
  {
-@@ -213,21 +233,14 @@ int __nf_ct_try_assign_helper(struct nf_conn *ct, struct nf_conn *tmpl,
+@@ -209,21 +229,14 @@ int __nf_ct_try_assign_helper(struct nf_conn *ct, struct nf_conn *tmpl,
  	}
  
  	help = nfct_help(ct);
@@ -79,12 +80,12 @@ index 7341adf7059d..6dc44d9b4190 100644
  	if (helper == NULL) {
 -		if (help)
 -			RCU_INIT_POINTER(help->helper, NULL);
--		return 0;
+-		goto out;
 +		helper = nf_ct_lookup_helper(ct, net);
 +		if (helper == NULL) {
 +			if (help)
 +				RCU_INIT_POINTER(help->helper, NULL);
-+			return 0;
++			goto out;
 +		}
  	}
  
