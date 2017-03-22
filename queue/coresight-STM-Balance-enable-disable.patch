@@ -1,4 +1,4 @@
-From 4474f4c40a9c607c7317e686b23619b7b768004f Mon Sep 17 00:00:00 2001
+From a7780e5b573f16e93e99382cd3f2385e0623b5f9 Mon Sep 17 00:00:00 2001
 From: Suzuki K Poulose <suzuki.poulose@arm.com>
 Date: Mon, 16 Jan 2017 18:00:00 +0000
 Subject: [PATCH] coresight: STM: Balance enable/disable
@@ -69,20 +69,21 @@ Reviewed-by: Chunyan Zhang <zhang.chunyan@linaro.org>
 Reported-by: Robert Walker <robert.walker@arm.com>
 Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwtracing/coresight/coresight-stm.c b/drivers/hwtracing/coresight/coresight-stm.c
-index e4c55c5f9988..93fc26f01bab 100644
+index 73be58a11e4f..d4a5b6e9cba9 100644
 --- a/drivers/hwtracing/coresight/coresight-stm.c
 +++ b/drivers/hwtracing/coresight/coresight-stm.c
-@@ -356,7 +356,7 @@ static void stm_generic_unlink(struct stm_data *stm_data,
+@@ -353,7 +353,7 @@ static void stm_generic_unlink(struct stm_data *stm_data,
  	if (!drvdata || !drvdata->csdev)
  		return;
  
--	stm_disable(drvdata->csdev, NULL);
+-	stm_disable(drvdata->csdev);
 +	coresight_disable(drvdata->csdev);
  }
  
- static phys_addr_t
+ static long stm_generic_set_options(struct stm_data *stm_data,
 -- 
 2.12.0
 
