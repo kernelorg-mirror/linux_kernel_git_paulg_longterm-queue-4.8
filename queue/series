@@ -1,5 +1,5 @@
 vfs-fix-uninitialized-flags-in-splice_to_pipe.patch
-siano-make-it-work-again-with-CONFIG_VMAP_STACK.patch
+media-siano-make-it-work-again-with-CONFIG_VMAP_STAC.patch
 fuse-fix-use-after-free-issue-in-fuse_dev_do_read.patch
 mmc-core-fix-multi-bit-bus-width-without-high-speed-.patch
 powerpc-64-Disable-use-of-radix-under-a-hypervisor.patch
