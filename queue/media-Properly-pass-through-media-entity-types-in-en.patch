@@ -1,8 +1,8 @@
-From 98d85f3cb912fde14593ead54dea4c1a00b3966f Mon Sep 17 00:00:00 2001
+From 7b4aa4343e9df9c9bc6bee714eb36324e738f7ad Mon Sep 17 00:00:00 2001
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
 Date: Mon, 2 Jan 2017 08:32:47 -0200
-Subject: [PATCH] [media] media: Properly pass through media entity types in
- entity enumeration
+Subject: [PATCH] media: Properly pass through media entity types in entity
+ enumeration
 
 commit 98d85f3cb912fde14593ead54dea4c1a00b3966f upstream.
 
@@ -18,19 +18,20 @@ Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Acked-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Cc: stable@vger.kernel.org # For v4.5 and up
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/media-device.c b/drivers/media/media-device.c
-index 8756275e9fc4..892745663765 100644
+index 1795abeda658..8fda02a5e35b 100644
 --- a/drivers/media/media-device.c
 +++ b/drivers/media/media-device.c
-@@ -130,7 +130,7 @@ static long media_device_enum_entities(struct media_device *mdev,
+@@ -137,7 +137,7 @@ static long media_device_enum_entities(struct media_device *mdev,
  	 * old range.
  	 */
  	if (ent->function < MEDIA_ENT_F_OLD_BASE ||
 -	    ent->function > MEDIA_ENT_T_DEVNODE_UNKNOWN) {
 +	    ent->function > MEDIA_ENT_F_TUNER) {
  		if (is_media_entity_v4l2_subdev(ent))
- 			entd->type = MEDIA_ENT_F_V4L2_SUBDEV_UNKNOWN;
+ 			u_ent.type = MEDIA_ENT_F_V4L2_SUBDEV_UNKNOWN;
  		else if (ent->function != MEDIA_ENT_F_IO_V4L)
 -- 
 2.12.0

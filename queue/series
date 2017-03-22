@@ -53,11 +53,10 @@ MIPS-Fix-is_jump_ins-handling-of-16b-microMIPS-instr.patch
 MIPS-Calculate-microMIPS-ra-properly-when-unwinding-.patch
 MIPS-Handle-microMIPS-jumps-in-the-same-way-as-MIPS3.patch
 mmc-sdhci-acpi-support-deferred-probe.patch
-am437x-vpfe-always-assign-bpp-variable.patch
-uvcvideo-Fix-a-wrong-macro.patch
+media-am437x-vpfe-always-assign-bpp-variable.patch
+media-uvcvideo-Fix-a-wrong-macro.patch
 media-fix-dm1105.c-build-error.patch
-cxd2820r-fix-gpio-null-pointer-dereference.patch
-lirc_dev-LIRC_-G-S-ET_REC_MODE-do-not-work.patch
+media-lirc_dev-LIRC_-G-S-ET_REC_MODE-do-not-work.patch
 media-Properly-pass-through-media-entity-types-in-en.patch
 ext4-fix-deadlock-between-inline_data-and-ext4_expan.patch
 spi-s3c64xx-fix-inconsistency-between-binding-and-dr.patch
