@@ -111,7 +111,6 @@ ext4-fix-inline-data-error-paths.patch
 ext4-preserve-the-needs_recovery-flag-when-the-journ.patch
 ext4-return-EROFS-if-device-is-r-o-and-journal-repla.patch
 samples-seccomp-fix-64-bit-comparison-macros.patch
-ath10k-fix-boot-failure-in-UTF-mode-testmode.patch
 ath5k-drop-bogus-warning-on-drv_set_key-with-unsuppo.patch
 ath9k-fix-race-condition-in-enabling-disabling-IRQs.patch
 ath9k-use-correct-OTP-register-offsets-for-the-AR934.patch
