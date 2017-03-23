@@ -1,4 +1,4 @@
-From c421530bf848604e97d0785a03b3fe2c62775083 Mon Sep 17 00:00:00 2001
+From cb6c7b45c216965a5d30b4c1d85bb6045cf44adb Mon Sep 17 00:00:00 2001
 From: Raghava Aditya Renukunta <RaghavaAditya.Renukunta@microsemi.com>
 Date: Thu, 16 Feb 2017 12:51:21 -0800
 Subject: [PATCH] scsi: aacraid: Reorder Adapter status check
@@ -20,12 +20,13 @@ Signed-off-by: Raghava Aditya Renukunta <RaghavaAditya.Renukunta@microsemi.com>
 Reviewed-by: David Carroll <David.Carroll@microsemi.com>
 Reviewed-by: Johannes Thumshirn <jthumshirn@suse.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/aacraid/src.c b/drivers/scsi/aacraid/src.c
-index 9b11e1a6cc75..71aaabde6b57 100644
+index 28f8b8a1b8a4..2cdc9f825486 100644
 --- a/drivers/scsi/aacraid/src.c
 +++ b/drivers/scsi/aacraid/src.c
-@@ -437,16 +437,23 @@ static int aac_src_check_health(struct aac_dev *dev)
+@@ -414,16 +414,23 @@ static int aac_src_check_health(struct aac_dev *dev)
  	u32 status = src_readl(dev, MUnit.OMR);
  
  	/*
@@ -53,7 +54,7 @@ index 9b11e1a6cc75..71aaabde6b57 100644
  	/*
  	 *	Wait for the adapter to be up and running.
  	 */
-@@ -456,6 +463,12 @@ static int aac_src_check_health(struct aac_dev *dev)
+@@ -433,6 +440,12 @@ static int aac_src_check_health(struct aac_dev *dev)
  	 *	Everything is OK
  	 */
  	return 0;
@@ -65,7 +66,7 @@ index 9b11e1a6cc75..71aaabde6b57 100644
 +	return (status > 16) & 0xFF;
  }
  
- static inline u32 aac_get_vector(struct aac_dev *dev)
+ /**
 -- 
 2.12.0
 
