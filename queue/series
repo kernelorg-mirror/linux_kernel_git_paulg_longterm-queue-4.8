@@ -115,7 +115,6 @@ ath5k-drop-bogus-warning-on-drv_set_key-with-unsuppo.patch
 ath9k-fix-race-condition-in-enabling-disabling-IRQs.patch
 ath9k-use-correct-OTP-register-offsets-for-the-AR934.patch
 PCI-hv-Fix-wslot_to_devfn-to-fix-warnings-on-device-.patch
-Drivers-hv-vmbus-Raise-retry-wait-limits-in-vmbus_po.patch
 perf-callchain-Reference-count-maps.patch
 crypto-testmgr-Pad-aes_ccm_enc_tv_template-vector.patch
 fuse-add-missing-FR_FORCE.patch
@@ -139,9 +138,6 @@ usb-gadget-f_hid-fix-Prevent-accessing-released-memo.patch
 usb-gadget-f_hid-Use-spinlock-instead-of-mutex.patch
 hv-allocate-synic-pages-for-all-present-CPUs.patch
 hv-init-percpu_list-in-hv_synic_alloc.patch
-hv-don-t-reset-hv_context.tsc_page-on-crash.patch
-Drivers-hv-vmbus-Prevent-sending-data-on-a-rescinded.patch
-Drivers-hv-vmbus-Fix-a-rescind-handling-bug.patch
 Drivers-hv-util-kvp-Fix-a-rescind-processing-issue.patch
 Drivers-hv-util-Fcopy-Fix-a-rescind-processing-issue.patch
 Drivers-hv-util-Backup-Fix-a-rescind-processing-issu.patch
