@@ -119,7 +119,6 @@ Drivers-hv-vmbus-Raise-retry-wait-limits-in-vmbus_po.patch
 perf-callchain-Reference-count-maps.patch
 crypto-testmgr-Pad-aes_ccm_enc_tv_template-vector.patch
 fuse-add-missing-FR_FORCE.patch
-x86-pkeys-Check-against-max-pkey-to-avoid-overflows.patch
 arm-arm64-KVM-Enforce-unconditional-flush-to-PoC-whe.patch
 arm64-dma-mapping-Fix-dma_mapping_error-when-bypassi.patch
 arm64-fix-erroneous-__raw_read_system_reg-cases.patch
