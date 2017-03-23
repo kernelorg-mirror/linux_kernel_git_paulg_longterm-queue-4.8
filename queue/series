@@ -84,8 +84,6 @@ mm-page_alloc-fix-nodes-for-reclaim-in-fast-path.patch
 mm-vmpressure-fix-sending-wrong-events-on-underflow.patch
 mm-do-not-access-page-mapping-directly-on-page_endio.patch
 mm-balloon-umount-balloon_mnt-when-removing-vb-devic.patch
-mm-vmscan-cleanup-lru-size-claculations.patch
-mm-vmscan-consider-eligible-zones-in-get_scan_count.patch
 sigaltstack-support-SS_AUTODISARM-for-CONFIG_COMPAT.patch
 ipc-shm-Fix-shmat-mmap-nil-page-protection.patch
 ima-fix-ima_d_path-possible-race-with-rename.patch
