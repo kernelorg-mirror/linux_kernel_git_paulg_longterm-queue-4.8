@@ -1,4 +1,4 @@
-From a974deee477af89411e0f80456bfb344ac433c98 Mon Sep 17 00:00:00 2001
+From 23675d74231f520670440b21b950f4fa3c1ab013 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@primarydata.com>
 Date: Wed, 8 Feb 2017 11:29:46 -0500
 Subject: [PATCH] NFSv4: Fix memory and state leak in _nfs4_open_and_get_state
@@ -13,20 +13,21 @@ Fixes: 3efb9722475e ("NFSv4: Refactor _nfs4_open_and_get_state..")
 Cc: stable@vger.kernel.org # 3.10+
 Signed-off-by: Trond Myklebust <trond.myklebust@primarydata.com>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index aeaa6678b071..45271e5994f0 100644
+index 7cd632d072db..563a5af80a92 100644
 --- a/fs/nfs/nfs4proc.c
 +++ b/fs/nfs/nfs4proc.c
-@@ -2624,6 +2624,7 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
+@@ -2536,6 +2536,7 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
  	ret = PTR_ERR(state);
  	if (IS_ERR(state))
  		goto out;
 +	ctx->state = state;
  	if (server->caps & NFS_CAP_POSIX_LOCK)
  		set_bit(NFS_STATE_POSIX_LOCKS, &state->flags);
- 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_MAY_NOTIFY_LOCK)
-@@ -2649,7 +2650,6 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
+ 
+@@ -2559,7 +2560,6 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
  	if (ret != 0)
  		goto out;
  
