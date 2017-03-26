@@ -168,3 +168,4 @@ powerpc-xmon-Fix-data-breakpoint.patch
 MIPS-IP22-Reformat-inline-assembler-code-to-modern-s.patch
 MIPS-IP22-Fix-build-error-due-to-binutils-2.25-usele.patch
 scsi-lpfc-Correct-WQ-creation-for-pagesize.patch
+Linux-4.8.22.patch
