@@ -1,4 +1,4 @@
-From d77044d142e960f7b5f814a91ecb8bcf86aa552c Mon Sep 17 00:00:00 2001
+From 721704191c98e2070be289b70517581f7f874875 Mon Sep 17 00:00:00 2001
 From: "K. Y. Srinivasan" <kys@microsoft.com>
 Date: Thu, 22 Dec 2016 16:54:03 -0800
 Subject: [PATCH] Drivers: hv: util: Backup: Fix a rescind processing issue
@@ -13,20 +13,21 @@ we can process a new VSS offer from the host. Implement this logic.
 Signed-off-by: K. Y. Srinivasan <kys@microsoft.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hv/hv_snapshot.c b/drivers/hv/hv_snapshot.c
-index eee238cc60bd..4e543dbb731a 100644
+index 3fba14e88f03..b0feddb17170 100644
 --- a/drivers/hv/hv_snapshot.c
 +++ b/drivers/hv/hv_snapshot.c
-@@ -69,6 +69,7 @@ static int dm_reg_value;
+@@ -66,6 +66,7 @@ static int dm_reg_value;
  static const char vss_devname[] = "vmbus/hv_vss";
  static __u8 *recv_buffer;
  static struct hvutil_transport *hvt;
 +static struct completion release_event;
  
+ static void vss_send_op(struct work_struct *dummy);
  static void vss_timeout_func(struct work_struct *dummy);
- static void vss_handle_request(struct work_struct *dummy);
-@@ -345,11 +346,13 @@ static void vss_on_reset(void)
+@@ -325,11 +326,13 @@ static void vss_on_reset(void)
  	if (cancel_delayed_work_sync(&vss_timeout_work))
  		vss_respond_to_host(HV_E_FAIL);
  	vss_transaction.state = HVUTIL_DEVICE_INIT;
@@ -40,9 +41,9 @@ index eee238cc60bd..4e543dbb731a 100644
  	if (vmbus_proto_version < VERSION_WIN8_1) {
  		pr_warn("Integration service 'Backup (volume snapshot)'"
  			" not supported on this host version.\n");
-@@ -382,4 +385,5 @@ void hv_vss_deinit(void)
+@@ -360,4 +363,5 @@ void hv_vss_deinit(void)
  	cancel_delayed_work_sync(&vss_timeout_work);
- 	cancel_work_sync(&vss_handle_request_work);
+ 	cancel_work_sync(&vss_send_op_work);
  	hvutil_transport_destroy(hvt);
 +	wait_for_completion(&release_event);
  }
