@@ -164,9 +164,6 @@ md-linear-fix-a-race-between-linear_add-and-linear_c.patch
 bcma-use-get-put-_device-when-probing-removing-devic.patch
 mtd-nand-ifc-Fix-location-of-eccstat-registers-for-I.patch
 dmaengine-ipu-Make-sure-the-interrupt-routine-checks.patch
-xprtrdma-Fix-Read-chunk-padding.patch
-xprtrdma-Per-connection-pad-optimization.patch
-xprtrdma-Disable-pad-optimization-by-default.patch
 powerpc-xmon-Fix-data-breakpoint.patch
 MIPS-IP22-Reformat-inline-assembler-code-to-modern-s.patch
 MIPS-IP22-Fix-build-error-due-to-binutils-2.25-usele.patch
