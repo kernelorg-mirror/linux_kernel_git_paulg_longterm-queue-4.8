@@ -168,5 +168,3 @@ powerpc-xmon-Fix-data-breakpoint.patch
 MIPS-IP22-Reformat-inline-assembler-code-to-modern-s.patch
 MIPS-IP22-Fix-build-error-due-to-binutils-2.25-usele.patch
 scsi-lpfc-Correct-WQ-creation-for-pagesize.patch
-ceph-update-readpages-osd-request-according-to-size-.patch
-netfilter-conntrack-remove-GC_MAX_EVICTS-break.patch
