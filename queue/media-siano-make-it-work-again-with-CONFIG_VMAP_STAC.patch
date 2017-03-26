@@ -1,4 +1,4 @@
-From f9c85ee67164b37f9296eab3b754e543e4e96a1c Mon Sep 17 00:00:00 2001
+From 067eba800ef14951d6f1d49efd171e24b3bbfff6 Mon Sep 17 00:00:00 2001
 From: Mauro Carvalho Chehab <mchehab@s-opensource.com>
 Date: Tue, 14 Feb 2017 17:47:57 -0200
 Subject: [PATCH] [media] siano: make it work again with CONFIG_VMAP_STACK
@@ -21,9 +21,10 @@ Tested with USB ID 2040:5510: Hauppauge Windham
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/siano/smsusb.c b/drivers/media/usb/siano/smsusb.c
-index a4dcaec31d02..8c1f926567ec 100644
+index c2e25876e93b..18b41b9dc2e4 100644
 --- a/drivers/media/usb/siano/smsusb.c
 +++ b/drivers/media/usb/siano/smsusb.c
 @@ -218,22 +218,30 @@ static int smsusb_start_streaming(struct smsusb_device_t *dev)

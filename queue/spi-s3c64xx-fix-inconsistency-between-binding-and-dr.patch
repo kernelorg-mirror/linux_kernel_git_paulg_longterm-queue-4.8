@@ -1,4 +1,4 @@
-From 379f831a927817c130a62e3ca0082ae685557324 Mon Sep 17 00:00:00 2001
+From 205f8c50f436510bb258c38431e3722181ef2b93 Mon Sep 17 00:00:00 2001
 From: Andi Shyti <andi.shyti@samsung.com>
 Date: Fri, 10 Feb 2017 11:20:19 +0900
 Subject: [PATCH] spi: s3c64xx: fix inconsistency between binding and driver
@@ -20,6 +20,7 @@ Signed-off-by: Andi Shyti <andi.shyti@samsung.com>
 Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi-s3c64xx.c b/drivers/spi/spi-s3c64xx.c
 index 3c09e94cf827..186342b74141 100644

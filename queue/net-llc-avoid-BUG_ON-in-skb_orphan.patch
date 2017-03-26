@@ -1,4 +1,4 @@
-From 8b74d439e1697110c5e5c600643e823eb1dd0762 Mon Sep 17 00:00:00 2001
+From aa86c10f86a6518c76d80c51cd2da1b08b892bef Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sun, 12 Feb 2017 14:03:52 -0800
 Subject: [PATCH] net/llc: avoid BUG_ON() in skb_orphan()
@@ -20,6 +20,7 @@ Fixes: 376c7311bdb6 ("net: add a temporary sanity check in skb_orphan()")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/llc/llc_conn.c b/net/llc/llc_conn.c
 index 3e821daf9dd4..8bc5a1bd2d45 100644

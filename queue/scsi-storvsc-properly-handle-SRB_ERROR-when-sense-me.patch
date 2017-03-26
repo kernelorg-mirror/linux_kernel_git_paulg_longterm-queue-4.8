@@ -1,4 +1,4 @@
-From bba5dc332ec2d3a685cb4dae668c793f6a3713a3 Mon Sep 17 00:00:00 2001
+From 1b19bdf92d0a75ece0749fbf30ef043bf17b89cf Mon Sep 17 00:00:00 2001
 From: Long Li <longli@microsoft.com>
 Date: Wed, 14 Dec 2016 18:46:02 -0800
 Subject: [PATCH] scsi: storvsc: properly handle SRB_ERROR when sense message
@@ -15,12 +15,13 @@ Reviewed-by: K. Y. Srinivasan <kys@microsoft.com>
 Signed-off-by: K. Y. Srinivasan <kys@microsoft.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-index 320938720544..3c92dc2a25a0 100644
+index c193629ac060..5d71a661ee67 100644
 --- a/drivers/scsi/storvsc_drv.c
 +++ b/drivers/scsi/storvsc_drv.c
-@@ -925,6 +925,13 @@ static void storvsc_handle_error(struct vmscsi_request *vm_srb,
+@@ -891,6 +891,13 @@ static void storvsc_handle_error(struct vmscsi_request *vm_srb,
  	switch (SRB_STATUS(vm_srb->srb_status)) {
  	case SRB_STATUS_ERROR:
  		/*

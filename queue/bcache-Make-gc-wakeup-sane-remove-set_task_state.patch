@@ -1,4 +1,4 @@
-From be628be09563f8f6e81929efbd7cf3f45c344416 Mon Sep 17 00:00:00 2001
+From 11b09c53311aad30475338b8d2f0937b0585c26a Mon Sep 17 00:00:00 2001
 From: Kent Overstreet <kent.overstreet@gmail.com>
 Date: Wed, 26 Oct 2016 20:31:17 -0700
 Subject: [PATCH] bcache: Make gc wakeup sane, remove set_task_state()
@@ -6,6 +6,7 @@ Subject: [PATCH] bcache: Make gc wakeup sane, remove set_task_state()
 commit be628be09563f8f6e81929efbd7cf3f45c344416 upstream.
 
 Signed-off-by: Kent Overstreet <kent.overstreet@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/bcache.h b/drivers/md/bcache/bcache.h
 index 6b420a55c745..c3ea03c9a1a8 100644
@@ -31,10 +32,10 @@ index 6b420a55c745..c3ea03c9a1a8 100644
  	/* Number of moving GC bios in flight */
  	struct semaphore	moving_in_flight;
 diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
-index 6fdd8e252760..a43eedd5804d 100644
+index 76f7534d1dd1..2c3695e1fa36 100644
 --- a/drivers/md/bcache/btree.c
 +++ b/drivers/md/bcache/btree.c
-@@ -1757,32 +1757,34 @@ static void bch_btree_gc(struct cache_set *c)
+@@ -1761,32 +1761,34 @@ static void bch_btree_gc(struct cache_set *c)
  	bch_moving_gc(c);
  }
  
@@ -86,7 +87,7 @@ index 6fdd8e252760..a43eedd5804d 100644
  	}
  
  	return 0;
-@@ -1790,11 +1792,10 @@ again:
+@@ -1794,11 +1796,10 @@ again:
  
  int bch_gc_thread_start(struct cache_set *c)
  {
@@ -114,7 +115,7 @@ index 5c391fa01bed..9b80417cd547 100644
  
  #define MAP_DONE	0
 diff --git a/drivers/md/bcache/request.c b/drivers/md/bcache/request.c
-index f49c5417527d..76d20875503c 100644
+index 4b177fe11ebb..46aa2b97a4e9 100644
 --- a/drivers/md/bcache/request.c
 +++ b/drivers/md/bcache/request.c
 @@ -196,10 +196,8 @@ static void bch_data_insert_start(struct closure *cl)
@@ -130,10 +131,10 @@ index f49c5417527d..76d20875503c 100644
  	if (op->bypass)
  		return bch_data_invalidate(cl);
 diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
-index 2fb5bfeb43e2..b33dd3bd104f 100644
+index 849ad441cd76..66669c8f4161 100644
 --- a/drivers/md/bcache/super.c
 +++ b/drivers/md/bcache/super.c
-@@ -1489,6 +1489,7 @@ struct cache_set *bch_cache_set_alloc(struct cache_sb *sb)
+@@ -1491,6 +1491,7 @@ struct cache_set *bch_cache_set_alloc(struct cache_sb *sb)
  	mutex_init(&c->bucket_lock);
  	init_waitqueue_head(&c->btree_cache_wait);
  	init_waitqueue_head(&c->bucket_wait);
@@ -141,7 +142,7 @@ index 2fb5bfeb43e2..b33dd3bd104f 100644
  	sema_init(&c->uuid_write_mutex, 1);
  
  	spin_lock_init(&c->btree_gc_time.lock);
-@@ -1548,6 +1549,7 @@ static void run_cache_set(struct cache_set *c)
+@@ -1550,6 +1551,7 @@ static void run_cache_set(struct cache_set *c)
  
  	for_each_cache(ca, c, i)
  		c->nbuckets += ca->sb.nbuckets;

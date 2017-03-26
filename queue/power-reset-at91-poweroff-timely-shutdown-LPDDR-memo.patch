@@ -1,4 +1,4 @@
-From 0b0408745e7ff24757cbfd571d69026c0ddb803c Mon Sep 17 00:00:00 2001
+From df3985a34468c724c4d8e31baf99d0eefc657ea5 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Tue, 25 Oct 2016 11:37:59 +0200
 Subject: [PATCH] power: reset: at91-poweroff: timely shutdown LPDDR memories
@@ -11,9 +11,10 @@ proper power off sequence is used before shutting down the platform.
 Cc: <stable@vger.kernel.org> # 4.4+
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Signed-off-by: Sebastian Reichel <sre@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/power/reset/Kconfig b/drivers/power/reset/Kconfig
-index abeb77217a21..b8cacccf18c8 100644
+index c74c3f67b8da..02e46bbcf45d 100644
 --- a/drivers/power/reset/Kconfig
 +++ b/drivers/power/reset/Kconfig
 @@ -32,7 +32,7 @@ config POWER_RESET_AT91_RESET
@@ -26,7 +27,7 @@ index abeb77217a21..b8cacccf18c8 100644
  	help
  	  This driver supports the alternate shutdown controller for some Atmel
 diff --git a/drivers/power/reset/at91-poweroff.c b/drivers/power/reset/at91-poweroff.c
-index a85dd4d233af..c6c3beea72f9 100644
+index e9e24df35f26..2579f025b90b 100644
 --- a/drivers/power/reset/at91-poweroff.c
 +++ b/drivers/power/reset/at91-poweroff.c
 @@ -14,9 +14,12 @@

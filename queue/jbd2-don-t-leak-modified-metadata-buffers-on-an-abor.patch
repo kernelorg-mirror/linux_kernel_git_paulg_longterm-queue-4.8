@@ -1,4 +1,4 @@
-From e112666b4959b25a8552d63bc564e1059be703e8 Mon Sep 17 00:00:00 2001
+From 3996ef149772f4a09c0bc4f092818f04caf8512a Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Sat, 4 Feb 2017 23:14:19 -0500
 Subject: [PATCH] jbd2: don't leak modified metadata buffers on an aborted
@@ -13,6 +13,7 @@ this since it will almost certainly lead to a corrupted file system.
 
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
 index e1652665bd93..5e659ee08d6a 100644

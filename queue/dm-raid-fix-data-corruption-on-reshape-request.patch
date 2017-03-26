@@ -1,4 +1,4 @@
-From d36a19541fe8f392778ac137d60f9be8dfdd8f9d Mon Sep 17 00:00:00 2001
+From 82577093fbdfd55bff5d56bd526aeb9c67509e49 Mon Sep 17 00:00:00 2001
 From: Heinz Mauelshagen <heinzm@redhat.com>
 Date: Tue, 28 Feb 2017 19:17:49 +0100
 Subject: [PATCH] dm raid: fix data corruption on reshape request
@@ -33,12 +33,13 @@ Fixes: 9dbd1aa3a ("dm raid: add reshaping support to the target")
 Signed-off-by: Heinz Mauelshagen <heinzm@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
 Cc: stable@vger.kernel.org # 4.8+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
-index 0460cf84fd0e..350527f60834 100644
+index af2d79b52484..15daa36fcea6 100644
 --- a/drivers/md/dm-raid.c
 +++ b/drivers/md/dm-raid.c
-@@ -3756,6 +3756,8 @@ static int raid_preresume(struct dm_target *ti)
+@@ -3621,6 +3621,8 @@ static int raid_preresume(struct dm_target *ti)
  	return r;
  }
  
@@ -47,7 +48,7 @@ index 0460cf84fd0e..350527f60834 100644
  static void raid_resume(struct dm_target *ti)
  {
  	struct raid_set *rs = ti->private;
-@@ -3773,7 +3775,15 @@ static void raid_resume(struct dm_target *ti)
+@@ -3638,7 +3640,15 @@ static void raid_resume(struct dm_target *ti)
  	mddev->ro = 0;
  	mddev->in_sync = 0;
  

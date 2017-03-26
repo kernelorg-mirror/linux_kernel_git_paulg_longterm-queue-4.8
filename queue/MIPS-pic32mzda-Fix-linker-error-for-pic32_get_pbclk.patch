@@ -1,4 +1,4 @@
-From a726f1d2dd4fee179aa4513176d688ad309de6cc Mon Sep 17 00:00:00 2001
+From dafd79a4ffbe20b92b67ca413116533cb45c3768 Mon Sep 17 00:00:00 2001
 From: Purna Chandra Mandal <purna.mandal@microchip.com>
 Date: Thu, 2 Jun 2016 14:51:42 +0530
 Subject: [PATCH] MIPS: pic32mzda: Fix linker error for pic32_get_pbclk()
@@ -22,6 +22,7 @@ Cc: linux-mips@linux-mips.org
 Cc: <stable@vger.kernel.org> # 4.7.x-
 Patchwork: https://patchwork.linux-mips.org/patch/13383/
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/pic32/pic32mzda/Makefile b/arch/mips/pic32/pic32mzda/Makefile
 index 4a4c2728c027..c28649615c6c 100644

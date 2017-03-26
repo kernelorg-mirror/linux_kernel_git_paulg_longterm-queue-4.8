@@ -1,4 +1,4 @@
-From 096a0de427ea333f56f0ee00328cff2a2731bcf1 Mon Sep 17 00:00:00 2001
+From 3d57047e6e8cbbd7c6d2ce520b0946e5dec20cdc Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@imgtec.com>
 Date: Mon, 7 Nov 2016 15:07:07 +0000
 Subject: [PATCH] MIPS: Handle microMIPS jumps in the same way as MIPS32/MIPS64
@@ -19,12 +19,13 @@ Cc: linux-mips@linux-mips.org
 Cc: <stable@vger.kernel.org> # v3.10+
 Patchwork: https://patchwork.linux-mips.org/patch/14533/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/process.c b/arch/mips/kernel/process.c
-index 801b399d4861..efa1df52c616 100644
+index d0be2bdd317f..8c4d547d79b8 100644
 --- a/arch/mips/kernel/process.c
 +++ b/arch/mips/kernel/process.c
-@@ -294,6 +294,8 @@ static inline int is_jump_ins(union mips_instruction *ip)
+@@ -293,6 +293,8 @@ static inline int is_jump_ins(union mips_instruction *ip)
  		return 0;
  	}
  

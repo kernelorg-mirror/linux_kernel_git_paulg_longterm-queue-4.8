@@ -1,4 +1,4 @@
-From 4753d8a24d4588657bc0a4cd66d4e282dff15c8c Mon Sep 17 00:00:00 2001
+From daf9fb38d57f200ff2f27867cf12348d221e342a Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Sun, 5 Feb 2017 01:26:48 -0500
 Subject: [PATCH] ext4: return EROFS if device is r/o and journal replay is
@@ -12,12 +12,13 @@ generic/050 to pass.
 
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 3fef82e79131..514e5fc59893 100644
+index 8b8fde826fb8..3d5a34ab07c8 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -3925,7 +3925,8 @@ static int ext4_fill_super(struct super_block *sb, void *data, int silent)
+@@ -3866,7 +3866,8 @@ static int ext4_fill_super(struct super_block *sb, void *data, int silent)
  	 * root first: it may be modified in the journal!
  	 */
  	if (!test_opt(sb, NOLOAD) && ext4_has_feature_journal(sb)) {

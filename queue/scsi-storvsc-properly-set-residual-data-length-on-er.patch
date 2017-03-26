@@ -1,4 +1,4 @@
-From 40630f462824ee24bc00d692865c86c3828094e0 Mon Sep 17 00:00:00 2001
+From 72dac2340f0590ea3b0ac71b202504e16dd9774d Mon Sep 17 00:00:00 2001
 From: Long Li <longli@microsoft.com>
 Date: Wed, 14 Dec 2016 18:46:03 -0800
 Subject: [PATCH] scsi: storvsc: properly set residual data length on errors
@@ -17,9 +17,10 @@ Reviewed-by: K. Y. Srinivasan <kys@microsoft.com>
 Signed-off-by: K. Y. Srinivasan <kys@microsoft.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-index 3c92dc2a25a0..888e16ec8554 100644
+index 5d71a661ee67..3f218f5cf29b 100644
 --- a/drivers/scsi/storvsc_drv.c
 +++ b/drivers/scsi/storvsc_drv.c
 @@ -377,6 +377,7 @@ enum storvsc_request_type {
@@ -30,7 +31,7 @@ index 3c92dc2a25a0..888e16ec8554 100644
  
  #define SRB_STATUS(status) \
  	(status & ~(SRB_STATUS_AUTOSENSE_VALID | SRB_STATUS_QUEUE_FROZEN))
-@@ -996,6 +997,7 @@ static void storvsc_command_completion(struct storvsc_cmd_request *cmd_request,
+@@ -962,6 +963,7 @@ static void storvsc_command_completion(struct storvsc_cmd_request *cmd_request,
  	struct scsi_cmnd *scmnd = cmd_request->cmd;
  	struct scsi_sense_hdr sense_hdr;
  	struct vmscsi_request *vm_srb;
@@ -38,7 +39,7 @@ index 3c92dc2a25a0..888e16ec8554 100644
  	struct Scsi_Host *host;
  	u32 payload_sz = cmd_request->payload_sz;
  	void *payload = cmd_request->payload;
-@@ -1003,6 +1005,7 @@ static void storvsc_command_completion(struct storvsc_cmd_request *cmd_request,
+@@ -969,6 +971,7 @@ static void storvsc_command_completion(struct storvsc_cmd_request *cmd_request,
  	host = stor_dev->host;
  
  	vm_srb = &cmd_request->vstor_packet.vm_srb;
@@ -46,7 +47,7 @@ index 3c92dc2a25a0..888e16ec8554 100644
  
  	scmnd->result = vm_srb->scsi_status;
  
-@@ -1016,13 +1019,20 @@ static void storvsc_command_completion(struct storvsc_cmd_request *cmd_request,
+@@ -982,13 +985,20 @@ static void storvsc_command_completion(struct storvsc_cmd_request *cmd_request,
  					     &sense_hdr);
  	}
  

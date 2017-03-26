@@ -1,4 +1,4 @@
-From 20d2ca955bd09639c7b01db5761d157c297aea0a Mon Sep 17 00:00:00 2001
+From 99f8a184202c4c5408b0810238a05db04b90bc0c Mon Sep 17 00:00:00 2001
 From: Krzysztof Opasiak <kopasiak90@gmail.com>
 Date: Thu, 19 Jan 2017 18:55:27 +0100
 Subject: [PATCH] usb: gadget: f_hid: fix: Free out requests
@@ -16,12 +16,13 @@ Cc: stable@vger.kernel.org
 Tested-by: David Lechner <david@lechnology.com>
 Signed-off-by: Krzysztof Opasiak <k.opasiak@samsung.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index 5f8139b8e601..62cf79815506 100644
+index 51980c50546d..01df088a033a 100644
 --- a/drivers/usb/gadget/function/f_hid.c
 +++ b/drivers/usb/gadget/function/f_hid.c
-@@ -425,20 +425,36 @@ static inline struct usb_request *hidg_alloc_ep_req(struct usb_ep *ep,
+@@ -371,20 +371,36 @@ static inline struct usb_request *hidg_alloc_ep_req(struct usb_ep *ep,
  static void hidg_set_report_complete(struct usb_ep *ep, struct usb_request *req)
  {
  	struct f_hidg *hidg = (struct f_hidg *) req->context;

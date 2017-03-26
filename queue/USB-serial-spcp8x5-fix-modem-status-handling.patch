@@ -1,4 +1,4 @@
-From 5ed8d41023751bdd3546f2fe4118304357efe8d2 Mon Sep 17 00:00:00 2001
+From 94a912be5014557b2a7e8ceeb231f1d709f6fdc0 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 12 Jan 2017 14:56:21 +0100
 Subject: [PATCH] USB: serial: spcp8x5: fix modem-status handling
@@ -20,6 +20,7 @@ Fixes: e1ed212d8593 ("USB: spcp8x5: add proper modem-status support")
 Cc: stable <stable@vger.kernel.org>
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/spcp8x5.c b/drivers/usb/serial/spcp8x5.c
 index 475e6c31b266..ddfd787c461c 100644

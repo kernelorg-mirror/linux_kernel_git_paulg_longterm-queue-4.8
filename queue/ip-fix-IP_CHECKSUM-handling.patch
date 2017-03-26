@@ -1,4 +1,4 @@
-From ca4ef4574f1ee5252e2cd365f8f5d5bafd048f32 Mon Sep 17 00:00:00 2001
+From 7a452e701a2d09cc498b5c68bcf6a57a30432d9d Mon Sep 17 00:00:00 2001
 From: Paolo Abeni <pabeni@redhat.com>
 Date: Tue, 21 Feb 2017 09:33:18 +0100
 Subject: [PATCH] ip: fix IP_CHECKSUM handling
@@ -22,12 +22,13 @@ Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-index ce1386a67e24..ebd953bc5607 100644
+index 3cb3a290ed4c..8fde2d4e8d61 100644
 --- a/net/ipv4/ip_sockglue.c
 +++ b/net/ipv4/ip_sockglue.c
-@@ -116,10 +116,10 @@ static void ip_cmsg_recv_checksum(struct msghdr *msg, struct sk_buff *skb,
+@@ -105,10 +105,10 @@ static void ip_cmsg_recv_checksum(struct msghdr *msg, struct sk_buff *skb,
  	if (skb->ip_summed != CHECKSUM_COMPLETE)
  		return;
  

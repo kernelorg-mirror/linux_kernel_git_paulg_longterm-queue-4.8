@@ -1,4 +1,4 @@
-From fc98c3c8c9dcafd67adcce69e6ce3191d5306c9c Mon Sep 17 00:00:00 2001
+From 7d5c881a131f54d2c486651598e96a9d5905775c Mon Sep 17 00:00:00 2001
 From: Sergey Senozhatsky <sergey.senozhatsky.work@gmail.com>
 Date: Sat, 18 Feb 2017 03:42:54 -0800
 Subject: [PATCH] printk: use rcuidle console tracepoint
@@ -63,12 +63,13 @@ Cc: Russell King <rmk@armlinux.org.uk>
 Cc: <stable@vger.kernel.org> [3.4+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-index 8b2696420abb..4ba3d34938c0 100644
+index eea6dbc2d8cf..9454f81edbed 100644
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -1516,7 +1516,7 @@ static void call_console_drivers(int level,
+@@ -1567,7 +1567,7 @@ static void call_console_drivers(int level,
  {
  	struct console *con;
  

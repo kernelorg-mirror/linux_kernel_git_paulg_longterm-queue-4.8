@@ -1,4 +1,4 @@
-From 7d0928f18bf890d2853281f59aba0dd5a46b34f9 Mon Sep 17 00:00:00 2001
+From 40f1560fc1ccbd7f94571e3b3a484ba679f69717 Mon Sep 17 00:00:00 2001
 From: Mark Rutland <mark.rutland@arm.com>
 Date: Thu, 2 Feb 2017 17:32:14 +0000
 Subject: [PATCH] arm64: fix erroneous __raw_read_system_reg() cases
@@ -23,12 +23,13 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>
 Cc: Will Deacon <will.deacon@arm.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-index ed675061dda0..0688b9a3adeb 100644
+index 94a0330f7ec9..8188a0fef6d9 100644
 --- a/arch/arm64/kernel/cpufeature.c
 +++ b/arch/arm64/kernel/cpufeature.c
-@@ -664,15 +664,15 @@ static u64 __raw_read_system_reg(u32 sys_id)
+@@ -648,15 +648,15 @@ static u64 __raw_read_system_reg(u32 sys_id)
  	case SYS_ID_ISAR2_EL1:		return read_cpuid(ID_ISAR2_EL1);
  	case SYS_ID_ISAR3_EL1:		return read_cpuid(ID_ISAR3_EL1);
  	case SYS_ID_ISAR4_EL1:		return read_cpuid(ID_ISAR4_EL1);

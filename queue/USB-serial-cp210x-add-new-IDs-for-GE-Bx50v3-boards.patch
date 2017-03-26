@@ -1,4 +1,4 @@
-From 9a593656def0dc2f6c227851e8e602077267a5f1 Mon Sep 17 00:00:00 2001
+From 0a564b412ff3a0c77e696e27f6840098f87fe431 Mon Sep 17 00:00:00 2001
 From: Ken Lin <yungching0725@gmail.com>
 Date: Sat, 4 Feb 2017 04:00:24 +0800
 Subject: [PATCH] USB: serial: cp210x: add new IDs for GE Bx50v3 boards
@@ -11,12 +11,13 @@ change.
 Signed-off-by: Ken Lin <yungching0725@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/cp210x.c b/drivers/usb/serial/cp210x.c
-index fff718352e0c..fbe69465eefa 100644
+index 243ac5ebe46a..8bb48751028c 100644
 --- a/drivers/usb/serial/cp210x.c
 +++ b/drivers/usb/serial/cp210x.c
-@@ -178,6 +178,8 @@ static const struct usb_device_id id_table[] = {
+@@ -172,6 +172,8 @@ static const struct usb_device_id id_table[] = {
  	{ USB_DEVICE(0x1901, 0x0190) }, /* GE B850 CP2105 Recorder interface */
  	{ USB_DEVICE(0x1901, 0x0193) }, /* GE B650 CP2104 PMC interface */
  	{ USB_DEVICE(0x1901, 0x0194) },	/* GE Healthcare Remote Alarm Box */

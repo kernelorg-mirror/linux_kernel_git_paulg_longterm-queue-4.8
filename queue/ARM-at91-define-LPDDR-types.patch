@@ -1,4 +1,4 @@
-From e3f0a4017c2143b4b813df6a93e8cf79e3f76936 Mon Sep 17 00:00:00 2001
+From ed97068ae0d4229aa2906cff85831badd810ed6a Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Tue, 25 Oct 2016 11:37:58 +0200
 Subject: [PATCH] ARM: at91: define LPDDR types
@@ -11,6 +11,7 @@ types.
 Cc: <stable@vger.kernel.org> # 4.4+
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Signed-off-by: Sebastian Reichel <sre@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/soc/at91/at91sam9_ddrsdr.h b/include/soc/at91/at91sam9_ddrsdr.h
 index dc10c52e0e91..393362bdb860 100644

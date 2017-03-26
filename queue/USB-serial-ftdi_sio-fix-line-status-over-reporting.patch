@@ -1,4 +1,4 @@
-From a6bb1e17a39818b01b55d8e6238b4b5f06d55038 Mon Sep 17 00:00:00 2001
+From d49d7f0a2ca0df8205c1ec2e7bd552cf345bea8a Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 2 Feb 2017 17:38:35 +0100
 Subject: [PATCH] USB: serial: ftdi_sio: fix line-status over-reporting
@@ -27,12 +27,13 @@ break")
 Fixes: 166ceb690750 ("USB: ftdi_sio: clean up line-status handling")
 Cc: stable <stable@vger.kernel.org>	# v2.6.35
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ftdi_sio.c b/drivers/usb/serial/ftdi_sio.c
-index e82dbb3d0883..c540de15aad2 100644
+index c990af07086f..99a0a5f1b400 100644
 --- a/drivers/usb/serial/ftdi_sio.c
 +++ b/drivers/usb/serial/ftdi_sio.c
-@@ -2068,6 +2068,20 @@ static int ftdi_process_packet(struct usb_serial_port *port,
+@@ -2070,6 +2070,20 @@ static int ftdi_process_packet(struct usb_serial_port *port,
  		priv->prev_status = status;
  	}
  
@@ -53,7 +54,7 @@ index e82dbb3d0883..c540de15aad2 100644
  	flag = TTY_NORMAL;
  	if (packet[1] & FTDI_RS_ERR_MASK) {
  		/* Break takes precedence over parity, which takes precedence
-@@ -2090,15 +2104,6 @@ static int ftdi_process_packet(struct usb_serial_port *port,
+@@ -2092,15 +2106,6 @@ static int ftdi_process_packet(struct usb_serial_port *port,
  		}
  	}
  

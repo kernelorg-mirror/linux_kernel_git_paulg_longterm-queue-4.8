@@ -1,4 +1,4 @@
-From 4c7b8ca1ae5ed9e27014732c8a918ba11a86cf09 Mon Sep 17 00:00:00 2001
+From 68328532efae7e6ab91b7062718ef05698c86341 Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Wed, 8 Feb 2017 14:07:42 -0800
 Subject: [PATCH] hwmon: (it87) Do not overwrite bit 2..6 of pwm control
@@ -17,12 +17,13 @@ control registers on register writes to fix the problem.
 
 Cc: stable@vger.kernel.org # 4.9+
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index 4f3fabcd470d..37acb38b5e17 100644
+index 4667012b46b7..6bfd1f6781b4 100644
 --- a/drivers/hwmon/it87.c
 +++ b/drivers/hwmon/it87.c
-@@ -1316,25 +1316,35 @@ static ssize_t set_pwm_enable(struct device *dev, struct device_attribute *attr,
+@@ -1300,25 +1300,35 @@ static ssize_t set_pwm_enable(struct device *dev, struct device_attribute *attr,
  			it87_write_value(data, IT87_REG_FAN_MAIN_CTRL,
  					 data->fan_main_ctrl);
  		} else {
@@ -70,7 +71,7 @@ index 4f3fabcd470d..37acb38b5e17 100644
  
  		if (data->type != it8603 && nr < 3) {
  			/* set SmartGuardian mode */
-@@ -1480,7 +1490,8 @@ static ssize_t set_pwm_temp_map(struct device *dev,
+@@ -1462,7 +1472,8 @@ static ssize_t set_pwm_temp_map(struct device *dev,
  	 * otherwise, just store it for later use.
  	 */
  	if (data->pwm_ctrl[nr] & 0x80) {

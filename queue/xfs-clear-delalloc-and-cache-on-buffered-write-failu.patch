@@ -1,4 +1,4 @@
-From fa7f138ac4c70dc00519c124cf7cd4862a0a5b0e Mon Sep 17 00:00:00 2001
+From f80387d11b5d83b0e7a23a50448178c1fd90a3dd Mon Sep 17 00:00:00 2001
 From: Brian Foster <bfoster@redhat.com>
 Date: Thu, 16 Feb 2017 17:19:12 -0800
 Subject: [PATCH] xfs: clear delalloc and cache on buffered write failure
@@ -27,12 +27,13 @@ Signed-off-by: Brian Foster <bfoster@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index e0bc290396dc..4009e7c8b52b 100644
+index 2af0dda1c978..fe3562b5f3fc 100644
 --- a/fs/xfs/xfs_iomap.c
 +++ b/fs/xfs/xfs_iomap.c
-@@ -1078,7 +1078,15 @@ xfs_file_iomap_end_delalloc(
+@@ -1064,7 +1064,15 @@ xfs_file_iomap_end_delalloc(
  	xfs_fileoff_t		end_fsb;
  	int			error = 0;
  
@@ -49,7 +50,7 @@ index e0bc290396dc..4009e7c8b52b 100644
  	end_fsb = XFS_B_TO_FSB(mp, offset + length);
  
  	/*
-@@ -1090,6 +1098,9 @@ xfs_file_iomap_end_delalloc(
+@@ -1076,6 +1084,9 @@ xfs_file_iomap_end_delalloc(
  	 * blocks in the range, they are ours.
  	 */
  	if (start_fsb < end_fsb) {

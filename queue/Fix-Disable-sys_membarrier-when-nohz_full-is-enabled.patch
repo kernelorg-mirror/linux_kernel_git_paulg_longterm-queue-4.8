@@ -1,4 +1,4 @@
-From 907565337ebf998a68cb5c5b2174ce5e5da065eb Mon Sep 17 00:00:00 2001
+From 8acd95a232d552ce75929a24e19576e2f4afb2be Mon Sep 17 00:00:00 2001
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Date: Thu, 3 Nov 2016 10:29:28 -0600
 Subject: [PATCH] Fix: Disable sys_membarrier when nohz_full is enabled
@@ -24,6 +24,7 @@ Cc: Chris Metcalf <cmetcalf@mellanox.com>
 Cc: Rik van Riel <riel@redhat.com>
 Acked-by: Lai Jiangshan <jiangshanlai@gmail.com>
 Reviewed-by: Josh Triplett <josh@joshtriplett.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/membarrier.c b/kernel/membarrier.c
 index 536c727a56e9..9f9284f37f8d 100644

@@ -1,4 +1,4 @@
-From 9c57b5808c625f4fc93da330b932647eaff321f7 Mon Sep 17 00:00:00 2001
+From 8eba3ca3f95b09943a053f09259dd543953a2cab Mon Sep 17 00:00:00 2001
 From: Yisheng Xie <xieyisheng1@huawei.com>
 Date: Fri, 24 Feb 2017 15:00:40 -0800
 Subject: [PATCH] mm balloon: umount balloon_mnt when removing vb device
@@ -25,12 +25,13 @@ Cc: Xishi Qiu <qiuxishi@huawei.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
-index 181793f07852..9d2738e9217f 100644
+index 4e7003db12c4..eaed3c8fdca4 100644
 --- a/drivers/virtio/virtio_balloon.c
 +++ b/drivers/virtio/virtio_balloon.c
-@@ -615,8 +615,12 @@ static void virtballoon_remove(struct virtio_device *vdev)
+@@ -613,8 +613,12 @@ static void virtballoon_remove(struct virtio_device *vdev)
  	cancel_work_sync(&vb->update_balloon_stats_work);
  
  	remove_common(vb);

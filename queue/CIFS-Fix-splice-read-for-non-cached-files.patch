@@ -1,4 +1,4 @@
-From 9c25702cee1405099f982894c865c163de7909a8 Mon Sep 17 00:00:00 2001
+From 0858c98cae4a5b55a6a278eabfb9441fba858d2a Mon Sep 17 00:00:00 2001
 From: Pavel Shilovsky <pshilov@microsoft.com>
 Date: Thu, 19 Jan 2017 13:53:15 -0800
 Subject: [PATCH] CIFS: Fix splice read for non-cached files
@@ -17,12 +17,13 @@ and calling copy_to_iter() that copies data into the pipe.
 
 Cc: Stable <stable@vger.kernel.org>
 Signed-off-by: Pavel Shilovsky <pshilov@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/file.c b/fs/cifs/file.c
-index 18a1e1d6671f..1cd0e2eefc66 100644
+index 605438afe7ef..516838d29d23 100644
 --- a/fs/cifs/file.c
 +++ b/fs/cifs/file.c
-@@ -2884,7 +2884,15 @@ cifs_readdata_to_iov(struct cifs_readdata *rdata, struct iov_iter *iter)
+@@ -2845,7 +2845,15 @@ cifs_readdata_to_iov(struct cifs_readdata *rdata, struct iov_iter *iter)
  	for (i = 0; i < rdata->nr_pages; i++) {
  		struct page *page = rdata->pages[i];
  		size_t copy = min_t(size_t, remaining, PAGE_SIZE);

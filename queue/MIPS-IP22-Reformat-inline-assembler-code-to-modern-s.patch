@@ -1,4 +1,4 @@
-From f9f1c8db1c37253805eaa32265e1e1af3ae7d0a4 Mon Sep 17 00:00:00 2001
+From 07c835bd073f9d79f5c6f179cb66a40ca15e8b3b Mon Sep 17 00:00:00 2001
 From: Ralf Baechle <ralf@linux-mips.org>
 Date: Thu, 15 Dec 2016 12:27:21 +0100
 Subject: [PATCH] MIPS: IP22: Reformat inline assembler code to modern
@@ -7,6 +7,7 @@ Subject: [PATCH] MIPS: IP22: Reformat inline assembler code to modern
 commit f9f1c8db1c37253805eaa32265e1e1af3ae7d0a4 upstream.
 
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/mm/sc-ip22.c b/arch/mips/mm/sc-ip22.c
 index 026cb59a914d..610f44b4d764 100644

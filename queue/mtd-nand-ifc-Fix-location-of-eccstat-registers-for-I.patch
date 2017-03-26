@@ -1,4 +1,4 @@
-From 656441478ed55d960df5f3ccdf5a0f8c61dfd0b3 Mon Sep 17 00:00:00 2001
+From f050d405e1976eb1374f56e9dd70223d37ef5799 Mon Sep 17 00:00:00 2001
 From: Mark Marshall <mark.marshall@omicronenergy.com>
 Date: Thu, 26 Jan 2017 16:18:27 +0100
 Subject: [PATCH] mtd: nand: ifc: Fix location of eccstat registers for IFC
@@ -18,9 +18,10 @@ Cc: stable@vger.kernel.org
 Fixes: 7a654172161c ("mtd/ifc: Add support for IFC controller version 2.0")
 Signed-off-by: Mark Marshall <mark.marshall@omicronenergy.com>
 Signed-off-by: Boris Brezillon <boris.brezillon@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/nand/fsl_ifc_nand.c b/drivers/mtd/nand/fsl_ifc_nand.c
-index 0a177b1bfe3e..d1570f512f0b 100644
+index 4e9e5fd8faf3..4043ca02ff13 100644
 --- a/drivers/mtd/nand/fsl_ifc_nand.c
 +++ b/drivers/mtd/nand/fsl_ifc_nand.c
 @@ -258,9 +258,15 @@ static void fsl_ifc_run_command(struct mtd_info *mtd)

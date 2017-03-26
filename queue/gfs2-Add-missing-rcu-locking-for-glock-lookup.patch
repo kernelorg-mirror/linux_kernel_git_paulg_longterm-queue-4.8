@@ -1,7 +1,7 @@
-From f38e5fb95a1f8feda88531eedc98f69b24748712 Mon Sep 17 00:00:00 2001
+From ac8323ee916445efe422b26e29142f711f1c1821 Mon Sep 17 00:00:00 2001
 From: Andrew Price <anprice@redhat.com>
 Date: Wed, 22 Feb 2017 12:05:03 -0500
-Subject: [PATCH] gfs2: Add missing rcu locking for glock	lookup
+Subject: [PATCH] gfs2: Add missing rcu locking for glock lookup
 
 commit f38e5fb95a1f8feda88531eedc98f69b24748712 upstream.
 
@@ -12,9 +12,10 @@ Cc: <stable@vger.kernel.org> # 4.3+
 Signed-off-by: Andrew Price <anprice@redhat.com>
 Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
 Signed-off-by: Bob Peterson <rpeterso@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
-index 2928f1209b67..d004debe2856 100644
+index 3a90b2b5b9bb..253e1f956ffe 100644
 --- a/fs/gfs2/glock.c
 +++ b/fs/gfs2/glock.c
 @@ -658,9 +658,11 @@ int gfs2_glock_get(struct gfs2_sbd *sdp, u64 number,

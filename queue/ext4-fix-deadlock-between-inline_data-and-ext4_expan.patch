@@ -1,4 +1,4 @@
-From 8a0e56d34fcae7f78baa08bb54bc98173cd33293 Mon Sep 17 00:00:00 2001
+From 141dd1bf893ed43e0f62eaa2f4233fc1df7279cd Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Wed, 11 Jan 2017 21:50:46 -0500
 Subject: [PATCH] ext4: fix deadlock between inline_data and

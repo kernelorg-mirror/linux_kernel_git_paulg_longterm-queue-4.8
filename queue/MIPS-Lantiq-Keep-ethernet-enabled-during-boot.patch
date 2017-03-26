@@ -1,4 +1,4 @@
-From 774f0c6419bb8f9d83901d33582c7fe3ba6a6cb3 Mon Sep 17 00:00:00 2001
+From 30089a3321ed10e1e1ed066def4680a9e47e7bc8 Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Thu, 19 Jan 2017 14:20:09 +0100
 Subject: [PATCH] MIPS: Lantiq: Keep ethernet enabled during boot
@@ -21,9 +21,10 @@ Cc: linux-mips@linux-mips.org
 Cc: <stable@vger.kernel.org> # 4.4.x-
 Patchwork: https://patchwork.linux-mips.org/patch/15078/
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/lantiq/xway/sysctrl.c b/arch/mips/lantiq/xway/sysctrl.c
-index ba9f358fa21b..3c3aa05891dd 100644
+index 236193b5210b..9a61671c00a7 100644
 --- a/arch/mips/lantiq/xway/sysctrl.c
 +++ b/arch/mips/lantiq/xway/sysctrl.c
 @@ -545,7 +545,7 @@ void __init ltq_soc_init(void)

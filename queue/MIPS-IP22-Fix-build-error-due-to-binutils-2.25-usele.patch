@@ -1,4 +1,4 @@
-From ae2f5e5ed04a17c1aa1f0a3714c725e12c21d2a9 Mon Sep 17 00:00:00 2001
+From 013fcc6333bdbf0270165113d58bdc9647880871 Mon Sep 17 00:00:00 2001
 From: Ralf Baechle <ralf@linux-mips.org>
 Date: Thu, 15 Dec 2016 12:39:22 +0100
 Subject: [PATCH] MIPS: IP22: Fix build error due to binutils 2.25 uselessnes.
@@ -34,6 +34,7 @@ which is ugly be the only thing that will build on all binutils vintages.
 
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/mm/sc-ip22.c b/arch/mips/mm/sc-ip22.c
 index 610f44b4d764..f293a97cb885 100644

@@ -1,4 +1,4 @@
-From 03a9e24ef2aaa5f1f9837356aed79c860521407a Mon Sep 17 00:00:00 2001
+From 8127fd291cf117d0598be3b4a66fef13d6d9a263 Mon Sep 17 00:00:00 2001
 From: "colyli@suse.de" <colyli@suse.de>
 Date: Sat, 28 Jan 2017 21:11:49 +0800
 Subject: [PATCH] md linear: fix a race between linear_add() and
@@ -74,12 +74,13 @@ Cc: Shaohua Li <shli@fb.com>
 Cc: Neil Brown <neilb@suse.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Shaohua Li <shli@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/linear.c b/drivers/md/linear.c
-index 5975c9915684..26a73b2002cf 100644
+index 86f5d435901d..b0c0aef92a37 100644
 --- a/drivers/md/linear.c
 +++ b/drivers/md/linear.c
-@@ -53,18 +53,26 @@ static inline struct dev_info *which_dev(struct mddev *mddev, sector_t sector)
+@@ -52,18 +52,26 @@ static inline struct dev_info *which_dev(struct mddev *mddev, sector_t sector)
  	return conf->disks + lo;
  }
  
@@ -108,7 +109,7 @@ index 5975c9915684..26a73b2002cf 100644
  	return ret;
  }
  
-@@ -144,6 +152,19 @@ static struct linear_conf *linear_conf(struct mddev *mddev, int raid_disks)
+@@ -143,6 +151,19 @@ static struct linear_conf *linear_conf(struct mddev *mddev, int raid_disks)
  			conf->disks[i-1].end_sector +
  			conf->disks[i].rdev->sectors;
  
@@ -128,7 +129,7 @@ index 5975c9915684..26a73b2002cf 100644
  	return conf;
  
  out:
-@@ -196,15 +217,23 @@ static int linear_add(struct mddev *mddev, struct md_rdev *rdev)
+@@ -195,15 +216,23 @@ static int linear_add(struct mddev *mddev, struct md_rdev *rdev)
  	if (!newconf)
  		return -ENOMEM;
  

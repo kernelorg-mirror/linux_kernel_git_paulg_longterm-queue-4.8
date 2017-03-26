@@ -1,4 +1,4 @@
-From e7480b34ad1ab84a63540b2c884cb92c0764ab74 Mon Sep 17 00:00:00 2001
+From edc4bc8324393fece45d7e486e38cc3ca38c75b8 Mon Sep 17 00:00:00 2001
 From: Jaroslav Kysela <perex@perex.cz>
 Date: Wed, 15 Feb 2017 17:09:42 +0100
 Subject: [PATCH] ALSA: hda - fix Lewisburg audio issue
@@ -14,12 +14,13 @@ Fixes: 5cf92c8b3dc5 ("ALSA: hda - Add Intel Lewisburg device IDs Audio")
 Signed-off-by: Jaroslav Kysela <perex@perex.cz>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/hda_intel.c b/sound/pci/hda/hda_intel.c
-index faf99cc71277..7d77bb504a16 100644
+index 487fcbf9473e..e286e4aafead 100644
 --- a/sound/pci/hda/hda_intel.c
 +++ b/sound/pci/hda/hda_intel.c
-@@ -2214,9 +2214,9 @@ static const struct pci_device_id azx_ids[] = {
+@@ -2180,9 +2180,9 @@ static const struct pci_device_id azx_ids[] = {
  	  .driver_data = AZX_DRIVER_PCH | AZX_DCAPS_INTEL_PCH },
  	/* Lewisburg */
  	{ PCI_DEVICE(0x8086, 0xa1f0),

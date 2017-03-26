@@ -1,4 +1,4 @@
-From 427c3a95e3e29e65f59d99aaf320d7506f3eed57 Mon Sep 17 00:00:00 2001
+From 6cfaa78d7f0888a955fb0b68851135f660881edb Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 12 Jan 2017 14:56:11 +0100
 Subject: [PATCH] USB: serial: ftdi_sio: fix modem-status error handling
@@ -15,12 +15,13 @@ Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ftdi_sio.c b/drivers/usb/serial/ftdi_sio.c
-index 23d14b98ae2a..6dee20fc7e45 100644
+index 6e9fc8bcc285..86cbb77be038 100644
 --- a/drivers/usb/serial/ftdi_sio.c
 +++ b/drivers/usb/serial/ftdi_sio.c
-@@ -2428,8 +2428,12 @@ static int ftdi_get_modem_status(struct usb_serial_port *port,
+@@ -2433,8 +2433,12 @@ static int ftdi_get_modem_status(struct usb_serial_port *port,
  			FTDI_SIO_GET_MODEM_STATUS_REQUEST_TYPE,
  			0, priv->interface,
  			buf, len, WDR_TIMEOUT);

@@ -1,4 +1,4 @@
-From 40b368af4b750863b2cb66a3a9513241db2f0793 Mon Sep 17 00:00:00 2001
+From a302ee4a7b380302784ebd23ece1abae7f6a640f Mon Sep 17 00:00:00 2001
 From: Ping-Ke Shih <pkshih@realtek.com>
 Date: Wed, 28 Dec 2016 15:40:04 -0600
 Subject: [PATCH] rtlwifi: Fix alignment issues
@@ -16,12 +16,13 @@ Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
 Signed-off-by: Larry Finger <Larry.Finger@lwfinger.net>
 Cc: Stable <stable@vger.kernel.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/hw.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/hw.c
-index f731f962ccbb..b44244a8a22f 100644
+index b07af8d15273..a97485d6c866 100644
 --- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/hw.c
 +++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/hw.c
-@@ -1006,7 +1006,7 @@ static void _rtl92ee_hw_configure(struct ieee80211_hw *hw)
+@@ -1003,7 +1003,7 @@ static void _rtl92ee_hw_configure(struct ieee80211_hw *hw)
  	rtl_write_word(rtlpriv, REG_SIFS_TRX, 0x100a);
  
  	/* Note Data sheet don't define */
@@ -31,7 +32,7 @@ index f731f962ccbb..b44244a8a22f 100644
  	rtl_write_byte(rtlpriv, REG_RX_PKT_LIMIT, 0x20);
  
 diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8821ae/hw.c b/drivers/net/wireless/realtek/rtlwifi/rtl8821ae/hw.c
-index a4e37e764563..4f83eee1ff75 100644
+index 0cddf1ad0fff..ef77d41cd147 100644
 --- a/drivers/net/wireless/realtek/rtlwifi/rtl8821ae/hw.c
 +++ b/drivers/net/wireless/realtek/rtlwifi/rtl8821ae/hw.c
 @@ -1127,7 +1127,7 @@ static u8 _rtl8821ae_dbi_read(struct rtl_priv *rtlpriv, u16 addr)

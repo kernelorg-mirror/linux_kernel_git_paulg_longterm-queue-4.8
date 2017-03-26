@@ -1,4 +1,4 @@
-From 4c03b862b12f980456f9de92db6d508a4999b788 Mon Sep 17 00:00:00 2001
+From a298be8dabc2496c5cac991d738dceab3d99a775 Mon Sep 17 00:00:00 2001
 From: "David S. Miller" <davem@davemloft.net>
 Date: Fri, 17 Feb 2017 16:19:39 -0500
 Subject: [PATCH] irda: Fix lockdep annotations in hashbin_delete().
@@ -14,6 +14,7 @@ and just keep peeking the head of the hashbin queue.
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Tested-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/irda/irqueue.c b/net/irda/irqueue.c
 index acbe61c7e683..160dc89335e2 100644

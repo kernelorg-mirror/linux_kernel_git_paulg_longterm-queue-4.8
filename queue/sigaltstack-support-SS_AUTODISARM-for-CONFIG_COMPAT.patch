@@ -1,4 +1,4 @@
-From 441398d378f29a5ad6d0fcda07918e54e4961800 Mon Sep 17 00:00:00 2001
+From 3c8939530520f1fbca59e194ddc22d2fa36dbd90 Mon Sep 17 00:00:00 2001
 From: Stas Sergeev <stsp@list.ru>
 Date: Mon, 27 Feb 2017 14:27:25 -0800
 Subject: [PATCH] sigaltstack: support SS_AUTODISARM for CONFIG_COMPAT
@@ -30,12 +30,13 @@ Cc: Oleg Nesterov <oleg@redhat.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/compat.h b/include/linux/compat.h
-index 9e40be522793..aef47be2a5c1 100644
+index f964ef79e0ad..37413860e062 100644
 --- a/include/linux/compat.h
 +++ b/include/linux/compat.h
-@@ -711,8 +711,10 @@ int __compat_save_altstack(compat_stack_t __user *, unsigned long);
+@@ -712,8 +712,10 @@ int __compat_save_altstack(compat_stack_t __user *, unsigned long);
  	compat_stack_t __user *__uss = uss; \
  	struct task_struct *t = current; \
  	put_user_ex(ptr_to_compat((void __user *)t->sas_ss_sp), &__uss->ss_sp); \
@@ -48,10 +49,10 @@ index 9e40be522793..aef47be2a5c1 100644
  
  asmlinkage long compat_sys_sched_rr_get_interval(compat_pid_t pid,
 diff --git a/kernel/signal.c b/kernel/signal.c
-index 13f9def8b24a..214a8feeb771 100644
+index af21afc00d08..0dd737ce5304 100644
 --- a/kernel/signal.c
 +++ b/kernel/signal.c
-@@ -3239,10 +3239,17 @@ int compat_restore_altstack(const compat_stack_t __user *uss)
+@@ -3219,10 +3219,17 @@ int compat_restore_altstack(const compat_stack_t __user *uss)
  
  int __compat_save_altstack(compat_stack_t __user *uss, unsigned long sp)
  {

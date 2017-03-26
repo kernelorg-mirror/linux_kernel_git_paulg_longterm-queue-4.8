@@ -1,4 +1,4 @@
-From c919a3069c775c1c876bec55e00b2305d5125caa Mon Sep 17 00:00:00 2001
+From c001c4d9d2fde35877ea2092f3cdade9d9256886 Mon Sep 17 00:00:00 2001
 From: Ethan Zonca <e@ethanzonca.com>
 Date: Fri, 24 Feb 2017 11:27:36 -0500
 Subject: [PATCH] can: gs_usb: Don't use stack memory for USB transfers
@@ -14,12 +14,13 @@ Instead, allocate memory for the transfer buffers.
 Signed-off-by: Ethan Zonca <e@ethanzonca.com>
 Cc: linux-stable <stable@vger.kernel.org> # >= v4.8
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 77e3cc06a30c..a0dabd4038ba 100644
+index 6f0cbc38782e..0c3ceca38a8e 100644
 --- a/drivers/net/can/usb/gs_usb.c
 +++ b/drivers/net/can/usb/gs_usb.c
-@@ -908,10 +908,14 @@ static int gs_usb_probe(struct usb_interface *intf,
+@@ -913,10 +913,14 @@ static int gs_usb_probe(struct usb_interface *intf,
  	struct gs_usb *dev;
  	int rc = -ENOMEM;
  	unsigned int icount, i;
@@ -38,7 +39,7 @@ index 77e3cc06a30c..a0dabd4038ba 100644
  
  	/* send host config */
  	rc = usb_control_msg(interface_to_usbdev(intf),
-@@ -920,16 +924,22 @@ static int gs_usb_probe(struct usb_interface *intf,
+@@ -925,16 +929,22 @@ static int gs_usb_probe(struct usb_interface *intf,
  			     USB_DIR_OUT|USB_TYPE_VENDOR|USB_RECIP_INTERFACE,
  			     1,
  			     intf->altsetting[0].desc.bInterfaceNumber,
@@ -63,7 +64,7 @@ index 77e3cc06a30c..a0dabd4038ba 100644
  	/* read device config */
  	rc = usb_control_msg(interface_to_usbdev(intf),
  			     usb_rcvctrlpipe(interface_to_usbdev(intf), 0),
-@@ -937,28 +947,33 @@ static int gs_usb_probe(struct usb_interface *intf,
+@@ -942,28 +952,33 @@ static int gs_usb_probe(struct usb_interface *intf,
  			     USB_DIR_IN|USB_TYPE_VENDOR|USB_RECIP_INTERFACE,
  			     1,
  			     intf->altsetting[0].desc.bInterfaceNumber,
@@ -101,7 +102,7 @@ index 77e3cc06a30c..a0dabd4038ba 100644
  	init_usb_anchor(&dev->rx_submitted);
  
  	atomic_set(&dev->active_channels, 0);
-@@ -967,7 +982,7 @@ static int gs_usb_probe(struct usb_interface *intf,
+@@ -972,7 +987,7 @@ static int gs_usb_probe(struct usb_interface *intf,
  	dev->udev = interface_to_usbdev(intf);
  
  	for (i = 0; i < icount; i++) {
@@ -110,7 +111,7 @@ index 77e3cc06a30c..a0dabd4038ba 100644
  		if (IS_ERR_OR_NULL(dev->canch[i])) {
  			/* save error code to return later */
  			rc = PTR_ERR(dev->canch[i]);
-@@ -978,12 +993,15 @@ static int gs_usb_probe(struct usb_interface *intf,
+@@ -983,12 +998,15 @@ static int gs_usb_probe(struct usb_interface *intf,
  				gs_destroy_candev(dev->canch[i]);
  
  			usb_kill_anchored_urbs(&dev->rx_submitted);

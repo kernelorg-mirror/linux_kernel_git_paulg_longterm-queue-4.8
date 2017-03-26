@@ -1,4 +1,4 @@
-From 8ea73db486cda442f0671f4bc9c03a76be398a28 Mon Sep 17 00:00:00 2001
+From 798b3863a9ce9a76d11d86ad605ee01ac6e242bf Mon Sep 17 00:00:00 2001
 From: James Smart <jsmart2021@gmail.com>
 Date: Sun, 12 Feb 2017 13:52:25 -0800
 Subject: [PATCH] scsi: lpfc: Correct WQ creation for pagesize
@@ -17,12 +17,13 @@ Reviewed-by: Hannes Reinecke <hare@suse.com>
 Reviewed-by: Johannes Thumshirn <jthumshirn@suse.de>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_hw4.h b/drivers/scsi/lpfc/lpfc_hw4.h
-index 5646699b0516..964a1fdb076b 100644
+index ee8022737591..55faa94637a9 100644
 --- a/drivers/scsi/lpfc/lpfc_hw4.h
 +++ b/drivers/scsi/lpfc/lpfc_hw4.h
-@@ -1186,6 +1186,7 @@ struct lpfc_mbx_wq_create {
+@@ -1185,6 +1185,7 @@ struct lpfc_mbx_wq_create {
  #define lpfc_mbx_wq_create_page_size_SHIFT	0
  #define lpfc_mbx_wq_create_page_size_MASK	0x000000FF
  #define lpfc_mbx_wq_create_page_size_WORD	word1
@@ -30,7 +31,7 @@ index 5646699b0516..964a1fdb076b 100644
  #define lpfc_mbx_wq_create_wqe_size_SHIFT	8
  #define lpfc_mbx_wq_create_wqe_size_MASK	0x0000000F
  #define lpfc_mbx_wq_create_wqe_size_WORD	word1
-@@ -1257,6 +1258,7 @@ struct rq_context {
+@@ -1256,6 +1257,7 @@ struct rq_context {
  #define lpfc_rq_context_page_size_SHIFT	0		/* Version 1 Only */
  #define lpfc_rq_context_page_size_MASK	0x000000FF
  #define lpfc_rq_context_page_size_WORD	word0
@@ -39,10 +40,10 @@ index 5646699b0516..964a1fdb076b 100644
  	uint32_t word2;
  #define lpfc_rq_context_cq_id_SHIFT	16
 diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
-index d977a472f89f..586984dce3a4 100644
+index 8214ebae9d50..b4593d926f69 100644
 --- a/drivers/scsi/lpfc/lpfc_sli.c
 +++ b/drivers/scsi/lpfc/lpfc_sli.c
-@@ -13722,7 +13722,7 @@ lpfc_wq_create(struct lpfc_hba *phba, struct lpfc_queue *wq,
+@@ -13678,7 +13678,7 @@ lpfc_wq_create(struct lpfc_hba *phba, struct lpfc_queue *wq,
  			       LPFC_WQ_WQE_SIZE_128);
  			bf_set(lpfc_mbx_wq_create_page_size,
  			       &wq_create->u.request_1,
@@ -51,7 +52,7 @@ index d977a472f89f..586984dce3a4 100644
  			page = wq_create->u.request_1.page;
  			break;
  		}
-@@ -13748,8 +13748,9 @@ lpfc_wq_create(struct lpfc_hba *phba, struct lpfc_queue *wq,
+@@ -13704,8 +13704,9 @@ lpfc_wq_create(struct lpfc_hba *phba, struct lpfc_queue *wq,
  			       LPFC_WQ_WQE_SIZE_128);
  			break;
  		}
@@ -63,7 +64,7 @@ index d977a472f89f..586984dce3a4 100644
  		page = wq_create->u.request_1.page;
  		break;
  	default:
-@@ -13935,7 +13936,7 @@ lpfc_rq_create(struct lpfc_hba *phba, struct lpfc_queue *hrq,
+@@ -13891,7 +13892,7 @@ lpfc_rq_create(struct lpfc_hba *phba, struct lpfc_queue *hrq,
  		       LPFC_RQE_SIZE_8);
  		bf_set(lpfc_rq_context_page_size,
  		       &rq_create->u.request.context,

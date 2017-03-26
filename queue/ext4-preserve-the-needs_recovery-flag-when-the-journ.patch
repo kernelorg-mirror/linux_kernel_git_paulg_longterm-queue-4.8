@@ -1,4 +1,4 @@
-From 97abd7d4b5d9c48ec15c425485f054e1c15e591b Mon Sep 17 00:00:00 2001
+From d28d56b8e43852a098587fd3d5229df8c9ced004 Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Sat, 4 Feb 2017 23:38:06 -0500
 Subject: [PATCH] ext4: preserve the needs_recovery flag when the journal is
@@ -12,12 +12,13 @@ this could lead to more data getting lost.
 
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 829e4a7b59e4..3fef82e79131 100644
+index cd0d926fad09..8b8fde826fb8 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -825,6 +825,7 @@ static void ext4_put_super(struct super_block *sb)
+@@ -822,6 +822,7 @@ static void ext4_put_super(struct super_block *sb)
  {
  	struct ext4_sb_info *sbi = EXT4_SB(sb);
  	struct ext4_super_block *es = sbi->s_es;
@@ -25,7 +26,7 @@ index 829e4a7b59e4..3fef82e79131 100644
  	int i, err;
  
  	ext4_unregister_li_request(sb);
-@@ -834,9 +835,10 @@ static void ext4_put_super(struct super_block *sb)
+@@ -831,9 +832,10 @@ static void ext4_put_super(struct super_block *sb)
  	destroy_workqueue(sbi->rsv_conversion_wq);
  
  	if (sbi->s_journal) {
@@ -37,7 +38,7 @@ index 829e4a7b59e4..3fef82e79131 100644
  			ext4_abort(sb, "Couldn't clean up the journal");
  	}
  
-@@ -847,7 +849,7 @@ static void ext4_put_super(struct super_block *sb)
+@@ -844,7 +846,7 @@ static void ext4_put_super(struct super_block *sb)
  	ext4_mb_release(sb);
  	ext4_ext_release(sb);
  

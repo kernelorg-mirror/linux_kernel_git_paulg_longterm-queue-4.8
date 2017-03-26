@@ -1,4 +1,4 @@
-From bd291208d7f5d6b2d6a033fee449a429230b06df Mon Sep 17 00:00:00 2001
+From cc79bd51736bfd16c33584b7dfa19f1172b36cdb Mon Sep 17 00:00:00 2001
 From: Sean Young <sean@mess.org>
 Date: Fri, 2 Dec 2016 15:16:08 -0200
 Subject: [PATCH] [media] lirc_dev: LIRC_{G,S}ET_REC_MODE do not work
@@ -12,12 +12,13 @@ Signed-off-by: Sean Young <sean@mess.org>
 Cc: <stable@vger.kernel.org> # v4.8+
 Reviewed-by: Andi Shyti <andi.shyti@samsung.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
-index d71a41a4fa20..e0e2297f13d1 100644
+index 91f9bb87ce68..6ebe89551961 100644
 --- a/drivers/media/rc/lirc_dev.c
 +++ b/drivers/media/rc/lirc_dev.c
-@@ -578,7 +578,7 @@ long lirc_dev_fop_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+@@ -589,7 +589,7 @@ long lirc_dev_fop_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
  		result = put_user(ir->d.features, (__u32 __user *)arg);
  		break;
  	case LIRC_GET_REC_MODE:
@@ -26,7 +27,7 @@ index d71a41a4fa20..e0e2297f13d1 100644
  			result = -ENOTTY;
  			break;
  		}
-@@ -588,7 +588,7 @@ long lirc_dev_fop_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+@@ -599,7 +599,7 @@ long lirc_dev_fop_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
  				  (__u32 __user *)arg);
  		break;
  	case LIRC_SET_REC_MODE:

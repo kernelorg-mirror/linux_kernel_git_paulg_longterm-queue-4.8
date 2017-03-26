@@ -1,4 +1,4 @@
-From 783112f7401ff449d979530209b3f6c2594fdb4e Mon Sep 17 00:00:00 2001
+From 6e09baac626f525d2afd0e0db5e3707f9202cbe0 Mon Sep 17 00:00:00 2001
 From: Christoph Hellwig <hch@lst.de>
 Date: Mon, 20 Feb 2017 07:21:33 +0100
 Subject: [PATCH] nfsd: special case truncates some more
@@ -26,9 +26,10 @@ Signed-off-by: Christoph Hellwig <hch@lst.de>
 Cc: stable@vger.kernel.org
 Tested-by: Chuck Lever <chuck.lever@oracle.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
-index 1c1b1d71b82b..19d50f600e8d 100644
+index e9ee086d7be6..cb1c68c211b9 100644
 --- a/fs/nfsd/vfs.c
 +++ b/fs/nfsd/vfs.c
 @@ -414,13 +414,19 @@ nfsd_setattr(struct svc_rqst *rqstp, struct svc_fh *fhp, struct iattr *iap,

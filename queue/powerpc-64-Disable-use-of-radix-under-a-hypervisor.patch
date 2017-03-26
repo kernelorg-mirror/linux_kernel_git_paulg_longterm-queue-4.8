@@ -1,4 +1,4 @@
-From 3f91a89d424a79f8082525db5a375e438887bb3e Mon Sep 17 00:00:00 2001
+From ed836dd8d121ea0b37d058d6deacbd8c7d3b0705 Mon Sep 17 00:00:00 2001
 From: Paul Mackerras <paulus@ozlabs.org>
 Date: Thu, 16 Feb 2017 13:49:21 +1100
 Subject: [PATCH] powerpc/64: Disable use of radix under a hypervisor
@@ -23,12 +23,13 @@ Fixes: 2bfd65e45e87 ("powerpc/mm/radix: Add radix callbacks for early init routi
 Cc: stable@vger.kernel.org # v4.7+
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/init_64.c b/arch/powerpc/mm/init_64.c
-index 93abf8a9813d..8e1588021d1c 100644
+index 16ada1eb7e26..d5ce34dcf4d9 100644
 --- a/arch/powerpc/mm/init_64.c
 +++ b/arch/powerpc/mm/init_64.c
-@@ -347,7 +347,8 @@ early_param("disable_radix", parse_disable_radix);
+@@ -424,7 +424,8 @@ early_param("disable_radix", parse_disable_radix);
  void __init mmu_early_init_devtree(void)
  {
  	/* Disable radix mode based on kernel command line. */

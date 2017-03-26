@@ -1,4 +1,4 @@
-From bcf23c79c4e46130701370af4383b61a3cba755c Mon Sep 17 00:00:00 2001
+From 8898f31c2e68bc3b51e47886edec5acf944fa1cf Mon Sep 17 00:00:00 2001
 From: Chanwoo Choi <cw00.choi@samsung.com>
 Date: Tue, 31 Jan 2017 15:38:16 +0900
 Subject: [PATCH] PM / devfreq: Fix available_governor sysfs
@@ -14,12 +14,13 @@ Fixes: 996133119f57 ("PM / devfreq: Add new passive governor")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chanwoo Choi <cw00.choi@samsung.com>
 Signed-off-by: MyungJoo Ham <myungjoo.ham@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/devfreq/devfreq.c b/drivers/devfreq/devfreq.c
-index 8e5938c9c7d6..ade279d29f1e 100644
+index e842d1bd8241..de4d441cf2a9 100644
 --- a/drivers/devfreq/devfreq.c
 +++ b/drivers/devfreq/devfreq.c
-@@ -940,6 +940,9 @@ static ssize_t governor_store(struct device *dev, struct device_attribute *attr,
+@@ -933,6 +933,9 @@ static ssize_t governor_store(struct device *dev, struct device_attribute *attr,
  	if (df->governor == governor) {
  		ret = 0;
  		goto out;
@@ -29,7 +30,7 @@ index 8e5938c9c7d6..ade279d29f1e 100644
  	}
  
  	if (df->governor) {
-@@ -969,13 +972,33 @@ static ssize_t available_governors_show(struct device *d,
+@@ -962,13 +965,33 @@ static ssize_t available_governors_show(struct device *d,
  					struct device_attribute *attr,
  					char *buf)
  {

@@ -1,4 +1,4 @@
-From 33e4c1a9987a1fc3b42c3b534100b5b006d55c61 Mon Sep 17 00:00:00 2001
+From 3175a64b9f7a7976fe529f2f63e999faf94342c4 Mon Sep 17 00:00:00 2001
 From: Krzysztof Opasiak <kopasiak90@gmail.com>
 Date: Thu, 19 Jan 2017 18:55:29 +0100
 Subject: [PATCH] usb: gadget: f_hid: Use spinlock instead of mutex
@@ -13,9 +13,10 @@ Cc: stable@vger.kernel.org
 Tested-by: David Lechner <david@lechnology.com>
 Signed-off-by: Krzysztof Opasiak <k.opasiak@samsung.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index 4ab74204efe2..b62e69d036c1 100644
+index c578a2407104..325f7ec21693 100644
 --- a/drivers/usb/gadget/function/f_hid.c
 +++ b/drivers/usb/gadget/function/f_hid.c
 @@ -50,12 +50,12 @@ struct f_hidg {
@@ -33,7 +34,7 @@ index 4ab74204efe2..b62e69d036c1 100644
  	bool				write_pending;
  	wait_queue_head_t		write_queue;
  	struct usb_request		*req;
-@@ -258,20 +258,20 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
+@@ -204,20 +204,20 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
  	if (!access_ok(VERIFY_WRITE, buffer, count))
  		return -EFAULT;
  
@@ -57,7 +58,7 @@ index 4ab74204efe2..b62e69d036c1 100644
  	}
  
  	/* pick the first one */
-@@ -286,7 +286,7 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
+@@ -232,7 +232,7 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
  
  	req = list->req;
  	count = min_t(unsigned int, count, req->actual - list->pos);
@@ -66,7 +67,7 @@ index 4ab74204efe2..b62e69d036c1 100644
  
  	/* copy to user outside spinlock */
  	count -= copy_to_user(buffer, req->buf + list->pos, count);
-@@ -308,9 +308,9 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
+@@ -254,9 +254,9 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
  			return ret;
  		}
  	} else {
@@ -78,7 +79,7 @@ index 4ab74204efe2..b62e69d036c1 100644
  
  		wake_up(&hidg->read_queue);
  	}
-@@ -321,13 +321,16 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
+@@ -267,13 +267,16 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
  static void f_hidg_req_complete(struct usb_ep *ep, struct usb_request *req)
  {
  	struct f_hidg *hidg = (struct f_hidg *)ep->driver_data;
@@ -95,7 +96,7 @@ index 4ab74204efe2..b62e69d036c1 100644
  	wake_up(&hidg->write_queue);
  }
  
-@@ -335,18 +338,19 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,
+@@ -281,18 +284,19 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,
  			    size_t count, loff_t *offp)
  {
  	struct f_hidg *hidg  = file->private_data;
@@ -117,7 +118,7 @@ index 4ab74204efe2..b62e69d036c1 100644
  		if (file->f_flags & O_NONBLOCK)
  			return -EAGAIN;
  
-@@ -354,17 +358,20 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,
+@@ -300,17 +304,20 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,
  				hidg->write_queue, WRITE_COND))
  			return -ERESTARTSYS;
  
@@ -141,7 +142,7 @@ index 4ab74204efe2..b62e69d036c1 100644
  	}
  
  	hidg->req->status   = 0;
-@@ -372,19 +379,23 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,
+@@ -318,19 +325,23 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,
  	hidg->req->length   = count;
  	hidg->req->complete = f_hidg_req_complete;
  	hidg->req->context  = hidg;
@@ -169,7 +170,7 @@ index 4ab74204efe2..b62e69d036c1 100644
  
  	return status;
  }
-@@ -451,9 +462,9 @@ static void hidg_set_report_complete(struct usb_ep *ep, struct usb_request *req)
+@@ -397,9 +408,9 @@ static void hidg_set_report_complete(struct usb_ep *ep, struct usb_request *req)
  
  		req_list->req = req;
  
@@ -181,7 +182,7 @@ index 4ab74204efe2..b62e69d036c1 100644
  
  		wake_up(&hidg->read_queue);
  		break;
-@@ -577,13 +588,13 @@ static void hidg_disable(struct usb_function *f)
+@@ -523,13 +534,13 @@ static void hidg_disable(struct usb_function *f)
  	usb_ep_disable(hidg->in_ep);
  	usb_ep_disable(hidg->out_ep);
  
@@ -197,7 +198,7 @@ index 4ab74204efe2..b62e69d036c1 100644
  }
  
  static int hidg_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
-@@ -743,8 +754,8 @@ static int hidg_bind(struct usb_configuration *c, struct usb_function *f)
+@@ -682,8 +693,8 @@ static int hidg_bind(struct usb_configuration *c, struct usb_function *f)
  	if (status)
  		goto fail;
  

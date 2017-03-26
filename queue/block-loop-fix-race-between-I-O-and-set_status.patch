@@ -1,4 +1,4 @@
-From ecdd09597a57251323b0de50e3d45e69298c4a83 Mon Sep 17 00:00:00 2001
+From 7e7edd0b230caf962d1d3d3803fc2dfb0e925244 Mon Sep 17 00:00:00 2001
 From: Ming Lei <tom.leiming@gmail.com>
 Date: Sat, 11 Feb 2017 11:40:45 +0800
 Subject: [PATCH] block/loop: fix race between I/O and set_status
@@ -46,9 +46,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Ming Lei <tom.leiming@gmail.com>
 Tested-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: Jens Axboe <axboe@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index f347285c67ec..304377182c1a 100644
+index b314a57e3c86..b40066521f0b 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
 @@ -1097,9 +1097,12 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)

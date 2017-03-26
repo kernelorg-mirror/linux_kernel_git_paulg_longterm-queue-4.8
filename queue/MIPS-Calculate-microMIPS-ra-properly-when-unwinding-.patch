@@ -1,4 +1,4 @@
-From bb9bc4689b9c635714fbcd5d335bad9934a7ebfc Mon Sep 17 00:00:00 2001
+From 90c4b7145ba8a546815a537c8a643dc6ae217a97 Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@imgtec.com>
 Date: Mon, 7 Nov 2016 15:07:06 +0000
 Subject: [PATCH] MIPS: Calculate microMIPS ra properly when unwinding the
@@ -49,12 +49,13 @@ Cc: linux-mips@linux-mips.org
 Cc: <stable@vger.kernel.org> # v3.10+
 Patchwork: https://patchwork.linux-mips.org/patch/14532/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/process.c b/arch/mips/kernel/process.c
-index e03113493580..801b399d4861 100644
+index 70973db5117d..d0be2bdd317f 100644
 --- a/arch/mips/kernel/process.c
 +++ b/arch/mips/kernel/process.c
-@@ -196,7 +196,7 @@ struct mips_frame_info {
+@@ -195,7 +195,7 @@ struct mips_frame_info {
  #define J_TARGET(pc,target)	\
  		(((unsigned long)(pc) & 0xf0000000) | ((target) << 2))
  
@@ -63,7 +64,7 @@ index e03113493580..801b399d4861 100644
  {
  #ifdef CONFIG_CPU_MICROMIPS
  	/*
-@@ -209,25 +209,70 @@ static inline int is_ra_save_ins(union mips_instruction *ip)
+@@ -208,25 +208,70 @@ static inline int is_ra_save_ins(union mips_instruction *ip)
  	 * microMIPS is way more fun...
  	 */
  	if (mm_insn_16bit(ip->halfword[1])) {
@@ -149,7 +150,7 @@ index e03113493580..801b399d4861 100644
  #endif
  }
  
-@@ -350,11 +395,9 @@ static int get_frame_info(struct mips_frame_info *info)
+@@ -349,11 +394,9 @@ static int get_frame_info(struct mips_frame_info *info)
  			}
  			continue;
  		}

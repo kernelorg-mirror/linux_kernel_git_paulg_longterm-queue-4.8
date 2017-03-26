@@ -1,4 +1,4 @@
-From 575ddce0507789bf9830d089557d2199d2f91865 Mon Sep 17 00:00:00 2001
+From 11cda0677175d1b72176eb9b25d8c08c48a8d2d0 Mon Sep 17 00:00:00 2001
 From: Michael Schenk <michael.schenk@albis-elcon.com>
 Date: Thu, 26 Jan 2017 11:25:04 -0600
 Subject: [PATCH] rtlwifi: rtl_usb: Fix for URB leaking when doing ifconfig
@@ -15,12 +15,13 @@ Signed-off-by: Michael Schenk <michael.schenk@albis-elcon.com>
 Signed-off-by: Larry Finger <Larry.Finger@lwfinger.net>
 Cc: Stable <stable@vger.kernel.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/realtek/rtlwifi/usb.c b/drivers/net/wireless/realtek/rtlwifi/usb.c
-index 20d3fcc19a58..44bdb2bdeeb1 100644
+index 41617b7b0822..5412074c0e89 100644
 --- a/drivers/net/wireless/realtek/rtlwifi/usb.c
 +++ b/drivers/net/wireless/realtek/rtlwifi/usb.c
-@@ -818,12 +818,30 @@ static void rtl_usb_stop(struct ieee80211_hw *hw)
+@@ -834,12 +834,30 @@ static void rtl_usb_stop(struct ieee80211_hw *hw)
  	struct rtl_priv *rtlpriv = rtl_priv(hw);
  	struct rtl_hal *rtlhal = rtl_hal(rtl_priv(hw));
  	struct rtl_usb *rtlusb = rtl_usbdev(rtl_usbpriv(hw));

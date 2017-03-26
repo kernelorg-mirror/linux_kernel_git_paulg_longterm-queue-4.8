@@ -1,4 +1,4 @@
-From e623a9e9dec29ae811d11f83d0074ba254aba374 Mon Sep 17 00:00:00 2001
+From dfaef61d75a2fe7f1c1a4e505e6e0c5f539c4a63 Mon Sep 17 00:00:00 2001
 From: Maxime Jayat <maxime.jayat@mobile-devices.fr>
 Date: Tue, 21 Feb 2017 18:35:51 +0100
 Subject: [PATCH] net: socket: fix recvmmsg not returning error from sock_error
@@ -23,12 +23,13 @@ releases returned -ENETDOWN.
 Fixes: 34b88a68f26a ("net: Fix use after free in the recvmmsg exit path")
 Signed-off-by: Maxime Jayat <maxime.jayat@mobile-devices.fr>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/socket.c b/net/socket.c
-index b7a63d5bc915..2c1e8677ff2d 100644
+index 03bc2c289c94..caf3ae902d2b 100644
 --- a/net/socket.c
 +++ b/net/socket.c
-@@ -2228,8 +2228,10 @@ int __sys_recvmmsg(int fd, struct mmsghdr __user *mmsg, unsigned int vlen,
+@@ -2185,8 +2185,10 @@ int __sys_recvmmsg(int fd, struct mmsghdr __user *mmsg, unsigned int vlen,
  		return err;
  
  	err = sock_error(sock->sk);

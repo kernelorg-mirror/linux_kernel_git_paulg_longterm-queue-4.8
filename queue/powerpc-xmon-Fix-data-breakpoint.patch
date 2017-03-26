@@ -1,4 +1,4 @@
-From c21a493a2b44650707d06741601894329486f2ad Mon Sep 17 00:00:00 2001
+From a451e04efba8ea2d7e95b25c4350b3b189d0c721 Mon Sep 17 00:00:00 2001
 From: Ravi Bangoria <ravi.bangoria@linux.vnet.ibm.com>
 Date: Tue, 22 Nov 2016 14:55:59 +0530
 Subject: [PATCH] powerpc/xmon: Fix data-breakpoint
@@ -21,12 +21,13 @@ breakpoint handlers including the xmon one.
 Cc: stable@vger.kernel.org
 Signed-off-by: Ravi Bangoria <ravi.bangoria@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/hw_breakpoint.c b/arch/powerpc/kernel/hw_breakpoint.c
-index 4d3aa05e28be..53cc9270aac8 100644
+index aec9a1b1d25b..a676b19d46ea 100644
 --- a/arch/powerpc/kernel/hw_breakpoint.c
 +++ b/arch/powerpc/kernel/hw_breakpoint.c
-@@ -228,8 +228,10 @@ int hw_breakpoint_handler(struct die_args *args)
+@@ -228,8 +228,10 @@ int __kprobes hw_breakpoint_handler(struct die_args *args)
  	rcu_read_lock();
  
  	bp = __this_cpu_read(bp_per_reg);

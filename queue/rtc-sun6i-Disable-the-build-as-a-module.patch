@@ -1,4 +1,4 @@
-From 3753941475ae6501dcd1e41832bd0e6c35247d6a Mon Sep 17 00:00:00 2001
+From bb26fac2f05ffe71a7b454770ca59028eeae76ae Mon Sep 17 00:00:00 2001
 From: Maxime Ripard <maxime.ripard@free-electrons.com>
 Date: Mon, 23 Jan 2017 11:41:46 +0100
 Subject: [PATCH] rtc: sun6i: Disable the build as a module
@@ -11,12 +11,13 @@ built as a module. Make sure that won't happen.
 Cc: stable@vger.kernel.org
 Signed-off-by: Maxime Ripard <maxime.ripard@free-electrons.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 6d4ee1481867..ee287cf63b01 100644
+index e215f50794b6..040a1201b5c8 100644
 --- a/drivers/rtc/Kconfig
 +++ b/drivers/rtc/Kconfig
-@@ -1434,7 +1434,7 @@ config RTC_DRV_SUN4V
+@@ -1414,7 +1414,7 @@ config RTC_DRV_SUN4V
  	  based RTC on SUN4V systems.
  
  config RTC_DRV_SUN6I

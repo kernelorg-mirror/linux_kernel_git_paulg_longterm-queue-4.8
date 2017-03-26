@@ -1,4 +1,4 @@
-From ef8d02d4a2c36f7a93e74c95a9c419353b310117 Mon Sep 17 00:00:00 2001
+From b7319b0026b6ee7f968d3dc990d2e2ecbb1cd2b3 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Thu, 19 Jan 2017 01:46:58 +0100
 Subject: [PATCH] ARM: dts: at91: Enable DMA on sama5d4_xplained console
@@ -12,12 +12,13 @@ is quite susceptible to character loss, resulting in tests failure.
 Cc: stable <stable@vger.kernel.org> #v4.1+
 Acked-by: Nicolas Ferre <nicolas.ferre@atmel.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/at91-sama5d4_xplained.dts b/arch/arm/boot/dts/at91-sama5d4_xplained.dts
-index 91cf69e26aa1..5ab14cedb1db 100644
+index ed7fce297738..44d1171c7fc0 100644
 --- a/arch/arm/boot/dts/at91-sama5d4_xplained.dts
 +++ b/arch/arm/boot/dts/at91-sama5d4_xplained.dts
-@@ -116,6 +116,8 @@
+@@ -110,6 +110,8 @@
  			};
  
  			usart3: serial@fc00c000 {

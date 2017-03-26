@@ -1,4 +1,4 @@
-From ca763d0a53b264a650342cee206512bc92ac7050 Mon Sep 17 00:00:00 2001
+From 8603e3bdd892112acdb296316e8b0ea4c49d7cef Mon Sep 17 00:00:00 2001
 From: Joe Thornber <ejt@redhat.com>
 Date: Thu, 9 Feb 2017 11:46:18 -0500
 Subject: [PATCH] dm cache: fix corruption seen when using cache > 2TB
@@ -13,9 +13,10 @@ eliminates potential for future rounding errors elsewhere.
 Cc: stable@vger.kernel.org
 Signed-off-by: Joe Thornber <ejt@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-cache-target.c b/drivers/md/dm-cache-target.c
-index e04c61e0839e..897dc72f07c9 100644
+index 59b2c50562e4..c817627d09ca 100644
 --- a/drivers/md/dm-cache-target.c
 +++ b/drivers/md/dm-cache-target.c
 @@ -248,7 +248,7 @@ struct cache {
@@ -27,7 +28,7 @@ index e04c61e0839e..897dc72f07c9 100644
  	int sectors_per_block_shift;
  
  	spinlock_t lock;
-@@ -3547,11 +3547,11 @@ static void cache_status(struct dm_target *ti, status_type_t type,
+@@ -3546,11 +3546,11 @@ static void cache_status(struct dm_target *ti, status_type_t type,
  
  		residency = policy_residency(cache->policy);
  

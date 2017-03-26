@@ -1,4 +1,4 @@
-From 721704191c98e2070be289b70517581f7f874875 Mon Sep 17 00:00:00 2001
+From c8191f767d091abbd0f79fe1da84a2baf7d7acc9 Mon Sep 17 00:00:00 2001
 From: "K. Y. Srinivasan" <kys@microsoft.com>
 Date: Thu, 22 Dec 2016 16:54:03 -0800
 Subject: [PATCH] Drivers: hv: util: Backup: Fix a rescind processing issue

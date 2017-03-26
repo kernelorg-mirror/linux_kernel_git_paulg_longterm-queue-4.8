@@ -1,4 +1,4 @@
-From 6ba4d2722d06960102c981322035239cd66f7316 Mon Sep 17 00:00:00 2001
+From b1248be454546b969faa42e6c16ecd26e67aef8b Mon Sep 17 00:00:00 2001
 From: Sahitya Tummala <stummala@codeaurora.org>
 Date: Wed, 8 Feb 2017 20:30:56 +0530
 Subject: [PATCH] fuse: fix use after free issue in fuse_dev_do_read()
@@ -58,9 +58,10 @@ Signed-off-by: Sahitya Tummala <stummala@codeaurora.org>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Fixes: fd22d62ed0c3 ("fuse: no fc->lock for iqueue parts")
 Cc: <stable@vger.kernel.org> # 4.2+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-index 4e06a27ed7f8..b656e1805f04 100644
+index fbda50ea029e..21460873337a 100644
 --- a/fs/fuse/dev.c
 +++ b/fs/fuse/dev.c
 @@ -399,6 +399,10 @@ static void request_end(struct fuse_conn *fc, struct fuse_req *req)

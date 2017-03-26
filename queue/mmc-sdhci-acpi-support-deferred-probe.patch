@@ -1,4 +1,4 @@
-From e28d6f048799acb0014491e6b74e580d84bd7916 Mon Sep 17 00:00:00 2001
+From e0c927c97bb139029cd6a8fd644757395596f3f3 Mon Sep 17 00:00:00 2001
 From: Zhang Rui <rui.zhang@intel.com>
 Date: Wed, 18 Jan 2017 17:46:18 +0800
 Subject: [PATCH] mmc: sdhci-acpi: support deferred probe
@@ -19,12 +19,13 @@ Tested-by: Jonas Aaberg <cja@gmx.net>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-acpi.c b/drivers/mmc/host/sdhci-acpi.c
-index 278a5a435ab7..9dcb7048e3b1 100644
+index e19f23aca2e9..ecdf472f1e10 100644
 --- a/drivers/mmc/host/sdhci-acpi.c
 +++ b/drivers/mmc/host/sdhci-acpi.c
-@@ -467,7 +467,10 @@ static int sdhci_acpi_probe(struct platform_device *pdev)
+@@ -466,7 +466,10 @@ static int sdhci_acpi_probe(struct platform_device *pdev)
  	if (sdhci_acpi_flag(c, SDHCI_ACPI_SD_CD)) {
  		bool v = sdhci_acpi_flag(c, SDHCI_ACPI_SD_CD_OVERRIDE_LEVEL);
  

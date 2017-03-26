@@ -1,4 +1,4 @@
-From 37a098e9d10db6e2efc05fe61e3a6ff2e9802c53 Mon Sep 17 00:00:00 2001
+From 83a172cd9d068a7d70f33e2a0a487b93eaab2f8f Mon Sep 17 00:00:00 2001
 From: Mike Snitzer <snitzer@redhat.com>
 Date: Thu, 16 Feb 2017 23:57:17 -0500
 Subject: [PATCH] dm round robin: revert "use percpu 'repeat_count' and
@@ -22,6 +22,7 @@ the recommended default).
 
 Cc: stable@vger.kernel.org # 4.6+
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-round-robin.c b/drivers/md/dm-round-robin.c
 index 6c25213ab38c..bdbb7e6e8212 100644

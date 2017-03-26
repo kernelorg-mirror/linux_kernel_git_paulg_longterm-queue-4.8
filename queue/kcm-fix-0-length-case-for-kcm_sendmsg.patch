@@ -1,4 +1,4 @@
-From 98e3862ca2b1ae595a13805dcab4c3a6d7718f4d Mon Sep 17 00:00:00 2001
+From c6e491cab781086925aeb1f31cf4844d76f0a22e Mon Sep 17 00:00:00 2001
 From: WANG Cong <xiyou.wangcong@gmail.com>
 Date: Tue, 7 Feb 2017 12:59:47 -0800
 Subject: [PATCH] kcm: fix 0-length case for kcm_sendmsg()
@@ -38,12 +38,13 @@ Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Cc: Tom Herbert <tom@herbertland.com>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/kcm/kcmsock.c b/net/kcm/kcmsock.c
-index 7e08a4d3d77d..64f0e8531af0 100644
+index 411693288648..285a45a79c7a 100644
 --- a/net/kcm/kcmsock.c
 +++ b/net/kcm/kcmsock.c
-@@ -929,23 +929,25 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+@@ -1231,23 +1231,25 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
  			goto out_error;
  	}
  
@@ -83,7 +84,7 @@ index 7e08a4d3d77d..64f0e8531af0 100644
  
  start:
  	while (msg_data_left(msg)) {
-@@ -1018,10 +1020,12 @@ wait_for_memory:
+@@ -1320,10 +1322,12 @@ wait_for_memory:
  	if (eor) {
  		bool not_busy = skb_queue_empty(&sk->sk_write_queue);
  

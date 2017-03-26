@@ -1,4 +1,4 @@
-From 8fcd0950c021d7be8493280541332b924b9de962 Mon Sep 17 00:00:00 2001
+From 01075b9a4aa8014efb5ee25e4a8e5ace997e6844 Mon Sep 17 00:00:00 2001
 From: Thomas VanSelus <tvanselus@xes-inc.com>
 Date: Mon, 13 Feb 2017 16:46:26 -0600
 Subject: [PATCH] ntb_transport: Pick an unused queue
@@ -13,12 +13,13 @@ Signed-off-by: Aaron Sierra <asierra@xes-inc.com>
 Acked-by: Allen Hubbe <Allen.Hubbe@dell.com>
 Fixes: fce8a7bb5 ("PCI-Express Non-Transparent Bridge Support")
 Signed-off-by: Jon Mason <jdmason@kudzu.us>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/ntb/ntb_transport.c b/drivers/ntb/ntb_transport.c
-index 0e18adb51e4e..02ca45fdd892 100644
+index 4f3eb1dde54f..0edbd9f5c2e4 100644
 --- a/drivers/ntb/ntb_transport.c
 +++ b/drivers/ntb/ntb_transport.c
-@@ -1802,7 +1802,7 @@ ntb_transport_create_queue(void *data, struct device *client_dev,
+@@ -1698,7 +1698,7 @@ ntb_transport_create_queue(void *data, struct device *client_dev,
  
  	node = dev_to_node(&ndev->dev);
  

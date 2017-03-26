@@ -1,4 +1,4 @@
-From 7b4aa4343e9df9c9bc6bee714eb36324e738f7ad Mon Sep 17 00:00:00 2001
+From a11e7b247ebc736e8788da3e5f22203d5edce9e3 Mon Sep 17 00:00:00 2001
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
 Date: Mon, 2 Jan 2017 08:32:47 -0200
 Subject: [PATCH] media: Properly pass through media entity types in entity

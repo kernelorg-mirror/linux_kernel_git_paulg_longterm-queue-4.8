@@ -1,4 +1,4 @@
-From a70e1d6fd6b5e1a81fa6171600942bee34f5128f Mon Sep 17 00:00:00 2001
+From 8984d8214ffa4e4566631bab278542fdfc9d380b Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Wed, 11 Jan 2017 16:32:13 +0200
 Subject: [PATCH] ath5k: drop bogus warning on drv_set_key with unsupported
@@ -11,6 +11,7 @@ Simply return -EOPNOTSUPP instead.
 Cc: stable@vger.kernel.org
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 Signed-off-by: Kalle Valo <kvalo@qca.qualcomm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath5k/mac80211-ops.c b/drivers/net/wireless/ath/ath5k/mac80211-ops.c
 index dc44cfef7517..16e052d02c94 100644

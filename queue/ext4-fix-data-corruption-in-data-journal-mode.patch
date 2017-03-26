@@ -1,4 +1,4 @@
-From 3b136499e906460919f0d21a49db1aaccf0ae963 Mon Sep 17 00:00:00 2001
+From 4ab7f01a2518e02f52d94f47b2de92c29e6a2793 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Fri, 27 Jan 2017 14:35:38 -0500
 Subject: [PATCH] ext4: fix data corruption in data=journal mode
@@ -17,12 +17,13 @@ CC: stable@vger.kernel.org
 Reported-by: Al Viro <viro@ZenIV.linux.org.uk>
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 1e2c881f102d..918d351d5b94 100644
+index 27e4348efc4e..cb3b70d77962 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -1385,7 +1385,9 @@ errout:
+@@ -1379,7 +1379,9 @@ errout:
   * set the buffer to be dirty, since in data=journalled mode we need
   * to call ext4_handle_dirty_metadata() instead.
   */
@@ -33,7 +34,7 @@ index 1e2c881f102d..918d351d5b94 100644
  {
  	unsigned int block_start = 0, block_end;
  	struct buffer_head *head, *bh;
-@@ -1402,7 +1404,7 @@ static void zero_new_buffers(struct page *page, unsigned from, unsigned to)
+@@ -1396,7 +1398,7 @@ static void zero_new_buffers(struct page *page, unsigned from, unsigned to)
  					size = min(to, block_end) - start;
  
  					zero_user(page, start, size);
@@ -42,7 +43,7 @@ index 1e2c881f102d..918d351d5b94 100644
  				}
  				clear_buffer_new(bh);
  			}
-@@ -1434,15 +1436,16 @@ static int ext4_journalled_write_end(struct file *file,
+@@ -1428,15 +1430,16 @@ static int ext4_journalled_write_end(struct file *file,
  	if (ext4_has_inline_data(inode))
  		copied = ext4_write_inline_data_end(inode, pos, len,
  						    copied, page);

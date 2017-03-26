@@ -1,4 +1,4 @@
-From cb6c7b45c216965a5d30b4c1d85bb6045cf44adb Mon Sep 17 00:00:00 2001
+From 5bdbeaef6368c89e0061d4c01a124e4cc252ed10 Mon Sep 17 00:00:00 2001
 From: Raghava Aditya Renukunta <RaghavaAditya.Renukunta@microsemi.com>
 Date: Thu, 16 Feb 2017 12:51:21 -0800
 Subject: [PATCH] scsi: aacraid: Reorder Adapter status check

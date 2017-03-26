@@ -1,4 +1,4 @@
-From 8236800da115a3e24b9165c573067343f51cf5ea Mon Sep 17 00:00:00 2001
+From c7c12a7f32646a426e39f1b9ce52b0d66bcfa116 Mon Sep 17 00:00:00 2001
 From: Krzysztof Opasiak <k.opasiak@samsung.com>
 Date: Mon, 16 Jan 2017 08:40:57 +0100
 Subject: [PATCH] usb: gadget: udc-core: Rescan pending list on driver unbind
@@ -34,12 +34,13 @@ Fixes: 855ed04a3758  ("usb: gadget: udc-core: independent registration of gadget
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Krzysztof Opasiak <k.opasiak@samsung.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/core.c b/drivers/usb/gadget/udc/core.c
-index 0402177f93cd..d685d82dcf48 100644
+index b4c47a58ee18..281060173fd0 100644
 --- a/drivers/usb/gadget/udc/core.c
 +++ b/drivers/usb/gadget/udc/core.c
-@@ -1080,6 +1080,24 @@ static void usb_udc_nop_release(struct device *dev)
+@@ -1082,6 +1082,24 @@ static void usb_udc_nop_release(struct device *dev)
  	dev_vdbg(dev, "%s\n", __func__);
  }
  
@@ -64,7 +65,7 @@ index 0402177f93cd..d685d82dcf48 100644
  /**
   * usb_add_gadget_udc_release - adds a new gadget to the udc class driver list
   * @parent: the parent device to this udc. Usually the controller driver's
-@@ -1093,7 +1111,6 @@ int usb_add_gadget_udc_release(struct device *parent, struct usb_gadget *gadget,
+@@ -1095,7 +1113,6 @@ int usb_add_gadget_udc_release(struct device *parent, struct usb_gadget *gadget,
  		void (*release)(struct device *dev))
  {
  	struct usb_udc		*udc;
@@ -72,7 +73,7 @@ index 0402177f93cd..d685d82dcf48 100644
  	int			ret = -ENOMEM;
  
  	udc = kzalloc(sizeof(*udc), GFP_KERNEL);
-@@ -1136,17 +1153,9 @@ int usb_add_gadget_udc_release(struct device *parent, struct usb_gadget *gadget,
+@@ -1138,17 +1155,9 @@ int usb_add_gadget_udc_release(struct device *parent, struct usb_gadget *gadget,
  	udc->vbus = true;
  
  	/* pick up one of pending gadget drivers */
@@ -93,7 +94,7 @@ index 0402177f93cd..d685d82dcf48 100644
  
  	mutex_unlock(&udc_lock);
  
-@@ -1356,14 +1365,22 @@ int usb_gadget_unregister_driver(struct usb_gadget_driver *driver)
+@@ -1358,14 +1367,22 @@ int usb_gadget_unregister_driver(struct usb_gadget_driver *driver)
  		return -EINVAL;
  
  	mutex_lock(&udc_lock);

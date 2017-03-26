@@ -1,4 +1,4 @@
-From bb08c04dc867b5f392caec635c097d5d5fcd8c9f Mon Sep 17 00:00:00 2001
+From 50b58283c3028c76ae6dbefd48168ce36974ad88 Mon Sep 17 00:00:00 2001
 From: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Date: Tue, 14 Feb 2017 14:49:21 +0200
 Subject: [PATCH] drm/dp/mst: fix kernel oops when turning off secondary
@@ -37,6 +37,7 @@ Reviewed-by: Dhinakaran Pandiyan <dhinakaran.pandiyan@intel.com>
 Signed-off-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1487076561-2169-1-git-send-email-jani.nikula@intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_dp_mst_topology.c b/drivers/gpu/drm/drm_dp_mst_topology.c
 index aa644487749c..f59771da52ee 100644

@@ -1,4 +1,4 @@
-From aaa59306b0b7e0ca4ba92cc04c5db101cbb1c096 Mon Sep 17 00:00:00 2001
+From bf953672366998a8b096f339568f71e27b2c071b Mon Sep 17 00:00:00 2001
 From: CQ Tang <cq.tang@intel.com>
 Date: Mon, 30 Jan 2017 09:39:52 -0800
 Subject: [PATCH] iommu/vt-d: Fix some macros that are incorrectly specified in
@@ -23,6 +23,7 @@ Signed-off-by: CQ Tang <cq.tang@intel.com>
 Signed-off-by: Ashok Raj <ashok.raj@intel.com>
 Tested-by: CQ Tang <cq.tang@intel.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/intel-iommu.h b/include/linux/intel-iommu.h
 index d49e26c6cdc7..23e129ef6726 100644

@@ -1,4 +1,4 @@
-From ed92d8c137b7794c2c2aa14479298b9885967607 Mon Sep 17 00:00:00 2001
+From 03a44be982c90130ed10fa2db69935f5fdb18a43 Mon Sep 17 00:00:00 2001
 From: Weston Andros Adamson <dros@primarydata.com>
 Date: Thu, 23 Feb 2017 14:54:21 -0500
 Subject: [PATCH] NFSv4: fix getacl ERANGE for some ACL buffer sizes
@@ -15,12 +15,13 @@ Signed-off-by: Weston Andros Adamson <dros@primarydata.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 92b2805ffb82..1b183686c6d4 100644
+index 563a5af80a92..33929c62f2e6 100644
 --- a/fs/nfs/nfs4proc.c
 +++ b/fs/nfs/nfs4proc.c
-@@ -4954,7 +4954,7 @@ out:
+@@ -4801,7 +4801,7 @@ out:
   */
  static ssize_t __nfs4_get_acl_uncached(struct inode *inode, void *buf, size_t buflen)
  {
@@ -29,7 +30,7 @@ index 92b2805ffb82..1b183686c6d4 100644
  	struct nfs_getaclargs args = {
  		.fh = NFS_FH(inode),
  		.acl_pages = pages,
-@@ -4968,13 +4968,9 @@ static ssize_t __nfs4_get_acl_uncached(struct inode *inode, void *buf, size_t bu
+@@ -4815,13 +4815,9 @@ static ssize_t __nfs4_get_acl_uncached(struct inode *inode, void *buf, size_t bu
  		.rpc_argp = &args,
  		.rpc_resp = &res,
  	};

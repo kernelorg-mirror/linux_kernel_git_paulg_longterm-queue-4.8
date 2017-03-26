@@ -1,4 +1,4 @@
-From e42a46b6f52473661ad192f76a128a68fe301df4 Mon Sep 17 00:00:00 2001
+From a1311ee4d3ce2f073d07eaa559a2d7aa7595d301 Mon Sep 17 00:00:00 2001
 From: Leonard Crestez <leonard.crestez@nxp.com>
 Date: Tue, 14 Feb 2017 17:31:03 +0200
 Subject: [PATCH] regulator: Fix regulator_summary for deviceless consumers
@@ -14,12 +14,13 @@ Fix this by explicitly handling "deviceless" consumers in the debugfs code.
 Signed-off-by: Leonard Crestez <leonard.crestez@nxp.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
-index 04baac9a165b..66319542baa6 100644
+index db320e8fa865..477148d708b6 100644
 --- a/drivers/regulator/core.c
 +++ b/drivers/regulator/core.c
-@@ -4391,12 +4391,13 @@ static void regulator_summary_show_subtree(struct seq_file *s,
+@@ -4327,12 +4327,13 @@ static void regulator_summary_show_subtree(struct seq_file *s,
  	seq_puts(s, "\n");
  
  	list_for_each_entry(consumer, &rdev->consumer_list, list) {

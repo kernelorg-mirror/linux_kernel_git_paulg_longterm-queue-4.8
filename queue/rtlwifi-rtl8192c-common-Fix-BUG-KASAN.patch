@@ -1,4 +1,4 @@
-From 6773386f977ce5af339f9678fa2918909a946c6b Mon Sep 17 00:00:00 2001
+From 1bd6716f33dae4b0ef6c35a196085103f8e25dd4 Mon Sep 17 00:00:00 2001
 From: Larry Finger <Larry.Finger@lwfinger.net>
 Date: Sun, 5 Feb 2017 10:24:22 -0600
 Subject: [PATCH] rtlwifi: rtl8192c-common: Fix "BUG: KASAN:
@@ -44,12 +44,13 @@ Signed-off-by: Larry Finger <Larry.Finger@lwfinger.net>
 Cc: Stable <stable@vger.kernel.org> # 4.0+
 Cc: Dmitry Osipenko <digetx@gmail.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/realtek/rtlwifi/pci.h b/drivers/net/wireless/realtek/rtlwifi/pci.h
-index 578b1d900bfb..d9039ea10ba4 100644
+index b951ebac15ea..d2f4dd470fdb 100644
 --- a/drivers/net/wireless/realtek/rtlwifi/pci.h
 +++ b/drivers/net/wireless/realtek/rtlwifi/pci.h
-@@ -271,10 +271,10 @@ struct mp_adapter {
+@@ -275,10 +275,10 @@ struct mp_adapter {
  };
  
  struct rtl_pci_priv {
@@ -63,10 +64,10 @@ index 578b1d900bfb..d9039ea10ba4 100644
  
  #define rtl_pcipriv(hw)		(((struct rtl_pci_priv *)(rtl_priv(hw))->priv))
 diff --git a/drivers/net/wireless/realtek/rtlwifi/usb.h b/drivers/net/wireless/realtek/rtlwifi/usb.h
-index a6d43d2ecd36..cdb9e06db89e 100644
+index 685273ca9561..441c4412130c 100644
 --- a/drivers/net/wireless/realtek/rtlwifi/usb.h
 +++ b/drivers/net/wireless/realtek/rtlwifi/usb.h
-@@ -146,8 +146,9 @@ struct rtl_usb {
+@@ -150,8 +150,9 @@ struct rtl_usb {
  };
  
  struct rtl_usb_priv {

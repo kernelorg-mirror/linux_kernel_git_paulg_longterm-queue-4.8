@@ -1,4 +1,4 @@
-From e1587a4945408faa58d0485002c110eb2454740c Mon Sep 17 00:00:00 2001
+From 807e534c51e3b4310bd310126f6b3dc62b798c3f Mon Sep 17 00:00:00 2001
 From: Vinayak Menon <vinmenon@codeaurora.org>
 Date: Fri, 24 Feb 2017 14:59:39 -0800
 Subject: [PATCH] mm: vmpressure: fix sending wrong events on underflow
@@ -28,6 +28,7 @@ Cc: Shiraz Hashim <shashim@codeaurora.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/vmpressure.c b/mm/vmpressure.c
 index 149fdf6c5c56..6063581f705c 100644

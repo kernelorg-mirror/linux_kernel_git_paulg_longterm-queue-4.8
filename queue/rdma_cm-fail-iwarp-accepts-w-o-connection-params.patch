@@ -1,4 +1,4 @@
-From f2625f7db4dd0bbd16a9c7d2950e7621f9aa57ad Mon Sep 17 00:00:00 2001
+From be441d4fff912599a547a17647b5425829cfd41a Mon Sep 17 00:00:00 2001
 From: Steve Wise <swise@opengridcomputing.com>
 Date: Tue, 21 Feb 2017 11:21:57 -0800
 Subject: [PATCH] rdma_cm: fail iwarp accepts w/o connection params
@@ -13,12 +13,13 @@ Acked-by: Sean Hefty <sean.hefty@intel.com>
 Signed-off-by: Steve Wise <swise@opengridcomputing.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
-index dab2a96ea032..5ed6ec9d6a93 100644
+index e048d7269659..dbd75da990e2 100644
 --- a/drivers/infiniband/core/cma.c
 +++ b/drivers/infiniband/core/cma.c
-@@ -3683,6 +3683,9 @@ static int cma_accept_iw(struct rdma_id_private *id_priv,
+@@ -3519,6 +3519,9 @@ static int cma_accept_iw(struct rdma_id_private *id_priv,
  	struct iw_cm_conn_param iw_param;
  	int ret;
  

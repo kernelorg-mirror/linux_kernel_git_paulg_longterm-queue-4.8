@@ -1,4 +1,4 @@
-From 884b426917e4b3c85f33b382c792a94305dfdd62 Mon Sep 17 00:00:00 2001
+From 0a2a9fbe07100777eeba8a07a677845cebffa099 Mon Sep 17 00:00:00 2001
 From: James Cowgill <James.Cowgill@imgtec.com>
 Date: Mon, 9 Jan 2017 16:52:28 +0000
 Subject: [PATCH] MIPS: OCTEON: Fix copy_from_user fault handling for large
@@ -35,12 +35,13 @@ Cc: linux-mips@linux-mips.org
 Cc: stable@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/14978/
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/cavium-octeon/octeon-memcpy.S b/arch/mips/cavium-octeon/octeon-memcpy.S
-index 7d96d9c72c74..cfd97f6448bb 100644
+index 64e08df51d65..8b7004132491 100644
 --- a/arch/mips/cavium-octeon/octeon-memcpy.S
 +++ b/arch/mips/cavium-octeon/octeon-memcpy.S
-@@ -212,18 +212,18 @@ EXC(	STORE	t2, UNIT(6)(dst),	s_exc_p10u)
+@@ -208,18 +208,18 @@ EXC(	STORE	t2, UNIT(6)(dst),	s_exc_p10u)
  	ADD	src, src, 16*NBYTES
  EXC(	STORE	t3, UNIT(7)(dst),	s_exc_p9u)
  	ADD	dst, dst, 16*NBYTES
@@ -67,7 +68,7 @@ index 7d96d9c72c74..cfd97f6448bb 100644
  EXC(	STORE	t0, UNIT(-4)(dst),	s_exc_p4u)
  EXC(	STORE	t1, UNIT(-3)(dst),	s_exc_p3u)
  EXC(	STORE	t2, UNIT(-2)(dst),	s_exc_p2u)
-@@ -387,6 +387,10 @@ done:
+@@ -383,6 +383,10 @@ done:
  	 nop
  	END(memcpy)
  

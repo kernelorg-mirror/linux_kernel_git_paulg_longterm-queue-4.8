@@ -1,4 +1,4 @@
-From fed06ee89b78d3af32e235e0e89ad0d946fcb95d Mon Sep 17 00:00:00 2001
+From 743d25148bb140870c8d26a358b4f5563aaaa2c4 Mon Sep 17 00:00:00 2001
 From: Or Gerlitz <ogerlitz@mellanox.com>
 Date: Sun, 12 Feb 2017 11:21:31 +0200
 Subject: [PATCH] net/mlx5e: Disable preemption when doing TC statistics upcall
@@ -21,12 +21,13 @@ asserion from the TC action (mirred) stats_update callback.
 Fixes: aad7e08d39bd ('net/mlx5e: Hardware offloaded flower filter statistics support')
 Signed-off-by: Or Gerlitz <ogerlitz@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index c5282b6aba8b..2ebbe80d8126 100644
+index 22cfc4ac1837..5ea5ab1d11d2 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -1087,10 +1087,14 @@ int mlx5e_stats_flower(struct mlx5e_priv *priv,
+@@ -523,10 +523,14 @@ int mlx5e_stats_flower(struct mlx5e_priv *priv,
  
  	mlx5_fc_query_cached(counter, &bytes, &packets, &lastuse);
  

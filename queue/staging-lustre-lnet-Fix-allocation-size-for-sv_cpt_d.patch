@@ -1,4 +1,4 @@
-From dc7ffefdcc28a45214aa707fdc3df6a5e611ba09 Mon Sep 17 00:00:00 2001
+From 7fb57771e235c1287a7eeb953e1589efaa28f1df Mon Sep 17 00:00:00 2001
 From: Oleg Drokin <green@linuxhacker.ru>
 Date: Sun, 19 Feb 2017 16:35:59 -0500
 Subject: [PATCH] staging/lustre/lnet: Fix allocation size for sv_cpt_data
@@ -18,12 +18,13 @@ Signed-off-by: Oleg Drokin <green@linuxhacker.ru>
 Reviewed-by: James Simmons <jsimmons@infradead.org>
 Reviewed-by: Doug Oucharek <doug.s.oucharek@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/lustre/lnet/selftest/rpc.c b/drivers/staging/lustre/lnet/selftest/rpc.c
-index 92cd4113cf75..87fe366f8f70 100644
+index 3b26d6eb4240..7e2482914321 100644
 --- a/drivers/staging/lustre/lnet/selftest/rpc.c
 +++ b/drivers/staging/lustre/lnet/selftest/rpc.c
-@@ -255,7 +255,7 @@ srpc_service_init(struct srpc_service *svc)
+@@ -252,7 +252,7 @@ srpc_service_init(struct srpc_service *svc)
  	svc->sv_shuttingdown = 0;
  
  	svc->sv_cpt_data = cfs_percpt_alloc(lnet_cpt_table(),

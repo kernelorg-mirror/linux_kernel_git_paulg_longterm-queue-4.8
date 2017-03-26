@@ -1,4 +1,4 @@
-From 7627ae6030f56a9a91a5b3867b21f35d79c16e64 Mon Sep 17 00:00:00 2001
+From dde4e4ac3e05aef71cd9547e05a788c89de050e3 Mon Sep 17 00:00:00 2001
 From: Marcus Huewe <suse-tux@gmx.de>
 Date: Wed, 15 Feb 2017 01:00:36 +0100
 Subject: [PATCH] net: neigh: Fix netevent NETEVENT_DELAY_PROBE_TIME_UPDATE
@@ -35,12 +35,13 @@ Fixes: 2a4501ae18b5 ("neigh: Send a notification when DELAY_PROBE_TIME changes")
 Signed-off-by: Marcus Huewe <suse-tux@gmx.de>
 Reviewed-by: Ido Schimmel <idosch@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-index 7bb12e07ffef..e7c12caa20c8 100644
+index cf26e04c4046..41fba8fc16c6 100644
 --- a/net/core/neighbour.c
 +++ b/net/core/neighbour.c
-@@ -2923,7 +2923,8 @@ static void neigh_proc_update(struct ctl_table *ctl, int write)
+@@ -2926,7 +2926,8 @@ static void neigh_proc_update(struct ctl_table *ctl, int write)
  		return;
  
  	set_bit(index, p->data_state);

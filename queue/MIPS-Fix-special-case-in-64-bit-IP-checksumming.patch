@@ -1,4 +1,4 @@
-From 66fd848cadaa6be974a8c780fbeb328f0af4d3bd Mon Sep 17 00:00:00 2001
+From 201828462939ae22e14b4ecf356469d58e6ae30a Mon Sep 17 00:00:00 2001
 From: Ralf Baechle <ralf@linux-mips.org>
 Date: Thu, 26 Jan 2017 02:16:47 +0100
 Subject: [PATCH] MIPS: Fix special case in 64 bit IP checksumming.
@@ -16,9 +16,10 @@ Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
 Reviewed-by: James Hogan <james.hogan@imgtec.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/include/asm/checksum.h b/arch/mips/include/asm/checksum.h
-index 7749daf2a465..c8b574f7e0cc 100644
+index bce1ce53149a..0e231970653a 100644
 --- a/arch/mips/include/asm/checksum.h
 +++ b/arch/mips/include/asm/checksum.h
 @@ -186,7 +186,9 @@ static inline __wsum csum_tcpudp_nofold(__be32 saddr, __be32 daddr,

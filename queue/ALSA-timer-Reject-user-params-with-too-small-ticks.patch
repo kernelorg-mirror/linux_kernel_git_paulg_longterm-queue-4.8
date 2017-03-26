@@ -1,4 +1,4 @@
-From 71321eb3f2d0df4e6c327e0b936eec4458a12054 Mon Sep 17 00:00:00 2001
+From a8ad1466b6e830eaa1479701ccb2d57c35103de5 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Tue, 28 Feb 2017 14:49:07 +0100
 Subject: [PATCH] ALSA: timer: Reject user params with too small ticks
@@ -17,6 +17,7 @@ that results in less than that, the kernel returns -EINVAL now.
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/core/timer.c b/sound/core/timer.c
 index fc144f43faa6..ad153149b231 100644

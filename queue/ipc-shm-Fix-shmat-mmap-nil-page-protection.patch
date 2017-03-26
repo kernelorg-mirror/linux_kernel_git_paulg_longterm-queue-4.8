@@ -1,4 +1,4 @@
-From 95e91b831f87ac8e1f8ed50c14d709089b4e01b8 Mon Sep 17 00:00:00 2001
+From 39c6da0968f4e99801b89cf386605f0a20083635 Mon Sep 17 00:00:00 2001
 From: Davidlohr Bueso <dave@stgolabs.net>
 Date: Mon, 27 Feb 2017 14:28:24 -0800
 Subject: [PATCH] ipc/shm: Fix shmat mmap nil-page protection
@@ -37,12 +37,13 @@ Cc: Michael Kerrisk <mtk.manpages@googlemail.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/ipc/shm.c b/ipc/shm.c
-index d7805acb44fd..06ea9ef7f54a 100644
+index dbac8860c721..e2072ae4f90e 100644
 --- a/ipc/shm.c
 +++ b/ipc/shm.c
-@@ -1091,8 +1091,8 @@ out_unlock1:
+@@ -1085,8 +1085,8 @@ out_unlock1:
   * "raddr" thing points to kernel space, and there has to be a wrapper around
   * this.
   */
@@ -53,7 +54,7 @@ index d7805acb44fd..06ea9ef7f54a 100644
  {
  	struct shmid_kernel *shp;
  	unsigned long addr;
-@@ -1113,8 +1113,13 @@ long do_shmat(int shmid, char __user *shmaddr, int shmflg, ulong *raddr,
+@@ -1107,8 +1107,13 @@ long do_shmat(int shmid, char __user *shmaddr, int shmflg, ulong *raddr,
  		goto out;
  	else if ((addr = (ulong)shmaddr)) {
  		if (addr & (shmlba - 1)) {

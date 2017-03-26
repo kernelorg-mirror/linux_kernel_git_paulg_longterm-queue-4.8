@@ -1,4 +1,4 @@
-From 758e99fefe1d9230111296956335cd35995c0eaf Mon Sep 17 00:00:00 2001
+From ce5da62d00ad178342e625b9437272d13b0446e7 Mon Sep 17 00:00:00 2001
 From: Christoph Hellwig <hch@lst.de>
 Date: Mon, 20 Feb 2017 17:04:42 -0500
 Subject: [PATCH] nfsd: minor nfsd_setattr cleanup
@@ -10,9 +10,10 @@ Simplify exit paths, size_change use.
 Signed-off-by: Christoph Hellwig <hch@lst.de>
 Cc: stable@kernel.org
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
-index 2c132162796e..1c1b1d71b82b 100644
+index ff476e654b8f..e9ee086d7be6 100644
 --- a/fs/nfsd/vfs.c
 +++ b/fs/nfsd/vfs.c
 @@ -377,7 +377,7 @@ nfsd_setattr(struct svc_rqst *rqstp, struct svc_fh *fhp, struct iattr *iap,

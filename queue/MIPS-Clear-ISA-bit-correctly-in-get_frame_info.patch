@@ -1,4 +1,4 @@
-From ccaf7caf2c73c6db920772bf08bf1d47b2170634 Mon Sep 17 00:00:00 2001
+From ac11de3c592a76b4cd8124016f3efa1eaf26bc3e Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@imgtec.com>
 Date: Mon, 7 Nov 2016 15:07:02 +0000
 Subject: [PATCH] MIPS: Clear ISA bit correctly in get_frame_info()
@@ -24,12 +24,13 @@ Cc: linux-mips@linux-mips.org
 Cc: <stable@vger.kernel.org> # v3.10+
 Patchwork: https://patchwork.linux-mips.org/patch/14528/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/process.c b/arch/mips/kernel/process.c
-index 48e30e0469ef..213278dbbc04 100644
+index d2d061520a23..19b4e57105da 100644
 --- a/arch/mips/kernel/process.c
 +++ b/arch/mips/kernel/process.c
-@@ -304,17 +304,14 @@ static inline int is_sp_move_ins(union mips_instruction *ip)
+@@ -303,17 +303,14 @@ static inline int is_sp_move_ins(union mips_instruction *ip)
  
  static int get_frame_info(struct mips_frame_info *info)
  {

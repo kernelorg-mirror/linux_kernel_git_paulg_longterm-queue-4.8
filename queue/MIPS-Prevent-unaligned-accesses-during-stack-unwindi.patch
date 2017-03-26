@@ -1,4 +1,4 @@
-From a3552dace7d1d0cabf573e88fc3025cb90c4a601 Mon Sep 17 00:00:00 2001
+From c238340b7309d00e00b6bdededd483229445fb33 Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@imgtec.com>
 Date: Mon, 7 Nov 2016 15:07:03 +0000
 Subject: [PATCH] MIPS: Prevent unaligned accesses during stack unwinding
@@ -28,12 +28,13 @@ Cc: linux-mips@linux-mips.org
 Cc: <stable@vger.kernel.org> # v3.10+
 Patchwork: https://patchwork.linux-mips.org/patch/14529/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/process.c b/arch/mips/kernel/process.c
-index 213278dbbc04..8dddaef1a345 100644
+index 19b4e57105da..77c3debc322f 100644
 --- a/arch/mips/kernel/process.c
 +++ b/arch/mips/kernel/process.c
-@@ -199,8 +199,6 @@ struct mips_frame_info {
+@@ -198,8 +198,6 @@ struct mips_frame_info {
  static inline int is_ra_save_ins(union mips_instruction *ip)
  {
  #ifdef CONFIG_CPU_MICROMIPS
@@ -42,7 +43,7 @@ index 213278dbbc04..8dddaef1a345 100644
  	/*
  	 * swsp ra,offset
  	 * swm16 reglist,offset(sp)
-@@ -210,23 +208,20 @@ static inline int is_ra_save_ins(union mips_instruction *ip)
+@@ -209,23 +207,20 @@ static inline int is_ra_save_ins(union mips_instruction *ip)
  	 *
  	 * microMIPS is way more fun...
  	 */
@@ -78,7 +79,7 @@ index 213278dbbc04..8dddaef1a345 100644
  	}
  #else
  	/* sw / sd $ra, offset($sp) */
-@@ -247,12 +242,8 @@ static inline int is_jump_ins(union mips_instruction *ip)
+@@ -246,12 +241,8 @@ static inline int is_jump_ins(union mips_instruction *ip)
  	 *
  	 * microMIPS is kind of more fun...
  	 */
@@ -93,7 +94,7 @@ index 213278dbbc04..8dddaef1a345 100644
  	    ip->j_format.opcode == mm_jal32_op)
  		return 1;
  	if (ip->r_format.opcode != mm_pool32a_op ||
-@@ -281,15 +272,13 @@ static inline int is_sp_move_ins(union mips_instruction *ip)
+@@ -280,15 +271,13 @@ static inline int is_sp_move_ins(union mips_instruction *ip)
  	 *
  	 * microMIPS is not more fun...
  	 */
@@ -115,7 +116,7 @@ index 213278dbbc04..8dddaef1a345 100644
  	return ip->mm_i_format.opcode == mm_addiu32_op &&
  	       ip->mm_i_format.rt == 29 && ip->mm_i_format.rs == 29;
  #else
-@@ -304,7 +293,8 @@ static inline int is_sp_move_ins(union mips_instruction *ip)
+@@ -303,7 +292,8 @@ static inline int is_sp_move_ins(union mips_instruction *ip)
  
  static int get_frame_info(struct mips_frame_info *info)
  {
@@ -125,7 +126,7 @@ index 213278dbbc04..8dddaef1a345 100644
  	unsigned max_insns = info->func_size / sizeof(union mips_instruction);
  	unsigned i;
  
-@@ -320,11 +310,21 @@ static int get_frame_info(struct mips_frame_info *info)
+@@ -319,11 +309,21 @@ static int get_frame_info(struct mips_frame_info *info)
  	max_insns = min(128U, max_insns);
  
  	for (i = 0; i < max_insns; i++, ip++) {
@@ -149,7 +150,7 @@ index 213278dbbc04..8dddaef1a345 100644
  			{
  #ifdef CONFIG_CPU_MICROMIPS
  				if (mm_insn_16bit(ip->halfword[0]))
-@@ -347,7 +347,7 @@ static int get_frame_info(struct mips_frame_info *info)
+@@ -346,7 +346,7 @@ static int get_frame_info(struct mips_frame_info *info)
  			}
  			continue;
  		}

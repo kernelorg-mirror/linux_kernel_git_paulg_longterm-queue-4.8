@@ -1,4 +1,4 @@
-From a994ce2d7e66008381a0b184c73be9ae9b72eb5c Mon Sep 17 00:00:00 2001
+From 50fff4b96a50c511388391e0a7cd522fbecf062d Mon Sep 17 00:00:00 2001
 From: Alexandre Bailon <abailon@baylibre.com>
 Date: Wed, 1 Feb 2017 21:30:12 -0600
 Subject: [PATCH] usb: musb: da8xx: Remove CPPI 3.0 quirk and methods
@@ -17,12 +17,13 @@ Acked-by: Sergei Shtylyov <sergei.shtylyov@cogentembedded.com>
 Acked-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/musb/da8xx.c b/drivers/usb/musb/da8xx.c
-index e89708d839e5..cd3d763720b3 100644
+index b03d3b867fca..9a9c82a4d35d 100644
 --- a/drivers/usb/musb/da8xx.c
 +++ b/drivers/usb/musb/da8xx.c
-@@ -458,15 +458,11 @@ static inline u8 get_vbus_power(struct device *dev)
+@@ -458,15 +458,11 @@ static int da8xx_musb_exit(struct musb *musb)
  }
  
  static const struct musb_platform_ops da8xx_ops = {

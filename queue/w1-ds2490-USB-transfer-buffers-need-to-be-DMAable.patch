@@ -1,4 +1,4 @@
-From 61cd1b4cd1e8f7f7642ab64529d9bd52e8374641 Mon Sep 17 00:00:00 2001
+From 320af3dacb269bb5bd81cc7676f048b23ccee7e0 Mon Sep 17 00:00:00 2001
 From: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
 Date: Wed, 18 Jan 2017 21:31:11 +0100
 Subject: [PATCH] w1: ds2490: USB transfer buffers need to be DMAable
@@ -20,6 +20,7 @@ Signed-off-by: Maciej S. Szmigiero <mail@maciej.szmigiero.name>
 Cc: stable <stable@vger.kernel.org>
 Acked-by: Evgeniy Polyakov <zbr@ioremap.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/w1/masters/ds2490.c b/drivers/w1/masters/ds2490.c
 index 049a884a756f..59d74d1b47a8 100644

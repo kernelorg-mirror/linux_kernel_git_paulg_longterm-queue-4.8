@@ -1,4 +1,4 @@
-From 5a66fecbf6aa528e375cbebccb1061cc58d80c84 Mon Sep 17 00:00:00 2001
+From 71689876940b2787c36b605ec3513d3d14897ae5 Mon Sep 17 00:00:00 2001
 From: "K. Y. Srinivasan" <kys@microsoft.com>
 Date: Thu, 22 Dec 2016 16:54:01 -0800
 Subject: [PATCH] Drivers: hv: util: kvp: Fix a rescind processing issue
@@ -13,9 +13,10 @@ we can process a new KVP offer from the host. Implement this logic.
 Signed-off-by: K. Y. Srinivasan <kys@microsoft.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hv/hv_kvp.c b/drivers/hv/hv_kvp.c
-index 5e1fdc8d32ab..3abfc5983c97 100644
+index cb1a9160aab1..ff0a42618b50 100644
 --- a/drivers/hv/hv_kvp.c
 +++ b/drivers/hv/hv_kvp.c
 @@ -88,6 +88,7 @@ static DECLARE_WORK(kvp_sendkey_work, kvp_send_key);
@@ -26,7 +27,7 @@ index 5e1fdc8d32ab..3abfc5983c97 100644
  /*
   * Register the kernel component with the user-level daemon.
   * As part of this registration, pass the LIC version number.
-@@ -716,6 +717,7 @@ static void kvp_on_reset(void)
+@@ -711,6 +712,7 @@ static void kvp_on_reset(void)
  	if (cancel_delayed_work_sync(&kvp_timeout_work))
  		kvp_respond_to_host(NULL, HV_E_FAIL);
  	kvp_transaction.state = HVUTIL_DEVICE_INIT;
@@ -34,7 +35,7 @@ index 5e1fdc8d32ab..3abfc5983c97 100644
  }
  
  int
-@@ -724,6 +726,7 @@ hv_kvp_init(struct hv_util_service *srv)
+@@ -719,6 +721,7 @@ hv_kvp_init(struct hv_util_service *srv)
  	recv_buffer = srv->recv_buffer;
  	kvp_transaction.recv_channel = srv->channel;
  
@@ -42,7 +43,7 @@ index 5e1fdc8d32ab..3abfc5983c97 100644
  	/*
  	 * When this driver loads, the user level daemon that
  	 * processes the host requests may not yet be running.
-@@ -747,4 +750,5 @@ void hv_kvp_deinit(void)
+@@ -742,4 +745,5 @@ void hv_kvp_deinit(void)
  	cancel_delayed_work_sync(&kvp_timeout_work);
  	cancel_work_sync(&kvp_sendkey_work);
  	hvutil_transport_destroy(hvt);

@@ -1,4 +1,4 @@
-From 14816b16fa0adac24f82492f18fa62c55acabbbe Mon Sep 17 00:00:00 2001
+From bfb6886d7c2d7b3bc8afc4b9c12d58e1c4166069 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Wed, 8 Feb 2017 18:53:08 +0100
 Subject: [PATCH] USB: serial: console: fix uninitialised spinlock
@@ -19,6 +19,7 @@ Fixes: 4a510969374a ("tty: Make tty_files_lock per-tty")
 Cc: stable <stable@vger.kernel.org>	# 4.6
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/console.c b/drivers/usb/serial/console.c
 index 8967715fe6fc..b6f1adefb758 100644

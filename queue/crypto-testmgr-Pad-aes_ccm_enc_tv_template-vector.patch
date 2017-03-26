@@ -1,4 +1,4 @@
-From 1c68bb0f62bf8de8bb30123ea840d5168f25abea Mon Sep 17 00:00:00 2001
+From 552f99f002cfc840830cda8e94bd9f00438890e8 Mon Sep 17 00:00:00 2001
 From: Laura Abbott <labbott@redhat.com>
 Date: Tue, 28 Feb 2017 14:07:25 -0800
 Subject: [PATCH] crypto: testmgr - Pad aes_ccm_enc_tv_template vector
@@ -64,12 +64,13 @@ test vectors")
 Acked-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Laura Abbott <labbott@redhat.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/testmgr.h b/crypto/testmgr.h
-index f85e51cf7dcc..663f034c89b9 100644
+index acb6bbff781a..37c0b25707e8 100644
 --- a/crypto/testmgr.h
 +++ b/crypto/testmgr.h
-@@ -22691,7 +22691,7 @@ static struct aead_testvec aes_ccm_enc_tv_template[] = {
+@@ -22809,7 +22809,7 @@ static struct aead_testvec aes_ccm_enc_tv_template[] = {
  			  "\x09\x75\x9a\x9b\x3c\x9b\x27\x39",
  		.klen	= 32,
  		.iv	= "\x03\xf9\xd9\x4e\x63\xb5\x3d\x9d"

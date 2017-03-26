@@ -1,4 +1,4 @@
-From 3cd6d3d9b1abab8dcdf0800224ce26daac24eea2 Mon Sep 17 00:00:00 2001
+From 3bdf6de3b0dfd10ce9207c9d58df75ad7d52669b Mon Sep 17 00:00:00 2001
 From: Long Li <longli@microsoft.com>
 Date: Wed, 14 Dec 2016 18:46:01 -0800
 Subject: [PATCH] scsi: storvsc: use tagged SRB requests if supported by the
@@ -14,9 +14,10 @@ Reviewed-by: K. Y. Srinivasan <kys@microsoft.com>
 Signed-off-by: K. Y. Srinivasan <kys@microsoft.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-index 63f6b1ad57c5..320938720544 100644
+index 8ccfc9ea874b..c193629ac060 100644
 --- a/drivers/scsi/storvsc_drv.c
 +++ b/drivers/scsi/storvsc_drv.c
 @@ -136,6 +136,8 @@ struct hv_fc_wwn_packet {
@@ -28,7 +29,7 @@ index 63f6b1ad57c5..320938720544 100644
  
  /*
   * Platform neutral description of a scsi request -
-@@ -1549,6 +1551,13 @@ static int storvsc_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *scmnd)
+@@ -1451,6 +1453,13 @@ static int storvsc_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *scmnd)
  	vm_srb->win8_extension.srb_flags |=
  		SRB_FLAGS_DISABLE_SYNCH_TRANSFER;
  

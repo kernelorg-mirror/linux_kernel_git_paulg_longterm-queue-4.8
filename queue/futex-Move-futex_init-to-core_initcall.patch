@@ -1,4 +1,4 @@
-From 25f71d1c3e98ef0e52371746220d66458eac75bc Mon Sep 17 00:00:00 2001
+From d2ff8d3296fc330f626934b74d61689fe9971081 Mon Sep 17 00:00:00 2001
 From: Yang Yang <yang.yang29@zte.com.cn>
 Date: Fri, 30 Dec 2016 16:17:55 +0800
 Subject: [PATCH] futex: Move futex_init() to core_initcall
@@ -33,12 +33,13 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/1483085875-6130-1-git-send-email-yang.yang29@zte.com.cn
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/futex.c b/kernel/futex.c
-index 0842c8ca534b..cdf365036141 100644
+index 46cb3a301bc1..e3b9561e9f8e 100644
 --- a/kernel/futex.c
 +++ b/kernel/futex.c
-@@ -3323,4 +3323,4 @@ static int __init futex_init(void)
+@@ -3314,4 +3314,4 @@ static int __init futex_init(void)
  
  	return 0;
  }

@@ -1,4 +1,4 @@
-From dd8416c47715cf324c9a16f13273f9fda87acfed Mon Sep 17 00:00:00 2001
+From 24d4accb8414e41bf2cc16ef8bc1415040da79aa Mon Sep 17 00:00:00 2001
 From: Minchan Kim <minchan@kernel.org>
 Date: Fri, 24 Feb 2017 14:59:59 -0800
 Subject: [PATCH] mm: do not access page->mapping directly on page_endio
@@ -31,12 +31,13 @@ Cc: Matthew Wilcox <willy@infradead.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/filemap.c b/mm/filemap.c
-index 2ba46f410c7c..1944c631e3e6 100644
+index 97c5671ee082..d95439feca0d 100644
 --- a/mm/filemap.c
 +++ b/mm/filemap.c
-@@ -1008,9 +1008,12 @@ void page_endio(struct page *page, bool is_write, int err)
+@@ -912,9 +912,12 @@ void page_endio(struct page *page, bool is_write, int err)
  		unlock_page(page);
  	} else {
  		if (err) {

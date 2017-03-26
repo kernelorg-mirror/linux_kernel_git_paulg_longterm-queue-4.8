@@ -1,4 +1,4 @@
-From 5de4e1ea9a731cad195ce5152705c21daef3bbba Mon Sep 17 00:00:00 2001
+From 8f63e98e1540b3d93555b174365d3fad08f4c1e5 Mon Sep 17 00:00:00 2001
 From: William wu <william.wu@rock-chips.com>
 Date: Tue, 17 Jan 2017 15:32:07 +0800
 Subject: [PATCH] usb: host: xhci: plat: check hcc_params after add hcd
@@ -19,12 +19,13 @@ Acked-by: Roger Quadros <rogerq@ti.com>
 Cc: stable <stable@vger.kernel.org> # 4.2+
 Fixes: 4ac53087d6d4 ("usb: xhci: plat: Create both HCDs before adding them")
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
-index ddfab301e366..f96caeb4baab 100644
+index ed56bf9ed885..abe360684f0b 100644
 --- a/drivers/usb/host/xhci-plat.c
 +++ b/drivers/usb/host/xhci-plat.c
-@@ -232,9 +232,6 @@ static int xhci_plat_probe(struct platform_device *pdev)
+@@ -223,9 +223,6 @@ static int xhci_plat_probe(struct platform_device *pdev)
  	if (device_property_read_bool(&pdev->dev, "usb3-lpm-capable"))
  		xhci->quirks |= XHCI_LPM_SUPPORT;
  
@@ -34,7 +35,7 @@ index ddfab301e366..f96caeb4baab 100644
  	hcd->usb_phy = devm_usb_get_phy_by_phandle(&pdev->dev, "usb-phy", 0);
  	if (IS_ERR(hcd->usb_phy)) {
  		ret = PTR_ERR(hcd->usb_phy);
-@@ -251,6 +248,9 @@ static int xhci_plat_probe(struct platform_device *pdev)
+@@ -242,6 +239,9 @@ static int xhci_plat_probe(struct platform_device *pdev)
  	if (ret)
  		goto disable_usb_phy;
  

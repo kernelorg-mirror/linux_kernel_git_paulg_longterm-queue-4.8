@@ -1,4 +1,4 @@
-From 3a5e969bb2f6692a256352649355d56d018d6b88 Mon Sep 17 00:00:00 2001
+From dd1f0d6e2a56169c9765ccd3cf025e8fa0c5e651 Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Thu, 2 Feb 2017 10:14:52 +0100
 Subject: [PATCH] ath9k: fix race condition in enabling/disabling IRQs
@@ -23,12 +23,13 @@ refcount untouched.
 Cc: stable@vger.kernel.org
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 Signed-off-by: Kalle Valo <kvalo@qca.qualcomm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath9k/ath9k.h b/drivers/net/wireless/ath/ath9k/ath9k.h
-index b2fa44adc60e..cf076719c27e 100644
+index 26fc8ecfe8c4..a7316710a902 100644
 --- a/drivers/net/wireless/ath/ath9k/ath9k.h
 +++ b/drivers/net/wireless/ath/ath9k/ath9k.h
-@@ -998,6 +998,7 @@ struct ath_softc {
+@@ -959,6 +959,7 @@ struct ath_softc {
  	struct survey_info *cur_survey;
  	struct survey_info survey[ATH9K_NUM_CHANNELS];
  
@@ -37,10 +38,10 @@ index b2fa44adc60e..cf076719c27e 100644
  	struct tasklet_struct bcon_tasklet;
  	struct ath_hw *sc_ah;
 diff --git a/drivers/net/wireless/ath/ath9k/init.c b/drivers/net/wireless/ath/ath9k/init.c
-index a2f7f48bbb92..fa4b3cc1ba22 100644
+index cfa3fe82ade3..297d4bbc5c05 100644
 --- a/drivers/net/wireless/ath/ath9k/init.c
 +++ b/drivers/net/wireless/ath/ath9k/init.c
-@@ -669,6 +669,7 @@ static int ath9k_init_softc(u16 devid, struct ath_softc *sc,
+@@ -626,6 +626,7 @@ static int ath9k_init_softc(u16 devid, struct ath_softc *sc,
  		common->bt_ant_diversity = 1;
  
  	spin_lock_init(&common->cc_lock);
@@ -128,10 +129,10 @@ index 3bab01435a86..770fc11b41d1 100644
  void ar9002_hw_attach_mac_ops(struct ath_hw *ah);
  
 diff --git a/drivers/net/wireless/ath/ath9k/main.c b/drivers/net/wireless/ath/ath9k/main.c
-index 0345d6ec564f..9e65d14e7b1e 100644
+index 7cb65c303f8d..18d2ac960ee3 100644
 --- a/drivers/net/wireless/ath/ath9k/main.c
 +++ b/drivers/net/wireless/ath/ath9k/main.c
-@@ -374,21 +374,20 @@ void ath9k_tasklet(unsigned long data)
+@@ -373,21 +373,20 @@ void ath9k_tasklet(unsigned long data)
  	struct ath_common *common = ath9k_hw_common(ah);
  	enum ath_reset_type type;
  	unsigned long flags;
@@ -159,7 +160,7 @@ index 0345d6ec564f..9e65d14e7b1e 100644
  		ath_dbg(common, RESET, "FATAL: Skipping interrupts\n");
  		goto out;
  	}
-@@ -404,11 +403,6 @@ void ath9k_tasklet(unsigned long data)
+@@ -403,11 +402,6 @@ void ath9k_tasklet(unsigned long data)
  			type = RESET_TYPE_BB_WATCHDOG;
  			ath9k_queue_reset(sc, type);
  
@@ -171,7 +172,7 @@ index 0345d6ec564f..9e65d14e7b1e 100644
  			ath_dbg(common, RESET,
  				"BB_WATCHDOG: Skipping interrupts\n");
  			goto out;
-@@ -421,7 +415,6 @@ void ath9k_tasklet(unsigned long data)
+@@ -420,7 +414,6 @@ void ath9k_tasklet(unsigned long data)
  		if ((sc->gtt_cnt >= MAX_GTT_CNT) && !ath9k_hw_check_alive(ah)) {
  			type = RESET_TYPE_TX_GTT;
  			ath9k_queue_reset(sc, type);
@@ -179,7 +180,7 @@ index 0345d6ec564f..9e65d14e7b1e 100644
  			ath_dbg(common, RESET,
  				"GTT: Skipping interrupts\n");
  			goto out;
-@@ -478,7 +471,7 @@ void ath9k_tasklet(unsigned long data)
+@@ -477,7 +470,7 @@ void ath9k_tasklet(unsigned long data)
  	ath9k_btcoex_handle_interrupt(sc, status);
  
  	/* re-enable hardware interrupt */
@@ -188,7 +189,7 @@ index 0345d6ec564f..9e65d14e7b1e 100644
  out:
  	spin_unlock(&sc->sc_pcu_lock);
  	ath9k_ps_restore(sc);
-@@ -542,7 +535,9 @@ irqreturn_t ath_isr(int irq, void *dev)
+@@ -541,7 +534,9 @@ irqreturn_t ath_isr(int irq, void *dev)
  		return IRQ_NONE;
  
  	/* Cache the status */
@@ -199,7 +200,7 @@ index 0345d6ec564f..9e65d14e7b1e 100644
  
  	if (status & SCHED_INTR)
  		sched = true;
-@@ -588,7 +583,7 @@ chip_reset:
+@@ -587,7 +582,7 @@ chip_reset:
  
  	if (sched) {
  		/* turn off every interrupt */

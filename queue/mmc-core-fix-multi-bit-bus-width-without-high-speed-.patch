@@ -1,4 +1,4 @@
-From 3d4ef329757cfd5e0b23cce97cdeca7e2df89c99 Mon Sep 17 00:00:00 2001
+From 4f446b287e416f9a668ce417e8ae88520706d1a5 Mon Sep 17 00:00:00 2001
 From: Anssi Hannula <anssi.hannula@bitwise.fi>
 Date: Mon, 13 Feb 2017 13:46:41 +0200
 Subject: [PATCH] mmc: core: fix multi-bit bus width without high-speed mode
@@ -26,12 +26,13 @@ Fixes: 577fb13199b1 ("mmc: rework selection of bus speed mode")
 Signed-off-by: Anssi Hannula <anssi.hannula@bitwise.fi>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/core/mmc.c b/drivers/mmc/core/mmc.c
-index b61b52f9da3d..0fccca075e29 100644
+index 6ef1e3c731f8..8bd46a8e9291 100644
 --- a/drivers/mmc/core/mmc.c
 +++ b/drivers/mmc/core/mmc.c
-@@ -1706,10 +1706,10 @@ static int mmc_init_card(struct mmc_host *host, u32 ocr,
+@@ -1687,10 +1687,10 @@ static int mmc_init_card(struct mmc_host *host, u32 ocr,
  		err = mmc_select_hs400(card);
  		if (err)
  			goto free_card;

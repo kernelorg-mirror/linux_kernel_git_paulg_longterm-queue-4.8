@@ -1,4 +1,4 @@
-From fb61bb82cb46a932ef2fc62e1c731c8e7e6640d5 Mon Sep 17 00:00:00 2001
+From 5c3eaf04a1f236deb3073a7eb92007d612946f3e Mon Sep 17 00:00:00 2001
 From: Maxime Ripard <maxime.ripard@free-electrons.com>
 Date: Mon, 23 Jan 2017 11:41:48 +0100
 Subject: [PATCH] rtc: sun6i: Switch to the external oscillator
@@ -18,6 +18,7 @@ Cc: stable@vger.kernel.org
 Fixes: 9765d2d94309 ("rtc: sun6i: Add sun6i RTC driver")
 Signed-off-by: Maxime Ripard <maxime.ripard@free-electrons.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-sun6i.c b/drivers/rtc/rtc-sun6i.c
 index 72086f0c0782..b0d45d23a11b 100644

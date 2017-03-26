@@ -1,4 +1,4 @@
-From 9cf6cdba586ced75c69b8314b88b2d2f5ce9b3ed Mon Sep 17 00:00:00 2001
+From 287832e8f6b6c5108e36b4670d7d1400aadcf824 Mon Sep 17 00:00:00 2001
 From: Peter Rosin <peda@axentia.se>
 Date: Wed, 1 Feb 2017 21:40:56 +0100
 Subject: [PATCH] iio: pressure: mpl3115: do not rely on structure field
@@ -100,12 +100,13 @@ Tested-by: Ken Lin <ken.lin@advantech.com>
 Signed-off-by: Peter Rosin <peda@axentia.se>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <jic23@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/pressure/mpl3115.c b/drivers/iio/pressure/mpl3115.c
-index cc3f84139157..525644a7442d 100644
+index 6392d7b62841..eb87948fc559 100644
 --- a/drivers/iio/pressure/mpl3115.c
 +++ b/drivers/iio/pressure/mpl3115.c
-@@ -190,7 +190,7 @@ static const struct iio_chan_spec mpl3115_channels[] = {
+@@ -182,7 +182,7 @@ static const struct iio_chan_spec mpl3115_channels[] = {
  	{
  		.type = IIO_PRESSURE,
  		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
@@ -114,7 +115,7 @@ index cc3f84139157..525644a7442d 100644
  		.scan_index = 0,
  		.scan_type = {
  			.sign = 'u',
-@@ -203,7 +203,7 @@ static const struct iio_chan_spec mpl3115_channels[] = {
+@@ -195,7 +195,7 @@ static const struct iio_chan_spec mpl3115_channels[] = {
  	{
  		.type = IIO_TEMP,
  		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),

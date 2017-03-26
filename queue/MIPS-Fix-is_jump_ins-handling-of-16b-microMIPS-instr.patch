@@ -1,4 +1,4 @@
-From 67c75057709a6d85c681c78b9b2f9b71191f01a2 Mon Sep 17 00:00:00 2001
+From 8f7e3e6e5def85cd6c3020d636febd75397b1cb7 Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@imgtec.com>
 Date: Mon, 7 Nov 2016 15:07:05 +0000
 Subject: [PATCH] MIPS: Fix is_jump_ins() handling of 16b microMIPS
@@ -17,12 +17,13 @@ Cc: linux-mips@linux-mips.org
 Cc: <stable@vger.kernel.org> # v3.10+
 Patchwork: https://patchwork.linux-mips.org/patch/14531/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/process.c b/arch/mips/kernel/process.c
-index 9f7a19ca1d4c..e03113493580 100644
+index a8673ec4e7f4..70973db5117d 100644
 --- a/arch/mips/kernel/process.c
 +++ b/arch/mips/kernel/process.c
-@@ -242,9 +242,14 @@ static inline int is_jump_ins(union mips_instruction *ip)
+@@ -241,9 +241,14 @@ static inline int is_jump_ins(union mips_instruction *ip)
  	 *
  	 * microMIPS is kind of more fun...
  	 */

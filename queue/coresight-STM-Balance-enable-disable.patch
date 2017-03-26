@@ -1,4 +1,4 @@
-From a7780e5b573f16e93e99382cd3f2385e0623b5f9 Mon Sep 17 00:00:00 2001
+From a66ae0fe84c7bb1ac1fa2c7ea62e1b56bc1b05e9 Mon Sep 17 00:00:00 2001
 From: Suzuki K Poulose <suzuki.poulose@arm.com>
 Date: Mon, 16 Jan 2017 18:00:00 +0000
 Subject: [PATCH] coresight: STM: Balance enable/disable

@@ -1,4 +1,4 @@
-From bdfdaf1a016ef09cb941f2edad485a713510b8d5 Mon Sep 17 00:00:00 2001
+From 0ee6407632f29977f0359fb535a42ea0a6dd60a6 Mon Sep 17 00:00:00 2001
 From: Mirko Parthey <mirko.parthey@web.de>
 Date: Wed, 15 Feb 2017 23:31:30 +0100
 Subject: [PATCH] MIPS: BCM47XX: Fix button inversion for Asus WL-500W
@@ -19,9 +19,10 @@ Cc: linux-mips@linux-mips.org
 Cc: <stable@vger.kernel.org> # 3.14.x-
 Patchwork: https://patchwork.linux-mips.org/patch/15295/
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/bcm47xx/buttons.c b/arch/mips/bcm47xx/buttons.c
-index 7d582275908c..8a760d801895 100644
+index 52caa75bfe4e..e2f50d690624 100644
 --- a/arch/mips/bcm47xx/buttons.c
 +++ b/arch/mips/bcm47xx/buttons.c
 @@ -17,6 +17,12 @@

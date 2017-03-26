@@ -1,4 +1,4 @@
-From 6a6e1d56a0769795a36c0461c64bf5e5b9bbb4c0 Mon Sep 17 00:00:00 2001
+From 2a3195bae9bd7c0e096a06fcb402875bd741e52b Mon Sep 17 00:00:00 2001
 From: Peter Rosin <peda@axentia.se>
 Date: Wed, 1 Feb 2017 21:40:57 +0100
 Subject: [PATCH] iio: pressure: mpl115: do not rely on structure field
@@ -33,6 +33,7 @@ Fixes: 51239600074b ("iio:core: add a callback to allow drivers to provide _avai
 Signed-off-by: Peter Rosin <peda@axentia.se>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <jic23@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/pressure/mpl115.c b/drivers/iio/pressure/mpl115.c
 index 73f2f0c46e62..8f2bce213248 100644

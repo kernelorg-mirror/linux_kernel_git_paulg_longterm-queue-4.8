@@ -1,4 +1,4 @@
-From bc15ed663e7e53ee4dc3e60f8d09c93a0528c694 Mon Sep 17 00:00:00 2001
+From a37023aeeba99debf5aa906ae1fd6533942afe1e Mon Sep 17 00:00:00 2001
 From: Mimi Zohar <zohar@linux.vnet.ibm.com>
 Date: Tue, 17 Jan 2017 06:45:41 -0500
 Subject: [PATCH] ima: fix ima_d_path() possible race with rename
@@ -16,12 +16,13 @@ a pointer to a copy of the filename.
 Reported-by: Al Viro <viro@zeniv.linux.org.uk>
 Signed-off-by: Mimi Zohar <zohar@linux.vnet.ibm.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/integrity/ima/ima.h b/security/integrity/ima/ima.h
-index 5e6180a4da7d..b563fbd4d122 100644
+index db25f54a04fe..df7834aa1b8f 100644
 --- a/security/integrity/ima/ima.h
 +++ b/security/integrity/ima/ima.h
-@@ -204,7 +204,7 @@ int ima_store_template(struct ima_template_entry *entry, int violation,
+@@ -173,7 +173,7 @@ int ima_store_template(struct ima_template_entry *entry, int violation,
  		       struct inode *inode,
  		       const unsigned char *filename, int pcr);
  void ima_free_template_entry(struct ima_template_entry *entry);
@@ -67,7 +68,7 @@ index 9df26a2b75ba..d01a52f8f708 100644
 +	return pathname;
  }
 diff --git a/security/integrity/ima/ima_main.c b/security/integrity/ima/ima_main.c
-index 50818c60538b..d5e492bd2899 100644
+index 423d111b3b94..0e8762945e79 100644
 --- a/security/integrity/ima/ima_main.c
 +++ b/security/integrity/ima/ima_main.c
 @@ -83,6 +83,7 @@ static void ima_rdwr_violation_check(struct file *file,

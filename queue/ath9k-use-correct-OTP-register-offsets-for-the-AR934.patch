@@ -1,4 +1,4 @@
-From c9f1e32600816d695f817477d56490bfc2ba43c6 Mon Sep 17 00:00:00 2001
+From 1fedd4a812ea18f21c48506f910981bae38f1da6 Mon Sep 17 00:00:00 2001
 From: Christian Lamparter <chunkeey@googlemail.com>
 Date: Tue, 14 Feb 2017 20:10:30 +0100
 Subject: [PATCH] ath9k: use correct OTP register offsets for the AR9340 and
@@ -27,12 +27,13 @@ Fixes: add295a4afbdf5852d0 "ath9k: use correct OTP register offsets for AR9550"
 Signed-off-by: Christian Lamparter <chunkeey@googlemail.com>
 Signed-off-by: Chris Blake <chrisrblake93@gmail.com>
 Signed-off-by: Kalle Valo <kvalo@qca.qualcomm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath9k/ar9003_eeprom.h b/drivers/net/wireless/ath/ath9k/ar9003_eeprom.h
-index 7dc7205dc877..bd2269c7de6b 100644
+index 107bcfbbe0fb..cb37bf01920e 100644
 --- a/drivers/net/wireless/ath/ath9k/ar9003_eeprom.h
 +++ b/drivers/net/wireless/ath/ath9k/ar9003_eeprom.h
-@@ -75,13 +75,13 @@
+@@ -73,13 +73,13 @@
  #define AR9300_OTP_BASE \
  		((AR_SREV_9340(ah) || AR_SREV_9550(ah)) ? 0x30000 : 0x14000)
  #define AR9300_OTP_STATUS \

@@ -1,4 +1,4 @@
-From abe81f3b8ed2996e1712d26d38ff6b73f582c616 Mon Sep 17 00:00:00 2001
+From fa946e9f3395d90889296eda425f0ab0a417609d Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javier@osg.samsung.com>
 Date: Mon, 2 Jan 2017 11:57:20 -0300
 Subject: [PATCH] tty: serial: msm: Fix module autoload
@@ -28,6 +28,7 @@ Signed-off-by: Javier Martinez Canillas <javier@osg.samsung.com>
 Acked-by: Bjorn Andersson <bjorn.andersson@linaro.org>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/msm_serial.c b/drivers/tty/serial/msm_serial.c
 index 7312e7e01b7e..6788e7532dff 100644

@@ -1,4 +1,4 @@
-From 916cafdc95843fb9af5fd5f83ca499d75473d107 Mon Sep 17 00:00:00 2001
+From b1859cfb5b0d0e3d55f69f9b9ae0b179d60b25de Mon Sep 17 00:00:00 2001
 From: Mathias Svensson <idolf@google.com>
 Date: Fri, 6 Jan 2017 13:32:39 -0800
 Subject: [PATCH] samples/seccomp: fix 64-bit comparison macros
@@ -16,6 +16,7 @@ Signed-off-by: Mathias Svensson <idolf@google.com>
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: James Morris <james.l.morris@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/samples/seccomp/bpf-helper.h b/samples/seccomp/bpf-helper.h
 index 38ee70f3cd5b..1d8de9edd858 100644

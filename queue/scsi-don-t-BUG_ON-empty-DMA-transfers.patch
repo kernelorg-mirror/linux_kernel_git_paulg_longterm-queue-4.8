@@ -1,4 +1,4 @@
-From 001645893d95a5f813b4c9d40f9d0fd40baa56d1 Mon Sep 17 00:00:00 2001
+From 790e1c4627dab06b7c01bc8d3c2e443f00c8b836 Mon Sep 17 00:00:00 2001
 From: Johannes Thumshirn <jthumshirn@suse.de>
 Date: Tue, 31 Jan 2017 10:16:00 +0100
 Subject: [PATCH] scsi: don't BUG_ON() empty DMA transfers

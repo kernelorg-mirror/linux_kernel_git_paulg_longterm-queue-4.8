@@ -1,4 +1,4 @@
-From aa65d11aa008f4de58a9cee7e121666d9d68505e Mon Sep 17 00:00:00 2001
+From 8914c2c92cbf8f498bf3bfc3fd030bab81ca7b81 Mon Sep 17 00:00:00 2001
 From: Krzysztof Opasiak <kopasiak90@gmail.com>
 Date: Thu, 19 Jan 2017 18:55:28 +0100
 Subject: [PATCH] usb: gadget: f_hid: fix: Prevent accessing released memory
@@ -19,12 +19,13 @@ Cc: stable@vger.kernel.org
 Tested-by: David Lechner <david@lechnology.com>
 Signed-off-by: Krzysztof Opasiak <k.opasiak@samsung.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index 62cf79815506..4ab74204efe2 100644
+index 01df088a033a..c578a2407104 100644
 --- a/drivers/usb/gadget/function/f_hid.c
 +++ b/drivers/usb/gadget/function/f_hid.c
-@@ -277,6 +277,13 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
+@@ -223,6 +223,13 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
  	/* pick the first one */
  	list = list_first_entry(&hidg->completed_out_req,
  				struct f_hidg_req_list, list);
@@ -38,7 +39,7 @@ index 62cf79815506..4ab74204efe2 100644
  	req = list->req;
  	count = min_t(unsigned int, count, req->actual - list->pos);
  	spin_unlock_irqrestore(&hidg->spinlock, flags);
-@@ -292,15 +299,20 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
+@@ -238,15 +245,20 @@ static ssize_t f_hidg_read(struct file *file, char __user *buffer,
  	 * call, taking into account its current read position.
  	 */
  	if (list->pos == req->actual) {
@@ -63,7 +64,7 @@ index 62cf79815506..4ab74204efe2 100644
  	}
  
  	return count;
-@@ -560,14 +572,18 @@ static void hidg_disable(struct usb_function *f)
+@@ -506,14 +518,18 @@ static void hidg_disable(struct usb_function *f)
  {
  	struct f_hidg *hidg = func_to_hidg(f);
  	struct f_hidg_req_list *list, *next;

@@ -1,4 +1,4 @@
-From c6dce2626606ef16434802989466636bc28c1419 Mon Sep 17 00:00:00 2001
+From dcb2f8d825f1ceea534440476d4238e4b3ebeda9 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Wed, 25 Jan 2017 15:35:20 +0100
 Subject: [PATCH] USB: serial: ftdi_sio: fix extreme low-latency setting
@@ -31,12 +31,13 @@ Reported-by: Antoine Aubert <a.aubert@overkiz.com>
 Fixes: 557aaa7ffab6 ("ft232: support the ASYNC_LOW_LATENCY flag")
 Cc: stable@vger.kernel.org # v2.6.31: e3e574ad85a2
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ftdi_sio.c b/drivers/usb/serial/ftdi_sio.c
-index b064fad8e3ee..4bd556d9307d 100644
+index 86cbb77be038..c990af07086f 100644
 --- a/drivers/usb/serial/ftdi_sio.c
 +++ b/drivers/usb/serial/ftdi_sio.c
-@@ -1805,8 +1805,6 @@ static int ftdi_sio_port_probe(struct usb_serial_port *port)
+@@ -1807,8 +1807,6 @@ static int ftdi_sio_port_probe(struct usb_serial_port *port)
  
  	mutex_init(&priv->cfg_lock);
  

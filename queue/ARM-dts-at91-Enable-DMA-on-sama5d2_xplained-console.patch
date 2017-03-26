@@ -1,4 +1,4 @@
-From 78162d48466d23c45a784034630c5928af631e3d Mon Sep 17 00:00:00 2001
+From dc9d219f7a0176ede0e38ceb4c0af74907323e30 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Thu, 19 Jan 2017 23:05:39 +0100
 Subject: [PATCH] ARM: dts: at91: Enable DMA on sama5d2_xplained console
@@ -10,9 +10,10 @@ Enable DMA on uart1 to get a more reliable console.
 Cc: stable <stable@vger.kernel.org> #v4.3+
 Acked-by: Nicolas Ferre <nicolas.ferre@atmel.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/at91-sama5d2_xplained.dts b/arch/arm/boot/dts/at91-sama5d2_xplained.dts
-index e2d5cb3fecb1..9f7f8a7d8ff9 100644
+index 0b9a59d5fdac..30fac04289a5 100644
 --- a/arch/arm/boot/dts/at91-sama5d2_xplained.dts
 +++ b/arch/arm/boot/dts/at91-sama5d2_xplained.dts
 @@ -148,6 +148,8 @@

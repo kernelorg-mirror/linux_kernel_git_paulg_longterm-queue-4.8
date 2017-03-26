@@ -1,4 +1,4 @@
-From 55efcfcd7776165b294f8b5cd6e05ca00ec89b7c Mon Sep 17 00:00:00 2001
+From f34ee3eeb7963bc843f5cb694aae1ba509c022e5 Mon Sep 17 00:00:00 2001
 From: Jason Gunthorpe <jgunthorpe@obsidianresearch.com>
 Date: Thu, 22 Dec 2016 18:07:52 -0700
 Subject: [PATCH] RDMA/core: Fix incorrect structure packing for booleans
@@ -28,6 +28,7 @@ Cc: stable@vger.kernel.org
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Jason Gunthorpe <jgunthorpe@obsidianresearch.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/rdma/ib_sa.h b/include/rdma/ib_sa.h
 index 5ee7aab95eb8..fd0e53219f93 100644

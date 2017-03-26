@@ -1,4 +1,4 @@
-From e3bb3cddd177550d63a3e4909cf1a7782f13414d Mon Sep 17 00:00:00 2001
+From 4c94ebcfbff635b7d0cf17f7b8b8bfadd7d1ff59 Mon Sep 17 00:00:00 2001
 From: Randy Dunlap <rdunlap@infradead.org>
 Date: Sat, 7 Jan 2017 23:08:49 -0200
 Subject: [PATCH] [media] media: fix dm1105.c build error
@@ -17,6 +17,7 @@ Cc: Javier Martinez Canillas <javier@osg.samsung.com>
 Cc: stable@vger.kernel.org # applies to 4.0 (maybe even 3.x)
 Signed-off-by: Hans Verkuil <hans.verkuil@cisco.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/pci/dm1105/Kconfig b/drivers/media/pci/dm1105/Kconfig
 index 173daf0c0847..14fa7e40f2a6 100644

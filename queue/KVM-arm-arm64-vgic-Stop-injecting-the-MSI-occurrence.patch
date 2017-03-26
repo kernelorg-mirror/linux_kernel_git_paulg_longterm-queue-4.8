@@ -1,4 +1,4 @@
-From 0bdbf3b071986ba80731203683cf623d5c0cacb1 Mon Sep 17 00:00:00 2001
+From e16c64c101a47a9376daccd6bef466e18c9d9999 Mon Sep 17 00:00:00 2001
 From: Shanker Donthineni <shankerd@codeaurora.org>
 Date: Thu, 2 Feb 2017 20:30:03 -0600
 Subject: [PATCH] KVM: arm/arm64: vgic: Stop injecting the MSI occurrence twice
@@ -21,12 +21,13 @@ Reviewed-by: Eric Auger <eric.auger@redhat.com>
 Reviewed-by: Christoffer Dall <cdall@linaro.org>
 Signed-off-by: Shanker Donthineni <shankerd@codeaurora.org>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/vgic/vgic-irqfd.c b/virt/kvm/arm/vgic/vgic-irqfd.c
-index d918dcf26a5a..f138ed2e9c63 100644
+index b31a51a14efb..e00b3c494b90 100644
 --- a/virt/kvm/arm/vgic/vgic-irqfd.c
 +++ b/virt/kvm/arm/vgic/vgic-irqfd.c
-@@ -99,6 +99,9 @@ int kvm_set_msi(struct kvm_kernel_irq_routing_entry *e,
+@@ -105,6 +105,9 @@ int kvm_set_msi(struct kvm_kernel_irq_routing_entry *e,
  	if (!vgic_has_its(kvm))
  		return -ENODEV;
  

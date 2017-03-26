@@ -1,4 +1,4 @@
-From 9d8cacbf5636657d2cd0dda17438a56d806d3224 Mon Sep 17 00:00:00 2001
+From 2a2f145c355a4b908e09be9d019e3c7cd3c96199 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@primarydata.com>
 Date: Fri, 17 Feb 2017 18:42:32 -0500
 Subject: [PATCH] NFSv4: Fix reboot recovery in copy offload
@@ -14,12 +14,13 @@ Fixes: 2e72448b07dc3 ("NFS: Add COPY nfs operation")
 Signed-off-by: Trond Myklebust <trond.myklebust@primarydata.com>
 Cc: stable@vger.kernel.org # v4.7+
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs42proc.c b/fs/nfs/nfs42proc.c
-index 98cf58341066..1e486c73ec94 100644
+index 608501971fe0..5cda392028ce 100644
 --- a/fs/nfs/nfs42proc.c
 +++ b/fs/nfs/nfs42proc.c
-@@ -129,30 +129,26 @@ out_unlock:
+@@ -128,30 +128,26 @@ out_unlock:
  	return err;
  }
  
@@ -60,7 +61,7 @@ index 98cf58341066..1e486c73ec94 100644
  				     src_lock, FMODE_READ);
  	if (status)
  		return status;
-@@ -162,7 +158,7 @@ static ssize_t _nfs42_proc_copy(struct file *src, loff_t pos_src,
+@@ -161,7 +157,7 @@ static ssize_t _nfs42_proc_copy(struct file *src, loff_t pos_src,
  	if (status)
  		return status;
  
@@ -69,7 +70,7 @@ index 98cf58341066..1e486c73ec94 100644
  				     dst_lock, FMODE_WRITE);
  	if (status)
  		return status;
-@@ -172,22 +168,22 @@ static ssize_t _nfs42_proc_copy(struct file *src, loff_t pos_src,
+@@ -171,22 +167,22 @@ static ssize_t _nfs42_proc_copy(struct file *src, loff_t pos_src,
  		return status;
  
  	status = nfs4_call_sync(server->client, server, &msg,
@@ -97,7 +98,7 @@ index 98cf58341066..1e486c73ec94 100644
  }
  
  ssize_t nfs42_proc_copy(struct file *src, loff_t pos_src,
-@@ -197,8 +193,22 @@ ssize_t nfs42_proc_copy(struct file *src, loff_t pos_src,
+@@ -196,8 +192,22 @@ ssize_t nfs42_proc_copy(struct file *src, loff_t pos_src,
  	struct nfs_server *server = NFS_SERVER(file_inode(dst));
  	struct nfs_lock_context *src_lock;
  	struct nfs_lock_context *dst_lock;
@@ -122,7 +123,7 @@ index 98cf58341066..1e486c73ec94 100644
  	ssize_t err, err2;
  
  	if (!nfs_server_capable(file_inode(dst), NFS_CAP_COPY))
-@@ -208,7 +218,6 @@ ssize_t nfs42_proc_copy(struct file *src, loff_t pos_src,
+@@ -207,7 +217,6 @@ ssize_t nfs42_proc_copy(struct file *src, loff_t pos_src,
  	if (IS_ERR(src_lock))
  		return PTR_ERR(src_lock);
  
@@ -130,7 +131,7 @@ index 98cf58341066..1e486c73ec94 100644
  	src_exception.state = src_lock->open_context->state;
  
  	dst_lock = nfs_get_lock_context(nfs_file_open_context(dst));
-@@ -217,15 +226,17 @@ ssize_t nfs42_proc_copy(struct file *src, loff_t pos_src,
+@@ -216,15 +225,17 @@ ssize_t nfs42_proc_copy(struct file *src, loff_t pos_src,
  		goto out_put_src_lock;
  	}
  

@@ -1,4 +1,4 @@
-From a971df0b9d04674e325346c17de9a895425ca5e1 Mon Sep 17 00:00:00 2001
+From bc6c85e656ffb9af578c1e7edbe61a00b47aa05b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
 Date: Sat, 28 Jan 2017 14:31:22 +0100
 Subject: [PATCH] bcma: use (get|put)_device when probing/removing device
@@ -14,12 +14,13 @@ This allows tracking device state and e.g. makes devm work as expected.
 Signed-off-by: Rafał Miłecki <rafal@milecki.pl>
 Cc: Stable <stable@vger.kernel.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/bcma/main.c b/drivers/bcma/main.c
-index 2c1798e38abd..38688236b3cd 100644
+index 1f635471f318..0003e5595793 100644
 --- a/drivers/bcma/main.c
 +++ b/drivers/bcma/main.c
-@@ -633,8 +633,11 @@ static int bcma_device_probe(struct device *dev)
+@@ -631,8 +631,11 @@ static int bcma_device_probe(struct device *dev)
  					       drv);
  	int err = 0;
  
@@ -31,7 +32,7 @@ index 2c1798e38abd..38688236b3cd 100644
  
  	return err;
  }
-@@ -647,6 +650,7 @@ static int bcma_device_remove(struct device *dev)
+@@ -645,6 +648,7 @@ static int bcma_device_remove(struct device *dev)
  
  	if (adrv->remove)
  		adrv->remove(core);

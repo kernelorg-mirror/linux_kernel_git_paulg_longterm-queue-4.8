@@ -1,4 +1,4 @@
-From 8f36ebaf21fdae99c091c67e8b6fab33969f2667 Mon Sep 17 00:00:00 2001
+From 1321db0992c67e36932e7a81d8a20cbac05a1088 Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Wed, 25 Jan 2017 12:29:59 +0000
 Subject: [PATCH] arm/arm64: KVM: Enforce unconditional flush to PoC when
@@ -22,12 +22,13 @@ Cc: stable@vger.kernel.org
 Fixes: 2d58b733c876 ("arm64: KVM: force cache clean on page fault when caches are off")
 Reviewed-by: Christoffer Dall <christoffer.dall@linaro.org>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/kvm_mmu.h b/arch/arm/include/asm/kvm_mmu.h
-index 74a44727f8e1..a58bbaa3ec60 100644
+index 3bb803d6814b..417cc07815d6 100644
 --- a/arch/arm/include/asm/kvm_mmu.h
 +++ b/arch/arm/include/asm/kvm_mmu.h
-@@ -150,18 +150,12 @@ static inline void __coherent_cache_guest_page(struct kvm_vcpu *vcpu,
+@@ -174,18 +174,12 @@ static inline void __coherent_cache_guest_page(struct kvm_vcpu *vcpu,
  	 * and iterate over the range.
  	 */
  
@@ -47,7 +48,7 @@ index 74a44727f8e1..a58bbaa3ec60 100644
  
  		if (icache_is_pipt())
  			__cpuc_coherent_user_range((unsigned long)va,
-@@ -173,7 +167,6 @@ static inline void __coherent_cache_guest_page(struct kvm_vcpu *vcpu,
+@@ -197,7 +191,6 @@ static inline void __coherent_cache_guest_page(struct kvm_vcpu *vcpu,
  		kunmap_atomic(va);
  	}
  
@@ -56,10 +57,10 @@ index 74a44727f8e1..a58bbaa3ec60 100644
  		/* any kind of VIPT cache */
  		__flush_icache_all();
 diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 6f72fe8b0e3e..6d22017ebbad 100644
+index b6bb83400cd8..b79f67068070 100644
 --- a/arch/arm64/include/asm/kvm_mmu.h
 +++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -241,8 +241,7 @@ static inline void __coherent_cache_guest_page(struct kvm_vcpu *vcpu,
+@@ -251,8 +251,7 @@ static inline void __coherent_cache_guest_page(struct kvm_vcpu *vcpu,
  {
  	void *va = page_address(pfn_to_page(pfn));
  

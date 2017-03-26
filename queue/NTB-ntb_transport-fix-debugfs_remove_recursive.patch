@@ -1,4 +1,4 @@
-From dd62245e73de9138333cb0e7a42c8bc1215c3ce6 Mon Sep 17 00:00:00 2001
+From f08a86799ec78d365de56cbb28e9a92553d82a67 Mon Sep 17 00:00:00 2001
 From: Allen Hubbe <Allen.Hubbe@dell.com>
 Date: Tue, 27 Dec 2016 17:57:04 -0500
 Subject: [PATCH] NTB: ntb_transport: fix debugfs_remove_recursive
@@ -15,12 +15,13 @@ directory last, after sub-level directories have been cleaned up.
 Signed-off-by: Allen Hubbe <Allen.Hubbe@dell.com>
 Fixes: e26a5843f ("NTB: Split ntb_hw_intel and ntb_transport drivers")
 Signed-off-by: Jon Mason <jdmason@kudzu.us>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/ntb/ntb_transport.c b/drivers/ntb/ntb_transport.c
-index f81aa4b18d9f..0e18adb51e4e 100644
+index d5c5894f252e..4f3eb1dde54f 100644
 --- a/drivers/ntb/ntb_transport.c
 +++ b/drivers/ntb/ntb_transport.c
-@@ -2273,9 +2273,8 @@ module_init(ntb_transport_init);
+@@ -2163,9 +2163,8 @@ module_init(ntb_transport_init);
  
  static void __exit ntb_transport_exit(void)
  {

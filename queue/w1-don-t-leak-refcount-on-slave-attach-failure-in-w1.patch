@@ -1,4 +1,4 @@
-From d2ce4ea1a0b0162e5d2d7e7942ab6f5cc2063d5a Mon Sep 17 00:00:00 2001
+From e6af96a28f99056ad1e6da7ad4ad36ed7b03fc77 Mon Sep 17 00:00:00 2001
 From: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
 Date: Sat, 21 Jan 2017 23:50:18 +0100
 Subject: [PATCH] w1: don't leak refcount on slave attach failure in
@@ -17,9 +17,10 @@ Cc: stable@vger.kernel.org
 Fixes: 9fcbbac5ded489 ("w1: process w1 netlink commands in w1_process thread")
 Cc: Evgeniy Polyakov <zbr@ioremap.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/w1/w1.c b/drivers/w1/w1.c
-index e213c678bbfe..ab0931e7a9bb 100644
+index bb34362e930a..e1d72d4d8099 100644
 --- a/drivers/w1/w1.c
 +++ b/drivers/w1/w1.c
 @@ -763,6 +763,7 @@ int w1_attach_slave_device(struct w1_master *dev, struct w1_reg_num *rn)

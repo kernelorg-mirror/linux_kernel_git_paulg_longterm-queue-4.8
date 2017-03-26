@@ -1,4 +1,4 @@
-From 6cf18e6927c0b224f972e3042fb85770d63cb9f8 Mon Sep 17 00:00:00 2001
+From 170fce5e2cb1b88e44ca64c6f47bf58f980b99d6 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 15 Feb 2017 11:11:51 +0100
 Subject: [PATCH] goldfish: Sanitize the broken interrupt handler
@@ -24,6 +24,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Acked-by: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/goldfish/pdev_bus.c b/drivers/platform/goldfish/pdev_bus.c
 index 1f52462f4cdd..dd9ea463c2a4 100644

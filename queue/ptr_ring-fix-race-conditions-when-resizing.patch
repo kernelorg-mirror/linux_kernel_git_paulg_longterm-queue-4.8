@@ -1,4 +1,4 @@
-From e71695307114335be1ed912f4a347396c2ed0e69 Mon Sep 17 00:00:00 2001
+From a4f9d17ed5dbb41a12bc0dac9dc58992f66a26cb Mon Sep 17 00:00:00 2001
 From: "Michael S. Tsirkin" <mst@redhat.com>
 Date: Sun, 19 Feb 2017 07:17:17 +0200
 Subject: [PATCH] ptr_ring: fix race conditions when resizing
@@ -34,6 +34,7 @@ Cc: "David S. Miller" <davem@davemloft.net>
 Acked-by: Jason Wang <jasowang@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/ptr_ring.h b/include/linux/ptr_ring.h
 index 2052011bf9fb..6c70444da3b9 100644

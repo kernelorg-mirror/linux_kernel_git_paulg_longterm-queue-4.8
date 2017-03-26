@@ -1,4 +1,4 @@
-From 3c7630d35009e6635e5b58d62de554fd5b6db5df Mon Sep 17 00:00:00 2001
+From 59009d9c396ca20ddc29596356f92c4019c24506 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Wed, 7 Dec 2016 01:16:26 -0800
 Subject: [PATCH] hv: init percpu_list in hv_synic_alloc()
@@ -13,12 +13,13 @@ Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: K. Y. Srinivasan <kys@microsoft.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hv/hv.c b/drivers/hv/hv.c
-index dc11296d50fd..13937563c9db 100644
+index 069217c1bfed..99a8269f14b2 100644
 --- a/drivers/hv/hv.c
 +++ b/drivers/hv/hv.c
-@@ -457,6 +457,8 @@ int hv_synic_alloc(void)
+@@ -455,6 +455,8 @@ int hv_synic_alloc(void)
  			pr_err("Unable to allocate post msg page\n");
  			goto err;
  		}
@@ -27,7 +28,7 @@ index dc11296d50fd..13937563c9db 100644
  	}
  
  	return 0;
-@@ -552,8 +554,6 @@ void hv_synic_init(void *arg)
+@@ -550,8 +552,6 @@ void hv_synic_init(void *arg)
  	rdmsrl(HV_X64_MSR_VP_INDEX, vp_index);
  	hv_context.vp_index[cpu] = (u32)vp_index;
  

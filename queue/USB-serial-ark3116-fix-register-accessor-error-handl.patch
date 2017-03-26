@@ -1,4 +1,4 @@
-From 9fef37d7cf170522fb354d6d0ea6de09b9b16678 Mon Sep 17 00:00:00 2001
+From 0f3201dc2a95b7a7b860c2fec5d20d9ed880f9cd Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 12 Jan 2017 14:56:09 +0100
 Subject: [PATCH] USB: serial: ark3116: fix register-accessor error handling
@@ -16,6 +16,7 @@ and add close and release functions.")
 Cc: stable <stable@vger.kernel.org>
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ark3116.c b/drivers/usb/serial/ark3116.c
 index 1532cde8a437..7812052dc700 100644

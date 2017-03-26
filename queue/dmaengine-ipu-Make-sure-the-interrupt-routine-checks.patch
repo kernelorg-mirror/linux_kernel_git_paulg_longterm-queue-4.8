@@ -1,4 +1,4 @@
-From adee40b265d7568296e218f079f478197ffa15bf Mon Sep 17 00:00:00 2001
+From fc365d2ff9b2bf302eb33d2ac40d25ecade38dd7 Mon Sep 17 00:00:00 2001
 From: Magnus Lilja <lilja.magnus@gmail.com>
 Date: Wed, 21 Dec 2016 22:13:58 +0100
 Subject: [PATCH] dmaengine: ipu: Make sure the interrupt routine checks all
@@ -18,6 +18,7 @@ Cc: Vinod Koul <vinod.koul@intel.com>
 Cc: <stable@vger.kernel.org> # 4.1.x
 Signed-off-by: Magnus Lilja <lilja.magnus@gmail.com>
 Signed-off-by: Vinod Koul <vinod.koul@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/ipu/ipu_irq.c b/drivers/dma/ipu/ipu_irq.c
 index dd184b50e5b4..284627806b88 100644

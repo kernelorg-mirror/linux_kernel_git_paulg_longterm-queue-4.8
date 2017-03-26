@@ -1,4 +1,4 @@
-From 2eee05020a0e7ee7c04422cbacdb07859e45dce6 Mon Sep 17 00:00:00 2001
+From c6034912bf14421972722f291662b31ca87df2cf Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Fri, 13 Jan 2017 13:21:08 +0100
 Subject: [PATCH] USB: serial: opticon: fix CTS retrieval at open
@@ -17,9 +17,10 @@ implementation")
 Cc: stable <stable@vger.kernel.org>
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/opticon.c b/drivers/usb/serial/opticon.c
-index 5ded6f524d59..b3c64f557d60 100644
+index 4b7bfb394a32..64bf258e7e00 100644
 --- a/drivers/usb/serial/opticon.c
 +++ b/drivers/usb/serial/opticon.c
 @@ -142,7 +142,7 @@ static int opticon_open(struct tty_struct *tty, struct usb_serial_port *port)

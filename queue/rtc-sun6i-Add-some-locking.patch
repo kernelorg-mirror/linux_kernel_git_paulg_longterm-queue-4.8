@@ -1,4 +1,4 @@
-From a9422a19ce270a22fc520f2278fb7e80c58be508 Mon Sep 17 00:00:00 2001
+From 0613c9b66944656faebb0a2f24db7a7ffefec0f8 Mon Sep 17 00:00:00 2001
 From: Maxime Ripard <maxime.ripard@free-electrons.com>
 Date: Mon, 23 Jan 2017 11:41:47 +0100
 Subject: [PATCH] rtc: sun6i: Add some locking
@@ -13,6 +13,7 @@ Cc: stable@vger.kernel.org
 Acked-by: Chen-Yu Tsai <wens@csie.org>
 Signed-off-by: Maxime Ripard <maxime.ripard@free-electrons.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-sun6i.c b/drivers/rtc/rtc-sun6i.c
 index a6136cb99851..72086f0c0782 100644

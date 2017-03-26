@@ -1,4 +1,4 @@
-From dd01b690f8f4b1e414f89e5a9a5326bf720d6652 Mon Sep 17 00:00:00 2001
+From 8e4268655a5395050b12586ce8c2497d96c04576 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Wed, 1 Feb 2017 21:07:11 -0500
 Subject: [PATCH] ext4: fix use-after-iput when fscrypt contexts are
@@ -17,12 +17,13 @@ Fixes: d9cdc9033181 ("ext4 crypto: enforce context consistency")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index bb880c326191..931da9d5d915 100644
+index 7e2f8c3c11ce..175d597c24da 100644
 --- a/fs/ext4/namei.c
 +++ b/fs/ext4/namei.c
-@@ -1618,13 +1618,15 @@ static struct dentry *ext4_lookup(struct inode *dir, struct dentry *dentry, unsi
+@@ -1614,13 +1614,15 @@ static struct dentry *ext4_lookup(struct inode *dir, struct dentry *dentry, unsi
  		    !fscrypt_has_permitted_context(dir, inode)) {
  			int nokey = ext4_encrypted_inode(inode) &&
  				!fscrypt_has_encryption_key(inode);

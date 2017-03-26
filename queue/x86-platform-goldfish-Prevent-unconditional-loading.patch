@@ -1,4 +1,4 @@
-From 62abf1a2b531e51172cd6fdabe67b826660d6427 Mon Sep 17 00:00:00 2001
+From 39f3d9741aac215658ed315ee541904c8bdca988 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 15 Feb 2017 11:11:50 +0100
 Subject: [PATCH] x86/platform/goldfish: Prevent unconditional loading

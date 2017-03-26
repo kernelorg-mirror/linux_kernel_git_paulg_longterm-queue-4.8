@@ -1,4 +1,4 @@
-From 8b107f5b97772c7c0c218302e9a4d15b4edf50b4 Mon Sep 17 00:00:00 2001
+From 360d9fd6b05858b8942e5ec70f90c9ac72f39ec2 Mon Sep 17 00:00:00 2001
 From: Jaegeuk Kim <jaegeuk@kernel.org>
 Date: Mon, 27 Feb 2017 11:57:11 -0800
 Subject: [PATCH] f2fs: avoid to issue redundant discard commands
@@ -29,12 +29,13 @@ Fixes: 36abef4e796d38 ("f2fs: introduce mode=lfs mount option")
 Cc: <stable@vger.kernel.org>
 Cc: Damien Le Moal <damien.lemoal@wdc.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
-index 9006d8ed6f52..4bd7a8b19332 100644
+index a46296f57b02..898761918c41 100644
 --- a/fs/f2fs/segment.c
 +++ b/fs/f2fs/segment.c
-@@ -1036,6 +1036,8 @@ next:
+@@ -758,6 +758,8 @@ next:
  		start = start_segno + sbi->segs_per_sec;
  		if (start < end)
  			goto next;

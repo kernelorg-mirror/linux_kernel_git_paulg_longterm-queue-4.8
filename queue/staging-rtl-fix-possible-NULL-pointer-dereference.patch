@@ -1,4 +1,4 @@
-From 01fe7b8a85984e7e1da9c8db13c5819e2adb19db Mon Sep 17 00:00:00 2001
+From 03221cc564bc45786928aa375434dfba544b4cf4 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Wed, 11 Jan 2017 15:53:08 +0100
 Subject: [PATCH] staging: rtl: fix possible NULL pointer dereference

@@ -1,4 +1,4 @@
-From 5edabca9d4cff7f1f2b68f0bac55ef99d9798ba4 Mon Sep 17 00:00:00 2001
+From 184bc29112df608bf7821d9bc6c22ab6fb84cae3 Mon Sep 17 00:00:00 2001
 From: Andrey Konovalov <andreyknvl@google.com>
 Date: Thu, 16 Feb 2017 17:22:46 +0100
 Subject: [PATCH] dccp: fix freeing skb too early for IPV6_RECVPKTINFO
@@ -26,6 +26,7 @@ simply consumed
 Signed-off-by: Andrey Konovalov <andreyknvl@google.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/dccp/input.c b/net/dccp/input.c
 index ba347184bda9..8fedc2d49770 100644
