@@ -79,7 +79,6 @@ regulator-Fix-regulator_summary-for-deviceless-consu.patch
 tpm_tis-fix-the-error-handling-of-init_tis.patch
 iommu-vt-d-Fix-some-macros-that-are-incorrectly-spec.patch
 iommu-vt-d-Tylersburg-isoch-identity-map-check-is-do.patch
-CIFS-Fix-splice-read-for-non-cached-files.patch
 mm-page_alloc-fix-nodes-for-reclaim-in-fast-path.patch
 mm-vmpressure-fix-sending-wrong-events-on-underflow.patch
 mm-do-not-access-page-mapping-directly-on-page_endio.patch
