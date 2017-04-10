@@ -1,4 +1,4 @@
-From d6c58dc40fec35ff6cdb350b53bce0fcf9143709 Mon Sep 17 00:00:00 2001
+From ab03cf46c9d3cb6b9278dc877a743b5f3ad6b8dc Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bart.vanassche@sandisk.com>
 Date: Tue, 14 Feb 2017 10:56:29 -0800
 Subject: [PATCH] IB/SRP: Avoid using IB_MR_TYPE_SG_GAPS
@@ -37,12 +37,13 @@ Cc: Mark Bloch <markb@mellanox.com>
 Cc: Yuval Shaia <yuval.shaia@oracle.com>
 Cc: <stable@vger.kernel.org> # 4.7+
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/srp/ib_srp.c b/drivers/infiniband/ulp/srp/ib_srp.c
-index 79bf48477ddb..6e4467150049 100644
+index 4eb40a07fc7f..092fb0481d45 100644
 --- a/drivers/infiniband/ulp/srp/ib_srp.c
 +++ b/drivers/infiniband/ulp/srp/ib_srp.c
-@@ -371,7 +371,6 @@ static struct srp_fr_pool *srp_create_fr_pool(struct ib_device *device,
+@@ -366,7 +366,6 @@ static struct srp_fr_pool *srp_create_fr_pool(struct ib_device *device,
  	struct srp_fr_desc *d;
  	struct ib_mr *mr;
  	int i, ret = -EINVAL;
@@ -50,7 +51,7 @@ index 79bf48477ddb..6e4467150049 100644
  
  	if (pool_size <= 0)
  		goto err;
-@@ -385,13 +384,9 @@ static struct srp_fr_pool *srp_create_fr_pool(struct ib_device *device,
+@@ -380,13 +379,9 @@ static struct srp_fr_pool *srp_create_fr_pool(struct ib_device *device,
  	spin_lock_init(&pool->lock);
  	INIT_LIST_HEAD(&pool->free_list);
  
@@ -65,8 +66,8 @@ index 79bf48477ddb..6e4467150049 100644
 +				 max_page_list_len);
  		if (IS_ERR(mr)) {
  			ret = PTR_ERR(mr);
- 			if (ret == -ENOMEM)
-@@ -2664,9 +2659,8 @@ static int srp_slave_alloc(struct scsi_device *sdev)
+ 			goto destroy_pool;
+@@ -2649,9 +2644,8 @@ static int srp_slave_alloc(struct scsi_device *sdev)
  	struct Scsi_Host *shost = sdev->host;
  	struct srp_target_port *target = host_to_target(shost);
  	struct srp_device *srp_dev = target->srp_host->srp_dev;
