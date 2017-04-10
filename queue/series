@@ -29,7 +29,6 @@ target-Fix-NULL-dereference-during-LUN-lookup-active.patch
 nlm-Ensure-callback-code-also-checks-that-the-files-.patch
 pwm-pca9685-Fix-period-change-with-same-duty-cycle.patch
 xtensa-move-parse_tag_fdt-out-of-ifdef-CONFIG_BLK_DE.patch
-nfit-libnvdimm-fix-interleave-set-cookie-calculation.patch
 mac80211-flush-delayed-work-when-entering-suspend.patch
 mac80211-don-t-reorder-frames-with-SN-smaller-than-S.patch
 mac80211-don-t-handle-filtered-frames-within-a-BA-se.patch
