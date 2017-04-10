@@ -1,4 +1,4 @@
-From 93faccbbfa958a9668d3ab4e30f38dd205cee8d8 Mon Sep 17 00:00:00 2001
+From 72c723b01f4394db3064ad2267c03e6611f4d7da Mon Sep 17 00:00:00 2001
 From: "Eric W. Biederman" <ebiederm@xmission.com>
 Date: Wed, 1 Feb 2017 06:06:16 +1300
 Subject: [PATCH] fs: Better permission checking for submounts
@@ -53,6 +53,7 @@ Fixes: aeaa4a79ff6a ("fs: Call d_automount with the filesystems creds")
 Reviewed-by: Trond Myklebust <trond.myklebust@primarydata.com>
 Reviewed-by: Seth Forshee <seth.forshee@canonical.com>
 Signed-off-by: "Eric W. Biederman" <ebiederm@xmission.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/afs/mntpt.c b/fs/afs/mntpt.c
 index 81dd075356b9..d4fb0afc0097 100644
@@ -68,10 +69,10 @@ index 81dd075356b9..d4fb0afc0097 100644
  
  	free_page((unsigned long) devname);
 diff --git a/fs/autofs4/waitq.c b/fs/autofs4/waitq.c
-index 1278335ce366..79fbd85db4ba 100644
+index e44271dfceb6..5db6c8d745ea 100644
 --- a/fs/autofs4/waitq.c
 +++ b/fs/autofs4/waitq.c
-@@ -436,8 +436,8 @@ int autofs4_wait(struct autofs_sb_info *sbi,
+@@ -431,8 +431,8 @@ int autofs4_wait(struct autofs_sb_info *sbi,
  		memcpy(&wq->name, &qstr, sizeof(struct qstr));
  		wq->dev = autofs4_get_dev(sbi);
  		wq->ino = autofs4_get_ino(sbi);
@@ -115,7 +116,7 @@ index ec9dbbcca3b9..9156be545b0f 100644
  		cifs_dbg(FYI, "%s: cifs_dfs_do_refmount:%s , mnt:%p\n",
  			 __func__, referrals[i].node_name, mnt);
 diff --git a/fs/debugfs/inode.c b/fs/debugfs/inode.c
-index f17fcf89e18e..1e30f74a9527 100644
+index 72361baf9da7..a7372f5076d2 100644
 --- a/fs/debugfs/inode.c
 +++ b/fs/debugfs/inode.c
 @@ -187,9 +187,9 @@ static const struct super_operations debugfs_super_operations = {
@@ -141,7 +142,7 @@ index f17fcf89e18e..1e30f74a9527 100644
  {
  	struct dentry *dentry = start_creating(name, parent);
 diff --git a/fs/namei.c b/fs/namei.c
-index 6fa3e9138fe4..da689c9c005e 100644
+index adb04146df09..9562c682fcb6 100644
 --- a/fs/namei.c
 +++ b/fs/namei.c
 @@ -1100,7 +1100,6 @@ static int follow_automount(struct path *path, struct nameidata *nd,
@@ -163,7 +164,7 @@ index 6fa3e9138fe4..da689c9c005e 100644
  		/*
  		 * The filesystem is allowed to return -EISDIR here to indicate
 diff --git a/fs/namespace.c b/fs/namespace.c
-index 487ba30bb5c6..089a6b23135a 100644
+index d5ca9fa39e1d..03a12c84d819 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
 @@ -989,6 +989,21 @@ vfs_kern_mount(struct file_system_type *type, int flags, const char *name, void
@@ -188,17 +189,17 @@ index 487ba30bb5c6..089a6b23135a 100644
  static struct mount *clone_mnt(struct mount *old, struct dentry *root,
  					int flag)
  {
-@@ -2794,7 +2809,7 @@ long do_mount(const char *dev_name, const char __user *dir_name,
+@@ -2736,7 +2751,7 @@ long do_mount(const char *dev_name, const char __user *dir_name,
  
  	flags &= ~(MS_NOSUID | MS_NOEXEC | MS_NODEV | MS_ACTIVE | MS_BORN |
  		   MS_NOATIME | MS_NODIRATIME | MS_RELATIME| MS_KERNMOUNT |
--		   MS_STRICTATIME | MS_NOREMOTELOCK);
-+		   MS_STRICTATIME | MS_NOREMOTELOCK | MS_SUBMOUNT);
+-		   MS_STRICTATIME);
++		   MS_STRICTATIME | MS_SUBMOUNT);
  
  	if (flags & MS_REMOUNT)
  		retval = do_remount(&path, flags & ~MS_REMOUNT, mnt_flags,
 diff --git a/fs/nfs/namespace.c b/fs/nfs/namespace.c
-index 5551e8ef67fd..e49d831c4e85 100644
+index c8162c660c44..7363c2b25059 100644
 --- a/fs/nfs/namespace.c
 +++ b/fs/nfs/namespace.c
 @@ -226,7 +226,7 @@ static struct vfsmount *nfs_do_clone_mount(struct nfs_server *server,
@@ -224,10 +225,10 @@ index d21104912676..d8b040bd9814 100644
  			break;
  	}
 diff --git a/fs/super.c b/fs/super.c
-index 1709ed029a2c..4185844f7a12 100644
+index 47d11e0462d0..23a29fd8384f 100644
 --- a/fs/super.c
 +++ b/fs/super.c
-@@ -469,7 +469,7 @@ struct super_block *sget_userns(struct file_system_type *type,
+@@ -470,7 +470,7 @@ struct super_block *sget_userns(struct file_system_type *type,
  	struct super_block *old;
  	int err;
  
@@ -236,7 +237,7 @@ index 1709ed029a2c..4185844f7a12 100644
  	    !(type->fs_flags & FS_USERNS_MOUNT) &&
  	    !capable(CAP_SYS_ADMIN))
  		return ERR_PTR(-EPERM);
-@@ -499,7 +499,7 @@ retry:
+@@ -500,7 +500,7 @@ retry:
  	}
  	if (!s) {
  		spin_unlock(&sb_lock);
@@ -245,7 +246,7 @@ index 1709ed029a2c..4185844f7a12 100644
  		if (!s)
  			return ERR_PTR(-ENOMEM);
  		goto retry;
-@@ -540,8 +540,15 @@ struct super_block *sget(struct file_system_type *type,
+@@ -541,8 +541,15 @@ struct super_block *sget(struct file_system_type *type,
  {
  	struct user_namespace *user_ns = current_user_ns();
  
@@ -263,10 +264,10 @@ index 1709ed029a2c..4185844f7a12 100644
  
  	return sget_userns(type, test, set, flags, user_ns, data);
 diff --git a/include/linux/debugfs.h b/include/linux/debugfs.h
-index 014cc564d1c4..233006be30aa 100644
+index 1b413a9aab81..b20a0945b550 100644
 --- a/include/linux/debugfs.h
 +++ b/include/linux/debugfs.h
-@@ -97,9 +97,10 @@ struct dentry *debugfs_create_dir(const char *name, struct dentry *parent);
+@@ -96,9 +96,10 @@ struct dentry *debugfs_create_dir(const char *name, struct dentry *parent);
  struct dentry *debugfs_create_symlink(const char *name, struct dentry *parent,
  				      const char *dest);
  
@@ -279,7 +280,7 @@ index 014cc564d1c4..233006be30aa 100644
  
  void debugfs_remove(struct dentry *dentry);
 diff --git a/include/linux/mount.h b/include/linux/mount.h
-index c6f55158d5e5..8e0352af06b7 100644
+index 54a594d49733..902838ebf6c5 100644
 --- a/include/linux/mount.h
 +++ b/include/linux/mount.h
 @@ -90,6 +90,9 @@ struct file_system_type;
@@ -293,7 +294,7 @@ index c6f55158d5e5..8e0352af06b7 100644
  extern void mnt_set_expiry(struct vfsmount *mnt, struct list_head *expiry_list);
  extern void mark_mounts_for_expiry(struct list_head *mounts);
 diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
-index 36da93fbf188..048a85e9f017 100644
+index 3b00f7c8943f..1ec1ae606acf 100644
 --- a/include/uapi/linux/fs.h
 +++ b/include/uapi/linux/fs.h
 @@ -132,6 +132,7 @@ struct inodes_stat_t {
@@ -301,14 +302,14 @@ index 36da93fbf188..048a85e9f017 100644
  
  /* These sb flags are internal to the kernel */
 +#define MS_SUBMOUNT     (1<<26)
- #define MS_NOREMOTELOCK	(1<<27)
  #define MS_NOSEC	(1<<28)
  #define MS_BORN		(1<<29)
+ #define MS_ACTIVE	(1<<30)
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index d7449783987a..310f0ea0d1a2 100644
+index 7bc56762ca35..93b46040bdab 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
-@@ -7503,7 +7503,7 @@ init_tracer_tracefs(struct trace_array *tr, struct dentry *d_tracer)
+@@ -7217,7 +7217,7 @@ init_tracer_tracefs(struct trace_array *tr, struct dentry *d_tracer)
  	ftrace_init_tracefs(tr, d_tracer);
  }
  
@@ -317,7 +318,7 @@ index d7449783987a..310f0ea0d1a2 100644
  {
  	struct vfsmount *mnt;
  	struct file_system_type *type;
-@@ -7516,7 +7516,7 @@ static struct vfsmount *trace_automount(void *ingore)
+@@ -7230,7 +7230,7 @@ static struct vfsmount *trace_automount(void *ingore)
  	type = get_fs_type("tracefs");
  	if (!type)
  		return NULL;
