@@ -1,4 +1,4 @@
-From 19d19e960598161be92a7e4828eb7706c6410ce6 Mon Sep 17 00:00:00 2001
+From e0a3921ae1ce69f509dd9dae04a8ced8ffa8396b Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Mon, 27 Feb 2017 09:38:11 +0100
 Subject: [PATCH] mac80211: use driver-indicated transmitter STA only for data
@@ -35,12 +35,13 @@ Cc: stable@vger.kernel.org
 Fixes: 771e846bea9e ("mac80211: allow passing transmitter station on RX")
 Reported-and-tested-by: Jarek Kamiński <jarek@freeside.be>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index 28cc494a774d..e48724a6725e 100644
+index 111d002d18fc..165bde06f58a 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -4086,15 +4086,17 @@ static void __ieee80211_rx_handle_packet(struct ieee80211_hw *hw,
+@@ -4003,16 +4003,18 @@ static void __ieee80211_rx_handle_packet(struct ieee80211_hw *hw,
  		     ieee80211_is_beacon(hdr->frame_control)))
  		ieee80211_scan_rx(local, skb);
  
@@ -53,6 +54,7 @@ index 28cc494a774d..e48724a6725e 100644
 -	} else if (ieee80211_is_data(fc)) {
 +	if (ieee80211_is_data(fc)) {
  		struct sta_info *sta, *prev_sta;
+ 		const struct bucket_table *tbl;
  
 +		if (pubsta) {
 +			rx.sta = container_of(pubsta, struct sta_info, sta);
@@ -64,7 +66,7 @@ index 28cc494a774d..e48724a6725e 100644
 +
  		prev_sta = NULL;
  
- 		for_each_sta_info(local, hdr->addr2, sta, tmp) {
+ 		tbl = rht_dereference_rcu(local->sta_hash.tbl, &local->sta_hash);
 -- 
 2.12.0
 
