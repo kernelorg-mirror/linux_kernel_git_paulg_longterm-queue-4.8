@@ -1,4 +1,4 @@
-From 1064f874abc0d05eeed8993815f584d847b72486 Mon Sep 17 00:00:00 2001
+From 1ce161b27c12c170f718810be6da6aa6f4ced61d Mon Sep 17 00:00:00 2001
 From: "Eric W. Biederman" <ebiederm@xmission.com>
 Date: Fri, 20 Jan 2017 18:28:35 +1300
 Subject: [PATCH] mnt: Tuck mounts under others instead of creating shadow/side
@@ -82,12 +82,13 @@ Cc: stable@vger.kernel.org
 Fixes: b90fa9ae8f51 ("[PATCH] shared mount handling: bind and rbind")
 Tested-by: Andrei Vagin <avagin@virtuozzo.com>
 Signed-off-by: "Eric W. Biederman" <ebiederm@xmission.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/mount.h b/fs/mount.h
-index 2c856fc47ae3..2826543a131d 100644
+index 14db05d424f7..3dc7dea5a357 100644
 --- a/fs/mount.h
 +++ b/fs/mount.h
-@@ -89,7 +89,6 @@ static inline int is_mounted(struct vfsmount *mnt)
+@@ -86,7 +86,6 @@ static inline int is_mounted(struct vfsmount *mnt)
  }
  
  extern struct mount *__lookup_mnt(struct vfsmount *, struct dentry *);
@@ -96,10 +97,10 @@ index 2c856fc47ae3..2826543a131d 100644
  extern int __legitimize_mnt(struct vfsmount *, unsigned);
  extern bool legitimize_mnt(struct vfsmount *, unsigned);
 diff --git a/fs/namespace.c b/fs/namespace.c
-index 089a6b23135a..8bfad42c1ccf 100644
+index 6a53e9f6491c..d5ca9fa39e1d 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -637,28 +637,6 @@ struct mount *__lookup_mnt(struct vfsmount *mnt, struct dentry *dentry)
+@@ -638,28 +638,6 @@ struct mount *__lookup_mnt(struct vfsmount *mnt, struct dentry *dentry)
  }
  
  /*
@@ -128,7 +129,7 @@ index 089a6b23135a..8bfad42c1ccf 100644
   * lookup_mnt - Return the first child mount mounted at path
   *
   * "First" means first mounted chronologically.  If you create the
-@@ -878,6 +856,13 @@ void mnt_set_mountpoint(struct mount *mnt,
+@@ -879,6 +857,13 @@ void mnt_set_mountpoint(struct mount *mnt,
  	hlist_add_head(&child_mnt->mnt_mp_list, &mp->m_list);
  }
  
@@ -142,7 +143,7 @@ index 089a6b23135a..8bfad42c1ccf 100644
  /*
   * vfsmount lock must be held for write
   */
-@@ -886,28 +871,45 @@ static void attach_mnt(struct mount *mnt,
+@@ -887,28 +872,45 @@ static void attach_mnt(struct mount *mnt,
  			struct mountpoint *mp)
  {
  	mnt_set_mountpoint(parent, mp, mnt);
@@ -202,16 +203,16 @@ index 089a6b23135a..8bfad42c1ccf 100644
  {
  	struct mount *parent = mnt->mnt_parent;
  	struct mount *m;
-@@ -925,7 +927,7 @@ static void commit_tree(struct mount *mnt, struct mount *shadows)
- 	n->mounts += n->pending_mounts;
- 	n->pending_mounts = 0;
+@@ -923,7 +925,7 @@ static void commit_tree(struct mount *mnt, struct mount *shadows)
+ 
+ 	list_splice(&head, n->list.prev);
  
 -	attach_shadowed(mnt, parent, shadows);
 +	__attach_mnt(mnt, parent);
  	touch_mnt_namespace(n);
  }
  
-@@ -1779,7 +1781,6 @@ struct mount *copy_tree(struct mount *mnt, struct dentry *dentry,
+@@ -1726,7 +1728,6 @@ struct mount *copy_tree(struct mount *mnt, struct dentry *dentry,
  			continue;
  
  		for (s = r; s; s = next_mnt(s, r)) {
@@ -219,7 +220,7 @@ index 089a6b23135a..8bfad42c1ccf 100644
  			if (!(flag & CL_COPY_UNBINDABLE) &&
  			    IS_MNT_UNBINDABLE(s)) {
  				s = skip_mnt_tree(s);
-@@ -1801,14 +1802,7 @@ struct mount *copy_tree(struct mount *mnt, struct dentry *dentry,
+@@ -1748,14 +1749,7 @@ struct mount *copy_tree(struct mount *mnt, struct dentry *dentry,
  				goto out;
  			lock_mount_hash();
  			list_add_tail(&q->mnt_list, &res->mnt_list);
@@ -235,10 +236,10 @@ index 089a6b23135a..8bfad42c1ccf 100644
  			unlock_mount_hash();
  		}
  	}
-@@ -2007,10 +2001,18 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+@@ -1933,10 +1927,18 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+ 			struct path *parent_path)
  {
  	HLIST_HEAD(tree_list);
- 	struct mnt_namespace *ns = dest_mnt->mnt_ns;
 +	struct mountpoint *smp;
  	struct mount *child, *p;
  	struct hlist_node *n;
@@ -251,10 +252,10 @@ index 089a6b23135a..8bfad42c1ccf 100644
 +	if (IS_ERR(smp))
 +		return PTR_ERR(smp);
 +
- 	/* Is there space to add these mounts to the mount namespace? */
- 	if (!parent_path) {
- 		err = count_mounts(ns, source_mnt);
-@@ -2037,16 +2039,19 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+ 	if (IS_MNT_SHARED(dest_mnt)) {
+ 		err = invent_group_ids(source_mnt, true);
+ 		if (err)
+@@ -1956,16 +1958,19 @@ static int attach_recursive_mnt(struct mount *source_mnt,
  		touch_mnt_namespace(source_mnt->mnt_ns);
  	} else {
  		mnt_set_mountpoint(dest_mnt, dest_mp, source_mnt);
@@ -278,10 +279,10 @@ index 089a6b23135a..8bfad42c1ccf 100644
  	unlock_mount_hash();
  
  	return 0;
-@@ -2061,6 +2066,11 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+@@ -1978,6 +1983,11 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+ 	unlock_mount_hash();
  	cleanup_group_ids(source_mnt, NULL);
   out:
- 	ns->pending_mounts = 0;
 +
 +	read_seqlock_excl(&mount_lock);
 +	put_mountpoint(smp);
@@ -291,10 +292,10 @@ index 089a6b23135a..8bfad42c1ccf 100644
  }
  
 diff --git a/fs/pnode.c b/fs/pnode.c
-index 06a793f4ae38..5bc7896d122a 100644
+index 99899705b105..b9f2af59b9a6 100644
 --- a/fs/pnode.c
 +++ b/fs/pnode.c
-@@ -322,6 +322,21 @@ out:
+@@ -324,6 +324,21 @@ out:
  	return ret;
  }
  
@@ -316,7 +317,7 @@ index 06a793f4ae38..5bc7896d122a 100644
  /*
   * return true if the refcount is greater than count
   */
-@@ -342,9 +357,8 @@ static inline int do_refcount_check(struct mount *mnt, int count)
+@@ -344,9 +359,8 @@ static inline int do_refcount_check(struct mount *mnt, int count)
   */
  int propagate_mount_busy(struct mount *mnt, int refcnt)
  {
@@ -327,7 +328,7 @@ index 06a793f4ae38..5bc7896d122a 100644
  
  	if (mnt == parent)
  		return do_refcount_check(mnt, refcnt);
-@@ -359,12 +373,24 @@ int propagate_mount_busy(struct mount *mnt, int refcnt)
+@@ -361,12 +375,24 @@ int propagate_mount_busy(struct mount *mnt, int refcnt)
  
  	for (m = propagation_next(parent, parent); m;
  	     		m = propagation_next(m, parent)) {
@@ -357,7 +358,7 @@ index 06a793f4ae38..5bc7896d122a 100644
  }
  
  /*
-@@ -381,7 +407,7 @@ void propagate_mount_unlock(struct mount *mnt)
+@@ -383,7 +409,7 @@ void propagate_mount_unlock(struct mount *mnt)
  
  	for (m = propagation_next(parent, parent); m;
  			m = propagation_next(m, parent)) {
@@ -366,7 +367,7 @@ index 06a793f4ae38..5bc7896d122a 100644
  		if (child)
  			child->mnt.mnt_flags &= ~MNT_LOCKED;
  	}
-@@ -399,9 +425,11 @@ static void mark_umount_candidates(struct mount *mnt)
+@@ -401,9 +427,11 @@ static void mark_umount_candidates(struct mount *mnt)
  
  	for (m = propagation_next(parent, parent); m;
  			m = propagation_next(m, parent)) {
@@ -380,7 +381,7 @@ index 06a793f4ae38..5bc7896d122a 100644
  			SET_MNT_MARK(child);
  		}
  	}
-@@ -420,8 +448,8 @@ static void __propagate_umount(struct mount *mnt)
+@@ -422,8 +450,8 @@ static void __propagate_umount(struct mount *mnt)
  
  	for (m = propagation_next(parent, parent); m;
  			m = propagation_next(m, parent)) {
@@ -391,7 +392,7 @@ index 06a793f4ae38..5bc7896d122a 100644
  						mnt->mnt_mountpoint);
  		/*
  		 * umount the child only if the child has no children
-@@ -430,6 +458,15 @@ static void __propagate_umount(struct mount *mnt)
+@@ -432,6 +460,15 @@ static void __propagate_umount(struct mount *mnt)
  		if (!child || !IS_MNT_MARKED(child))
  			continue;
  		CLEAR_MNT_MARK(child);
@@ -408,7 +409,7 @@ index 06a793f4ae38..5bc7896d122a 100644
  			list_del_init(&child->mnt_child);
  			child->mnt.mnt_flags |= MNT_UMOUNT;
 diff --git a/fs/pnode.h b/fs/pnode.h
-index 550f5a8b4fcf..dc87e65becd2 100644
+index 0fcdbe7ca648..623f01772bec 100644
 --- a/fs/pnode.h
 +++ b/fs/pnode.h
 @@ -49,6 +49,8 @@ int get_dominating_id(struct mount *mnt, const struct path *root);
