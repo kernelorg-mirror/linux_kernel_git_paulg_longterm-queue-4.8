@@ -1,4 +1,4 @@
-From ddd09373628adcbdc3f7b9098d22328834f8d772 Mon Sep 17 00:00:00 2001
+From 57bf4792b660ad8de53b1eb9e0c7c62b403b74da Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Wed, 9 Nov 2016 10:39:05 +0000
 Subject: [PATCH] drm/i915/gvt: Disable access to stolen memory as a guest
@@ -19,12 +19,13 @@ Reviewed-by: Zhenyu Wang <zhenyuw@linux.intel.com>
 Cc: stable@vger.kernel.org
 (cherry picked from commit 04a68a35ce6d7b54749989f943993020f48fed62)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/i915_gem_stolen.c b/drivers/gpu/drm/i915/i915_gem_stolen.c
-index ec7c5d80fe4f..9673bcc3b6ad 100644
+index b386b3162e29..c61ed13cda41 100644
 --- a/drivers/gpu/drm/i915/i915_gem_stolen.c
 +++ b/drivers/gpu/drm/i915/i915_gem_stolen.c
-@@ -405,6 +405,11 @@ int i915_gem_init_stolen(struct drm_i915_private *dev_priv)
+@@ -414,6 +414,11 @@ int i915_gem_init_stolen(struct drm_device *dev)
  
  	mutex_init(&dev_priv->mm.stolen_lock);
  
@@ -34,7 +35,7 @@ index ec7c5d80fe4f..9673bcc3b6ad 100644
 +	}
 +
  #ifdef CONFIG_INTEL_IOMMU
- 	if (intel_iommu_gfx_mapped && INTEL_GEN(dev_priv) < 8) {
+ 	if (intel_iommu_gfx_mapped && INTEL_INFO(dev)->gen < 8) {
  		DRM_INFO("DMAR active, disabling use of stolen memory\n");
 -- 
 2.12.0
