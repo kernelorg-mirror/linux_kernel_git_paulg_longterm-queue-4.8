@@ -39,7 +39,6 @@ drm-ast-Call-open_key-before-enable_mmio-in-POST-cod.patch
 drm-ast-Fix-AST2400-POST-failure-without-BMC-FW-or-V.patch
 drm-edid-Add-EDID_QUIRK_FORCE_8BPC-quirk-for-Rotel-R.patch
 drm-ttm-Make-sure-BOs-being-swapped-out-are-cacheabl.patch
-dmaengine-imx-sdma-correct-the-dma-transfer-residue-.patch
 drm-imx-imx-tve-Do-not-set-the-regulator-voltage.patch
 drm-atomic-fix-an-error-code-in-mode_fixup.patch
 drm-i915-gvt-Disable-access-to-stolen-memory-as-a-gu.patch
