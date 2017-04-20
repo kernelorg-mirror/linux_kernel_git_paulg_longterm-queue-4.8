@@ -71,7 +71,6 @@ usb-gadget-dummy_hcd-clear-usb_gadget-region-before-.patch
 usb-dwc3-gadget-make-Set-Endpoint-Configuration-macr.patch
 usb-dwc3-omap-Fix-missing-break-in-dwc3_omap_set_mai.patch
 usb-gadget-function-f_fs-pass-companion-descriptor-a.patch
-Revert-usb-gadget-uvc-Add-missing-call-for-additiona.patch
 usb-host-xhci-dbg-HCIVERSION-should-be-a-binary-numb.patch
 usb-host-xhci-plat-Fix-timeout-on-removal-of-hot-plu.patch
 USB-serial-safe_serial-fix-information-leak-in-compl.patch
