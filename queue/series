@@ -59,7 +59,6 @@ MIPS-Update-lemote2f_defconfig-for-CPU_FREQ_STAT-cha.patch
 mtd-pmcmsp-use-kstrndup-instead-of-kmalloc-strncpy.patch
 MIPS-ralink-Cosmetic-change-to-prom_init.patch
 MIPS-ralink-Remove-unused-rt-_wdt_reset-functions.patch
-bcm63xx_enet-avoid-uninitialized-variable-warning.patch
 cpmac-remove-hopeless-warning.patch
 tracing-Add-undef-to-fix-compile-error.patch
 efi-arm-Fix-boot-crash-with-CONFIG_CPUMASK_OFFSTACK-.patch
