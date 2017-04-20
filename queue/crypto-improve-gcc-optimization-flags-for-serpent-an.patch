@@ -1,4 +1,4 @@
-From 7d6e9105026788c497f0ab32fa16c82f4ab5ff61 Mon Sep 17 00:00:00 2001
+From bf9949ba5894e80befe7bb8c6375260764af311b Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 3 Feb 2017 23:33:23 +0100
 Subject: [PATCH] crypto: improve gcc optimization flags for serpent and wp512
@@ -130,12 +130,13 @@ Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79149
 Cc: Ralf Baechle <ralf@linux-mips.org>
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/Makefile b/crypto/Makefile
-index bcd834536163..8a44057240d5 100644
+index bd6a029094e6..9e52b3c528df 100644
 --- a/crypto/Makefile
 +++ b/crypto/Makefile
-@@ -75,6 +75,7 @@ obj-$(CONFIG_CRYPTO_SHA256) += sha256_generic.o
+@@ -71,6 +71,7 @@ obj-$(CONFIG_CRYPTO_SHA256) += sha256_generic.o
  obj-$(CONFIG_CRYPTO_SHA512) += sha512_generic.o
  obj-$(CONFIG_CRYPTO_SHA3) += sha3_generic.o
  obj-$(CONFIG_CRYPTO_WP512) += wp512.o
@@ -143,14 +144,14 @@ index bcd834536163..8a44057240d5 100644
  obj-$(CONFIG_CRYPTO_TGR192) += tgr192.o
  obj-$(CONFIG_CRYPTO_GF128MUL) += gf128mul.o
  obj-$(CONFIG_CRYPTO_ECB) += ecb.o
-@@ -98,6 +99,7 @@ obj-$(CONFIG_CRYPTO_BLOWFISH_COMMON) += blowfish_common.o
+@@ -94,6 +95,7 @@ obj-$(CONFIG_CRYPTO_BLOWFISH_COMMON) += blowfish_common.o
  obj-$(CONFIG_CRYPTO_TWOFISH) += twofish_generic.o
  obj-$(CONFIG_CRYPTO_TWOFISH_COMMON) += twofish_common.o
  obj-$(CONFIG_CRYPTO_SERPENT) += serpent_generic.o
 +CFLAGS_serpent_generic.o := $(call cc-option,-fsched-pressure)  # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79149
  obj-$(CONFIG_CRYPTO_AES) += aes_generic.o
- obj-$(CONFIG_CRYPTO_AES_TI) += aes_ti.o
  obj-$(CONFIG_CRYPTO_CAMELLIA) += camellia_generic.o
+ obj-$(CONFIG_CRYPTO_CAST_COMMON) += cast_common.o
 -- 
 2.12.0
 
