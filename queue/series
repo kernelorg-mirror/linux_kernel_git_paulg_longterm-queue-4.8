@@ -50,7 +50,6 @@ x86-tlb-Fix-tlb-flushing-when-lguest-clears-PGE.patch
 thp-fix-another-corner-case-of-munlock-vs.-THPs.patch
 mm-do-not-call-mem_cgroup_free-from-within-mem_cgrou.patch
 fat-fix-using-uninitialized-fields-of-fat_inode-fsin.patch
-drivers-hv-Turn-off-write-permission-on-the-hypercal.patch
 USB-serial-digi_acceleport-fix-OOB-data-sanity-check.patch
 crypto-improve-gcc-optimization-flags-for-serpent-an.patch
 MIPS-ip27-Disable-qlge-driver-in-defconfig.patch
