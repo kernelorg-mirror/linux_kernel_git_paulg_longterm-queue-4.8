@@ -1,4 +1,4 @@
-From 2bfa0719ac2a9b2f3c91345873d3cdebd0296ba9 Mon Sep 17 00:00:00 2001
+From faafdc8e1b797c7bb6845f03dafe8973e41f34ad Mon Sep 17 00:00:00 2001
 From: Felipe Balbi <felipe.balbi@linux.intel.com>
 Date: Tue, 31 Jan 2017 14:54:45 +0200
 Subject: [PATCH] usb: gadget: function: f_fs: pass companion descriptor along
@@ -14,14 +14,15 @@ though.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
-index a5b7cd615698..7e976f00cb02 100644
+index e336cda28052..367e6198a10a 100644
 --- a/drivers/usb/gadget/function/f_fs.c
 +++ b/drivers/usb/gadget/function/f_fs.c
-@@ -1834,11 +1834,14 @@ static int ffs_func_eps_enable(struct ffs_function *func)
+@@ -1830,11 +1830,14 @@ static int ffs_func_eps_enable(struct ffs_function *func)
  	spin_lock_irqsave(&func->ffs->eps_lock, flags);
- 	while(count--) {
+ 	do {
  		struct usb_endpoint_descriptor *ds;
 +		struct usb_ss_ep_comp_descriptor *comp_desc = NULL;
 +		int needs_comp_desc = false;
@@ -36,7 +37,7 @@ index a5b7cd615698..7e976f00cb02 100644
  			desc_idx = 1;
  		else
  			desc_idx = 0;
-@@ -1855,6 +1858,14 @@ static int ffs_func_eps_enable(struct ffs_function *func)
+@@ -1851,6 +1854,14 @@ static int ffs_func_eps_enable(struct ffs_function *func)
  
  		ep->ep->driver_data = ep;
  		ep->ep->desc = ds;
