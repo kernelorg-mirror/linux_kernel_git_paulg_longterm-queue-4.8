@@ -1,4 +1,4 @@
-From e148bd17f48bd17fca2f4f089ec879fa6e47e34c Mon Sep 17 00:00:00 2001
+From 3c4ffa4f3be74c911855c86d2d47395a94f432ef Mon Sep 17 00:00:00 2001
 From: Ravi Bangoria <ravi.bangoria@linux.vnet.ibm.com>
 Date: Tue, 14 Feb 2017 14:46:42 +0530
 Subject: [PATCH] powerpc: Emulation support for load/store instructions on LE
@@ -13,12 +13,13 @@ Cc: stable@vger.kernel.org # v3.18+
 Reported-by: Anton Blanchard <anton@samba.org>
 Signed-off-by: Ravi Bangoria <ravi.bangoria@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/lib/sstep.c b/arch/powerpc/lib/sstep.c
-index 846dba2c6360..9c542ec70c5b 100644
+index 3362299b1859..6ca3b902f7b9 100644
 --- a/arch/powerpc/lib/sstep.c
 +++ b/arch/powerpc/lib/sstep.c
-@@ -1799,8 +1799,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
+@@ -1807,8 +1807,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
  		goto instr_done;
  
  	case LARX:
@@ -26,8 +27,8 @@ index 846dba2c6360..9c542ec70c5b 100644
 -			return 0;
  		if (op.ea & (size - 1))
  			break;		/* can't handle misaligned */
- 		if (!address_ok(regs, op.ea, size))
-@@ -1823,8 +1821,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
+ 		err = -EFAULT;
+@@ -1832,8 +1830,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
  		goto ldst_done;
  
  	case STCX:
@@ -35,8 +36,8 @@ index 846dba2c6360..9c542ec70c5b 100644
 -			return 0;
  		if (op.ea & (size - 1))
  			break;		/* can't handle misaligned */
- 		if (!address_ok(regs, op.ea, size))
-@@ -1849,8 +1845,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
+ 		err = -EFAULT;
+@@ -1859,8 +1855,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
  		goto ldst_done;
  
  	case LOAD:
@@ -45,7 +46,7 @@ index 846dba2c6360..9c542ec70c5b 100644
  		err = read_mem(&regs->gpr[op.reg], op.ea, size, regs);
  		if (!err) {
  			if (op.type & SIGNEXT)
-@@ -1862,8 +1856,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
+@@ -1872,8 +1866,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
  
  #ifdef CONFIG_PPC_FPU
  	case LOAD_FP:
@@ -54,7 +55,7 @@ index 846dba2c6360..9c542ec70c5b 100644
  		if (size == 4)
  			err = do_fp_load(op.reg, do_lfs, op.ea, size, regs);
  		else
-@@ -1872,15 +1864,11 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
+@@ -1882,15 +1874,11 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
  #endif
  #ifdef CONFIG_ALTIVEC
  	case LOAD_VMX:
@@ -70,7 +71,7 @@ index 846dba2c6360..9c542ec70c5b 100644
  		err = do_vsx_load(op.reg, do_lxvd2x, op.ea, regs);
  		goto ldst_done;
  #endif
-@@ -1903,8 +1891,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
+@@ -1913,8 +1901,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
  		goto instr_done;
  
  	case STORE:
@@ -79,7 +80,7 @@ index 846dba2c6360..9c542ec70c5b 100644
  		if ((op.type & UPDATE) && size == sizeof(long) &&
  		    op.reg == 1 && op.update_reg == 1 &&
  		    !(regs->msr & MSR_PR) &&
-@@ -1917,8 +1903,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
+@@ -1927,8 +1913,6 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
  
  #ifdef CONFIG_PPC_FPU
  	case STORE_FP:
@@ -88,7 +89,7 @@ index 846dba2c6360..9c542ec70c5b 100644
  		if (size == 4)
  			err = do_fp_store(op.reg, do_stfs, op.ea, size, regs);
  		else
-@@ -1927,15 +1911,11 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
+@@ -1937,15 +1921,11 @@ int __kprobes emulate_step(struct pt_regs *regs, unsigned int instr)
  #endif
  #ifdef CONFIG_ALTIVEC
  	case STORE_VMX:
