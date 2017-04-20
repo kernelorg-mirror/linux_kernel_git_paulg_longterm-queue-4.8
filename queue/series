@@ -62,7 +62,7 @@ MIPS-ralink-Remove-unused-rt-_wdt_reset-functions.patch
 cpmac-remove-hopeless-warning.patch
 tracing-Add-undef-to-fix-compile-error.patch
 efi-arm-Fix-boot-crash-with-CONFIG_CPUMASK_OFFSTACK-.patch
-dw2102-don-t-do-DMA-on-stack.patch
+media-dw2102-don-t-do-DMA-on-stack.patch
 i2c-add-missing-of_node_put-in-i2c_mux_del_adapters.patch
 powerpc-Emulation-support-for-load-store-instruction.patch
 powerpc-xics-Work-around-limitations-of-OPAL-XICS-pr.patch

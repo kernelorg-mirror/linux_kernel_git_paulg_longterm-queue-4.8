@@ -1,4 +1,4 @@
-From 606142af57dad981b78707234cfbd15f9f7b7125 Mon Sep 17 00:00:00 2001
+From 7e71ea59a9ee63563fe4834c03cd32354b674e31 Mon Sep 17 00:00:00 2001
 From: Jonathan McDowell <noodles@earth.li>
 Date: Wed, 15 Feb 2017 18:29:15 -0200
 Subject: [PATCH] [media] dw2102: don't do DMA on stack
@@ -23,9 +23,10 @@ Tested with TechnoTrend TT-connect S2-4600.
 Signed-off-by: Jonathan McDowell <noodles@earth.li>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/dvb-usb/dw2102.c b/drivers/media/usb/dvb-usb/dw2102.c
-index 6ca502d834b4..4f42d57f81d9 100644
+index 5fb0c650926e..c3e67347a977 100644
 --- a/drivers/media/usb/dvb-usb/dw2102.c
 +++ b/drivers/media/usb/dvb-usb/dw2102.c
 @@ -68,6 +68,7 @@
@@ -36,7 +37,7 @@ index 6ca502d834b4..4f42d57f81d9 100644
  	struct i2c_client *i2c_client_demod;
  	struct i2c_client *i2c_client_tuner;
  
-@@ -661,62 +662,72 @@ static int su3000_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
+@@ -662,62 +663,72 @@ static int su3000_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
  								int num)
  {
  	struct dvb_usb_device *d = i2c_get_adapdata(adap);
@@ -133,7 +134,7 @@ index 6ca502d834b4..4f42d57f81d9 100644
  	mutex_unlock(&d->i2c_mutex);
  	return num;
  }
-@@ -844,17 +855,23 @@ static int su3000_streaming_ctrl(struct dvb_usb_adapter *adap, int onoff)
+@@ -845,17 +856,23 @@ static int su3000_streaming_ctrl(struct dvb_usb_adapter *adap, int onoff)
  static int su3000_power_ctrl(struct dvb_usb_device *d, int i)
  {
  	struct dw2102_state *state = (struct dw2102_state *)d->priv;
@@ -150,7 +151,7 @@ index 6ca502d834b4..4f42d57f81d9 100644
 +
  		state->initialized = 1;
  		/* reset board */
--		return dvb_usb_generic_rw(d, obuf, 2, NULL, 0, 0);
+-		dvb_usb_generic_rw(d, obuf, 2, NULL, 0, 0);
 +		ret = dvb_usb_generic_rw(d, state->data, 2, NULL, 0, 0);
 +		mutex_unlock(&d->data_mutex);
  	}
@@ -160,7 +161,7 @@ index 6ca502d834b4..4f42d57f81d9 100644
  }
  
  static int su3000_read_mac_address(struct dvb_usb_device *d, u8 mac[6])
-@@ -1309,49 +1326,57 @@ static int prof_7500_frontend_attach(struct dvb_usb_adapter *d)
+@@ -1310,49 +1327,57 @@ static int prof_7500_frontend_attach(struct dvb_usb_adapter *d)
  	return 0;
  }
  
@@ -241,7 +242,7 @@ index 6ca502d834b4..4f42d57f81d9 100644
  		info("Attached DS3000/TS2020!");
  		return 0;
  	}
-@@ -1360,47 +1385,55 @@ static int su3000_frontend_attach(struct dvb_usb_adapter *d)
+@@ -1361,47 +1386,55 @@ static int su3000_frontend_attach(struct dvb_usb_adapter *d)
  	return -EIO;
  }
  
@@ -320,7 +321,7 @@ index 6ca502d834b4..4f42d57f81d9 100644
  			info("Attached TDA18271HD/CXD2820R!");
  			return 0;
  		}
-@@ -1410,23 +1443,30 @@ static int t220_frontend_attach(struct dvb_usb_adapter *d)
+@@ -1411,23 +1444,30 @@ static int t220_frontend_attach(struct dvb_usb_adapter *d)
  	return -EIO;
  }
  
@@ -360,7 +361,7 @@ index 6ca502d834b4..4f42d57f81d9 100644
  		info("Attached RS2000/TS2020!");
  		return 0;
  	}
-@@ -1439,44 +1479,50 @@ static int tt_s2_4600_frontend_attach(struct dvb_usb_adapter *adap)
+@@ -1440,44 +1480,50 @@ static int tt_s2_4600_frontend_attach(struct dvb_usb_adapter *adap)
  {
  	struct dvb_usb_device *d = adap->dev;
  	struct dw2102_state *state = d->priv;
