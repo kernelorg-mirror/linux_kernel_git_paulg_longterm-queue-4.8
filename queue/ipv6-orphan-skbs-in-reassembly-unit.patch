@@ -1,4 +1,4 @@
-From 48cac18ecf1de82f76259a54402c3adb7839ad01 Mon Sep 17 00:00:00 2001
+From b62fcb2b189f8bb50ba9e8ae0cd388dff685bae7 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 1 Mar 2017 14:45:06 -0800
 Subject: [PATCH] ipv6: orphan skbs in reassembly unit
@@ -141,9 +141,10 @@ Memory state around the buggy address:
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index 9948b5ce52da..986d4ca38832 100644
+index e4347aeb2e65..039ec11b0b04 100644
 --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
 +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
 @@ -589,6 +589,7 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
@@ -155,17 +156,17 @@ index 9948b5ce52da..986d4ca38832 100644
  		     skb->dev ? skb->dev->ifindex : 0, ip6_frag_ecn(hdr));
  	if (fq == NULL) {
 diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
-index 85cd59526670..e0a87776a010 100644
+index 108b4a17f583..080bb24a677e 100644
 --- a/net/openvswitch/conntrack.c
 +++ b/net/openvswitch/conntrack.c
-@@ -485,7 +485,6 @@ static int handle_fragments(struct net *net, struct sw_flow_key *key,
+@@ -367,7 +367,6 @@ static int handle_fragments(struct net *net, struct sw_flow_key *key,
  	} else if (key->eth.type == htons(ETH_P_IPV6)) {
  		enum ip6_defrag_users user = IP6_DEFRAG_CONNTRACK_IN + zone;
  
 -		skb_orphan(skb);
  		memset(IP6CB(skb), 0, sizeof(struct inet6_skb_parm));
  		err = nf_ct_frag6_gather(net, skb, user);
- 		if (err) {
+ 		if (err)
 -- 
 2.12.0
 
