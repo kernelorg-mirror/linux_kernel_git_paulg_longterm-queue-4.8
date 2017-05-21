@@ -83,7 +83,7 @@ serial-samsung-Continue-to-work-if-DMA-request-fails.patch
 KVM-s390-Fix-guest-migration-for-huge-guests-resulti.patch
 KVM-arm-arm64-Let-vcpu-thread-modify-its-own-active-.patch
 dm-flush-queued-bios-when-process-blocks-to-avoid-de.patch
-rc-raw-decoder-for-keymap-protocol-is-not-loaded-on-.patch
+media-rc-raw-decoder-for-keymap-protocol-is-not-load.patch
 ext4-don-t-BUG-when-truncating-encrypted-inodes-on-t.patch
 IB-mlx5-Verify-that-Q-counters-are-supported.patch
 net-mlx5e-Fix-wrong-CQE-decompression.patch
