@@ -1,4 +1,4 @@
-From 79fac9c9b74f4951c9ce82b22e714bcc34ae4a56 Mon Sep 17 00:00:00 2001
+From 2e4757150a8b69ed52ab5d59ef1f72d964a1290d Mon Sep 17 00:00:00 2001
 From: Michael Cyr <mikecyr@us.ibm.com>
 Date: Thu, 13 Oct 2016 11:02:38 -0500
 Subject: [PATCH] scsi: ibmvscsis: Rearrange functions for future patches
@@ -18,9 +18,10 @@ Signed-off-by: Michael Cyr <mikecyr@us.ibm.com>
 Signed-off-by: Bryant G. Ly <bryantly@linux.vnet.ibm.com>
 Tested-by: Steven Royer <seroyer@linux.vnet.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-index 642b739ad0da..01a430cc15e4 100644
+index 55ce61f9c632..392723bd5fea 100644
 --- a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
 +++ b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
 @@ -22,7 +22,7 @@
@@ -32,7 +33,7 @@ index 642b739ad0da..01a430cc15e4 100644
  
  #include <linux/module.h>
  #include <linux/kernel.h>
-@@ -61,6 +61,8 @@ static long ibmvscsis_parse_command(struct scsi_info *vscsi,
+@@ -62,6 +62,8 @@ static long ibmvscsis_parse_command(struct scsi_info *vscsi,
  
  static void ibmvscsis_adapter_idle(struct scsi_info *vscsi);
  
@@ -41,7 +42,7 @@ index 642b739ad0da..01a430cc15e4 100644
  static void ibmvscsis_determine_resid(struct se_cmd *se_cmd,
  				      struct srp_rsp *rsp)
  {
-@@ -81,7 +83,7 @@ static void ibmvscsis_determine_resid(struct se_cmd *se_cmd,
+@@ -82,7 +84,7 @@ static void ibmvscsis_determine_resid(struct se_cmd *se_cmd,
  		}
  	} else if (se_cmd->se_cmd_flags & SCF_OVERFLOW_BIT) {
  		if (se_cmd->data_direction == DMA_TO_DEVICE) {
@@ -50,7 +51,7 @@ index 642b739ad0da..01a430cc15e4 100644
  			rsp->flags = SRP_RSP_FLAG_DOOVER;
  			rsp->data_out_res_cnt = cpu_to_be32(residual_count);
  		} else if (se_cmd->data_direction == DMA_FROM_DEVICE) {
-@@ -101,7 +103,7 @@ static void ibmvscsis_determine_resid(struct se_cmd *se_cmd,
+@@ -102,7 +104,7 @@ static void ibmvscsis_determine_resid(struct se_cmd *se_cmd,
   * and the function returns TRUE.
   *
   * EXECUTION ENVIRONMENT:
@@ -59,7 +60,7 @@ index 642b739ad0da..01a430cc15e4 100644
   */
  static bool connection_broken(struct scsi_info *vscsi)
  {
-@@ -324,7 +326,7 @@ static struct viosrp_crq *ibmvscsis_cmd_q_dequeue(uint mask,
+@@ -325,7 +327,7 @@ static struct viosrp_crq *ibmvscsis_cmd_q_dequeue(uint mask,
  }
  
  /**
@@ -68,7 +69,7 @@ index 642b739ad0da..01a430cc15e4 100644
   * @vscsi:	Pointer to our adapter structure
   * @format:	Which Init Message format to send
   *
-@@ -382,13 +384,13 @@ static long ibmvscsis_check_init_msg(struct scsi_info *vscsi, uint *format)
+@@ -383,13 +385,13 @@ static long ibmvscsis_check_init_msg(struct scsi_info *vscsi, uint *format)
  					      vscsi->cmd_q.base_addr);
  		if (crq) {
  			*format = (uint)(crq->format);
@@ -84,7 +85,7 @@ index 642b739ad0da..01a430cc15e4 100644
  		crq->valid = INVALIDATE_CMD_RESP_EL;
  		dma_rmb();
  	}
-@@ -397,166 +399,6 @@ static long ibmvscsis_check_init_msg(struct scsi_info *vscsi, uint *format)
+@@ -398,166 +400,6 @@ static long ibmvscsis_check_init_msg(struct scsi_info *vscsi, uint *format)
  }
  
  /**
@@ -251,7 +252,7 @@ index 642b739ad0da..01a430cc15e4 100644
   * ibmvscsis_disconnect() - Helper function to disconnect
   * @work:	Pointer to work_struct, gives access to our adapter structure
   *
-@@ -589,7 +431,7 @@ static void ibmvscsis_disconnect(struct work_struct *work)
+@@ -590,7 +432,7 @@ static void ibmvscsis_disconnect(struct work_struct *work)
  	 * should transitition to the new state
  	 */
  	switch (vscsi->state) {
@@ -260,7 +261,7 @@ index 642b739ad0da..01a430cc15e4 100644
  	case NO_QUEUE:
  	/*
  	 * Can never transition from this state;
-@@ -725,84 +567,394 @@ static void ibmvscsis_disconnect(struct work_struct *work)
+@@ -726,84 +568,394 @@ static void ibmvscsis_disconnect(struct work_struct *work)
   * the new state (if the one passed in is more "severe" than the
   * previous one).
   *
@@ -724,7 +725,7 @@ index 642b739ad0da..01a430cc15e4 100644
  }
  
  /**
-@@ -895,7 +1047,7 @@ static long ibmvscsis_trans_event(struct scsi_info *vscsi,
+@@ -896,7 +1048,7 @@ static long ibmvscsis_trans_event(struct scsi_info *vscsi,
  		}
  	}
  
@@ -733,7 +734,7 @@ index 642b739ad0da..01a430cc15e4 100644
  
  	pr_debug("Leaving trans_event: flags 0x%x, state 0x%hx, rc %ld\n",
  		 vscsi->flags, vscsi->state, rc);
-@@ -1220,7 +1372,7 @@ static long ibmvscsis_copy_crq_packet(struct scsi_info *vscsi,
+@@ -1221,7 +1373,7 @@ static long ibmvscsis_copy_crq_packet(struct scsi_info *vscsi,
   * @iue:	Information Unit containing the Adapter Info MAD request
   *
   * EXECUTION ENVIRONMENT:
@@ -742,7 +743,7 @@ index 642b739ad0da..01a430cc15e4 100644
   */
  static long ibmvscsis_adapter_info(struct scsi_info *vscsi,
  				   struct iu_entry *iue)
-@@ -1691,7 +1843,7 @@ static void ibmvscsis_send_mad_resp(struct scsi_info *vscsi,
+@@ -1694,7 +1846,7 @@ static void ibmvscsis_send_mad_resp(struct scsi_info *vscsi,
   * @crq:	Pointer to the CRQ entry containing the MAD request
   *
   * EXECUTION ENVIRONMENT:
@@ -751,7 +752,7 @@ index 642b739ad0da..01a430cc15e4 100644
   */
  static long ibmvscsis_mad(struct scsi_info *vscsi, struct viosrp_crq *crq)
  {
-@@ -1864,7 +2016,7 @@ static long ibmvscsis_srp_login_rej(struct scsi_info *vscsi,
+@@ -1860,7 +2012,7 @@ static long ibmvscsis_srp_login_rej(struct scsi_info *vscsi,
  		break;
  	case H_PERMISSION:
  		if (connection_broken(vscsi))
@@ -760,7 +761,7 @@ index 642b739ad0da..01a430cc15e4 100644
  		dev_err(&vscsi->dev, "login_rej: error copying to client, rc %ld\n",
  			rc);
  		ibmvscsis_post_disconnect(vscsi, ERR_DISCONNECT_RECONNECT,
-@@ -2187,156 +2339,6 @@ static long ibmvscsis_ping_response(struct scsi_info *vscsi)
+@@ -2181,156 +2333,6 @@ static long ibmvscsis_ping_response(struct scsi_info *vscsi)
  }
  
  /**
@@ -917,7 +918,7 @@ index 642b739ad0da..01a430cc15e4 100644
   * ibmvscsis_parse_command() - Parse an element taken from the cmd rsp queue.
   * @vscsi:	Pointer to our adapter structure
   * @crq:	Pointer to CRQ element containing the SRP request
-@@ -2391,7 +2393,7 @@ static long ibmvscsis_parse_command(struct scsi_info *vscsi,
+@@ -2385,7 +2387,7 @@ static long ibmvscsis_parse_command(struct scsi_info *vscsi,
  		break;
  
  	case VALID_TRANS_EVENT:
@@ -926,7 +927,7 @@ index 642b739ad0da..01a430cc15e4 100644
  		break;
  
  	case VALID_INIT_MSG:
-@@ -3270,7 +3272,7 @@ static void ibmvscsis_handle_crq(unsigned long data)
+@@ -3282,7 +3284,7 @@ static void ibmvscsis_handle_crq(unsigned long data)
  	/*
  	 * if we are in a path where we are waiting for all pending commands
  	 * to complete because we received a transport event and anything in
@@ -935,16 +936,16 @@ index 642b739ad0da..01a430cc15e4 100644
  	 */
  	if (TARGET_STOP(vscsi)) {
  		vio_enable_interrupts(vscsi->dma_dev);
-@@ -3314,7 +3316,7 @@ cmd_work:
- 				 * everything but transport events on the queue
- 				 *
+@@ -3329,7 +3331,7 @@ cmd_work:
+ 
+ 				/*
  				 * need to decrement the queue index so we can
 -				 * look at the elment again
 +				 * look at the element again
  				 */
  				if (vscsi->cmd_q.index)
  					vscsi->cmd_q.index -= 1;
-@@ -3983,10 +3985,10 @@ static struct attribute *ibmvscsis_dev_attrs[] = {
+@@ -4011,10 +4013,10 @@ static struct attribute *ibmvscsis_dev_attrs[] = {
  ATTRIBUTE_GROUPS(ibmvscsis_dev);
  
  static struct class ibmvscsis_class = {
