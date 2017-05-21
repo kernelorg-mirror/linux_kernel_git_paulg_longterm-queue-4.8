@@ -115,7 +115,6 @@ bridge-drop-netfilter-fake-rtable-unconditionally.patch
 dccp-tcp-fix-routing-redirect-race.patch
 tun-fix-premature-POLLOUT-notification-on-tun-device.patch
 dccp-fix-memory-leak-during-tear-down-of-unsuccessfu.patch
-bpf-Detect-identical-PTR_TO_MAP_VALUE_OR_NULL-regist.patch
 dmaengine-iota-ioat_alloc_chan_resources-should-not-.patch
 xen-do-not-re-use-pirq-number-cached-in-pci-device-m.patch
 igb-Workaround-for-igb-i210-firmware-issue.patch
