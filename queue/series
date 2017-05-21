@@ -156,7 +156,6 @@ usb-gadget-udc-atmel-remove-memory-leak.patch
 clk-bcm2835-Fix-fixed_divider-of-pllh_aux.patch
 drm-vc4-Fix-race-between-page-flip-completion-event-.patch
 drm-vc4-Fix-clock_select-setting-for-the-VEC-encoder.patch
-arm64-KVM-VHE-Clear-HCR_TGE-when-invalidating-guest-.patch
 irqchip-gicv3-its-Add-workaround-for-QDF2400-ITS-err.patch
 x86-tsc-Fix-ART-for-TSC_KNOWN_FREQ.patch
 x86-kasan-Fix-boot-with-KASAN-y-and-PROFILE_ANNOTATE.patch
