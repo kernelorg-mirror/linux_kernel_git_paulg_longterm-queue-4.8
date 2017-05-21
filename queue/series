@@ -147,7 +147,7 @@ drm-nouveau-disp-nv50-split-chid-into-chid.ctrl-and-.patch
 drm-nouveau-disp-nv50-specify-ctrl-user-separately-w.patch
 block-allow-WRITE_SAME-commands-with-the-SG_IO-ioctl.patch
 s390-zcrypt-Introduce-CEX6-toleration.patch
-uvcvideo-uvc_scan_fallback-for-webcams-with-broken-c.patch
+media-uvcvideo-uvc_scan_fallback-for-webcams-with-br.patch
 slub-move-synchronize_sched-out-of-slab_mutex-on-shr.patch
 ACPI-blacklist-add-_REV-quirks-for-Dell-Precision-55.patch
 ACPI-blacklist-Make-Dell-Latitude-3350-ethernet-work.patch
