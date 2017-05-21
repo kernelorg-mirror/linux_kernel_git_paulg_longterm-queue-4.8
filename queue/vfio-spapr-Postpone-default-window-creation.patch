@@ -1,4 +1,4 @@
-From d9c728949ddc9de5734bf3b12ea906ca8a77f2a0 Mon Sep 17 00:00:00 2001
+From 04ceef4420f9328ee8ff01efbf4d1cdacbb41e5b Mon Sep 17 00:00:00 2001
 From: Alexey Kardashevskiy <aik@ozlabs.ru>
 Date: Wed, 30 Nov 2016 17:52:03 +1100
 Subject: [PATCH] vfio/spapr: Postpone default window creation
@@ -27,20 +27,21 @@ Signed-off-by: Alexey Kardashevskiy <aik@ozlabs.ru>
 Reviewed-by: David Gibson <david@gibson.dropbear.id.au>
 Acked-by: Alex Williamson <alex.williamson@redhat.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vfio/vfio_iommu_spapr_tce.c b/drivers/vfio/vfio_iommu_spapr_tce.c
-index a67bbfdd86d5..88622be0d6b5 100644
+index e95c3ebcec59..c8823578a1b2 100644
 --- a/drivers/vfio/vfio_iommu_spapr_tce.c
 +++ b/drivers/vfio/vfio_iommu_spapr_tce.c
-@@ -97,6 +97,7 @@ struct tce_container {
+@@ -106,6 +106,7 @@ struct tce_container {
  	struct mutex lock;
  	bool enabled;
  	bool v2;
 +	bool def_window_pending;
  	unsigned long locked_pages;
+ 	struct mm_struct *mm;
  	struct iommu_table *tables[IOMMU_TABLE_GROUP_MAX_TABLES];
- 	struct list_head group_list;
-@@ -717,6 +718,9 @@ static long tce_iommu_create_default_window(struct tce_container *container)
+@@ -791,6 +792,9 @@ static long tce_iommu_create_default_window(struct tce_container *container)
  	struct tce_iommu_group *tcegrp;
  	struct iommu_table_group *table_group;
  
@@ -50,7 +51,7 @@ index a67bbfdd86d5..88622be0d6b5 100644
  	if (!tce_groups_attached(container))
  		return -ENODEV;
  
-@@ -730,6 +734,9 @@ static long tce_iommu_create_default_window(struct tce_container *container)
+@@ -804,6 +808,9 @@ static long tce_iommu_create_default_window(struct tce_container *container)
  			table_group->tce32_size, 1, &start_addr);
  	WARN_ON_ONCE(!ret && start_addr);
  
@@ -60,7 +61,7 @@ index a67bbfdd86d5..88622be0d6b5 100644
  	return ret;
  }
  
-@@ -823,6 +830,10 @@ static long tce_iommu_ioctl(void *iommu_data,
+@@ -907,6 +914,10 @@ static long tce_iommu_ioctl(void *iommu_data,
  				VFIO_DMA_MAP_FLAG_WRITE))
  			return -EINVAL;
  
@@ -71,7 +72,7 @@ index a67bbfdd86d5..88622be0d6b5 100644
  		num = tce_iommu_find_table(container, param.iova, &tbl);
  		if (num < 0)
  			return -ENXIO;
-@@ -886,6 +897,10 @@ static long tce_iommu_ioctl(void *iommu_data,
+@@ -970,6 +981,10 @@ static long tce_iommu_ioctl(void *iommu_data,
  		if (param.flags)
  			return -EINVAL;
  
@@ -82,7 +83,7 @@ index a67bbfdd86d5..88622be0d6b5 100644
  		num = tce_iommu_find_table(container, param.iova, &tbl);
  		if (num < 0)
  			return -ENXIO;
-@@ -1012,6 +1027,10 @@ static long tce_iommu_ioctl(void *iommu_data,
+@@ -1107,6 +1122,10 @@ static long tce_iommu_ioctl(void *iommu_data,
  
  		mutex_lock(&container->lock);
  
@@ -93,7 +94,7 @@ index a67bbfdd86d5..88622be0d6b5 100644
  		ret = tce_iommu_create_window(container, create.page_shift,
  				create.window_size, create.levels,
  				&create.start_addr);
-@@ -1044,6 +1063,11 @@ static long tce_iommu_ioctl(void *iommu_data,
+@@ -1143,6 +1162,11 @@ static long tce_iommu_ioctl(void *iommu_data,
  		if (remove.flags)
  			return -EINVAL;
  
@@ -105,7 +106,7 @@ index a67bbfdd86d5..88622be0d6b5 100644
  		mutex_lock(&container->lock);
  
  		ret = tce_iommu_remove_window(container, remove.start_addr);
-@@ -1141,7 +1165,6 @@ static int tce_iommu_attach_group(void *iommu_data,
+@@ -1240,7 +1264,6 @@ static int tce_iommu_attach_group(void *iommu_data,
  	struct tce_container *container = iommu_data;
  	struct iommu_table_group *table_group;
  	struct tce_iommu_group *tcegrp = NULL;
@@ -113,7 +114,7 @@ index a67bbfdd86d5..88622be0d6b5 100644
  
  	mutex_lock(&container->lock);
  
-@@ -1189,25 +1212,12 @@ static int tce_iommu_attach_group(void *iommu_data,
+@@ -1288,25 +1311,12 @@ static int tce_iommu_attach_group(void *iommu_data,
  	} else {
  		ret = tce_iommu_take_ownership_ddw(container, table_group);
  		if (!tce_groups_attached(container) && !container->tables[0])

@@ -1,4 +1,4 @@
-From bc82d122ae4a0e9f971f13403995898fcfa0c09e Mon Sep 17 00:00:00 2001
+From 59c85656552373c6eda826737c3a967aaa5cfe29 Mon Sep 17 00:00:00 2001
 From: Alexey Kardashevskiy <aik@ozlabs.ru>
 Date: Wed, 30 Nov 2016 17:52:04 +1100
 Subject: [PATCH] vfio/spapr: Reference mm in tce_container
@@ -35,9 +35,10 @@ Signed-off-by: Alexey Kardashevskiy <aik@ozlabs.ru>
 Acked-by: Alex Williamson <alex.williamson@redhat.com>
 Reviewed-by: David Gibson <david@gibson.dropbear.id.au>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vfio/vfio_iommu_spapr_tce.c b/drivers/vfio/vfio_iommu_spapr_tce.c
-index 88622be0d6b5..4c03c8525c26 100644
+index 4efd2b20c35c..4bebe813b5fd 100644
 --- a/drivers/vfio/vfio_iommu_spapr_tce.c
 +++ b/drivers/vfio/vfio_iommu_spapr_tce.c
 @@ -31,49 +31,49 @@
@@ -107,9 +108,9 @@ index 88622be0d6b5..4c03c8525c26 100644
  }
  
  /*
-@@ -99,26 +99,38 @@ struct tce_container {
+@@ -98,26 +98,38 @@ struct tce_container {
+ 	bool enabled;
  	bool v2;
- 	bool def_window_pending;
  	unsigned long locked_pages;
 +	struct mm_struct *mm;
  	struct iommu_table *tables[IOMMU_TABLE_GROUP_MAX_TABLES];
@@ -151,7 +152,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  }
  
  static long tce_iommu_register_pages(struct tce_container *container,
-@@ -128,14 +140,11 @@ static long tce_iommu_register_pages(struct tce_container *container,
+@@ -127,14 +139,11 @@ static long tce_iommu_register_pages(struct tce_container *container,
  	struct mm_iommu_table_group_mem_t *mem = NULL;
  	unsigned long entries = size >> PAGE_SHIFT;
  
@@ -167,7 +168,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  	if (ret)
  		return ret;
  
-@@ -144,7 +153,8 @@ static long tce_iommu_register_pages(struct tce_container *container,
+@@ -143,7 +152,8 @@ static long tce_iommu_register_pages(struct tce_container *container,
  	return 0;
  }
  
@@ -177,7 +178,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  {
  	unsigned long cb = _ALIGN_UP(sizeof(tbl->it_userspace[0]) *
  			tbl->it_size, PAGE_SIZE);
-@@ -153,13 +163,13 @@ static long tce_iommu_userspace_view_alloc(struct iommu_table *tbl)
+@@ -152,13 +162,13 @@ static long tce_iommu_userspace_view_alloc(struct iommu_table *tbl)
  
  	BUG_ON(tbl->it_userspace);
  
@@ -193,7 +194,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  		return -ENOMEM;
  	}
  	tbl->it_userspace = uas;
-@@ -167,7 +177,8 @@ static long tce_iommu_userspace_view_alloc(struct iommu_table *tbl)
+@@ -166,7 +176,8 @@ static long tce_iommu_userspace_view_alloc(struct iommu_table *tbl)
  	return 0;
  }
  
@@ -203,7 +204,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  {
  	unsigned long cb = _ALIGN_UP(sizeof(tbl->it_userspace[0]) *
  			tbl->it_size, PAGE_SIZE);
-@@ -177,7 +188,7 @@ static void tce_iommu_userspace_view_free(struct iommu_table *tbl)
+@@ -176,7 +187,7 @@ static void tce_iommu_userspace_view_free(struct iommu_table *tbl)
  
  	vfree(tbl->it_userspace);
  	tbl->it_userspace = NULL;
@@ -212,7 +213,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  }
  
  static bool tce_page_is_contained(struct page *page, unsigned page_shift)
-@@ -237,9 +248,6 @@ static int tce_iommu_enable(struct tce_container *container)
+@@ -236,9 +247,6 @@ static int tce_iommu_enable(struct tce_container *container)
  	struct iommu_table_group *table_group;
  	struct tce_iommu_group *tcegrp;
  
@@ -222,7 +223,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  	if (container->enabled)
  		return -EBUSY;
  
-@@ -284,8 +292,12 @@ static int tce_iommu_enable(struct tce_container *container)
+@@ -283,8 +291,12 @@ static int tce_iommu_enable(struct tce_container *container)
  	if (!table_group->tce32_size)
  		return -EPERM;
  
@@ -236,7 +237,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  	if (ret)
  		return ret;
  
-@@ -303,10 +315,8 @@ static void tce_iommu_disable(struct tce_container *container)
+@@ -302,10 +314,8 @@ static void tce_iommu_disable(struct tce_container *container)
  
  	container->enabled = false;
  
@@ -249,7 +250,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  }
  
  static void *tce_iommu_open(unsigned long arg)
-@@ -333,7 +343,8 @@ static void *tce_iommu_open(unsigned long arg)
+@@ -332,7 +342,8 @@ static void *tce_iommu_open(unsigned long arg)
  static int tce_iommu_clear(struct tce_container *container,
  		struct iommu_table *tbl,
  		unsigned long entry, unsigned long pages);
@@ -259,7 +260,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  
  static void tce_iommu_release(void *iommu_data)
  {
-@@ -358,10 +369,12 @@ static void tce_iommu_release(void *iommu_data)
+@@ -357,10 +368,12 @@ static void tce_iommu_release(void *iommu_data)
  			continue;
  
  		tce_iommu_clear(container, tbl, tbl->it_offset, tbl->it_size);
@@ -273,7 +274,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  	mutex_destroy(&container->lock);
  
  	kfree(container);
-@@ -376,13 +389,14 @@ static void tce_iommu_unuse_page(struct tce_container *container,
+@@ -375,13 +388,14 @@ static void tce_iommu_unuse_page(struct tce_container *container,
  	put_page(page);
  }
  
@@ -290,7 +291,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  	if (!mem)
  		return -EINVAL;
  
-@@ -395,18 +409,18 @@ static int tce_iommu_prereg_ua_to_hpa(unsigned long tce, unsigned long size,
+@@ -394,18 +408,18 @@ static int tce_iommu_prereg_ua_to_hpa(unsigned long tce, unsigned long size,
  	return 0;
  }
  
@@ -313,7 +314,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  			&hpa, &mem);
  	if (ret)
  		pr_debug("%s: tce %lx at #%lx was not cached, ret=%d\n",
-@@ -436,7 +450,7 @@ static int tce_iommu_clear(struct tce_container *container,
+@@ -435,7 +449,7 @@ static int tce_iommu_clear(struct tce_container *container,
  			continue;
  
  		if (container->v2) {
@@ -322,7 +323,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  			continue;
  		}
  
-@@ -517,7 +531,7 @@ static long tce_iommu_build_v2(struct tce_container *container,
+@@ -516,7 +530,7 @@ static long tce_iommu_build_v2(struct tce_container *container,
  	enum dma_data_direction dirtmp;
  
  	if (!tbl->it_userspace) {
@@ -331,7 +332,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  		if (ret)
  			return ret;
  	}
-@@ -527,8 +541,8 @@ static long tce_iommu_build_v2(struct tce_container *container,
+@@ -526,8 +540,8 @@ static long tce_iommu_build_v2(struct tce_container *container,
  		unsigned long *pua = IOMMU_TABLE_USERSPACE_ENTRY(tbl,
  				entry + i);
  
@@ -342,7 +343,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  		if (ret)
  			break;
  
-@@ -549,7 +563,7 @@ static long tce_iommu_build_v2(struct tce_container *container,
+@@ -548,7 +562,7 @@ static long tce_iommu_build_v2(struct tce_container *container,
  		ret = iommu_tce_xchg(tbl, entry + i, &hpa, &dirtmp);
  		if (ret) {
  			/* dirtmp cannot be DMA_NONE here */
@@ -351,7 +352,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  			pr_err("iommu_tce: %s failed ioba=%lx, tce=%lx, ret=%ld\n",
  					__func__, entry << tbl->it_page_shift,
  					tce, ret);
-@@ -557,7 +571,7 @@ static long tce_iommu_build_v2(struct tce_container *container,
+@@ -556,7 +570,7 @@ static long tce_iommu_build_v2(struct tce_container *container,
  		}
  
  		if (dirtmp != DMA_NONE)
@@ -360,7 +361,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  
  		*pua = tce;
  
-@@ -585,7 +599,7 @@ static long tce_iommu_create_table(struct tce_container *container,
+@@ -584,7 +598,7 @@ static long tce_iommu_create_table(struct tce_container *container,
  	if (!table_size)
  		return -EINVAL;
  
@@ -369,7 +370,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  	if (ret)
  		return ret;
  
-@@ -598,13 +612,14 @@ static long tce_iommu_create_table(struct tce_container *container,
+@@ -597,13 +611,14 @@ static long tce_iommu_create_table(struct tce_container *container,
  	return ret;
  }
  
@@ -387,7 +388,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  }
  
  static long tce_iommu_create_window(struct tce_container *container,
-@@ -667,7 +682,7 @@ unset_exit:
+@@ -666,7 +681,7 @@ unset_exit:
  		table_group = iommu_group_get_iommudata(tcegrp->grp);
  		table_group->ops->unset_window(table_group, num);
  	}
@@ -396,7 +397,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  
  	return ret;
  }
-@@ -705,7 +720,7 @@ static long tce_iommu_remove_window(struct tce_container *container,
+@@ -704,7 +719,7 @@ static long tce_iommu_remove_window(struct tce_container *container,
  
  	/* Free table */
  	tce_iommu_clear(container, tbl, tbl->it_offset, tbl->it_size);
@@ -405,7 +406,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  	container->tables[num] = NULL;
  
  	return 0;
-@@ -760,7 +775,17 @@ static long tce_iommu_ioctl(void *iommu_data,
+@@ -730,7 +745,17 @@ static long tce_iommu_ioctl(void *iommu_data,
  		}
  
  		return (ret < 0) ? 0 : ret;
@@ -423,7 +424,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  	case VFIO_IOMMU_SPAPR_TCE_GET_INFO: {
  		struct vfio_iommu_spapr_tce_info info;
  		struct tce_iommu_group *tcegrp;
-@@ -929,6 +954,10 @@ static long tce_iommu_ioctl(void *iommu_data,
+@@ -891,6 +916,10 @@ static long tce_iommu_ioctl(void *iommu_data,
  		minsz = offsetofend(struct vfio_iommu_spapr_register_memory,
  				size);
  
@@ -434,7 +435,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  		if (copy_from_user(&param, (void __user *)arg, minsz))
  			return -EFAULT;
  
-@@ -952,6 +981,9 @@ static long tce_iommu_ioctl(void *iommu_data,
+@@ -914,6 +943,9 @@ static long tce_iommu_ioctl(void *iommu_data,
  		if (!container->v2)
  			break;
  
@@ -444,7 +445,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  		minsz = offsetofend(struct vfio_iommu_spapr_register_memory,
  				size);
  
-@@ -1010,6 +1042,10 @@ static long tce_iommu_ioctl(void *iommu_data,
+@@ -972,6 +1004,10 @@ static long tce_iommu_ioctl(void *iommu_data,
  		if (!container->v2)
  			break;
  
@@ -455,7 +456,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  		if (!tce_groups_attached(container))
  			return -ENXIO;
  
-@@ -1048,6 +1084,10 @@ static long tce_iommu_ioctl(void *iommu_data,
+@@ -1006,6 +1042,10 @@ static long tce_iommu_ioctl(void *iommu_data,
  		if (!container->v2)
  			break;
  
@@ -466,7 +467,7 @@ index 88622be0d6b5..4c03c8525c26 100644
  		if (!tce_groups_attached(container))
  			return -ENXIO;
  
-@@ -1093,7 +1133,7 @@ static void tce_iommu_release_ownership(struct tce_container *container,
+@@ -1046,7 +1086,7 @@ static void tce_iommu_release_ownership(struct tce_container *container,
  			continue;
  
  		tce_iommu_clear(container, tbl, tbl->it_offset, tbl->it_size);
