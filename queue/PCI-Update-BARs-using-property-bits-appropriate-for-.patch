@@ -1,4 +1,4 @@
-From 45d004f4afefdd8d79916ee6d97a9ecd94bb1ffe Mon Sep 17 00:00:00 2001
+From 1b13cc4e45b11c2271ef08a779b58b0bad63636d Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Tue, 29 Nov 2016 08:14:47 -0600
 Subject: [PATCH] PCI: Update BARs using property bits appropriate for type
@@ -18,12 +18,13 @@ Use PCI_ROM_ADDRESS_MASK for ROM BARs.  This means we'll only check the top
 the update was successful.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index d2a32d88d2ae..53bc0638cac6 100644
+index bd6fca91c736..8a7322c4775d 100644
 --- a/drivers/pci/setup-res.c
 +++ b/drivers/pci/setup-res.c
-@@ -59,12 +59,17 @@ void pci_update_resource(struct pci_dev *dev, int resno)
+@@ -58,12 +58,17 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
  		return;
  
  	pcibios_resource_to_bus(dev->bus, &region, res);
@@ -42,8 +43,8 @@ index d2a32d88d2ae..53bc0638cac6 100644
 +		new |= res->flags & ~PCI_BASE_ADDRESS_MEM_MASK;
 +	}
  
- 	reg = pci_resource_bar(dev, resno, &type);
- 	if (!reg)
+ 	if (resno < PCI_ROM_RESOURCE) {
+ 		reg = PCI_BASE_ADDRESS_0 + 4 * resno;
 -- 
 2.12.0
 

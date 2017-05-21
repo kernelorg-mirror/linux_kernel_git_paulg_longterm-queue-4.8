@@ -1,4 +1,4 @@
-From 63880b230a4af502c56dde3d4588634c70c66006 Mon Sep 17 00:00:00 2001
+From bb4c01aed1a74fbc83d3d3cd2e8284bbbab653f5 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Mon, 28 Nov 2016 11:19:27 -0600
 Subject: [PATCH] PCI: Ignore BAR updates on virtual functions
@@ -14,12 +14,13 @@ to split updates for standard and SR-IOV BARs.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Gavin Shan <gwshan@linux.vnet.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index ba34907538f6..631eac2bed78 100644
+index d7d558f8b2ec..132fcd4a7f6f 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -564,10 +564,6 @@ static void pci_restore_bars(struct pci_dev *dev)
+@@ -540,10 +540,6 @@ static void pci_restore_bars(struct pci_dev *dev)
  {
  	int i;
  
@@ -31,11 +32,11 @@ index ba34907538f6..631eac2bed78 100644
  		pci_update_resource(dev, i);
  }
 diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index 66c4d8f42233..d2a32d88d2ae 100644
+index 8a7322c4775d..4bc589ee78d0 100644
 --- a/drivers/pci/setup-res.c
 +++ b/drivers/pci/setup-res.c
-@@ -36,10 +36,9 @@ void pci_update_resource(struct pci_dev *dev, int resno)
- 	enum pci_bar_type type;
+@@ -34,10 +34,9 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
+ 	int reg;
  	struct resource *res = dev->resource + resno;
  
 -	if (dev->is_virtfn) {

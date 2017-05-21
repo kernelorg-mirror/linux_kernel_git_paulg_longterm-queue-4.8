@@ -1,4 +1,4 @@
-From 286c2378aaccc7343ebf17ec6cd86567659caf70 Mon Sep 17 00:00:00 2001
+From f855fc1c72b39a681f4946e31c612b96b8f05e75 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Mon, 28 Nov 2016 16:51:19 -0600
 Subject: [PATCH] PCI: Remove pci_resource_bar() and pci_iov_resource_bar()
@@ -13,12 +13,13 @@ pci_iov_resource_bar() unused, so remove that as well.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Gavin Shan <gwshan@linux.vnet.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/iov.c b/drivers/pci/iov.c
-index 2480b3879182..47227820406d 100644
+index f72968508a0d..f591b8fb029b 100644
 --- a/drivers/pci/iov.c
 +++ b/drivers/pci/iov.c
-@@ -554,24 +554,6 @@ void pci_iov_release(struct pci_dev *dev)
+@@ -551,24 +551,6 @@ void pci_iov_release(struct pci_dev *dev)
  }
  
  /**
@@ -44,10 +45,10 @@ index 2480b3879182..47227820406d 100644
   * @dev: the PCI device
   * @resno: the resource number
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 631eac2bed78..ec3f16d13307 100644
+index 24db77ea5093..d7d558f8b2ec 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -4827,36 +4827,6 @@ int pci_select_bars(struct pci_dev *dev, unsigned long flags)
+@@ -4793,36 +4793,6 @@ int pci_select_bars(struct pci_dev *dev, unsigned long flags)
  }
  EXPORT_SYMBOL(pci_select_bars);
  
@@ -85,10 +86,10 @@ index 631eac2bed78..ec3f16d13307 100644
  static arch_set_vga_state_t arch_set_vga_state;
  
 diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 5bfcb922f7f7..a5d37f6a9fb5 100644
+index 517bc2677489..73b7647619af 100644
 --- a/drivers/pci/pci.h
 +++ b/drivers/pci/pci.h
-@@ -245,7 +245,6 @@ bool pci_bus_read_dev_vendor_id(struct pci_bus *bus, int devfn, u32 *pl,
+@@ -242,7 +242,6 @@ bool pci_bus_read_dev_vendor_id(struct pci_bus *bus, int devfn, u32 *pl,
  int pci_setup_device(struct pci_dev *dev);
  int __pci_read_base(struct pci_dev *dev, enum pci_bar_type type,
  		    struct resource *res, unsigned int reg);
@@ -96,7 +97,7 @@ index 5bfcb922f7f7..a5d37f6a9fb5 100644
  void pci_configure_ari(struct pci_dev *dev);
  void __pci_bus_size_bridges(struct pci_bus *bus,
  			struct list_head *realloc_head);
-@@ -289,7 +288,6 @@ static inline void pci_restore_ats_state(struct pci_dev *dev)
+@@ -286,7 +285,6 @@ static inline void pci_restore_ats_state(struct pci_dev *dev)
  #ifdef CONFIG_PCI_IOV
  int pci_iov_init(struct pci_dev *dev);
  void pci_iov_release(struct pci_dev *dev);
@@ -104,7 +105,7 @@ index 5bfcb922f7f7..a5d37f6a9fb5 100644
  void pci_iov_update_resource(struct pci_dev *dev, int resno);
  resource_size_t pci_sriov_resource_alignment(struct pci_dev *dev, int resno);
  void pci_restore_iov_state(struct pci_dev *dev);
-@@ -304,10 +302,6 @@ static inline void pci_iov_release(struct pci_dev *dev)
+@@ -301,10 +299,6 @@ static inline void pci_iov_release(struct pci_dev *dev)
  
  {
  }
@@ -116,7 +117,7 @@ index 5bfcb922f7f7..a5d37f6a9fb5 100644
  {
  }
 diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index 5ddeb6737f99..99c9e32775ee 100644
+index 695f32daf466..182d0f065a42 100644
 --- a/drivers/pci/setup-res.c
 +++ b/drivers/pci/setup-res.c
 @@ -32,7 +32,6 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
@@ -126,10 +127,10 @@ index 5ddeb6737f99..99c9e32775ee 100644
 -	enum pci_bar_type type;
  	struct resource *res = dev->resource + resno;
  
- 	/* Per SR-IOV spec 3.4.1.11, VF BARs are RO zero */
-@@ -70,14 +69,16 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
- 		new |= res->flags & ~PCI_BASE_ADDRESS_MEM_MASK;
- 	}
+ 	if (dev->is_virtfn) {
+@@ -66,14 +65,16 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
+ 	else
+ 		mask = (u32)PCI_BASE_ADDRESS_MEM_MASK;
  
 -	reg = pci_resource_bar(dev, resno, &type);
 -	if (!reg)
