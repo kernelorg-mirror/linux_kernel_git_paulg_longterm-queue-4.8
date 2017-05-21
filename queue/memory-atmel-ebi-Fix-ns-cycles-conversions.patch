@@ -1,4 +1,4 @@
-From ee194289502a6901cc77dc9a893bf2afd351ac5e Mon Sep 17 00:00:00 2001
+From ddb930b3a5b7124242e46e4f0f73bbbc563a99b1 Mon Sep 17 00:00:00 2001
 From: Boris Brezillon <boris.brezillon@free-electrons.com>
 Date: Mon, 28 Nov 2016 16:17:56 +0100
 Subject: [PATCH] memory/atmel-ebi: Fix ns <-> cycles conversions
@@ -17,9 +17,10 @@ Reported-by: Chris Leahy <leahycm@gmail.com>
 Fixes: 6a4ec4cd0888 ("memory: add Atmel EBI (External Bus Interface) driver")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/memory/atmel-ebi.c b/drivers/memory/atmel-ebi.c
-index 047d6fcdcec2..1eaaa2be8ff2 100644
+index f87ad6f5d2dc..dbf52da7bc5a 100644
 --- a/drivers/memory/atmel-ebi.c
 +++ b/drivers/memory/atmel-ebi.c
 @@ -93,7 +93,7 @@ static void at91sam9_ebi_get_config(struct at91_ebi_dev *ebid,

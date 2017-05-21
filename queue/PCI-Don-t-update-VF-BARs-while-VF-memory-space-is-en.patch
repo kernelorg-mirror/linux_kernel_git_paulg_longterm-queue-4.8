@@ -1,4 +1,4 @@
-From 546ba9f8f22f71b0202b6ba8967be5cc6dae4e21 Mon Sep 17 00:00:00 2001
+From edbc201bd2bd85e1b4e8ab217e60bc0b5c7da0e9 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Mon, 28 Nov 2016 16:43:06 -0600
 Subject: [PATCH] PCI: Don't update VF BARs while VF memory space is enabled
@@ -20,12 +20,13 @@ programming error, so use dev_WARN() to get a backtrace.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Gavin Shan <gwshan@linux.vnet.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/iov.c b/drivers/pci/iov.c
-index aa499543473f..2480b3879182 100644
+index f591b8fb029b..cd924b9b874d 100644
 --- a/drivers/pci/iov.c
 +++ b/drivers/pci/iov.c
-@@ -584,6 +584,7 @@ void pci_iov_update_resource(struct pci_dev *dev, int resno)
+@@ -563,6 +563,7 @@ void pci_iov_update_resource(struct pci_dev *dev, int resno)
  	struct resource *res = dev->resource + resno;
  	int vf_bar = resno - PCI_IOV_RESOURCES;
  	struct pci_bus_region region;
@@ -33,7 +34,7 @@ index aa499543473f..2480b3879182 100644
  	u32 new;
  	int reg;
  
-@@ -595,6 +596,13 @@ void pci_iov_update_resource(struct pci_dev *dev, int resno)
+@@ -574,6 +575,13 @@ void pci_iov_update_resource(struct pci_dev *dev, int resno)
  	if (!iov)
  		return;
  

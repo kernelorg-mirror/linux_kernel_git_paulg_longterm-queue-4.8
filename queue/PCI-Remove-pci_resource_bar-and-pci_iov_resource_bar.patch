@@ -1,4 +1,4 @@
-From f855fc1c72b39a681f4946e31c612b96b8f05e75 Mon Sep 17 00:00:00 2001
+From 988b9dee5ef3d10af32dc6653675863f8ba887a1 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Mon, 28 Nov 2016 16:51:19 -0600
 Subject: [PATCH] PCI: Remove pci_resource_bar() and pci_iov_resource_bar()

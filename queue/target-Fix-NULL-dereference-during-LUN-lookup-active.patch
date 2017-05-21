@@ -1,4 +1,4 @@
-From bd4e2d2907fa23a11d46217064ecf80470ddae10 Mon Sep 17 00:00:00 2001
+From 7689801af6a9c8b857f932207b6df86d730e3869 Mon Sep 17 00:00:00 2001
 From: Nicholas Bellinger <nab@linux-iscsi.org>
 Date: Wed, 22 Feb 2017 22:06:32 -0800
 Subject: [PATCH] target: Fix NULL dereference during LUN lookup + active I/O
@@ -69,12 +69,13 @@ Cc: Vaibhav Tandon <vst@datera.io>
 Tested-by: Bryant G. Ly <bryantly@linux.vnet.ibm.com>
 Cc: <stable@vger.kernel.org> # v3.14+
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
-index cb7047d66afc..c754ae33bf7b 100644
+index ea9617c7b403..cc38a3509f78 100644
 --- a/drivers/target/target_core_device.c
 +++ b/drivers/target/target_core_device.c
-@@ -78,12 +78,16 @@ transport_lookup_cmd_lun(struct se_cmd *se_cmd, u64 unpacked_lun)
+@@ -77,12 +77,16 @@ transport_lookup_cmd_lun(struct se_cmd *se_cmd, u64 unpacked_lun)
  					&deve->read_bytes);
  
  		se_lun = rcu_dereference(deve->se_lun);
@@ -93,7 +94,7 @@ index cb7047d66afc..c754ae33bf7b 100644
  		se_cmd->lun_ref_active = true;
  
  		if ((se_cmd->data_direction == DMA_TO_DEVICE) &&
-@@ -97,6 +101,7 @@ transport_lookup_cmd_lun(struct se_cmd *se_cmd, u64 unpacked_lun)
+@@ -96,6 +100,7 @@ transport_lookup_cmd_lun(struct se_cmd *se_cmd, u64 unpacked_lun)
  			goto ref_dev;
  		}
  	}
@@ -131,10 +132,10 @@ index d99752c6cd60..2744251178ad 100644
  	INIT_LIST_HEAD(&lun->lun_dev_link);
  	atomic_set(&lun->lun_tg_pt_secondary_offline, 0);
 diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index efb9e6f38201..434d9d693989 100644
+index 7fb4bed09e53..e55cdefe492e 100644
 --- a/drivers/target/target_core_transport.c
 +++ b/drivers/target/target_core_transport.c
-@@ -2700,10 +2700,39 @@ void target_wait_for_sess_cmds(struct se_session *se_sess)
+@@ -2698,10 +2698,39 @@ void target_wait_for_sess_cmds(struct se_session *se_sess)
  }
  EXPORT_SYMBOL(target_wait_for_sess_cmds);
  
@@ -176,10 +177,10 @@ index efb9e6f38201..434d9d693989 100644
  
  static bool
 diff --git a/include/target/target_core_base.h b/include/target/target_core_base.h
-index d7336f3c6b60..16d3be8395be 100644
+index 48bc1ac1da43..6233e8fd95b5 100644
 --- a/include/target/target_core_base.h
 +++ b/include/target/target_core_base.h
-@@ -730,6 +730,7 @@ struct se_lun {
+@@ -732,6 +732,7 @@ struct se_lun {
  	struct config_group	lun_group;
  	struct se_port_stat_grps port_stat_grps;
  	struct completion	lun_ref_comp;

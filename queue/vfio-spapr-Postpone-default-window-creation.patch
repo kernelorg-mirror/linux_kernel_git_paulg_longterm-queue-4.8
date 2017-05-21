@@ -1,4 +1,4 @@
-From 04ceef4420f9328ee8ff01efbf4d1cdacbb41e5b Mon Sep 17 00:00:00 2001
+From ca90a20b55149e1b9fde5111451d352048fb1bc0 Mon Sep 17 00:00:00 2001
 From: Alexey Kardashevskiy <aik@ozlabs.ru>
 Date: Wed, 30 Nov 2016 17:52:03 +1100
 Subject: [PATCH] vfio/spapr: Postpone default window creation

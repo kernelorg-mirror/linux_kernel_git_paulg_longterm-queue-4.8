@@ -1,4 +1,4 @@
-From 2e1e4949f9dfb053122785cd73540bb1e61f768b Mon Sep 17 00:00:00 2001
+From 21f6657762956884946257170c5f52b3c28aee79 Mon Sep 17 00:00:00 2001
 From: Qi Hou <qi.hou@windriver.com>
 Date: Fri, 3 Mar 2017 15:57:11 +0800
 Subject: [PATCH] i2c: add missing of_node_put in i2c_mux_del_adapters
@@ -12,12 +12,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Qi Hou <qi.hou@windriver.com>
 Reviewed-by: Zhang Xiao <xiao.zhang@windriver.com>
 Signed-off-by: Peter Rosin <peda@axentia.se>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/i2c-mux.c b/drivers/i2c/i2c-mux.c
-index 83768e85a919..2178266bca79 100644
+index 8eee98634cda..560dccf2973e 100644
 --- a/drivers/i2c/i2c-mux.c
 +++ b/drivers/i2c/i2c-mux.c
-@@ -429,6 +429,7 @@ void i2c_mux_del_adapters(struct i2c_mux_core *muxc)
+@@ -394,6 +394,7 @@ void i2c_mux_del_adapters(struct i2c_mux_core *muxc)
  	while (muxc->num_adapters) {
  		struct i2c_adapter *adap = muxc->adapter[--muxc->num_adapters];
  		struct i2c_mux_priv *priv = adap->algo_data;
@@ -25,7 +26,7 @@ index 83768e85a919..2178266bca79 100644
  
  		muxc->adapter[muxc->num_adapters] = NULL;
  
-@@ -438,6 +439,7 @@ void i2c_mux_del_adapters(struct i2c_mux_core *muxc)
+@@ -403,6 +404,7 @@ void i2c_mux_del_adapters(struct i2c_mux_core *muxc)
  
  		sysfs_remove_link(&priv->adap.dev.kobj, "mux_device");
  		i2c_del_adapter(adap);

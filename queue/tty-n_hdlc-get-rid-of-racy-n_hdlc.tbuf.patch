@@ -1,4 +1,4 @@
-From 82f2341c94d270421f383641b7cd670e474db56b Mon Sep 17 00:00:00 2001
+From 7767d09c353c1793d5a7d11e0551bf5f77df13e7 Mon Sep 17 00:00:00 2001
 From: Alexander Popov <alex.popov@linux.com>
 Date: Tue, 28 Feb 2017 19:54:40 +0300
 Subject: [PATCH] tty: n_hdlc: get rid of racy n_hdlc.tbuf
@@ -21,9 +21,10 @@ in case of tx error put current data buffer after the head of tx_buf_list.
 Signed-off-by: Alexander Popov <alex.popov@linux.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/n_hdlc.c b/drivers/tty/n_hdlc.c
-index 1bacbc3b19a0..e94aea8c0d05 100644
+index a7fa016f31eb..6d1e2f746ab4 100644
 --- a/drivers/tty/n_hdlc.c
 +++ b/drivers/tty/n_hdlc.c
 @@ -114,7 +114,7 @@

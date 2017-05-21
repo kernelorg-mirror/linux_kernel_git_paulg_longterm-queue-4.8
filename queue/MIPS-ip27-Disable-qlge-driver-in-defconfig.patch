@@ -1,4 +1,4 @@
-From b617649468390713db1515ea79fc772d2eb897a8 Mon Sep 17 00:00:00 2001
+From 98479bccf891748d928157a31e867526176617d5 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 3 Feb 2017 17:43:50 +0100
 Subject: [PATCH] MIPS: ip27: Disable qlge driver in defconfig
@@ -25,9 +25,10 @@ Cc: linux-mips@linux-mips.org
 Cc: linux-kernel@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/15197/
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/configs/ip27_defconfig b/arch/mips/configs/ip27_defconfig
-index 18f024967dcd..e582069b44fd 100644
+index 2b74aee320a1..a7979fd22ee3 100644
 --- a/arch/mips/configs/ip27_defconfig
 +++ b/arch/mips/configs/ip27_defconfig
 @@ -205,7 +205,6 @@ CONFIG_MLX4_EN=m

@@ -1,4 +1,4 @@
-From 654b404f2a222f918af9b0cd18ad469d0c941a8e Mon Sep 17 00:00:00 2001
+From d8ba906847ab628f0ede67cadd9c4c855a662d20 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 6 Mar 2017 17:36:40 +0100
 Subject: [PATCH] USB: serial: io_ti: fix information leak in completion
@@ -16,9 +16,10 @@ Fixes: 8c209e6782ca ("USB: make actual_length in struct urb field u32")
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>	# 2.6.30
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/io_ti.c b/drivers/usb/serial/io_ti.c
-index 4561dd4cde8b..a76b95d32157 100644
+index 67d68b502a51..f1a8fdcd8674 100644
 --- a/drivers/usb/serial/io_ti.c
 +++ b/drivers/usb/serial/io_ti.c
 @@ -1761,7 +1761,7 @@ static void edge_bulk_in_callback(struct urb *urb)

@@ -1,4 +1,4 @@
-From 1e4a382fdc0ba8d1a85b758c0811de3a3631085e Mon Sep 17 00:00:00 2001
+From 460981a353d204bab2db3a69dfe60c09cc3d220a Mon Sep 17 00:00:00 2001
 From: Julian Wiedmann <jwi@linux.vnet.ibm.com>
 Date: Mon, 21 Nov 2016 13:37:48 +0100
 Subject: [PATCH] s390/qdio: clear DSCI prior to scanning multiple input queues
@@ -33,6 +33,7 @@ Cc: <stable@vger.kernel.org> # v3.2+
 Reviewed-by: Ursula Braun <ubraun@linux.vnet.ibm.com>
 Signed-off-by: Julian Wiedmann <jwi@linux.vnet.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/cio/qdio_thinint.c b/drivers/s390/cio/qdio_thinint.c
 index 5d06253c2a7a..30e9fbbff051 100644

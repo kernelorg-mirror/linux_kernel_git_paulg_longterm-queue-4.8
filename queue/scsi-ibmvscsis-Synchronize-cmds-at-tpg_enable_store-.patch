@@ -1,4 +1,4 @@
-From c9b3379f60a83288a5e2f8ea75476460978689b0 Mon Sep 17 00:00:00 2001
+From 20e948fd6f1ed1216d5c1e7713c03f9a091e7d88 Mon Sep 17 00:00:00 2001
 From: Michael Cyr <mikecyr@us.ibm.com>
 Date: Thu, 13 Oct 2016 11:02:39 -0500
 Subject: [PATCH] scsi: ibmvscsis: Synchronize cmds at tpg_enable_store time
@@ -19,12 +19,13 @@ Signed-off-by: Michael Cyr <mikecyr@us.ibm.com>
 Signed-off-by: Bryant G. Ly <bryantly@linux.vnet.ibm.com>
 Tested-by: Steven Royer <seroyer@linux.vnet.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-index 01a430cc15e4..2ce1d73033b2 100644
+index 392723bd5fea..9ccb2f2e88fa 100644
 --- a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
 +++ b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-@@ -61,8 +61,6 @@ static long ibmvscsis_parse_command(struct scsi_info *vscsi,
+@@ -62,8 +62,6 @@ static long ibmvscsis_parse_command(struct scsi_info *vscsi,
  
  static void ibmvscsis_adapter_idle(struct scsi_info *vscsi);
  
@@ -33,7 +34,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  static void ibmvscsis_determine_resid(struct se_cmd *se_cmd,
  				      struct srp_rsp *rsp)
  {
-@@ -417,7 +415,6 @@ static void ibmvscsis_disconnect(struct work_struct *work)
+@@ -418,7 +416,6 @@ static void ibmvscsis_disconnect(struct work_struct *work)
  					       proc_work);
  	u16 new_state;
  	bool wait_idle = false;
@@ -41,7 +42,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  
  	spin_lock_bh(&vscsi->intr_lock);
  	new_state = vscsi->new_state;
-@@ -470,30 +467,12 @@ static void ibmvscsis_disconnect(struct work_struct *work)
+@@ -471,30 +468,12 @@ static void ibmvscsis_disconnect(struct work_struct *work)
  			vscsi->state = new_state;
  		break;
  
@@ -73,7 +74,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  			dev_err(&vscsi->dev, "disconnect: invalid state %d for WAIT_IDLE\n",
  				vscsi->state);
  			break;
-@@ -630,7 +609,6 @@ static void ibmvscsis_post_disconnect(struct scsi_info *vscsi, uint new_state,
+@@ -631,7 +610,6 @@ static void ibmvscsis_post_disconnect(struct scsi_info *vscsi, uint new_state,
  			break;
  
  		case WAIT_ENABLED:
@@ -81,7 +82,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  		case WAIT_IDLE:
  		case WAIT_CONNECTION:
  		case CONNECTED:
-@@ -675,7 +653,6 @@ static long ibmvscsis_handle_init_compl_msg(struct scsi_info *vscsi)
+@@ -676,7 +654,6 @@ static long ibmvscsis_handle_init_compl_msg(struct scsi_info *vscsi)
  	case SRP_PROCESSING:
  	case CONNECTED:
  	case WAIT_ENABLED:
@@ -89,7 +90,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  	default:
  		rc = ERROR;
  		dev_err(&vscsi->dev, "init_msg: invalid state %d to get init compl msg\n",
-@@ -698,10 +675,6 @@ static long ibmvscsis_handle_init_msg(struct scsi_info *vscsi)
+@@ -699,10 +676,6 @@ static long ibmvscsis_handle_init_msg(struct scsi_info *vscsi)
  	long rc = ADAPT_SUCCESS;
  
  	switch (vscsi->state) {
@@ -100,7 +101,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  	case WAIT_CONNECTION:
  		rc = ibmvscsis_send_init_message(vscsi, INIT_COMPLETE_MSG);
  		switch (rc) {
-@@ -737,7 +710,7 @@ static long ibmvscsis_handle_init_msg(struct scsi_info *vscsi)
+@@ -738,7 +711,7 @@ static long ibmvscsis_handle_init_msg(struct scsi_info *vscsi)
  	case UNCONFIGURING:
  		break;
  
@@ -109,7 +110,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  	case CONNECTED:
  	case SRP_PROCESSING:
  	case WAIT_IDLE:
-@@ -800,11 +773,10 @@ static long ibmvscsis_init_msg(struct scsi_info *vscsi, struct viosrp_crq *crq)
+@@ -801,11 +774,10 @@ static long ibmvscsis_init_msg(struct scsi_info *vscsi, struct viosrp_crq *crq)
  /**
   * ibmvscsis_establish_new_q() - Establish new CRQ queue
   * @vscsi:	Pointer to our adapter structure
@@ -122,7 +123,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  {
  	long rc = ADAPT_SUCCESS;
  	uint format;
-@@ -816,19 +788,19 @@ static long ibmvscsis_establish_new_q(struct scsi_info *vscsi, uint new_state)
+@@ -817,19 +789,19 @@ static long ibmvscsis_establish_new_q(struct scsi_info *vscsi, uint new_state)
  
  	rc = vio_enable_interrupts(vscsi->dma_dev);
  	if (rc) {
@@ -145,7 +146,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  		rc = ibmvscsis_send_init_message(vscsi, INIT_MSG);
  		switch (rc) {
  		case H_SUCCESS:
-@@ -846,6 +818,8 @@ static long ibmvscsis_establish_new_q(struct scsi_info *vscsi, uint new_state)
+@@ -847,6 +819,8 @@ static long ibmvscsis_establish_new_q(struct scsi_info *vscsi, uint new_state)
  			rc = H_HARDWARE;
  			break;
  		}
@@ -154,7 +155,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  	}
  
  	return rc;
-@@ -854,7 +828,6 @@ static long ibmvscsis_establish_new_q(struct scsi_info *vscsi, uint new_state)
+@@ -855,7 +829,6 @@ static long ibmvscsis_establish_new_q(struct scsi_info *vscsi, uint new_state)
  /**
   * ibmvscsis_reset_queue() - Reset CRQ Queue
   * @vscsi:	Pointer to our adapter structure
@@ -162,7 +163,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
   *
   * This function calls h_free_q and then calls h_reg_q and does all
   * of the bookkeeping to get us back to where we can communicate.
-@@ -871,7 +844,7 @@ static long ibmvscsis_establish_new_q(struct scsi_info *vscsi, uint new_state)
+@@ -872,7 +845,7 @@ static long ibmvscsis_establish_new_q(struct scsi_info *vscsi, uint new_state)
   * EXECUTION ENVIRONMENT:
   *	Process environment, called with interrupt lock held
   */
@@ -171,7 +172,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  {
  	int bytes;
  	long rc = ADAPT_SUCCESS;
-@@ -884,19 +857,18 @@ static void ibmvscsis_reset_queue(struct scsi_info *vscsi, uint new_state)
+@@ -885,19 +858,18 @@ static void ibmvscsis_reset_queue(struct scsi_info *vscsi, uint new_state)
  		vscsi->rsp_q_timer.timer_pops = 0;
  		vscsi->debit = 0;
  		vscsi->credit = 0;
@@ -194,7 +195,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  			}
  
  			if (rc != ADAPT_SUCCESS) {
-@@ -1015,10 +987,6 @@ static long ibmvscsis_trans_event(struct scsi_info *vscsi,
+@@ -1016,10 +988,6 @@ static long ibmvscsis_trans_event(struct scsi_info *vscsi,
  						   TRANS_EVENT));
  			break;
  
@@ -205,7 +206,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  		case SRP_PROCESSING:
  			if ((vscsi->debit > 0) ||
  			    !list_empty(&vscsi->schedule_q) ||
-@@ -1219,15 +1187,18 @@ static void ibmvscsis_adapter_idle(struct scsi_info *vscsi)
+@@ -1220,15 +1188,18 @@ static void ibmvscsis_adapter_idle(struct scsi_info *vscsi)
  
  	switch (vscsi->state) {
  	case ERR_DISCONNECT_RECONNECT:
@@ -227,7 +228,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  		pr_debug("adapter_idle, disc: flags 0x%x, state 0x%hx\n",
  			 vscsi->flags, vscsi->state);
  		break;
-@@ -1772,8 +1743,8 @@ static void ibmvscsis_send_messages(struct scsi_info *vscsi)
+@@ -1775,8 +1746,8 @@ static void ibmvscsis_send_messages(struct scsi_info *vscsi)
  					be64_to_cpu(msg_hi),
  					be64_to_cpu(cmd->rsp.tag));
  
@@ -238,7 +239,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  
  			/* if all ok free up the command element resources */
  			if (rc == H_SUCCESS) {
-@@ -2788,36 +2759,6 @@ static irqreturn_t ibmvscsis_interrupt(int dummy, void *data)
+@@ -2792,36 +2763,6 @@ static irqreturn_t ibmvscsis_interrupt(int dummy, void *data)
  }
  
  /**
@@ -275,7 +276,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
   * ibmvscsis_enable_change_state() - Set new state based on enabled status
   * @vscsi:	Pointer to our adapter structure
   *
-@@ -2828,77 +2769,19 @@ static long ibmvscsis_check_q(struct scsi_info *vscsi)
+@@ -2832,77 +2773,19 @@ static long ibmvscsis_check_q(struct scsi_info *vscsi)
   */
  static long ibmvscsis_enable_change_state(struct scsi_info *vscsi)
  {
@@ -363,7 +364,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  	}
  
  	return rc;
-@@ -2918,7 +2801,6 @@ handle_state_change:
+@@ -2922,7 +2805,6 @@ handle_state_change:
   */
  static long ibmvscsis_create_command_q(struct scsi_info *vscsi, int num_cmds)
  {
@@ -371,7 +372,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  	int pages;
  	struct vio_dev *vdev = vscsi->dma_dev;
  
-@@ -2942,22 +2824,7 @@ static long ibmvscsis_create_command_q(struct scsi_info *vscsi, int num_cmds)
+@@ -2946,22 +2828,7 @@ static long ibmvscsis_create_command_q(struct scsi_info *vscsi, int num_cmds)
  		return -ENOMEM;
  	}
  
@@ -395,7 +396,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  }
  
  /**
-@@ -3487,31 +3354,12 @@ static int ibmvscsis_probe(struct vio_dev *vdev,
+@@ -3505,31 +3372,12 @@ static int ibmvscsis_probe(struct vio_dev *vdev,
  		goto destroy_WQ;
  	}
  
@@ -428,7 +429,7 @@ index 01a430cc15e4..2ce1d73033b2 100644
  destroy_WQ:
  	destroy_workqueue(vscsi->work_q);
  unmap_buf:
-@@ -3905,18 +3753,22 @@ static ssize_t ibmvscsis_tpg_enable_store(struct config_item *item,
+@@ -3932,18 +3780,22 @@ static ssize_t ibmvscsis_tpg_enable_store(struct config_item *item,
  	}
  
  	if (tmp) {

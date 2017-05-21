@@ -1,4 +1,4 @@
-From 294acf1c01bace5cea5d30b510504238bf5f7c25 Mon Sep 17 00:00:00 2001
+From a1efc8dd82f193535c4bfc6b7f38c40236622c29 Mon Sep 17 00:00:00 2001
 From: Paolo Abeni <pabeni@redhat.com>
 Date: Tue, 7 Mar 2017 18:33:31 +0100
 Subject: [PATCH] net/tunnel: set inner protocol in network gro hooks
@@ -31,12 +31,13 @@ Fixes: 8bce6d7d0d1e ("udp: Generalize skb_udp_segment")
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Acked-by: Alexander Duyck <alexander.h.duyck@intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-index 602d40f43687..5091f46826fa 100644
+index ed22af67c58a..fdbdc6459882 100644
 --- a/net/ipv4/af_inet.c
 +++ b/net/ipv4/af_inet.c
-@@ -1487,8 +1487,10 @@ int inet_gro_complete(struct sk_buff *skb, int nhoff)
+@@ -1458,8 +1458,10 @@ int inet_gro_complete(struct sk_buff *skb, int nhoff)
  	int proto = iph->protocol;
  	int err = -ENOSYS;
  
@@ -49,10 +50,10 @@ index 602d40f43687..5091f46826fa 100644
  	csum_replace2(&iph->check, iph->tot_len, newlen);
  	iph->tot_len = newlen;
 diff --git a/net/ipv6/ip6_offload.c b/net/ipv6/ip6_offload.c
-index 0838e6d01d2e..93e58a5e1837 100644
+index fdf875270f97..4d163433f1c3 100644
 --- a/net/ipv6/ip6_offload.c
 +++ b/net/ipv6/ip6_offload.c
-@@ -294,8 +294,10 @@ static int ipv6_gro_complete(struct sk_buff *skb, int nhoff)
+@@ -291,8 +291,10 @@ static int ipv6_gro_complete(struct sk_buff *skb, int nhoff)
  	struct ipv6hdr *iph = (struct ipv6hdr *)(skb->data + nhoff);
  	int err = -ENOSYS;
  

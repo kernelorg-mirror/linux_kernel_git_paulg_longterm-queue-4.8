@@ -1,4 +1,4 @@
-From 852c6985a3e504444dd6be7ef03306ef55ca0ef9 Mon Sep 17 00:00:00 2001
+From 68cf3cc4ee7704472bf7f0ee4ad0dc71241ea0fa Mon Sep 17 00:00:00 2001
 From: Boris Brezillon <boris.brezillon@free-electrons.com>
 Date: Fri, 2 Dec 2016 14:48:07 +0100
 Subject: [PATCH] drm/vc4: Fix ->clock_select setting for the VEC encoder

@@ -1,4 +1,4 @@
-From faafdc8e1b797c7bb6845f03dafe8973e41f34ad Mon Sep 17 00:00:00 2001
+From 84b1ff316fbcec99c0323f07f2581df537793378 Mon Sep 17 00:00:00 2001
 From: Felipe Balbi <felipe.balbi@linux.intel.com>
 Date: Tue, 31 Jan 2017 14:54:45 +0200
 Subject: [PATCH] usb: gadget: function: f_fs: pass companion descriptor along

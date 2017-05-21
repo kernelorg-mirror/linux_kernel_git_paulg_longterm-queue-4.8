@@ -1,4 +1,4 @@
-From e950267ab802c8558f1100eafd4087fd039ad634 Mon Sep 17 00:00:00 2001
+From 5c9bbff3cd8eb4d8529861713510ad1a2006c553 Mon Sep 17 00:00:00 2001
 From: Henrik Ingo <henrik.ingo@avoinelama.fi>
 Date: Sun, 29 May 2016 17:58:00 -0300
 Subject: [PATCH] [media] uvcvideo: uvc_scan_fallback() for webcams with broken
@@ -18,9 +18,10 @@ At the time of writing, devices known to have such a broken chain are
 Signed-off-by: Henrik Ingo <henrik.ingo@avoinelama.fi>
 Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-index 9c4b56b4a9c6..87b2fc3b0ac2 100644
+index 302e284a95eb..cde43b63c3da 100644
 --- a/drivers/media/usb/uvc/uvc_driver.c
 +++ b/drivers/media/usb/uvc/uvc_driver.c
 @@ -1595,6 +1595,114 @@ static const char *uvc_print_chain(struct uvc_video_chain *chain)

@@ -1,4 +1,4 @@
-From 72ef9c4125c7b257e3a714d62d778ab46583d6a3 Mon Sep 17 00:00:00 2001
+From baa6f5125ec0e4814b82b73b2ec8b5bcfb2499eb Mon Sep 17 00:00:00 2001
 From: Hannes Frederic Sowa <hannes@stressinduktion.org>
 Date: Mon, 13 Mar 2017 00:01:30 +0100
 Subject: [PATCH] dccp: fix memory leak during tear-down of unsuccessful
@@ -14,6 +14,7 @@ list of ack vectors.
 Reported-by: Jianwen Ji <jiji@redhat.com>
 Signed-off-by: Hannes Frederic Sowa <hannes@stressinduktion.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/dccp/ccids/ccid2.c b/net/dccp/ccids/ccid2.c
 index f053198e730c..5e3a7302f774 100644

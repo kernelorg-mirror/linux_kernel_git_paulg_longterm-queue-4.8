@@ -1,4 +1,4 @@
-From 11950d70b52d2bc5e3580da8cd63909ef38d67db Mon Sep 17 00:00:00 2001
+From d24776a1e45baf2ad8765f654ff9a6693ad2892e Mon Sep 17 00:00:00 2001
 From: Michael Cyr <mikecyr@us.ibm.com>
 Date: Thu, 13 Oct 2016 11:02:43 -0500
 Subject: [PATCH] scsi: ibmvscsis: Issues from Dan Carpenter/Smatch
@@ -9,12 +9,13 @@ Signed-off-by: Michael Cyr <mikecyr@us.ibm.com>
 Signed-off-by: Bryant G. Ly <bryantly@linux.vnet.ibm.com>
 Tested-by: Steven Royer <seroyer@linux.vnet.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-index fe220a145079..c9fa3565c671 100644
+index 00a678428bba..34f448b4b277 100644
 --- a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
 +++ b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-@@ -1896,14 +1896,7 @@ static long ibmvscsis_mad(struct scsi_info *vscsi, struct viosrp_crq *crq)
+@@ -1748,14 +1748,7 @@ static long ibmvscsis_mad(struct scsi_info *vscsi, struct viosrp_crq *crq)
  
  		pr_debug("mad: type %d\n", be32_to_cpu(mad->type));
  
@@ -38,7 +39,7 @@ index fe220a145079..c9fa3565c671 100644
  	}
  
  	cmd->rsp.sol_not = srp->sol_not;
-@@ -3282,7 +3274,8 @@ static int ibmvscsis_probe(struct vio_dev *vdev,
+@@ -3394,7 +3386,8 @@ static int ibmvscsis_probe(struct vio_dev *vdev,
  	INIT_LIST_HEAD(&vscsi->waiting_rsp);
  	INIT_LIST_HEAD(&vscsi->active_q);
  

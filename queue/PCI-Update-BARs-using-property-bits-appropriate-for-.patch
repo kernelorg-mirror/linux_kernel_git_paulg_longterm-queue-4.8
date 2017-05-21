@@ -1,4 +1,4 @@
-From 1b13cc4e45b11c2271ef08a779b58b0bad63636d Mon Sep 17 00:00:00 2001
+From 5a8965f50079233ca525aa965a493d20eede67b7 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Tue, 29 Nov 2016 08:14:47 -0600
 Subject: [PATCH] PCI: Update BARs using property bits appropriate for type

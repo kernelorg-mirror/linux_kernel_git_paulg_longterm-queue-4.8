@@ -1,4 +1,4 @@
-From 67e194007be08d071294456274dd53e0a04fdf90 Mon Sep 17 00:00:00 2001
+From be8b78b74ddb3f33280fc6ecfd22eaca091e42d4 Mon Sep 17 00:00:00 2001
 From: Sabrina Dubroca <sd@queasysnail.net>
 Date: Mon, 13 Mar 2017 13:28:09 +0100
 Subject: [PATCH] ipv6: make ECMP route replacement less greedy
@@ -50,12 +50,13 @@ Acked-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Reviewed-by: Xin Long <lucien.xin@gmail.com>
 Reviewed-by: Michal Kubecek <mkubecek@suse.cz>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index e4266746e4a2..d4bf2c68a545 100644
+index 771be1fa4176..ce0bed4ba722 100644
 --- a/net/ipv6/ip6_fib.c
 +++ b/net/ipv6/ip6_fib.c
-@@ -923,6 +923,8 @@ add:
+@@ -904,6 +904,8 @@ add:
  			ins = &rt->dst.rt6_next;
  			iter = *ins;
  			while (iter) {

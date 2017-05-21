@@ -1,4 +1,4 @@
-From a13b2082ece95247779b9995c4e91b4246bed023 Mon Sep 17 00:00:00 2001
+From 59461216d0cf93b0df5c8a30668c5cf4591aebea Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Mon, 13 Mar 2017 17:38:17 +0100
 Subject: [PATCH] bridge: drop netfilter fake rtable unconditionally
@@ -25,12 +25,13 @@ Debugged-by: Hannes Frederic Sowa <hannes@stressinduktion.org>
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Acked-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
-index 236f34244dbe..013f2290bfa5 100644
+index abe11f085479..7708fa408b03 100644
 --- a/net/bridge/br_input.c
 +++ b/net/bridge/br_input.c
-@@ -30,6 +30,7 @@ EXPORT_SYMBOL(br_should_route_hook);
+@@ -29,6 +29,7 @@ EXPORT_SYMBOL(br_should_route_hook);
  static int
  br_netif_receive_skb(struct net *net, struct sock *sk, struct sk_buff *skb)
  {
@@ -39,10 +40,10 @@ index 236f34244dbe..013f2290bfa5 100644
  }
  
 diff --git a/net/bridge/br_netfilter_hooks.c b/net/bridge/br_netfilter_hooks.c
-index 95087e6e8258..fa87fbd62bb7 100644
+index 77e7f69bf80d..7690bc0f7bb8 100644
 --- a/net/bridge/br_netfilter_hooks.c
 +++ b/net/bridge/br_netfilter_hooks.c
-@@ -521,21 +521,6 @@ static unsigned int br_nf_pre_routing(void *priv,
+@@ -523,21 +523,6 @@ static unsigned int br_nf_pre_routing(void *priv,
  }
  
  

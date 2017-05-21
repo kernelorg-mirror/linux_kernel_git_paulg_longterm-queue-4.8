@@ -1,4 +1,4 @@
-From 906b268477bc03daaa04f739844c120fe4dbc991 Mon Sep 17 00:00:00 2001
+From 94c7071c37b803e712258e910c02c380f4153ef5 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 3 Feb 2017 10:49:17 +0100
 Subject: [PATCH] mtd: pmcmsp: use kstrndup instead of kmalloc+strncpy
@@ -15,6 +15,7 @@ Using kstrndup() simplifies the code and avoids the warning.
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Acked-by: Marek Vasut <marek.vasut@gmail.com>
 Signed-off-by: Brian Norris <computersforpeace@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/maps/pmcmsp-flash.c b/drivers/mtd/maps/pmcmsp-flash.c
 index f9fa3fad728e..2051f28ddac6 100644

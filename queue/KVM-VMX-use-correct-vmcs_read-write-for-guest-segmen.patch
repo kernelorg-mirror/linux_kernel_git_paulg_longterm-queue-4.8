@@ -1,4 +1,4 @@
-From 96794e4ed4d758272c486e1529e431efb7045265 Mon Sep 17 00:00:00 2001
+From a60fada65e5f7bba504fc14adba1837981b020a0 Mon Sep 17 00:00:00 2001
 From: Chao Peng <chao.p.peng@linux.intel.com>
 Date: Tue, 21 Feb 2017 03:50:01 -0500
 Subject: [PATCH] KVM: VMX: use correct vmcs_read/write for guest segment
@@ -14,12 +14,13 @@ Without this patch, build fails when aggressive inlining is used with ICC.
 Cc: stable@vger.kernel.org
 Signed-off-by: Chao Peng <chao.p.peng@linux.intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
-index acf6013a0caf..ef4ba71dbb66 100644
+index 7a72db5350aa..fbc958ae7007 100644
 --- a/arch/x86/kvm/vmx.c
 +++ b/arch/x86/kvm/vmx.c
-@@ -3905,7 +3905,7 @@ static void fix_rmode_seg(int seg, struct kvm_segment *save)
+@@ -3706,7 +3706,7 @@ static void fix_rmode_seg(int seg, struct kvm_segment *save)
  	}
  
  	vmcs_write16(sf->selector, var.selector);
@@ -28,7 +29,7 @@ index acf6013a0caf..ef4ba71dbb66 100644
  	vmcs_write32(sf->limit, var.limit);
  	vmcs_write32(sf->ar_bytes, vmx_segment_access_rights(&var));
  }
-@@ -8270,7 +8270,7 @@ static void kvm_flush_pml_buffers(struct kvm *kvm)
+@@ -8158,7 +8158,7 @@ static void kvm_flush_pml_buffers(struct kvm *kvm)
  static void vmx_dump_sel(char *name, uint32_t sel)
  {
  	pr_err("%s sel=0x%04x, attr=0x%05x, limit=0x%08x, base=0x%016lx\n",

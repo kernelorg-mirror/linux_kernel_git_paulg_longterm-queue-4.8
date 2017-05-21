@@ -1,4 +1,4 @@
-From 21d25f6a4217e755906cb548b55ddab39d0e88b9 Mon Sep 17 00:00:00 2001
+From 530aaecdb69716c0c30cf6aac1a73f2669227c6b Mon Sep 17 00:00:00 2001
 From: Krister Johansen <kjlx@templeofstupid.com>
 Date: Wed, 4 Jan 2017 01:22:52 -0800
 Subject: [PATCH] dmaengine: iota: ioat_alloc_chan_resources should not perform
@@ -24,12 +24,13 @@ spinlocks.
 Signed-off-by: Krister Johansen <kjlx@templeofstupid.com>
 Acked-by: Dave Jiang <dave.jiang@intel.com>
 Signed-off-by: Vinod Koul <vinod.koul@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/ioat/init.c b/drivers/dma/ioat/init.c
-index ace5cb2cb12f..cc5259b881d4 100644
+index 7145f7716a92..340de42d3455 100644
 --- a/drivers/dma/ioat/init.c
 +++ b/drivers/dma/ioat/init.c
-@@ -700,7 +700,7 @@ static int ioat_alloc_chan_resources(struct dma_chan *c)
+@@ -691,7 +691,7 @@ static int ioat_alloc_chan_resources(struct dma_chan *c)
  	/* doing 2 32bit writes to mmio since 1 64b write doesn't work */
  	ioat_chan->completion =
  		dma_pool_zalloc(ioat_chan->ioat_dma->completion_pool,
@@ -38,7 +39,7 @@ index ace5cb2cb12f..cc5259b881d4 100644
  	if (!ioat_chan->completion)
  		return -ENOMEM;
  
-@@ -710,7 +710,7 @@ static int ioat_alloc_chan_resources(struct dma_chan *c)
+@@ -701,7 +701,7 @@ static int ioat_alloc_chan_resources(struct dma_chan *c)
  	       ioat_chan->reg_base + IOAT_CHANCMP_OFFSET_HIGH);
  
  	order = IOAT_MAX_ORDER;

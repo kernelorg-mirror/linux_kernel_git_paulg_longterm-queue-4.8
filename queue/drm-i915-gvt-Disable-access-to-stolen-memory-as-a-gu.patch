@@ -1,4 +1,4 @@
-From 57bf4792b660ad8de53b1eb9e0c7c62b403b74da Mon Sep 17 00:00:00 2001
+From 75c59791e9dd57fd70594f6128eac5c7a5d48623 Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Wed, 9 Nov 2016 10:39:05 +0000
 Subject: [PATCH] drm/i915/gvt: Disable access to stolen memory as a guest

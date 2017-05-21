@@ -1,4 +1,4 @@
-From 905f21a49d388de3e99438235f3301cabf0c0ef4 Mon Sep 17 00:00:00 2001
+From e4faa4fa6a05e346fd26045cecda3078f9d1257b Mon Sep 17 00:00:00 2001
 From: "Y.C. Chen" <yc_chen@aspeedtech.com>
 Date: Wed, 22 Feb 2017 15:10:50 +1100
 Subject: [PATCH] drm/ast: Fix test for VGA enabled
@@ -15,12 +15,13 @@ Cc: <stable@vger.kernel.org>
 Acked-by: Joel Stanley <joel@jms.id.au>
 Tested-by: Y.C. Chen <yc_chen@aspeedtech.com>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ast/ast_post.c b/drivers/gpu/drm/ast/ast_post.c
-index c15f643915af..a5a780921553 100644
+index 810c51d92b99..4e8aaab5dd52 100644
 --- a/drivers/gpu/drm/ast/ast_post.c
 +++ b/drivers/gpu/drm/ast/ast_post.c
-@@ -59,13 +59,9 @@ bool ast_is_vga_enabled(struct drm_device *dev)
+@@ -58,13 +58,9 @@ bool ast_is_vga_enabled(struct drm_device *dev)
  		/* TODO 1180 */
  	} else {
  		ch = ast_io_read8(ast, AST_IO_VGA_ENABLE_PORT);

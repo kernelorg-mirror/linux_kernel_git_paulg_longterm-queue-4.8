@@ -1,4 +1,4 @@
-From 30572418b445d85fcfe6c8fe84c947d2606767d8 Mon Sep 17 00:00:00 2001
+From 864e9f46045ec43e1e8f36f5dca34cad2da6a475 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 6 Mar 2017 17:36:38 +0100
 Subject: [PATCH] USB: serial: omninet: fix reference leaks at open
@@ -13,6 +13,7 @@ driver from being unloaded after a port had once been opened.
 Fixes: 4a90f09b20f4 ("tty: usb-serial krefs")
 Cc: stable <stable@vger.kernel.org>	# 2.6.28
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/omninet.c b/drivers/usb/serial/omninet.c
 index a180b17d2432..76564b3bebb9 100644

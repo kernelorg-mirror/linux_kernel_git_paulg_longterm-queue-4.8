@@ -1,4 +1,4 @@
-From 0d5370d1d85251e5893ab7c90a429464de2e140b Mon Sep 17 00:00:00 2001
+From 4bc01cf183fd54a081432d80816f465b41422071 Mon Sep 17 00:00:00 2001
 From: Ethan Zhao <ethan.zhao@oracle.com>
 Date: Mon, 27 Feb 2017 17:08:44 +0900
 Subject: [PATCH] PCI: Prevent VPD access for QLogic ISP2722
@@ -60,12 +60,13 @@ So blacklist the access to its VPD.
 Signed-off-by: Ethan Zhao <ethan.zhao@oracle.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 CC: stable@vger.kernel.org	# v4.6+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index f754453fe754..673683660b5c 100644
+index 8f04d511843f..2a4b682cb861 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -2174,6 +2174,7 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_LSI_LOGIC, 0x005d, quirk_blacklist_vpd);
+@@ -2162,6 +2162,7 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_LSI_LOGIC, 0x005d, quirk_blacklist_vpd);
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_LSI_LOGIC, 0x005f, quirk_blacklist_vpd);
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_ATTANSIC, PCI_ANY_ID,
  		quirk_blacklist_vpd);

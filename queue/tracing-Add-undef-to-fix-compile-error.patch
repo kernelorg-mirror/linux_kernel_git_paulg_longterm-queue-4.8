@@ -1,4 +1,4 @@
-From bf7165cfa23695c51998231c4efa080fe1d3548d Mon Sep 17 00:00:00 2001
+From b1bf15525db63011d249aa46a65766912db7169f Mon Sep 17 00:00:00 2001
 From: Rik van Riel <riel@redhat.com>
 Date: Wed, 28 Sep 2016 22:55:54 -0400
 Subject: [PATCH] tracing: Add #undef to fix compile error
@@ -21,6 +21,7 @@ Cc: stable@vger.kernel.org
 Fixes: b8007ef74222 ("tracing: Separate raw syscall from syscall tracer")
 Signed-off-by: Rik van Riel <riel@redhat.com>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/trace/events/syscalls.h b/include/trace/events/syscalls.h
 index 14e49c798135..b35533b94277 100644

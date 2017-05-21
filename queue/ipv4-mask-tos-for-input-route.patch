@@ -1,4 +1,4 @@
-From 6e28099d38c0e50d62c1afc054e37e573adf3d21 Mon Sep 17 00:00:00 2001
+From 88d4b02489a0a186bb18cc74c2d7b4d33b16a63f Mon Sep 17 00:00:00 2001
 From: Julian Anastasov <ja@ssi.bg>
 Date: Sun, 26 Feb 2017 17:14:35 +0200
 Subject: [PATCH] ipv4: mask tos for input route
@@ -15,12 +15,13 @@ Problem [1] noticed by Shmulik Ladkani <shmulik.ladkani@gmail.com>
 Fixes: 89aef8921bfb ("ipv4: Delete routing cache.")
 Signed-off-by: Julian Anastasov <ja@ssi.bg>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index 584ed667bfa4..8471dd116771 100644
+index 91b5cba864cb..b9c084a6e04e 100644
 --- a/net/ipv4/route.c
 +++ b/net/ipv4/route.c
-@@ -2009,6 +2009,7 @@ int ip_route_input_noref(struct sk_buff *skb, __be32 daddr, __be32 saddr,
+@@ -1965,6 +1965,7 @@ int ip_route_input_noref(struct sk_buff *skb, __be32 daddr, __be32 saddr,
  {
  	int res;
  

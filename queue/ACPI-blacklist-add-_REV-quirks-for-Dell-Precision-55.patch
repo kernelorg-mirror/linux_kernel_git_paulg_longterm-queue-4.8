@@ -1,4 +1,4 @@
-From 9523b9bf6dceef6b0215e90b2348cd646597f796 Mon Sep 17 00:00:00 2001
+From 5a28d8bb5c6d2d6d63ffecc76804354467fa5bba Mon Sep 17 00:00:00 2001
 From: Alex Hung <alex.hung@canonical.com>
 Date: Fri, 28 Oct 2016 11:54:04 -0700
 Subject: [PATCH] ACPI / blacklist: add _REV quirks for Dell Precision 5520 and
@@ -14,6 +14,7 @@ around those issues.
 Signed-off-by: Alex Hung <alex.hung@canonical.com>
 [ rjw: Changelog ]
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/blacklist.c b/drivers/acpi/blacklist.c
 index bdc67bad61a7..4f87fd748303 100644

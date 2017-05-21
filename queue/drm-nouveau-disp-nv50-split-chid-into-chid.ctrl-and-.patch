@@ -1,4 +1,4 @@
-From 4391d7f5c79a9fe6fa11cf6c160ca7f7bdb49d2a Mon Sep 17 00:00:00 2001
+From 071805e3ef7f8e495eadec1e94f7d2d16b4d4f47 Mon Sep 17 00:00:00 2001
 From: Ben Skeggs <bskeggs@redhat.com>
 Date: Wed, 16 Nov 2016 14:38:44 +1000
 Subject: [PATCH] drm/nouveau/disp/nv50-: split chid into chid.ctrl and
@@ -10,9 +10,10 @@ GP102/GP104 make life difficult by redefining the channel indices for
 some registers, but not others.
 
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.c
-index 26990d44ae75..566d2d1b8cb2 100644
+index dd2953bc9264..376f2c6132a5 100644
 --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.c
 +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.c
 @@ -82,7 +82,7 @@ nv50_disp_chan_mthd(struct nv50_disp_chan *chan, int debug)
@@ -92,7 +93,7 @@ index 26990d44ae75..566d2d1b8cb2 100644
  }
  
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.h b/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.h
-index f5f683d9fd20..de8db9cfe87d 100644
+index 04a7e582a8bc..7b5a2eaff174 100644
 --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.h
 +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.h
 @@ -7,7 +7,11 @@ struct nv50_disp_chan {

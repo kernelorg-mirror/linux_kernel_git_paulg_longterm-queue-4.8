@@ -1,4 +1,4 @@
-From 36fc579761b50784b63dafd0f2e796b659e0f5ee Mon Sep 17 00:00:00 2001
+From f5f12c0f20c71064b6d23a5f0f120f57fa98d031 Mon Sep 17 00:00:00 2001
 From: Tomeu Vizoso <tomeu.vizoso@collabora.com>
 Date: Mon, 20 Feb 2017 16:25:45 +0100
 Subject: [PATCH] drm/edid: Add EDID_QUIRK_FORCE_8BPC quirk for Rotel RSX-1058
@@ -30,12 +30,13 @@ Tested-by: Matt Horan <matt@matthoran.com>
 Bugzilla: https://bugs.freedesktop.org/show_bug.cgi?id=99869
 Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index c8baab9bee0d..ba58f1b11d1e 100644
+index 637a0aa4d3a0..bab1a9405e02 100644
 --- a/drivers/gpu/drm/drm_edid.c
 +++ b/drivers/gpu/drm/drm_edid.c
-@@ -148,6 +148,9 @@ static const struct edid_quirk {
+@@ -145,6 +145,9 @@ static struct edid_quirk {
  
  	/* Panel in Samsung NP700G7A-S01PL notebook reports 6bpc */
  	{ "SEC", 0xd033, EDID_QUIRK_FORCE_8BPC },

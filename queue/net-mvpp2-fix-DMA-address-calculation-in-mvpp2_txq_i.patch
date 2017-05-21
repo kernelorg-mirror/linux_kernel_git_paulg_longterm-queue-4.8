@@ -1,4 +1,4 @@
-From 239a3b663647869330955ec59caac0100ef9b60a Mon Sep 17 00:00:00 2001
+From d6820630b33c5fe588ab9c6900f75cca081097f6 Mon Sep 17 00:00:00 2001
 From: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
 Date: Tue, 21 Feb 2017 11:28:01 +0100
 Subject: [PATCH] net: mvpp2: fix DMA address calculation in
@@ -23,9 +23,10 @@ mvpp2_txq_inc_put().
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/marvell/mvpp2.c b/drivers/net/ethernet/marvell/mvpp2.c
-index c48632048f71..a6992ce34565 100644
+index 5588c560ec61..aadd38ec4f24 100644
 --- a/drivers/net/ethernet/marvell/mvpp2.c
 +++ b/drivers/net/ethernet/marvell/mvpp2.c
 @@ -991,7 +991,7 @@ static void mvpp2_txq_inc_put(struct mvpp2_txq_pcpu *txq_pcpu,

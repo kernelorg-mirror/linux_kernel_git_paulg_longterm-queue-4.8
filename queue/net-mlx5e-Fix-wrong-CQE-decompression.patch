@@ -1,4 +1,4 @@
-From 36154be40a28e4afaa0416da2681d80b7e2ca319 Mon Sep 17 00:00:00 2001
+From e20907579caf2128af4a0d5e043fab7c6859a5bf Mon Sep 17 00:00:00 2001
 From: Tariq Toukan <tariqt@mellanox.com>
 Date: Wed, 22 Feb 2017 17:20:16 +0200
 Subject: [PATCH] net/mlx5e: Fix wrong CQE decompression
@@ -33,12 +33,13 @@ Reported-by: Tom Herbert <tom@herbertland.com>
 Cc: kernel-team@fb.com
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-index d5ce20db3f0b..3d371688fbbb 100644
+index e7c969df3dad..3fa5575cda20 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-@@ -94,19 +94,18 @@ static inline void mlx5e_cqes_update_owner(struct mlx5e_cq *cq, u32 cqcc, int n)
+@@ -91,19 +91,18 @@ static inline void mlx5e_cqes_update_owner(struct mlx5e_cq *cq, u32 cqcc, int n)
  static inline void mlx5e_decompress_cqe(struct mlx5e_rq *rq,
  					struct mlx5e_cq *cq, u32 cqcc)
  {

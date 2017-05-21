@@ -1,4 +1,4 @@
-From 251af29c320d86071664f02c76f0d063a19fefdf Mon Sep 17 00:00:00 2001
+From 88d15db4ebd430820be17f949be375bb76028131 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@primarydata.com>
 Date: Sat, 11 Feb 2017 10:37:38 -0500
 Subject: [PATCH] nlm: Ensure callback code also checks that the files match
@@ -14,6 +14,7 @@ Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Trond Myklebust <trond.myklebust@primarydata.com>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/lockd/lockd.h b/include/linux/lockd/lockd.h
 index c15373894a42..b37dee3acaba 100644

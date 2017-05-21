@@ -1,4 +1,4 @@
-From 89e364db71fb5e7fc8d93228152abfa67daf35fa Mon Sep 17 00:00:00 2001
+From 60eaf80c7f6935d92d225fb36c1e941d425bef8d Mon Sep 17 00:00:00 2001
 From: Vladimir Davydov <vdavydov.dev@gmail.com>
 Date: Mon, 12 Dec 2016 16:41:32 -0800
 Subject: [PATCH] slub: move synchronize_sched out of slab_mutex on shrink
@@ -28,12 +28,13 @@ Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Pekka Enberg <penberg@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/slab.c b/mm/slab.c
-index 0b0550ca85b4..7ea765cd7e93 100644
+index 44348149e02b..7bfb23440441 100644
 --- a/mm/slab.c
 +++ b/mm/slab.c
-@@ -2332,7 +2332,7 @@ out:
+@@ -2339,7 +2339,7 @@ out:
  	return nr_freed;
  }
  
@@ -42,7 +43,7 @@ index 0b0550ca85b4..7ea765cd7e93 100644
  {
  	int ret = 0;
  	int node;
-@@ -2352,7 +2352,7 @@ int __kmem_cache_shrink(struct kmem_cache *cachep, bool deactivate)
+@@ -2359,7 +2359,7 @@ int __kmem_cache_shrink(struct kmem_cache *cachep, bool deactivate)
  
  int __kmem_cache_shutdown(struct kmem_cache *cachep)
  {
@@ -52,7 +53,7 @@ index 0b0550ca85b4..7ea765cd7e93 100644
  
  void __kmem_cache_release(struct kmem_cache *cachep)
 diff --git a/mm/slab.h b/mm/slab.h
-index bc05fdc3edce..ceb7d70cdb76 100644
+index 9653f2e2591a..36382b24ba98 100644
 --- a/mm/slab.h
 +++ b/mm/slab.h
 @@ -146,7 +146,7 @@ static inline unsigned long kmem_cache_flags(unsigned long object_size,
@@ -130,10 +131,10 @@ index 5ec158054ffe..eac04d4357ec 100644
  	return 0;
  }
 diff --git a/mm/slub.c b/mm/slub.c
-index 2b3e740609e9..4a861f265cd7 100644
+index 7478e7191780..0288bc51f9d5 100644
 --- a/mm/slub.c
 +++ b/mm/slub.c
-@@ -3883,7 +3883,7 @@ EXPORT_SYMBOL(kfree);
+@@ -3872,7 +3872,7 @@ EXPORT_SYMBOL(kfree);
   * being allocated from last increasing the chance that the last objects
   * are freed in them.
   */
@@ -142,7 +143,7 @@ index 2b3e740609e9..4a861f265cd7 100644
  {
  	int node;
  	int i;
-@@ -3895,21 +3895,6 @@ int __kmem_cache_shrink(struct kmem_cache *s, bool deactivate)
+@@ -3884,21 +3884,6 @@ int __kmem_cache_shrink(struct kmem_cache *s, bool deactivate)
  	unsigned long flags;
  	int ret = 0;
  
@@ -164,7 +165,7 @@ index 2b3e740609e9..4a861f265cd7 100644
  	flush_all(s);
  	for_each_kmem_cache_node(s, node, n) {
  		INIT_LIST_HEAD(&discard);
-@@ -3966,7 +3951,7 @@ static int slab_mem_going_offline_callback(void *arg)
+@@ -3955,7 +3940,7 @@ static int slab_mem_going_offline_callback(void *arg)
  
  	mutex_lock(&slab_mutex);
  	list_for_each_entry(s, &slab_caches, list)

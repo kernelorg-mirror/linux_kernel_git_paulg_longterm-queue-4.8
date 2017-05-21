@@ -1,4 +1,4 @@
-From 59107e2f48831daedc46973ce4988605ab066de3 Mon Sep 17 00:00:00 2001
+From b1b83d322274a7ec5176f62adf5181054d4f7c12 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Fri, 2 Dec 2016 11:07:20 +0100
 Subject: [PATCH] x86/hyperv: Handle unknown NMIs on one CPU when
@@ -65,12 +65,13 @@ Cc: Haiyang Zhang <haiyangz@microsoft.com>
 Link: http://lkml.kernel.org/r/20161202100720.28121-1-vkuznets@redhat.com
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/mshyperv.c b/arch/x86/kernel/cpu/mshyperv.c
-index 6c044543545e..f37e02e41a77 100644
+index 8f44c5a50ab8..f228f74051b6 100644
 --- a/arch/x86/kernel/cpu/mshyperv.c
 +++ b/arch/x86/kernel/cpu/mshyperv.c
-@@ -30,6 +30,7 @@
+@@ -31,6 +31,7 @@
  #include <asm/apic.h>
  #include <asm/timer.h>
  #include <asm/reboot.h>
@@ -78,7 +79,7 @@ index 6c044543545e..f37e02e41a77 100644
  
  struct ms_hyperv_info ms_hyperv;
  EXPORT_SYMBOL_GPL(ms_hyperv);
-@@ -157,6 +158,26 @@ static unsigned char hv_get_nmi_reason(void)
+@@ -158,6 +159,26 @@ static unsigned char hv_get_nmi_reason(void)
  	return 0;
  }
  
@@ -105,7 +106,7 @@ index 6c044543545e..f37e02e41a77 100644
  static void __init ms_hyperv_init_platform(void)
  {
  	/*
-@@ -182,6 +203,9 @@ static void __init ms_hyperv_init_platform(void)
+@@ -183,6 +204,9 @@ static void __init ms_hyperv_init_platform(void)
  		pr_info("HyperV: LAPIC Timer Frequency: %#x\n",
  			lapic_timer_frequency);
  	}

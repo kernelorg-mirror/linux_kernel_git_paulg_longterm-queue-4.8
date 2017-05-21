@@ -1,4 +1,4 @@
-From e0a3921ae1ce69f509dd9dae04a8ced8ffa8396b Mon Sep 17 00:00:00 2001
+From a3eb6326aafd266dd714bee37b57563a0b68307a Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Mon, 27 Feb 2017 09:38:11 +0100
 Subject: [PATCH] mac80211: use driver-indicated transmitter STA only for data

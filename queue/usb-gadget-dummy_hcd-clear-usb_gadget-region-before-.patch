@@ -1,4 +1,4 @@
-From 5bbc852676ae08e818241cf66a3ffe4be44225c4 Mon Sep 17 00:00:00 2001
+From 0b7ca433edc47718dad9f354cfaadef61582c7fc Mon Sep 17 00:00:00 2001
 From: Peter Chen <peter.chen@nxp.com>
 Date: Tue, 28 Feb 2017 14:25:45 +0800
 Subject: [PATCH] usb: gadget: dummy_hcd: clear usb_gadget region before
@@ -62,9 +62,10 @@ Signed-off-by: Peter Chen <peter.chen@nxp.com>
 Tested-by: Xiaolong Ye <xiaolong.ye@intel.com>
 Reported-by: Fengguang Wu <fengguang.wu@intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/dummy_hcd.c b/drivers/usb/gadget/udc/dummy_hcd.c
-index c60abe3a68f9..8cabc5944d5f 100644
+index a81d9ab861dc..4fa5de2eb501 100644
 --- a/drivers/usb/gadget/udc/dummy_hcd.c
 +++ b/drivers/usb/gadget/udc/dummy_hcd.c
 @@ -1031,6 +1031,8 @@ static int dummy_udc_probe(struct platform_device *pdev)

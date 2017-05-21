@@ -1,4 +1,4 @@
-From dd4f10722aeb10f4f582948839f066bebe44e5fb Mon Sep 17 00:00:00 2001
+From abbd9f13d87c31688d37c247dd50a36dfaa360ac Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 3 Mar 2017 21:01:02 -0800
 Subject: [PATCH] net: fix socket refcounting in skb_complete_wifi_ack()
@@ -19,12 +19,13 @@ Cc: Soheil Hassas Yeganeh <soheil@google.com>
 Cc: Willem de Bruijn <willemb@google.com>
 Acked-by: Soheil Hassas Yeganeh <soheil@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index f3557958e9bf..e2f37a560ec4 100644
+index 3864b4b68fa1..473bf4a5b80a 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -3893,7 +3893,7 @@ void skb_complete_wifi_ack(struct sk_buff *skb, bool acked)
+@@ -3847,7 +3847,7 @@ void skb_complete_wifi_ack(struct sk_buff *skb, bool acked)
  {
  	struct sock *sk = skb->sk;
  	struct sock_exterr_skb *serr;
@@ -33,7 +34,7 @@ index f3557958e9bf..e2f37a560ec4 100644
  
  	skb->wifi_acked_valid = 1;
  	skb->wifi_acked = acked;
-@@ -3903,14 +3903,15 @@ void skb_complete_wifi_ack(struct sk_buff *skb, bool acked)
+@@ -3857,14 +3857,15 @@ void skb_complete_wifi_ack(struct sk_buff *skb, bool acked)
  	serr->ee.ee_errno = ENOMSG;
  	serr->ee.ee_origin = SO_EE_ORIGIN_TXSTATUS;
  

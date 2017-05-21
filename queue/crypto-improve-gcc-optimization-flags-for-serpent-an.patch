@@ -1,4 +1,4 @@
-From bf9949ba5894e80befe7bb8c6375260764af311b Mon Sep 17 00:00:00 2001
+From c011a44425ad421621b289f6b75a118ebf96b641 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 3 Feb 2017 23:33:23 +0100
 Subject: [PATCH] crypto: improve gcc optimization flags for serpent and wp512

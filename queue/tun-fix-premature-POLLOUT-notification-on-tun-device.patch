@@ -1,4 +1,4 @@
-From b20e2d54789c6acbf6bd0efdbec2cf5fa4d90ef1 Mon Sep 17 00:00:00 2001
+From 852707702cf5a2bf496e7f6f71590fb7a206c450 Mon Sep 17 00:00:00 2001
 From: Hannes Frederic Sowa <hannes@stressinduktion.org>
 Date: Mon, 13 Mar 2017 00:00:26 +0100
 Subject: [PATCH] tun: fix premature POLLOUT notification on tun devices
@@ -36,12 +36,13 @@ Reported-by: aszlig <aszlig@redmoonstudios.org>
 Cc: aszlig <aszlig@redmoonstudios.org>
 Signed-off-by: Hannes Frederic Sowa <hannes@stressinduktion.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index f58b7d850114..34cc3c590aa5 100644
+index c4e7c5c2117e..67349221a17c 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -822,7 +822,18 @@ static void tun_net_uninit(struct net_device *dev)
+@@ -825,7 +825,18 @@ static void tun_net_uninit(struct net_device *dev)
  /* Net device open. */
  static int tun_net_open(struct net_device *dev)
  {
@@ -60,7 +61,7 @@ index f58b7d850114..34cc3c590aa5 100644
  	return 0;
  }
  
-@@ -1103,9 +1114,10 @@ static unsigned int tun_chr_poll(struct file *file, poll_table *wait)
+@@ -1122,9 +1133,10 @@ static unsigned int tun_chr_poll(struct file *file, poll_table *wait)
  	if (!skb_array_empty(&tfile->tx_array))
  		mask |= POLLIN | POLLRDNORM;
  

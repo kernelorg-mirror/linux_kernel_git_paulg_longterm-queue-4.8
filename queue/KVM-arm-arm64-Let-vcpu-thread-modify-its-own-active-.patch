@@ -1,4 +1,4 @@
-From 370a0ec1819990f8e2a93df7cc9c0146980ed45f Mon Sep 17 00:00:00 2001
+From 805b437a442ba05c6d518675bd324e65bef7377b Mon Sep 17 00:00:00 2001
 From: Jintack Lim <jintack@cs.columbia.edu>
 Date: Mon, 6 Mar 2017 05:42:37 -0800
 Subject: [PATCH] KVM: arm/arm64: Let vcpu thread modify its own active state
@@ -16,12 +16,13 @@ Reviewed-by: Marc Zyngier <marc.zyngier@arm.com>
 Signed-off-by: Jintack Lim <jintack@cs.columbia.edu>
 Signed-off-by: Christoffer Dall <cdall@linaro.org>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/vgic/vgic-mmio.c b/virt/kvm/arm/vgic/vgic-mmio.c
-index 3654b4c835ef..2a5db1352722 100644
+index d1b080ca8dc9..6519772dd55a 100644
 --- a/virt/kvm/arm/vgic/vgic-mmio.c
 +++ b/virt/kvm/arm/vgic/vgic-mmio.c
-@@ -180,21 +180,37 @@ unsigned long vgic_mmio_read_active(struct kvm_vcpu *vcpu,
+@@ -187,21 +187,37 @@ unsigned long vgic_mmio_read_active(struct kvm_vcpu *vcpu,
  static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
  				    bool new_active_state)
  {

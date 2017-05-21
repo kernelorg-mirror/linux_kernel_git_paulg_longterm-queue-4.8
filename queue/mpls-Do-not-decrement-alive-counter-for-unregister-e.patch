@@ -1,4 +1,4 @@
-From 79099aab38c8f5c746748b066ae74ba984fe2cc8 Mon Sep 17 00:00:00 2001
+From ed9cc80b1dae718d9b029eb751ef2ac4d1add2b1 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsa@cumulusnetworks.com>
 Date: Fri, 10 Mar 2017 14:11:39 -0800
 Subject: [PATCH] mpls: Do not decrement alive counter for unregister events
@@ -31,12 +31,13 @@ NETDEV_UNREGISTER is redundant.
 Fixes: c89359a42e2a4 ("mpls: support for dead routes")
 Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
-index a1477989ed0b..33211f9a2656 100644
+index 47977b333792..25bd592ec1a8 100644
 --- a/net/mpls/af_mpls.c
 +++ b/net/mpls/af_mpls.c
-@@ -1288,7 +1288,8 @@ static void mpls_ifdown(struct net_device *dev, int event)
+@@ -956,7 +956,8 @@ static void mpls_ifdown(struct net_device *dev, int event)
  				/* fall through */
  			case NETDEV_CHANGE:
  				nh->nh_flags |= RTNH_F_LINKDOWN;

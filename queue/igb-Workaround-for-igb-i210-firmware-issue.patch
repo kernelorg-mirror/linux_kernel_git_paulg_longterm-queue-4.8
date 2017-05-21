@@ -1,4 +1,4 @@
-From 4e684f59d760a2c7c716bb60190783546e2d08a1 Mon Sep 17 00:00:00 2001
+From cf1460b219d60586618f07660bd05c693641e0da Mon Sep 17 00:00:00 2001
 From: Chris J Arges <christopherarges@gmail.com>
 Date: Wed, 2 Nov 2016 09:13:42 -0500
 Subject: [PATCH] igb: Workaround for igb i210 firmware issue
@@ -14,6 +14,7 @@ Thanks for Jochen Henneberg for the idea and original patch.
 Signed-off-by: Chris J Arges <christopherarges@gmail.com>
 Tested-by: Aaron Brown <aaron.f.brown@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/igb/e1000_phy.c b/drivers/net/ethernet/intel/igb/e1000_phy.c
 index 5b54254aed4f..569ee25642b4 100644

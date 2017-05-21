@@ -1,4 +1,4 @@
-From d24cdcd3e40a6825135498e11c20c7976b9bf545 Mon Sep 17 00:00:00 2001
+From b6d771f55d80173a245b4c2064cca9f687ed8368 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 16 Jan 2017 12:06:09 +0100
 Subject: [PATCH] libceph: use BUG() instead of BUG_ON(1)
@@ -16,6 +16,7 @@ Using BUG() here avoids the warning.
 
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
 index 9a9041784dcf..412906609954 100644

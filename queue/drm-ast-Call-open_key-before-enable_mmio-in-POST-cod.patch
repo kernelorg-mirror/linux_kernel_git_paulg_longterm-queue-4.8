@@ -1,4 +1,4 @@
-From 6704a89361d56916d79839c0a975106dc098a134 Mon Sep 17 00:00:00 2001
+From f6aa5bf4af14eedf9a911804f3d724e4659e2846 Mon Sep 17 00:00:00 2001
 From: "Y.C. Chen" <yc_chen@aspeedtech.com>
 Date: Wed, 22 Feb 2017 15:14:19 +1100
 Subject: [PATCH] drm/ast: Call open_key before enable_mmio in POST code

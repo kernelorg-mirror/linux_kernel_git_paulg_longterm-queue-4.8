@@ -1,4 +1,4 @@
-From 72c723b01f4394db3064ad2267c03e6611f4d7da Mon Sep 17 00:00:00 2001
+From 6ebd08afe027068012e85fb2a39277535fb3595a Mon Sep 17 00:00:00 2001
 From: "Eric W. Biederman" <ebiederm@xmission.com>
 Date: Wed, 1 Feb 2017 06:06:16 +1300
 Subject: [PATCH] fs: Better permission checking for submounts

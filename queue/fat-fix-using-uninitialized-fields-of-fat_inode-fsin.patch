@@ -1,4 +1,4 @@
-From c0d0e351285161a515396b7b1ee53ec9ffd97e3c Mon Sep 17 00:00:00 2001
+From f13171572deb9172c0cd0fc216d2928dbc6fc669 Mon Sep 17 00:00:00 2001
 From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
 Date: Thu, 9 Mar 2017 16:17:37 -0800
 Subject: [PATCH] fat: fix using uninitialized fields of fat_inode/fsinfo_inode
@@ -20,9 +20,10 @@ Tested-by: Moreno Bartalucci <moreno.bartalucci@tecnorama.it>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/fat/inode.c b/fs/fat/inode.c
-index 338d2f73eb29..a2c05f2ada6d 100644
+index da04c0298fab..5924ace62594 100644
 --- a/fs/fat/inode.c
 +++ b/fs/fat/inode.c
 @@ -1359,6 +1359,16 @@ out:

@@ -1,4 +1,4 @@
-From 708f5dcc21ae9b35f395865fc154b0105baf4de4 Mon Sep 17 00:00:00 2001
+From 5dc3221302af642709f7e89da713720125e50a25 Mon Sep 17 00:00:00 2001
 From: Michael Pobega <mpobega@neverware.com>
 Date: Fri, 11 Nov 2016 22:29:14 -0500
 Subject: [PATCH] ACPI / blacklist: Make Dell Latitude 3350 ethernet work
@@ -13,6 +13,7 @@ Adding it to acpi_rev_dmi_table[] helps to work around this problem.
 Signed-off-by: Michael Pobega <mpobega@neverware.com>
 [ rjw: Changelog ]
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/blacklist.c b/drivers/acpi/blacklist.c
 index 4f87fd748303..4421f7c9981c 100644

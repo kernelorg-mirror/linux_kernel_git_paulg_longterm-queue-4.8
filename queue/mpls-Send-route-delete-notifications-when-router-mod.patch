@@ -1,4 +1,4 @@
-From e37791ec1ad785b59022ae211f63a16189bacebf Mon Sep 17 00:00:00 2001
+From b26ce892d5140f89a3941fa68d4032944808f982 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsa@cumulusnetworks.com>
 Date: Fri, 10 Mar 2017 09:46:15 -0800
 Subject: [PATCH] mpls: Send route delete notifications when router module is
@@ -14,12 +14,13 @@ routes are freed.
 Fixes: 0189197f44160 ("mpls: Basic routing support")
 Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
-index 3818686182b2..a1477989ed0b 100644
+index 8e9c064568d4..47977b333792 100644
 --- a/net/mpls/af_mpls.c
 +++ b/net/mpls/af_mpls.c
-@@ -2028,6 +2028,7 @@ static void mpls_net_exit(struct net *net)
+@@ -1701,6 +1701,7 @@ static void mpls_net_exit(struct net *net)
  	for (index = 0; index < platform_labels; index++) {
  		struct mpls_route *rt = rtnl_dereference(platform_label[index]);
  		RCU_INIT_POINTER(platform_label[index], NULL);

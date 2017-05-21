@@ -1,4 +1,4 @@
-From 0b1d250afb8eb9d65afb568bac9b9f9253a82b49 Mon Sep 17 00:00:00 2001
+From 26a6fcb4dea0bb89a4bc26807aecb33a852d7412 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 6 Mar 2017 17:36:37 +0100
 Subject: [PATCH] USB: serial: io_ti: fix NULL-deref in interrupt callback
@@ -12,9 +12,10 @@ missing sanity check.
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/io_ti.c b/drivers/usb/serial/io_ti.c
-index ceaeebaa6f90..4561dd4cde8b 100644
+index c02808a30436..67d68b502a51 100644
 --- a/drivers/usb/serial/io_ti.c
 +++ b/drivers/usb/serial/io_ti.c
 @@ -1674,6 +1674,12 @@ static void edge_interrupt_callback(struct urb *urb)

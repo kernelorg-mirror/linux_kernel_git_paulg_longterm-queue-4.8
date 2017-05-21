@@ -1,4 +1,4 @@
-From 7369090a9fb57c3fc705ce355d2e4523a5a24716 Mon Sep 17 00:00:00 2001
+From eeb7a792252bbbcee43bd6201b0aab32882ee033 Mon Sep 17 00:00:00 2001
 From: Felipe Balbi <felipe.balbi@linux.intel.com>
 Date: Tue, 31 Jan 2017 13:24:54 +0200
 Subject: [PATCH] usb: dwc3: gadget: make Set Endpoint Configuration macros
@@ -20,9 +20,10 @@ Cc: <stable@vger.kernel.org> # v3.2+
 Reported-by: Mohamed Abbas <mohamed.abbas@intel.com>
 Sugested-by: Adam Andruszak <adam.andruszak@intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/gadget.h b/drivers/usb/dwc3/gadget.h
-index 3129bcf74d7d..265e223ab645 100644
+index e4a1d974a5ae..39459b718e98 100644
 --- a/drivers/usb/dwc3/gadget.h
 +++ b/drivers/usb/dwc3/gadget.h
 @@ -28,23 +28,23 @@ struct dwc3;

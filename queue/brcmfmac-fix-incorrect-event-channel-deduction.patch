@@ -1,4 +1,4 @@
-From 8e290cecdd0178f3d4cf7d463c51dc7e462843b4 Mon Sep 17 00:00:00 2001
+From 61a83a6fe62742914e388a647932290adcebee09 Mon Sep 17 00:00:00 2001
 From: Gavin Li <git@thegavinli.com>
 Date: Tue, 17 Jan 2017 15:24:05 -0800
 Subject: [PATCH] brcmfmac: fix incorrect event channel deduction
@@ -19,12 +19,13 @@ Cc: <stable@vger.kernel.org> # 4.7+
 Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 [kvalo@codeaurora.org: improve commit logs based on email discussion]
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-index dfb0658713d9..d2219885071f 100644
+index 68ab3ac15650..1bc79632fd40 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-@@ -1661,7 +1661,7 @@ static u8 brcmf_sdio_rxglom(struct brcmf_sdio *bus, u8 rxseq)
+@@ -1653,7 +1653,7 @@ static u8 brcmf_sdio_rxglom(struct brcmf_sdio *bus, u8 rxseq)
  					   pfirst->len, pfirst->next,
  					   pfirst->prev);
  			skb_unlink(pfirst, &bus->glom);

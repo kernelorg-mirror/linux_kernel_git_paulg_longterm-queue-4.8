@@ -1,4 +1,4 @@
-From 4ce3bd45b351633f2a0512c587f7fcba2ce044e8 Mon Sep 17 00:00:00 2001
+From 764015bc4707db4ae605ac2e05865aa3933d0ad2 Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Fri, 10 Feb 2017 00:00:52 -0500
 Subject: [PATCH] drm/amdgpu: add more cases to DCE11 possible crtc mask setup
@@ -18,12 +18,13 @@ Reviewed-by: Michel Dänzer <michel.daenzer@amd.com>
 Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/dce_v11_0.c b/drivers/gpu/drm/amd/amdgpu/dce_v11_0.c
-index 1cf1d9d1aec1..5b24e89552ec 100644
+index 67c7c05a751c..0b20eb4b4778 100644
 --- a/drivers/gpu/drm/amd/amdgpu/dce_v11_0.c
 +++ b/drivers/gpu/drm/amd/amdgpu/dce_v11_0.c
-@@ -3737,9 +3737,15 @@ static void dce_v11_0_encoder_add(struct amdgpu_device *adev,
+@@ -3772,9 +3772,15 @@ static void dce_v11_0_encoder_add(struct amdgpu_device *adev,
  	default:
  		encoder->possible_crtcs = 0x3;
  		break;

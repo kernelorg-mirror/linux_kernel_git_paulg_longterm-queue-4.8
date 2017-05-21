@@ -1,4 +1,4 @@
-From fa32ff6576623616c1751562edaed8c164ca5199 Mon Sep 17 00:00:00 2001
+From 0b4dcd31ca39e5af0ec5d9b1014aadcc6d3b1abe Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Sun, 6 Nov 2016 13:14:05 -0800
 Subject: [PATCH] Drivers: hv: ring_buffer: count on wrap around mappings in
@@ -17,12 +17,13 @@ Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: K. Y. Srinivasan <kys@microsoft.com>
 Tested-by: Dexuan Cui <decui@microsoft.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
-index 6824556d37ed..42ae6a5a2538 100644
+index b10954a66939..25d14df0e798 100644
 --- a/include/linux/hyperv.h
 +++ b/include/linux/hyperv.h
-@@ -1526,31 +1526,23 @@ static inline struct vmpacket_descriptor *
+@@ -1431,31 +1431,23 @@ static inline struct vmpacket_descriptor *
  get_next_pkt_raw(struct vmbus_channel *channel)
  {
  	struct hv_ring_buffer_info *ring_info = &channel->inbound;
@@ -64,7 +65,7 @@ index 6824556d37ed..42ae6a5a2538 100644
  }
  
  /*
-@@ -1562,16 +1554,14 @@ static inline void put_pkt_raw(struct vmbus_channel *channel,
+@@ -1467,16 +1459,14 @@ static inline void put_pkt_raw(struct vmbus_channel *channel,
  				struct vmpacket_descriptor *desc)
  {
  	struct hv_ring_buffer_info *ring_info = &channel->inbound;

@@ -1,4 +1,4 @@
-From 4ab18701c66552944188dbcd0ce0012729baab84 Mon Sep 17 00:00:00 2001
+From cb775ec59b56d26d28e065d8af50332a1baba564 Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Tue, 3 Jan 2017 09:37:34 -0800
 Subject: [PATCH] xtensa: move parse_tag_fdt out of #ifdef
@@ -13,9 +13,10 @@ BLK_DEV_INITRD support.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/kernel/setup.c b/arch/xtensa/kernel/setup.c
-index 88a044af7504..23f2e034ba46 100644
+index c04697b5ea32..438875c8afb3 100644
 --- a/arch/xtensa/kernel/setup.c
 +++ b/arch/xtensa/kernel/setup.c
 @@ -133,6 +133,8 @@ static int __init parse_tag_initrd(const bp_tag_t* tag)

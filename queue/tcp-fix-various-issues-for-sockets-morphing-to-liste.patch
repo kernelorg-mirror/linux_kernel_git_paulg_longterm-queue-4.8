@@ -1,4 +1,4 @@
-From 02b2faaf0af1d85585f6d6980e286d53612acfc2 Mon Sep 17 00:00:00 2001
+From f68a6a3158a2995ea235ab3c6cf53588e06f7e3a Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 3 Mar 2017 14:08:21 -0800
 Subject: [PATCH] tcp: fix various issues for sockets morphing to listen state
@@ -23,12 +23,13 @@ Only IPv6 MTU reduction was properly testing TCP_CLOSE and TCP_LISTEN
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 9a89b8deafae..8f3ec1365497 100644
+index 7b235fa12903..7c9531d4eb72 100644
 --- a/net/ipv4/tcp_ipv4.c
 +++ b/net/ipv4/tcp_ipv4.c
-@@ -279,10 +279,13 @@ EXPORT_SYMBOL(tcp_v4_connect);
+@@ -270,10 +270,13 @@ EXPORT_SYMBOL(tcp_v4_connect);
   */
  void tcp_v4_mtu_reduced(struct sock *sk)
  {
@@ -45,10 +46,10 @@ index 9a89b8deafae..8f3ec1365497 100644
  	if (!dst)
  		return;
 diff --git a/net/ipv4/tcp_timer.c b/net/ipv4/tcp_timer.c
-index 40d893556e67..b2ab411c6d37 100644
+index f712b411f6ed..025b13b3e598 100644
 --- a/net/ipv4/tcp_timer.c
 +++ b/net/ipv4/tcp_timer.c
-@@ -249,7 +249,8 @@ void tcp_delack_timer_handler(struct sock *sk)
+@@ -245,7 +245,8 @@ void tcp_delack_timer_handler(struct sock *sk)
  
  	sk_mem_reclaim_partial(sk);
  
@@ -58,7 +59,7 @@ index 40d893556e67..b2ab411c6d37 100644
  		goto out;
  
  	if (time_after(icsk->icsk_ack.timeout, jiffies)) {
-@@ -552,7 +553,8 @@ void tcp_write_timer_handler(struct sock *sk)
+@@ -548,7 +549,8 @@ void tcp_write_timer_handler(struct sock *sk)
  	struct inet_connection_sock *icsk = inet_csk(sk);
  	int event;
  

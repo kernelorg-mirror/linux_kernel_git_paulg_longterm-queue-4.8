@@ -1,4 +1,4 @@
-From 9bbb25afeb182502ca4f2c4f3f88af0681b34cae Mon Sep 17 00:00:00 2001
+From 2a98fe177507925d2b4ecea334b8367fd0ae6e75 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Sat, 4 Mar 2017 10:27:19 +0100
 Subject: [PATCH] futex: Add missing error handling to FUTEX_REQUEUE_PI
@@ -22,12 +22,13 @@ Cc: bristot@redhat.com
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/20170304093558.867401760@infradead.org
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/futex.c b/kernel/futex.c
-index 3a4775fd7468..45858ec73941 100644
+index ec5edbf6539e..58b71a197342 100644
 --- a/kernel/futex.c
 +++ b/kernel/futex.c
-@@ -2898,6 +2898,8 @@ static int futex_wait_requeue_pi(u32 __user *uaddr, unsigned int flags,
+@@ -2887,6 +2887,8 @@ static int futex_wait_requeue_pi(u32 __user *uaddr, unsigned int flags,
  		if (q.pi_state && (q.pi_state->owner != current)) {
  			spin_lock(q.lock_ptr);
  			ret = fixup_pi_state_owner(uaddr2, &q, current);

@@ -1,4 +1,4 @@
-From a69e2fb70350a66f91175cd2625f1e8215c5b6e9 Mon Sep 17 00:00:00 2001
+From 05b018fa772695aa1b4b94bd51369620c6627045 Mon Sep 17 00:00:00 2001
 From: Balbir Singh <bsingharora@gmail.com>
 Date: Fri, 3 Mar 2017 11:58:44 +1100
 Subject: [PATCH] powerpc/xics: Work around limitations of OPAL XICS priority
@@ -58,9 +58,10 @@ Tested-by: Vaidyanathan Srinivasan <svaidy@linux.vnet.ibm.com>
 Signed-off-by: Balbir Singh <bsingharora@gmail.com>
 [mpe: Rewrote comments and change log, change delay to 5ms]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/sysdev/xics/icp-opal.c b/arch/powerpc/sysdev/xics/icp-opal.c
-index f9670eabfcfa..b53f80f0b4d8 100644
+index 9cb7410c7487..c9e39696eb77 100644
 --- a/arch/powerpc/sysdev/xics/icp-opal.c
 +++ b/arch/powerpc/sysdev/xics/icp-opal.c
 @@ -91,6 +91,16 @@ static unsigned int icp_opal_get_irq(void)
@@ -81,7 +82,7 @@ index f9670eabfcfa..b53f80f0b4d8 100644
  	opal_int_set_cppr(cppr);
  	iosync();
 diff --git a/arch/powerpc/sysdev/xics/xics-common.c b/arch/powerpc/sysdev/xics/xics-common.c
-index 69d858e51ac7..23efe4e42172 100644
+index 9d530f479588..1bffb7591dd4 100644
 --- a/arch/powerpc/sysdev/xics/xics-common.c
 +++ b/arch/powerpc/sysdev/xics/xics-common.c
 @@ -20,6 +20,7 @@

@@ -1,4 +1,4 @@
-From 26fc78f6fef39b9d7a15def5e7e9826ff68303f4 Mon Sep 17 00:00:00 2001
+From cc7c974173a186a62c835402d89b800c1bdc4fef Mon Sep 17 00:00:00 2001
 From: Derek Foreman <derekf@osg.samsung.com>
 Date: Thu, 24 Nov 2016 12:11:55 -0600
 Subject: [PATCH] drm/vc4: Fix race between page flip completion event and
@@ -14,12 +14,13 @@ Signed-off-by: Derek Foreman <derekf@osg.samsung.com>
 Signed-off-by: Eric Anholt <eric@anholt.net>
 Reviewed-by: Eric Anholt <eric@anholt.net>
 Reviewed-by: Daniel Stone <daniels@collabora.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index 7f08d681a74b..82f914af4156 100644
+index e8ffabbab9e8..7c4873c1dabc 100644
 --- a/drivers/gpu/drm/vc4/vc4_crtc.c
 +++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -669,6 +669,14 @@ void vc4_disable_vblank(struct drm_device *dev, unsigned int crtc_id)
+@@ -636,6 +636,14 @@ void vc4_disable_vblank(struct drm_device *dev, unsigned int crtc_id)
  	CRTC_WRITE(PV_INTEN, 0);
  }
  
@@ -35,10 +36,10 @@ index 7f08d681a74b..82f914af4156 100644
  {
  	struct drm_crtc *crtc = &vc4_crtc->base;
 diff --git a/drivers/gpu/drm/vc4/vc4_drv.h b/drivers/gpu/drm/vc4/vc4_drv.h
-index fef172804345..b3064e2e79c1 100644
+index f696b752886b..e1afc0204991 100644
 --- a/drivers/gpu/drm/vc4/vc4_drv.h
 +++ b/drivers/gpu/drm/vc4/vc4_drv.h
-@@ -442,6 +442,7 @@ int vc4_bo_stats_debugfs(struct seq_file *m, void *arg);
+@@ -443,6 +443,7 @@ int vc4_bo_stats_debugfs(struct seq_file *m, void *arg);
  extern struct platform_driver vc4_crtc_driver;
  int vc4_enable_vblank(struct drm_device *dev, unsigned int crtc_id);
  void vc4_disable_vblank(struct drm_device *dev, unsigned int crtc_id);
@@ -47,7 +48,7 @@ index fef172804345..b3064e2e79c1 100644
  int vc4_crtc_get_scanoutpos(struct drm_device *dev, unsigned int crtc_id,
  			    unsigned int flags, int *vpos, int *hpos,
 diff --git a/drivers/gpu/drm/vc4/vc4_kms.c b/drivers/gpu/drm/vc4/vc4_kms.c
-index c1f65c6c8e60..67af2af70af0 100644
+index 4ac894d993cd..a6c1af171996 100644
 --- a/drivers/gpu/drm/vc4/vc4_kms.c
 +++ b/drivers/gpu/drm/vc4/vc4_kms.c
 @@ -119,17 +119,34 @@ static int vc4_atomic_commit(struct drm_device *dev,

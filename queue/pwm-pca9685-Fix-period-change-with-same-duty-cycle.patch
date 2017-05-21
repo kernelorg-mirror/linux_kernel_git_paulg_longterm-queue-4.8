@@ -1,4 +1,4 @@
-From 8d254a340efb12b40c4c1ff25a48a4f48f7bbd6b Mon Sep 17 00:00:00 2001
+From c7c01a70311293fa29063ad92032d92198164dca Mon Sep 17 00:00:00 2001
 From: Clemens Gruber <clemens.gruber@pqgruber.com>
 Date: Tue, 13 Dec 2016 16:52:50 +0100
 Subject: [PATCH] pwm: pca9685: Fix period change with same duty cycle
@@ -19,12 +19,13 @@ Cc: <stable@vger.kernel.org> # v4.3+
 Signed-off-by: Clemens Gruber <clemens.gruber@pqgruber.com>
 Reviewed-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Signed-off-by: Thierry Reding <thierry.reding@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pwm/pwm-pca9685.c b/drivers/pwm/pwm-pca9685.c
-index 621656b9aa41..5566760f7dc4 100644
+index 117fccf7934a..01a6a83f625d 100644
 --- a/drivers/pwm/pwm-pca9685.c
 +++ b/drivers/pwm/pwm-pca9685.c
-@@ -67,7 +67,6 @@
+@@ -65,7 +65,6 @@
  #define PCA9685_MAXCHAN		0x10
  
  #define LED_FULL		(1 << 4)
@@ -32,7 +33,7 @@ index 621656b9aa41..5566760f7dc4 100644
  #define MODE1_SLEEP		(1 << 4)
  #define MODE2_INVRT		(1 << 4)
  #define MODE2_OUTDRV		(1 << 2)
-@@ -268,16 +267,6 @@ static int pca9685_pwm_config(struct pwm_chip *chip, struct pwm_device *pwm,
+@@ -117,16 +116,6 @@ static int pca9685_pwm_config(struct pwm_chip *chip, struct pwm_device *pwm,
  			udelay(500);
  
  			pca->period_ns = period_ns;

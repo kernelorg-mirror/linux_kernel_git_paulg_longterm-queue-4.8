@@ -1,4 +1,4 @@
-From 88f54a3581eb9deaa3bd1aade40aef266d782385 Mon Sep 17 00:00:00 2001
+From bbbf21494eb97376a1d33a7555e557aba424adb0 Mon Sep 17 00:00:00 2001
 From: Alexey Kardashevskiy <aik@ozlabs.ru>
 Date: Wed, 30 Nov 2016 17:51:59 +1100
 Subject: [PATCH] powerpc/iommu: Pass mm_struct to init/cleanup helpers
@@ -18,12 +18,13 @@ This should not cause any behavioral change.
 Signed-off-by: Alexey Kardashevskiy <aik@ozlabs.ru>
 Reviewed-by: David Gibson <david@gibson.dropbear.id.au>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/mmu_context.h b/arch/powerpc/include/asm/mmu_context.h
-index 5c451140660a..424844bc2a57 100644
+index 9d2cd0c36ec2..31deb7d813e8 100644
 --- a/arch/powerpc/include/asm/mmu_context.h
 +++ b/arch/powerpc/include/asm/mmu_context.h
-@@ -23,8 +23,8 @@ extern bool mm_iommu_preregistered(void);
+@@ -22,8 +22,8 @@ extern bool mm_iommu_preregistered(void);
  extern long mm_iommu_get(unsigned long ua, unsigned long entries,
  		struct mm_iommu_table_group_mem_t **pmem);
  extern long mm_iommu_put(struct mm_iommu_table_group_mem_t *mem);
@@ -35,10 +36,10 @@ index 5c451140660a..424844bc2a57 100644
  		unsigned long size);
  extern struct mm_iommu_table_group_mem_t *mm_iommu_find(unsigned long ua,
 diff --git a/arch/powerpc/kernel/setup-common.c b/arch/powerpc/kernel/setup-common.c
-index 270ee30abdcf..f516ac508ae3 100644
+index dba265c586df..942cf4907796 100644
 --- a/arch/powerpc/kernel/setup-common.c
 +++ b/arch/powerpc/kernel/setup-common.c
-@@ -915,7 +915,7 @@ void __init setup_arch(char **cmdline_p)
+@@ -906,7 +906,7 @@ void __init setup_arch(char **cmdline_p)
  	init_mm.context.pte_frag = NULL;
  #endif
  #ifdef CONFIG_SPAPR_TCE_IOMMU
@@ -70,10 +71,10 @@ index b114f8b93ec9..ad8273590975 100644
  
  #ifdef CONFIG_PPC_ICSWX
 diff --git a/arch/powerpc/mm/mmu_context_iommu.c b/arch/powerpc/mm/mmu_context_iommu.c
-index e0f1c33601dd..ad2e575fd418 100644
+index da6a2168ae9e..699cd80f4e39 100644
 --- a/arch/powerpc/mm/mmu_context_iommu.c
 +++ b/arch/powerpc/mm/mmu_context_iommu.c
-@@ -373,16 +373,17 @@ void mm_iommu_mapped_dec(struct mm_iommu_table_group_mem_t *mem)
+@@ -300,16 +300,17 @@ void mm_iommu_mapped_dec(struct mm_iommu_table_group_mem_t *mem)
  }
  EXPORT_SYMBOL_GPL(mm_iommu_mapped_dec);
  

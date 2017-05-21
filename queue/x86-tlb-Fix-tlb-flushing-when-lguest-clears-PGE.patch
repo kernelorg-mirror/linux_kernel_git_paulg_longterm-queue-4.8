@@ -1,4 +1,4 @@
-From 2c4ea6e28dbf15ab93632c5c189f3948366b8885 Mon Sep 17 00:00:00 2001
+From 68f0a2741838ad9847e4c1899d47edff9993ec0c Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Sat, 11 Mar 2017 01:31:19 +0100
 Subject: [PATCH] x86/tlb: Fix tlb flushing when lguest clears PGE
@@ -72,9 +72,10 @@ Cc: stable@vger.kernel.org
 Link: http://lkml.kernrl.org/r/20170301125426.l4nf65rx4wahohyl@wfg-t540p.sh.intel.com
 Link: http://lkml.kernel.org/r/25c41ad9eca164be4db9ad84f768965b7eb19d9e.1489191673.git.daniel@iogearbox.net
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/tlbflush.h b/arch/x86/include/asm/tlbflush.h
-index 6fa85944af83..fc5abff9b7fd 100644
+index dee8a70382ba..8fe1de1a9e71 100644
 --- a/arch/x86/include/asm/tlbflush.h
 +++ b/arch/x86/include/asm/tlbflush.h
 @@ -188,7 +188,7 @@ static inline void __native_flush_tlb_single(unsigned long addr)

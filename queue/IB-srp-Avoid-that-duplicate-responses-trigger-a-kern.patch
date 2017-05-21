@@ -1,4 +1,4 @@
-From 6cb72bc1b40bb2c1750ee7a5ebade93bed49a5fb Mon Sep 17 00:00:00 2001
+From f478535aa655e4339d98684130aa4bf10628ceac Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bart.vanassche@sandisk.com>
 Date: Tue, 14 Feb 2017 10:56:30 -0800
 Subject: [PATCH] IB/srp: Avoid that duplicate responses trigger a kernel bug
@@ -34,12 +34,13 @@ Cc: Steve Feeley <Steve.Feeley@sandisk.com>
 Cc: <stable@vger.kernel.org>
 Reviewed-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/srp/ib_srp.c b/drivers/infiniband/ulp/srp/ib_srp.c
-index 6e4467150049..a49289f600b1 100644
+index 092fb0481d45..3f02ffcc155e 100644
 --- a/drivers/infiniband/ulp/srp/ib_srp.c
 +++ b/drivers/infiniband/ulp/srp/ib_srp.c
-@@ -1892,9 +1892,11 @@ static void srp_process_rsp(struct srp_rdma_ch *ch, struct srp_rsp *rsp)
+@@ -1877,9 +1877,11 @@ static void srp_process_rsp(struct srp_rdma_ch *ch, struct srp_rsp *rsp)
  		complete(&ch->tsk_mgmt_done);
  	} else {
  		scmnd = scsi_host_find_tag(target->scsi_host, rsp->tag);

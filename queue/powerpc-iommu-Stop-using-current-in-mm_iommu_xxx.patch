@@ -1,4 +1,4 @@
-From 379e1ebb34144d05b1332d4028b595a4ddad3d30 Mon Sep 17 00:00:00 2001
+From b33c26b3aa60cf3dabf2e75c0c2a39cb3ca7d848 Mon Sep 17 00:00:00 2001
 From: Alexey Kardashevskiy <aik@ozlabs.ru>
 Date: Wed, 30 Nov 2016 17:52:00 +1100
 Subject: [PATCH] powerpc/iommu: Stop using @current in mm_iommu_xxx

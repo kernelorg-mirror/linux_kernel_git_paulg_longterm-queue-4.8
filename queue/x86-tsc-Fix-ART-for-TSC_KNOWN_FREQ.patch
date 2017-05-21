@@ -1,4 +1,4 @@
-From 49a75de019efbaf1d9135266a310b51afddcae0b Mon Sep 17 00:00:00 2001
+From cbfcff20f5a6e5ddb145cb5f277fb6fbc4b3f1c4 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Mon, 13 Mar 2017 15:57:12 +0100
 Subject: [PATCH] x86/tsc: Fix ART for TSC_KNOWN_FREQ

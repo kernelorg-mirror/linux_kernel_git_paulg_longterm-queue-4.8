@@ -1,4 +1,4 @@
-From 3c4ffa4f3be74c911855c86d2d47395a94f432ef Mon Sep 17 00:00:00 2001
+From 2ee8653d24fbaaf3cde2b84c8a5f6d6d6ddeb691 Mon Sep 17 00:00:00 2001
 From: Ravi Bangoria <ravi.bangoria@linux.vnet.ibm.com>
 Date: Tue, 14 Feb 2017 14:46:42 +0530
 Subject: [PATCH] powerpc: Emulation support for load/store instructions on LE

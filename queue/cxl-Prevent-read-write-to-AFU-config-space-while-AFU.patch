@@ -1,4 +1,4 @@
-From 14a3ae34bfd0bcb1cc12d55b06a8584c11fac6fc Mon Sep 17 00:00:00 2001
+From 7f19f9df0eedd1dd01cb7ac0a807a117004299b8 Mon Sep 17 00:00:00 2001
 From: Andrew Donnellan <andrew.donnellan@au1.ibm.com>
 Date: Fri, 9 Dec 2016 17:18:50 +1100
 Subject: [PATCH] cxl: Prevent read/write to AFU config space while AFU not
@@ -24,12 +24,13 @@ Cc: stable@vger.kernel.org # v4.9+
 Signed-off-by: Andrew Donnellan <andrew.donnellan@au1.ibm.com>
 Signed-off-by: Vaibhav Jain <vaibhav@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/cxl/cxl.h b/drivers/misc/cxl/cxl.h
-index b24d76723fb0..b4a43fd14b99 100644
+index 19aa2aca9683..f9d15b04e068 100644
 --- a/drivers/misc/cxl/cxl.h
 +++ b/drivers/misc/cxl/cxl.h
-@@ -418,6 +418,8 @@ struct cxl_afu {
+@@ -415,6 +415,8 @@ struct cxl_afu {
  	struct dentry *debugfs;
  	struct mutex contexts_lock;
  	spinlock_t afu_cntl_lock;
@@ -53,7 +54,7 @@ index 62e0dfb5f15b..2a6bf1d0a3a4 100644
  	afu->irqs_max = afu->adapter->user_irqs;
  
 diff --git a/drivers/misc/cxl/pci.c b/drivers/misc/cxl/pci.c
-index 73432e7d925d..cca938845ffd 100644
+index 8ad4e4f6ff77..f270cc264b86 100644
 --- a/drivers/misc/cxl/pci.c
 +++ b/drivers/misc/cxl/pci.c
 @@ -1129,6 +1129,7 @@ static int pci_configure_afu(struct cxl_afu *afu, struct cxl *adapter, struct pc

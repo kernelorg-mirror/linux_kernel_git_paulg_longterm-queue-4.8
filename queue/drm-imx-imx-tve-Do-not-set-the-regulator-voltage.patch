@@ -1,4 +1,4 @@
-From fc12bccda8b6f5c38139eceec9e369ed78091b2b Mon Sep 17 00:00:00 2001
+From 07049221c5e8c985208be6e7b865bd912f8c9d5c Mon Sep 17 00:00:00 2001
 From: Fabio Estevam <fabio.estevam@nxp.com>
 Date: Wed, 8 Feb 2017 10:47:49 -0200
 Subject: [PATCH] drm/imx: imx-tve: Do not set the regulator voltage
@@ -25,9 +25,10 @@ Cc: <stable@vger.kernel.org> # 4.8+
 Suggested-by: Lucas Stach <l.stach@pengutronix.de>
 Signed-off-by: Fabio Estevam <fabio.estevam@nxp.com>
 Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/imx/imx-tve.c b/drivers/gpu/drm/imx/imx-tve.c
-index 3b602ee33c44..0c6bf12d45b1 100644
+index 5e875944ffa2..a85aa3e05277 100644
 --- a/drivers/gpu/drm/imx/imx-tve.c
 +++ b/drivers/gpu/drm/imx/imx-tve.c
 @@ -98,6 +98,8 @@
@@ -39,7 +40,7 @@ index 3b602ee33c44..0c6bf12d45b1 100644
  enum {
  	TVE_MODE_TVOUT,
  	TVE_MODE_VGA,
-@@ -621,9 +623,8 @@ static int imx_tve_bind(struct device *dev, struct device *master, void *data)
+@@ -628,9 +630,8 @@ static int imx_tve_bind(struct device *dev, struct device *master, void *data)
  
  	tve->dac_reg = devm_regulator_get(dev, "dac");
  	if (!IS_ERR(tve->dac_reg)) {

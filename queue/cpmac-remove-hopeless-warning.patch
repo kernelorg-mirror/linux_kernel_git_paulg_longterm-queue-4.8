@@ -1,4 +1,4 @@
-From d43e6fb4ac4abfe4ef7c102833ed02330ad701e0 Mon Sep 17 00:00:00 2001
+From 30aa5608d8c66ebed4475d987471461850902d0a Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 16 Jan 2017 14:20:54 +0100
 Subject: [PATCH] cpmac: remove hopeless #warning
@@ -15,12 +15,13 @@ noise.
 
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/ti/cpmac.c b/drivers/net/ethernet/ti/cpmac.c
-index 77c88fcf2b86..9b8a30bf939b 100644
+index d300d536d06f..2f5956189f0b 100644
 --- a/drivers/net/ethernet/ti/cpmac.c
 +++ b/drivers/net/ethernet/ti/cpmac.c
-@@ -1210,7 +1210,7 @@ int cpmac_init(void)
+@@ -1209,7 +1209,7 @@ int cpmac_init(void)
  		goto fail_alloc;
  	}
  

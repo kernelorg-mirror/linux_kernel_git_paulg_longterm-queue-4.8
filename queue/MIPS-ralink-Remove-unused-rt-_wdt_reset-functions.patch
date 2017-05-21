@@ -1,4 +1,4 @@
-From 886f9c69fc68f56ddea34d3de51ac1fc2ac8dfbc Mon Sep 17 00:00:00 2001
+From 0eb23e8d5035b75f543cc9aeadf7980e181fb357 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 17 Jan 2017 16:18:43 +0100
 Subject: [PATCH] MIPS: ralink: Remove unused rt*_wdt_reset functions
@@ -21,9 +21,10 @@ Cc: linux-mips@linux-mips.org
 Cc: linux-kernel@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/15044/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/ralink/rt288x.c b/arch/mips/ralink/rt288x.c
-index eeabd5119891..40d3a69c7016 100644
+index 285796e6d75c..2b76e3643869 100644
 --- a/arch/mips/ralink/rt288x.c
 +++ b/arch/mips/ralink/rt288x.c
 @@ -40,16 +40,6 @@ static struct rt2880_pmx_group rt2880_pinmux_data_act[] = {
@@ -44,7 +45,7 @@ index eeabd5119891..40d3a69c7016 100644
  {
  	unsigned long cpu_rate, wmac_rate = 40000000;
 diff --git a/arch/mips/ralink/rt305x.c b/arch/mips/ralink/rt305x.c
-index f0b5ac444556..01f7cd38d631 100644
+index c8a28c4bf29e..e778e0b54ffb 100644
 --- a/arch/mips/ralink/rt305x.c
 +++ b/arch/mips/ralink/rt305x.c
 @@ -89,17 +89,6 @@ static struct rt2880_pmx_group rt5350_pinmux_data[] = {
@@ -66,7 +67,7 @@ index f0b5ac444556..01f7cd38d631 100644
  {
  	void __iomem *sysc = (void __iomem *) KSEG1ADDR(RT305X_SYSC_BASE);
 diff --git a/arch/mips/ralink/rt3883.c b/arch/mips/ralink/rt3883.c
-index f869052e4a0d..252b64114b48 100644
+index 4cef9162bd9b..3e0aa09c6b55 100644
 --- a/arch/mips/ralink/rt3883.c
 +++ b/arch/mips/ralink/rt3883.c
 @@ -63,16 +63,6 @@ static struct rt2880_pmx_group rt3883_pinmux_data[] = {

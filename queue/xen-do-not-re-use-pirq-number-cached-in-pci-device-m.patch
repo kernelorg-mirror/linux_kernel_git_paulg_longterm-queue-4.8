@@ -1,4 +1,4 @@
-From c74fd80f2f41d05f350bb478151021f88551afe8 Mon Sep 17 00:00:00 2001
+From d95b065f260e169d383f9086172a31df6d0b4004 Mon Sep 17 00:00:00 2001
 From: Dan Streetman <ddstreet@ieee.org>
 Date: Fri, 13 Jan 2017 15:07:51 -0500
 Subject: [PATCH] xen: do not re-use pirq number cached in pci device msi msg
@@ -40,9 +40,10 @@ Signed-off-by: Dan Streetman <dan.streetman@canonical.com>
 Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
 Acked-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/pci/xen.c b/arch/x86/pci/xen.c
-index e1fb269c87af..292ab0364a89 100644
+index 3a483cb5ac81..4ea9f290c19f 100644
 --- a/arch/x86/pci/xen.c
 +++ b/arch/x86/pci/xen.c
 @@ -234,23 +234,14 @@ static int xen_hvm_setup_msi_irqs(struct pci_dev *dev, int nvec, int type)

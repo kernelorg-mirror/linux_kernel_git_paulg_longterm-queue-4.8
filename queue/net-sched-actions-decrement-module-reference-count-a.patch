@@ -1,4 +1,4 @@
-From edb9d1bff4bbe19b8ae0e71b1f38732591a9eeb2 Mon Sep 17 00:00:00 2001
+From 2568054a8dceb3a792673c8b9d44e0954c5c721d Mon Sep 17 00:00:00 2001
 From: Roman Mashak <mrv@mojatatu.com>
 Date: Fri, 24 Feb 2017 11:00:32 -0500
 Subject: [PATCH] net sched actions: decrement module reference count after
@@ -63,12 +63,13 @@ Signed-off-by: Roman Mashak <mrv@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 Acked-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sched/act_api.c b/net/sched/act_api.c
-index f219ff325ed4..dfe64f81cb16 100644
+index 027ddf412c40..e619ea4c0a4b 100644
 --- a/net/sched/act_api.c
 +++ b/net/sched/act_api.c
-@@ -859,10 +859,8 @@ static int tca_action_flush(struct net *net, struct nlattr *nla,
+@@ -803,10 +803,8 @@ static int tca_action_flush(struct net *net, struct nlattr *nla,
  		goto out_module_put;
  
  	err = ops->walk(net, skb, &dcb, RTM_DELACTION, ops);
@@ -80,7 +81,7 @@ index f219ff325ed4..dfe64f81cb16 100644
  
  	nla_nest_end(skb, nest);
  
-@@ -879,7 +877,6 @@ static int tca_action_flush(struct net *net, struct nlattr *nla,
+@@ -823,7 +821,6 @@ static int tca_action_flush(struct net *net, struct nlattr *nla,
  out_module_put:
  	module_put(ops->owner);
  err_out:

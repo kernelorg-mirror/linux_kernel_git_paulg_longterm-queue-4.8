@@ -1,4 +1,4 @@
-From 5dc855d44c2ad960a86f593c60461f1ae1566b6d Mon Sep 17 00:00:00 2001
+From fd3f940787a3fef76367dea35b0b25a18f5267f5 Mon Sep 17 00:00:00 2001
 From: Andy Lutomirski <luto@kernel.org>
 Date: Thu, 16 Mar 2017 12:59:39 -0700
 Subject: [PATCH] x86/perf: Fix CR4.PCE propagation to use active_mm instead of
@@ -26,12 +26,13 @@ Cc: stable@vger.kernel.org
 Fixes: 7911d3f7af14 ("perf/x86: Only allow rdpmc if a perf_event is mapped")
 Link: http://lkml.kernel.org/r/0c5b38a76ea50e405f9abe07a13dfaef87c173a1.1489694270.git.luto@kernel.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
-index 1635c0c8df23..e07b36c5588a 100644
+index 7b0f1d932c87..f05fa2a46f26 100644
 --- a/arch/x86/events/core.c
 +++ b/arch/x86/events/core.c
-@@ -2100,8 +2100,8 @@ static int x86_pmu_event_init(struct perf_event *event)
+@@ -2075,8 +2075,8 @@ static int x86_pmu_event_init(struct perf_event *event)
  
  static void refresh_pce(void *ignored)
  {

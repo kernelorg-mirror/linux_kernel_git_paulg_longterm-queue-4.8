@@ -1,4 +1,4 @@
-From 4b6fad7097f883335b6d9627c883cb7f276d94c9 Mon Sep 17 00:00:00 2001
+From ce33c167a4600351c4920eccd6a80581efead82d Mon Sep 17 00:00:00 2001
 From: Alexey Kardashevskiy <aik@ozlabs.ru>
 Date: Wed, 30 Nov 2016 17:52:05 +1100
 Subject: [PATCH] powerpc/mm/iommu, vfio/spapr: Put pages on VFIO container
@@ -37,6 +37,7 @@ Reviewed-by: Nicholas Piggin <npiggin@gmail.com>
 Acked-by: Alex Williamson <alex.williamson@redhat.com>
 Reviewed-by: David Gibson <david@gibson.dropbear.id.au>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/mmu_context_book3s64.c b/arch/powerpc/mm/mmu_context_book3s64.c
 index ad8273590975..73bf6e14c3aa 100644
@@ -58,10 +59,10 @@ index ad8273590975..73bf6e14c3aa 100644
  	drop_cop(mm->context.acop, mm);
  	kfree(mm->context.cop_lockp);
 diff --git a/arch/powerpc/mm/mmu_context_iommu.c b/arch/powerpc/mm/mmu_context_iommu.c
-index 4c6db09e77ad..104bad029ce9 100644
+index a0b6c34e7c04..26bff3b06fcb 100644
 --- a/arch/powerpc/mm/mmu_context_iommu.c
 +++ b/arch/powerpc/mm/mmu_context_iommu.c
-@@ -365,14 +365,3 @@ void mm_iommu_init(struct mm_struct *mm)
+@@ -292,14 +292,3 @@ void mm_iommu_init(struct mm_struct *mm)
  {
  	INIT_LIST_HEAD_RCU(&mm->context.iommu_group_mem_list);
  }
@@ -77,7 +78,7 @@ index 4c6db09e77ad..104bad029ce9 100644
 -	}
 -}
 diff --git a/drivers/vfio/vfio_iommu_spapr_tce.c b/drivers/vfio/vfio_iommu_spapr_tce.c
-index 4c03c8525c26..c8823578a1b2 100644
+index 4bebe813b5fd..33e59953c8a4 100644
 --- a/drivers/vfio/vfio_iommu_spapr_tce.c
 +++ b/drivers/vfio/vfio_iommu_spapr_tce.c
 @@ -89,6 +89,15 @@ struct tce_iommu_group {
@@ -96,7 +97,7 @@ index 4c03c8525c26..c8823578a1b2 100644
   * The container descriptor supports only a single group per container.
   * Required by the API as the container is not supplied with the IOMMU group
   * at the moment of initialization.
-@@ -102,6 +111,7 @@ struct tce_container {
+@@ -101,6 +110,7 @@ struct tce_container {
  	struct mm_struct *mm;
  	struct iommu_table *tables[IOMMU_TABLE_GROUP_MAX_TABLES];
  	struct list_head group_list;
@@ -104,7 +105,7 @@ index 4c03c8525c26..c8823578a1b2 100644
  };
  
  static long tce_iommu_mm_set(struct tce_container *container)
-@@ -118,10 +128,27 @@ static long tce_iommu_mm_set(struct tce_container *container)
+@@ -117,10 +127,27 @@ static long tce_iommu_mm_set(struct tce_container *container)
  	return 0;
  }
  
@@ -132,7 +133,7 @@ index 4c03c8525c26..c8823578a1b2 100644
  
  	if ((vaddr & ~PAGE_MASK) || (size & ~PAGE_MASK))
  		return -EINVAL;
-@@ -130,7 +157,17 @@ static long tce_iommu_unregister_pages(struct tce_container *container,
+@@ -129,7 +156,17 @@ static long tce_iommu_unregister_pages(struct tce_container *container,
  	if (!mem)
  		return -ENOENT;
  
@@ -151,7 +152,7 @@ index 4c03c8525c26..c8823578a1b2 100644
  }
  
  static long tce_iommu_register_pages(struct tce_container *container,
-@@ -138,16 +175,29 @@ static long tce_iommu_register_pages(struct tce_container *container,
+@@ -137,16 +174,29 @@ static long tce_iommu_register_pages(struct tce_container *container,
  {
  	long ret = 0;
  	struct mm_iommu_table_group_mem_t *mem = NULL;
@@ -181,7 +182,7 @@ index 4c03c8525c26..c8823578a1b2 100644
  	container->enabled = true;
  
  	return 0;
-@@ -334,6 +384,7 @@ static void *tce_iommu_open(unsigned long arg)
+@@ -333,6 +383,7 @@ static void *tce_iommu_open(unsigned long arg)
  
  	mutex_init(&container->lock);
  	INIT_LIST_HEAD_RCU(&container->group_list);
@@ -189,7 +190,7 @@ index 4c03c8525c26..c8823578a1b2 100644
  
  	container->v2 = arg == VFIO_SPAPR_TCE_v2_IOMMU;
  
-@@ -372,6 +423,14 @@ static void tce_iommu_release(void *iommu_data)
+@@ -371,6 +422,14 @@ static void tce_iommu_release(void *iommu_data)
  		tce_iommu_free_table(container, tbl);
  	}
  

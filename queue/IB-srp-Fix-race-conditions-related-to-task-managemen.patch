@@ -1,4 +1,4 @@
-From 0a6fdbdeb1c25e31763c1fb333fa2723a7d2aba6 Mon Sep 17 00:00:00 2001
+From 416d997d126d88ed36c43ec47ff69abefd710ecc Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bart.vanassche@sandisk.com>
 Date: Tue, 14 Feb 2017 10:56:31 -0800
 Subject: [PATCH] IB/srp: Fix race conditions related to task management
@@ -39,12 +39,13 @@ Cc: Laurence Oberman <loberman@redhat.com>
 Cc: Steve Feeley <Steve.Feeley@sandisk.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/srp/ib_srp.c b/drivers/infiniband/ulp/srp/ib_srp.c
-index a49289f600b1..d9b57f5958b5 100644
+index 3f02ffcc155e..e63840fb534d 100644
 --- a/drivers/infiniband/ulp/srp/ib_srp.c
 +++ b/drivers/infiniband/ulp/srp/ib_srp.c
-@@ -1884,12 +1884,17 @@ static void srp_process_rsp(struct srp_rdma_ch *ch, struct srp_rsp *rsp)
+@@ -1869,12 +1869,17 @@ static void srp_process_rsp(struct srp_rdma_ch *ch, struct srp_rsp *rsp)
  	if (unlikely(rsp->tag & SRP_TAG_TSK_MGMT)) {
  		spin_lock_irqsave(&ch->lock, flags);
  		ch->req_lim += be32_to_cpu(rsp->req_lim_delta);
@@ -67,7 +68,7 @@ index a49289f600b1..d9b57f5958b5 100644
  	} else {
  		scmnd = scsi_host_find_tag(target->scsi_host, rsp->tag);
  		if (scmnd && scmnd->host_scribble) {
-@@ -2528,19 +2533,18 @@ srp_change_queue_depth(struct scsi_device *sdev, int qdepth)
+@@ -2513,19 +2518,18 @@ srp_change_queue_depth(struct scsi_device *sdev, int qdepth)
  }
  
  static int srp_send_tsk_mgmt(struct srp_rdma_ch *ch, u64 req_tag, u64 lun,
@@ -89,7 +90,7 @@ index a49289f600b1..d9b57f5958b5 100644
  	/*
  	 * Lock the rport mutex to avoid that srp_create_ch_ib() is
  	 * invoked while a task management function is being sent.
-@@ -2563,10 +2567,16 @@ static int srp_send_tsk_mgmt(struct srp_rdma_ch *ch, u64 req_tag, u64 lun,
+@@ -2548,10 +2552,16 @@ static int srp_send_tsk_mgmt(struct srp_rdma_ch *ch, u64 req_tag, u64 lun,
  
  	tsk_mgmt->opcode 	= SRP_TSK_MGMT;
  	int_to_scsilun(lun, &tsk_mgmt->lun);
@@ -107,7 +108,7 @@ index a49289f600b1..d9b57f5958b5 100644
  	ib_dma_sync_single_for_device(dev, iu->dma, sizeof *tsk_mgmt,
  				      DMA_TO_DEVICE);
  	if (srp_post_send(ch, iu, sizeof(*tsk_mgmt))) {
-@@ -2575,13 +2585,15 @@ static int srp_send_tsk_mgmt(struct srp_rdma_ch *ch, u64 req_tag, u64 lun,
+@@ -2560,13 +2570,15 @@ static int srp_send_tsk_mgmt(struct srp_rdma_ch *ch, u64 req_tag, u64 lun,
  
  		return -1;
  	}
@@ -127,7 +128,7 @@ index a49289f600b1..d9b57f5958b5 100644
  }
  
  static int srp_abort(struct scsi_cmnd *scmnd)
-@@ -2607,7 +2619,7 @@ static int srp_abort(struct scsi_cmnd *scmnd)
+@@ -2592,7 +2604,7 @@ static int srp_abort(struct scsi_cmnd *scmnd)
  	shost_printk(KERN_ERR, target->scsi_host,
  		     "Sending SRP abort for tag %#x\n", tag);
  	if (srp_send_tsk_mgmt(ch, tag, scmnd->device->lun,
@@ -136,7 +137,7 @@ index a49289f600b1..d9b57f5958b5 100644
  		ret = SUCCESS;
  	else if (target->rport->state == SRP_RPORT_LOST)
  		ret = FAST_IO_FAIL;
-@@ -2625,14 +2637,15 @@ static int srp_reset_device(struct scsi_cmnd *scmnd)
+@@ -2610,14 +2622,15 @@ static int srp_reset_device(struct scsi_cmnd *scmnd)
  	struct srp_target_port *target = host_to_target(scmnd->device->host);
  	struct srp_rdma_ch *ch;
  	int i;
@@ -155,10 +156,10 @@ index a49289f600b1..d9b57f5958b5 100644
  
  	for (i = 0; i < target->ch_count; i++) {
 diff --git a/drivers/infiniband/ulp/srp/ib_srp.h b/drivers/infiniband/ulp/srp/ib_srp.h
-index 21c69695f9d4..32ed40db3ca2 100644
+index 26bb9b0a7a63..71a4c355e447 100644
 --- a/drivers/infiniband/ulp/srp/ib_srp.h
 +++ b/drivers/infiniband/ulp/srp/ib_srp.h
-@@ -163,6 +163,7 @@ struct srp_rdma_ch {
+@@ -164,6 +164,7 @@ struct srp_rdma_ch {
  	int			max_ti_iu_len;
  	int			comp_vector;
  

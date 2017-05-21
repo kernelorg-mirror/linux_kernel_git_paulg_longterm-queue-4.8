@@ -1,4 +1,4 @@
-From 77759137248f34864a8f7a58bbcebfcf1047504a Mon Sep 17 00:00:00 2001
+From 31fdf79cb726a21059f59bb9289c0ee1e3698894 Mon Sep 17 00:00:00 2001
 From: Peter Oberparleiter <oberpar@linux.vnet.ibm.com>
 Date: Mon, 20 Feb 2017 14:52:58 +0100
 Subject: [PATCH] s390/chsc: Add exception handler for CHSC instruction
@@ -14,6 +14,7 @@ Signed-off-by: Peter Oberparleiter <oberpar@linux.vnet.ibm.com>
 Reviewed-by: Sebastian Ott <sebott@linux.vnet.ibm.com>
 Reviewed-by: Cornelia Huck <cornelia.huck@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/cio/ioasm.c b/drivers/s390/cio/ioasm.c
 index 8225da619014..4182f60124da 100644

@@ -1,4 +1,4 @@
-From 179551141072b328096788ff9341458f6932d4c5 Mon Sep 17 00:00:00 2001
+From 8a8c679bfb3f549ad9ea821a22133971efb7621d Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Tue, 7 Feb 2017 12:49:55 +0000
 Subject: [PATCH] drm: Cancel drm_fb_helper_dirty_work on unload

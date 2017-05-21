@@ -1,4 +1,4 @@
-From de46e56653de7b3b54baa625bd582635008b8d05 Mon Sep 17 00:00:00 2001
+From 863b6850d8e8428e5fd5a21ef02609d6254439d3 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 7 Mar 2017 16:11:04 +0100
 Subject: [PATCH] USB: iowarrior: fix NULL-deref in write
@@ -13,12 +13,13 @@ Fixes: 946b960d13c1 ("USB: add driver for iowarrior devices.")
 Cc: stable <stable@vger.kernel.org>     # 2.6.21
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/misc/iowarrior.c b/drivers/usb/misc/iowarrior.c
-index 3ad058cbe6ca..37c63cb39714 100644
+index e4d17878743e..775690bed4c0 100644
 --- a/drivers/usb/misc/iowarrior.c
 +++ b/drivers/usb/misc/iowarrior.c
-@@ -798,6 +798,14 @@ static int iowarrior_probe(struct usb_interface *interface,
+@@ -804,6 +804,14 @@ static int iowarrior_probe(struct usb_interface *interface,
  		goto error;
  	}
  

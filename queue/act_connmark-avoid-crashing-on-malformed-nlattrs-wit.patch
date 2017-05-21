@@ -1,4 +1,4 @@
-From 52491c7607c5527138095edf44c53169dc1ddb82 Mon Sep 17 00:00:00 2001
+From 8538e7c3f5abf45261e86cf6988ec227c4dc92a3 Mon Sep 17 00:00:00 2001
 From: Etienne Noss <etienne.noss@wifirst.fr>
 Date: Fri, 10 Mar 2017 16:55:32 +0100
 Subject: [PATCH] act_connmark: avoid crashing on malformed nlattrs with null
@@ -39,9 +39,10 @@ Signed-off-by: Étienne Noss <etienne.noss@wifirst.fr>
 Signed-off-by: Victorien Molle <victorien.molle@wifirst.fr>
 Acked-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sched/act_connmark.c b/net/sched/act_connmark.c
-index ab8062909962..f9bb43c25697 100644
+index eae07a2e774d..1191179c0341 100644
 --- a/net/sched/act_connmark.c
 +++ b/net/sched/act_connmark.c
 @@ -113,6 +113,9 @@ static int tcf_connmark_init(struct net *net, struct nlattr *nla,

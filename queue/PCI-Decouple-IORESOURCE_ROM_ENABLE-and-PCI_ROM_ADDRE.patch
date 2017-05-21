@@ -1,4 +1,4 @@
-From 7a6d312b50e63f598f5b5914c4fd21878ac2b595 Mon Sep 17 00:00:00 2001
+From 2151cf8cd2948e417278ee80babf2fef106e8728 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Mon, 28 Nov 2016 17:21:02 -0600
 Subject: [PATCH] PCI: Decouple IORESOURCE_ROM_ENABLE and
@@ -13,9 +13,10 @@ IORESOURCE_ROM_ENABLE is a corresponding bit in struct resource flags.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Gavin Shan <gwshan@linux.vnet.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index ab002671fa60..cf7670e81979 100644
+index 91699dbca446..6d7bab5c3c6f 100644
 --- a/drivers/pci/probe.c
 +++ b/drivers/pci/probe.c
 @@ -227,7 +227,8 @@ int __pci_read_base(struct pci_dev *dev, enum pci_bar_type type,

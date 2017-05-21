@@ -1,4 +1,4 @@
-From da8fd820f389a0e29080b14c61bf5cf1d8ef5ca1 Mon Sep 17 00:00:00 2001
+From bb2d10be5c2c1a681a0215e5623754ff8cef2f17 Mon Sep 17 00:00:00 2001
 From: Heiko Carstens <heiko.carstens@de.ibm.com>
 Date: Sat, 4 Feb 2017 11:40:36 +0100
 Subject: [PATCH] s390: make setup_randomness work
@@ -18,12 +18,13 @@ To fix this use memblock_alloc and memblock_free instead.
 Fixes: bcfcbb6bae64 ("s390: add system information as device randomness")
 Signed-off-by: Heiko Carstens <heiko.carstens@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/setup.c b/arch/s390/kernel/setup.c
-index 1a3388c32a83..aaef71ff7ab7 100644
+index d027f2eb3559..d2bc8fa8b4e6 100644
 --- a/arch/s390/kernel/setup.c
 +++ b/arch/s390/kernel/setup.c
-@@ -822,10 +822,10 @@ static void __init setup_randomness(void)
+@@ -819,10 +819,10 @@ static void __init setup_randomness(void)
  {
  	struct sysinfo_3_2_2 *vmms;
  

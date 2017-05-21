@@ -1,4 +1,4 @@
-From 5bc8c230e2a993b49244f9457499f17283da9ec7 Mon Sep 17 00:00:00 2001
+From 94fa0ea817e76f78aabf1fb0a0fbca91aea87bba Mon Sep 17 00:00:00 2001
 From: Todd Fujinaka <todd.fujinaka@intel.com>
 Date: Mon, 28 Nov 2016 09:09:57 -0800
 Subject: [PATCH] igb: add i211 to i210 PHY workaround
@@ -11,6 +11,7 @@ forget i211 for any i210 workarounds.
 Signed-off-by: Todd Fujinaka <todd.fujinaka@intel.com>
 Tested-by: Aaron Brown <aaron.f.brown@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/igb/e1000_phy.c b/drivers/net/ethernet/intel/igb/e1000_phy.c
 index 569ee25642b4..2788a5409023 100644

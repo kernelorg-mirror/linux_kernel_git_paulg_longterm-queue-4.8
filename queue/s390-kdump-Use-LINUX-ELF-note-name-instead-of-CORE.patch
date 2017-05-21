@@ -1,4 +1,4 @@
-From a4a81d8eebdc1d209d034f62a082a5131e4242b5 Mon Sep 17 00:00:00 2001
+From 4f8264586bafb7c7846f0f026edde809b2f603e3 Mon Sep 17 00:00:00 2001
 From: Michael Holzheu <holzheu@linux.vnet.ibm.com>
 Date: Tue, 7 Feb 2017 18:09:14 +0100
 Subject: [PATCH] s390/kdump: Use "LINUX" ELF note name instead of "CORE"
@@ -23,12 +23,13 @@ Reported-by: Philipp Rudo <prudo@linux.vnet.ibm.com>
 Reviewed-by: Philipp Rudo <prudo@linux.vnet.ibm.com>
 Signed-off-by: Michael Holzheu <holzheu@linux.vnet.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/crash_dump.c b/arch/s390/kernel/crash_dump.c
-index f9293bfefb7f..408b4f4fda0f 100644
+index 29df8484282b..e2fef619f289 100644
 --- a/arch/s390/kernel/crash_dump.c
 +++ b/arch/s390/kernel/crash_dump.c
-@@ -329,7 +329,11 @@ static void *nt_init_name(void *buf, Elf64_Word type, void *desc, int d_len,
+@@ -331,7 +331,11 @@ static void *nt_init_name(void *buf, Elf64_Word type, void *desc, int d_len,
  
  static inline void *nt_init(void *buf, Elf64_Word type, void *desc, int d_len)
  {

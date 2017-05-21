@@ -1,4 +1,4 @@
-From 449809a66c1d0b1563dee84493e14bf3104d2d7e Mon Sep 17 00:00:00 2001
+From 078e6a38c4b3c252e28bf42e67ffa8e080c40e08 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 1 Mar 2017 08:39:49 -0800
 Subject: [PATCH] tcp/dccp: block BH for SYN processing
@@ -149,6 +149,7 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Acked-by: Soheil Hassas Yeganeh <soheil@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/dccp/input.c b/net/dccp/input.c
 index 8fedc2d49770..4a05d7876850 100644
@@ -179,10 +180,10 @@ index 8fedc2d49770..4a05d7876850 100644
  			consume_skb(skb);
  			return 0;
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 2c0ff327b6df..39c393cc0fd3 100644
+index a756b8749a26..fe182835cd9c 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -5886,9 +5886,15 @@ int tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+@@ -5831,9 +5831,15 @@ int tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
  		if (th->syn) {
  			if (th->fin)
  				goto discard;

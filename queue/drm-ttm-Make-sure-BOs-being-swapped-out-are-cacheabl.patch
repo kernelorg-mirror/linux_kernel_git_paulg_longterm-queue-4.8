@@ -1,4 +1,4 @@
-From 239ac65fa5ffab71adf66e642750f940e7241d99 Mon Sep 17 00:00:00 2001
+From aae478a69336a0db7a6dba444e71f5b387ecb94f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Michel=20D=C3=A4nzer?= <michel.daenzer@amd.com>
 Date: Wed, 25 Jan 2017 17:21:31 +0900
 Subject: [PATCH] drm/ttm: Make sure BOs being swapped out are cacheable
@@ -22,12 +22,13 @@ Reviewed-by: Thomas Hellstrom <thellstrom@vmware.com>
 Reviewed-by: Christian König <christian.koenig@amd.com>.
 Reviewed-by: Sinclair Yeh <syeh@vmware.com>
 Signed-off-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
-index d5063618efa7..86e3b233b722 100644
+index 42c074a9c955..6fb7c010320e 100644
 --- a/drivers/gpu/drm/ttm/ttm_bo.c
 +++ b/drivers/gpu/drm/ttm/ttm_bo.c
-@@ -1670,7 +1670,6 @@ static int ttm_bo_swapout(struct ttm_mem_shrink *shrink)
+@@ -1656,7 +1656,6 @@ static int ttm_bo_swapout(struct ttm_mem_shrink *shrink)
  	struct ttm_buffer_object *bo;
  	int ret = -EBUSY;
  	int put_count;
@@ -35,7 +36,7 @@ index d5063618efa7..86e3b233b722 100644
  
  	spin_lock(&glob->lru_lock);
  	list_for_each_entry(bo, &glob->swap_lru, swap) {
-@@ -1701,7 +1700,8 @@ static int ttm_bo_swapout(struct ttm_mem_shrink *shrink)
+@@ -1687,7 +1686,8 @@ static int ttm_bo_swapout(struct ttm_mem_shrink *shrink)
  	 * Move to system cached
  	 */
  

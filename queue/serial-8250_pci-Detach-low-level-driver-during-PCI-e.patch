@@ -1,4 +1,4 @@
-From f209fa03fc9d131b3108c2e4936181eabab87416 Mon Sep 17 00:00:00 2001
+From 857896fe6c13b000d0753fd92e5faf11872925a8 Mon Sep 17 00:00:00 2001
 From: Gabriel Krisman Bertazi <krisman@linux.vnet.ibm.com>
 Date: Mon, 28 Nov 2016 19:34:42 -0200
 Subject: [PATCH] serial: 8250_pci: Detach low-level driver during PCI error
@@ -27,12 +27,13 @@ this one over one year ago.
 
 Signed-off-by: Gabriel Krisman Bertazi <krisman@linux.vnet.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/8250/8250_pci.c b/drivers/tty/serial/8250/8250_pci.c
-index 5aeabf732d74..aa0166b6d450 100644
+index 67a1d5589692..6b5f3b13cbac 100644
 --- a/drivers/tty/serial/8250/8250_pci.c
 +++ b/drivers/tty/serial/8250/8250_pci.c
-@@ -52,6 +52,7 @@ struct serial_private {
+@@ -56,6 +56,7 @@ struct serial_private {
  	struct pci_dev		*dev;
  	unsigned int		nr;
  	struct pci_serial_quirk	*quirk;
@@ -40,7 +41,7 @@ index 5aeabf732d74..aa0166b6d450 100644
  	int			line[0];
  };
  
-@@ -3896,6 +3897,7 @@ pciserial_init_ports(struct pci_dev *dev, const struct pciserial_board *board)
+@@ -4064,6 +4065,7 @@ pciserial_init_ports(struct pci_dev *dev, const struct pciserial_board *board)
  		}
  	}
  	priv->nr = i;
@@ -48,7 +49,7 @@ index 5aeabf732d74..aa0166b6d450 100644
  	return priv;
  
  err_deinit:
-@@ -3906,7 +3908,7 @@ err_out:
+@@ -4074,7 +4076,7 @@ err_out:
  }
  EXPORT_SYMBOL_GPL(pciserial_init_ports);
  
@@ -57,7 +58,7 @@ index 5aeabf732d74..aa0166b6d450 100644
  {
  	struct pci_serial_quirk *quirk;
  	int i;
-@@ -3920,7 +3922,11 @@ void pciserial_remove_ports(struct serial_private *priv)
+@@ -4088,7 +4090,11 @@ void pciserial_remove_ports(struct serial_private *priv)
  	quirk = find_quirk(priv->dev);
  	if (quirk->exit)
  		quirk->exit(priv->dev);
@@ -69,7 +70,7 @@ index 5aeabf732d74..aa0166b6d450 100644
  	kfree(priv);
  }
  EXPORT_SYMBOL_GPL(pciserial_remove_ports);
-@@ -5611,7 +5617,7 @@ static pci_ers_result_t serial8250_io_error_detected(struct pci_dev *dev,
+@@ -5816,7 +5822,7 @@ static pci_ers_result_t serial8250_io_error_detected(struct pci_dev *dev,
  		return PCI_ERS_RESULT_DISCONNECT;
  
  	if (priv)
@@ -78,7 +79,7 @@ index 5aeabf732d74..aa0166b6d450 100644
  
  	pci_disable_device(dev);
  
-@@ -5636,9 +5642,18 @@ static pci_ers_result_t serial8250_io_slot_reset(struct pci_dev *dev)
+@@ -5841,9 +5847,18 @@ static pci_ers_result_t serial8250_io_slot_reset(struct pci_dev *dev)
  static void serial8250_io_resume(struct pci_dev *dev)
  {
  	struct serial_private *priv = pci_get_drvdata(dev);

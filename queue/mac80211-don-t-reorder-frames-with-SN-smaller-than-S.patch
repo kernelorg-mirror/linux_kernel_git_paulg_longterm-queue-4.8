@@ -1,4 +1,4 @@
-From b7540d8f25c8034de7e4163fc23ac457bf057731 Mon Sep 17 00:00:00 2001
+From b47209ec3af48f9c6172e3b535b79ecae76a7d79 Mon Sep 17 00:00:00 2001
 From: Sara Sharon <sara.sharon@intel.com>
 Date: Mon, 6 Feb 2017 15:28:42 +0200
 Subject: [PATCH] mac80211: don't reorder frames with SN smaller than SSN
@@ -14,12 +14,13 @@ head SN of the reorder buffer is set to the SSN, which is bigger.
 Cc: stable@vger.kernel.org
 Signed-off-by: Sara Sharon <sara.sharon@intel.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/agg-rx.c b/net/mac80211/agg-rx.c
-index 3b5fd4188f2a..58ad23a44109 100644
+index d309e26a8ec4..466f41a07927 100644
 --- a/net/mac80211/agg-rx.c
 +++ b/net/mac80211/agg-rx.c
-@@ -398,6 +398,7 @@ void __ieee80211_start_rx_ba_session(struct sta_info *sta,
+@@ -395,6 +395,7 @@ void __ieee80211_start_rx_ba_session(struct sta_info *sta,
  	tid_agg_rx->timeout = timeout;
  	tid_agg_rx->stored_mpdu_num = 0;
  	tid_agg_rx->auto_seq = auto_seq;
@@ -28,7 +29,7 @@ index 3b5fd4188f2a..58ad23a44109 100644
  	status = WLAN_STATUS_SUCCESS;
  
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index a8443d8bc233..28cc494a774d 100644
+index 1474882187a6..111d002d18fc 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
 @@ -4,7 +4,7 @@
@@ -40,7 +41,7 @@ index a8443d8bc233..28cc494a774d 100644
   *
   * This program is free software; you can redistribute it and/or modify
   * it under the terms of the GNU General Public License version 2 as
-@@ -1034,6 +1034,18 @@ static bool ieee80211_sta_manage_reorder_buf(struct ieee80211_sub_if_data *sdata
+@@ -984,6 +984,18 @@ static bool ieee80211_sta_manage_reorder_buf(struct ieee80211_sub_if_data *sdata
  	buf_size = tid_agg_rx->buf_size;
  	head_seq_num = tid_agg_rx->head_seq_num;
  
@@ -60,7 +61,7 @@ index a8443d8bc233..28cc494a774d 100644
  	if (ieee80211_sn_less(mpdu_seq_num, head_seq_num)) {
  		dev_kfree_skb(skb);
 diff --git a/net/mac80211/sta_info.h b/net/mac80211/sta_info.h
-index dd06ef0b8861..15599c70a38f 100644
+index 01708c85ec3c..ac3a2841dcee 100644
 --- a/net/mac80211/sta_info.h
 +++ b/net/mac80211/sta_info.h
 @@ -189,6 +189,7 @@ struct tid_ampdu_tx {

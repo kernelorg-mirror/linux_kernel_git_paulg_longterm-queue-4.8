@@ -1,4 +1,4 @@
-From e1e8a9624f7ba8ead4f056ff558ed070e86fa747 Mon Sep 17 00:00:00 2001
+From 09566f38ebe6ba634beb7a03d97f3f0755cb874b Mon Sep 17 00:00:00 2001
 From: Janosch Frank <frankja@linux.vnet.ibm.com>
 Date: Thu, 2 Feb 2017 16:39:31 +0100
 Subject: [PATCH] KVM: s390: Disable dirty log retrieval for UCONTROL guests
@@ -22,12 +22,13 @@ Signed-off-by: Janosch Frank <frankja@linux.vnet.ibm.com>
 Reported-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Reviewed-by: Cornelia Huck <cornelia.huck@de.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kvm/kvm-s390.c b/arch/s390/kvm/kvm-s390.c
-index dabd3b15bf11..502de74ea984 100644
+index 31fc6408b374..080d210f2788 100644
 --- a/arch/s390/kvm/kvm-s390.c
 +++ b/arch/s390/kvm/kvm-s390.c
-@@ -442,6 +442,9 @@ int kvm_vm_ioctl_get_dirty_log(struct kvm *kvm,
+@@ -432,6 +432,9 @@ int kvm_vm_ioctl_get_dirty_log(struct kvm *kvm,
  	struct kvm_memory_slot *memslot;
  	int is_dirty = 0;
  

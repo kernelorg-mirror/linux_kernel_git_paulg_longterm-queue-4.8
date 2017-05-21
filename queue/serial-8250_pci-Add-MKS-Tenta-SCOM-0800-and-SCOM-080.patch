@@ -1,4 +1,4 @@
-From 1c9c858e2ff8ae8024a3d75d2ed080063af43754 Mon Sep 17 00:00:00 2001
+From 3de33fde6d369bb33620c363e8a4b3e6b2b8f004 Mon Sep 17 00:00:00 2001
 From: Ian Abbott <abbotti@mev.co.uk>
 Date: Fri, 3 Feb 2017 20:25:00 +0000
 Subject: [PATCH] serial: 8250_pci: Add MKS Tenta SCOM-0800 and SCOM-0801 cards
@@ -16,12 +16,13 @@ non-standard oscillator frequency of 20 MHz (base_baud = 1250000).
 Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/8250/8250_pci.c b/drivers/tty/serial/8250/8250_pci.c
-index 3eb638c35ba1..0b63109d8750 100644
+index bc51b32b2774..67a1d5589692 100644
 --- a/drivers/tty/serial/8250/8250_pci.c
 +++ b/drivers/tty/serial/8250/8250_pci.c
-@@ -2577,6 +2577,8 @@ enum pci_board_num_t {
+@@ -2876,6 +2876,8 @@ enum pci_board_num_t {
  	pbn_b0_4_1152000_200,
  	pbn_b0_8_1152000_200,
  
@@ -30,7 +31,7 @@ index 3eb638c35ba1..0b63109d8750 100644
  	pbn_b0_2_1843200,
  	pbn_b0_4_1843200,
  
-@@ -2799,6 +2801,13 @@ static struct pciserial_board pci_boards[] = {
+@@ -3109,6 +3111,13 @@ static struct pciserial_board pci_boards[] = {
  		.uart_offset	= 0x200,
  	},
  
@@ -44,7 +45,7 @@ index 3eb638c35ba1..0b63109d8750 100644
  	[pbn_b0_2_1843200] = {
  		.flags		= FL_BASE0,
  		.num_ports	= 2,
-@@ -5264,6 +5273,10 @@ static struct pci_device_id serial_pci_tbl[] = {
+@@ -5775,6 +5784,10 @@ static struct pci_device_id serial_pci_tbl[] = {
  	{ PCI_DEVICE(0x1c29, 0x1108), .driver_data = pbn_fintek_8 },
  	{ PCI_DEVICE(0x1c29, 0x1112), .driver_data = pbn_fintek_12 },
  

@@ -1,4 +1,4 @@
-From fb94a687d96c570d46332a4a890f1dcb7310e643 Mon Sep 17 00:00:00 2001
+From 8132f8807662a16813fbf6f5e3bf298a02ba0430 Mon Sep 17 00:00:00 2001
 From: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Date: Fri, 24 Feb 2017 07:43:51 +0100
 Subject: [PATCH] s390: TASK_SIZE for kernel threads
@@ -13,12 +13,13 @@ thread and data pointing to kernel space.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/include/asm/processor.h b/arch/s390/include/asm/processor.h
-index c57c5c2f2484..e4988710aa86 100644
+index 602af692efdc..6bcbbece082b 100644
 --- a/arch/s390/include/asm/processor.h
 +++ b/arch/s390/include/asm/processor.h
-@@ -91,7 +91,8 @@ extern void execve_tail(void);
+@@ -89,7 +89,8 @@ extern void execve_tail(void);
   * User space process size: 2GB for 31 bit, 4TB or 8PT for 64 bit.
   */
  

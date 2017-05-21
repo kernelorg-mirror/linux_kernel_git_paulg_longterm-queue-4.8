@@ -1,4 +1,4 @@
-From 0a0007f28304cb9fc87809c86abb80ec71317f20 Mon Sep 17 00:00:00 2001
+From efeea55ebe3ae1bf068d6975d612ba5666be2e44 Mon Sep 17 00:00:00 2001
 From: Feras Daoud <ferasda@mellanox.com>
 Date: Wed, 28 Dec 2016 14:47:23 +0200
 Subject: [PATCH] IB/ipoib: Fix deadlock between rmmod and set_mode
@@ -58,12 +58,13 @@ Signed-off-by: Feras Daoud <ferasda@mellanox.com>
 Signed-off-by: Erez Shitrit <erezsh@mellanox.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/ipoib/ipoib_cm.c b/drivers/infiniband/ulp/ipoib/ipoib_cm.c
-index 096c4f6fbd65..1c7a9a16efc7 100644
+index 81a8080c18b3..0616a65f0d78 100644
 --- a/drivers/infiniband/ulp/ipoib/ipoib_cm.c
 +++ b/drivers/infiniband/ulp/ipoib/ipoib_cm.c
-@@ -1507,12 +1507,14 @@ static ssize_t set_mode(struct device *d, struct device_attribute *attr,
+@@ -1511,12 +1511,14 @@ static ssize_t set_mode(struct device *d, struct device_attribute *attr,
  
  	ret = ipoib_set_mode(dev, buf);
  
@@ -84,10 +85,10 @@ index 096c4f6fbd65..1c7a9a16efc7 100644
  
  static DEVICE_ATTR(mode, S_IWUSR | S_IRUGO, show_mode, set_mode);
 diff --git a/drivers/infiniband/ulp/ipoib/ipoib_main.c b/drivers/infiniband/ulp/ipoib/ipoib_main.c
-index cbd06a882a60..045f844d7f4a 100644
+index 823a528ef4eb..8ca4df70c418 100644
 --- a/drivers/infiniband/ulp/ipoib/ipoib_main.c
 +++ b/drivers/infiniband/ulp/ipoib/ipoib_main.c
-@@ -492,8 +492,7 @@ int ipoib_set_mode(struct net_device *dev, const char *buf)
+@@ -468,8 +468,7 @@ int ipoib_set_mode(struct net_device *dev, const char *buf)
  		priv->tx_wr.wr.send_flags &= ~IB_SEND_IP_CSUM;
  
  		ipoib_flush_paths(dev);
@@ -97,7 +98,7 @@ index cbd06a882a60..045f844d7f4a 100644
  	}
  
  	if (!strcmp(buf, "datagram\n")) {
-@@ -502,8 +501,7 @@ int ipoib_set_mode(struct net_device *dev, const char *buf)
+@@ -478,8 +477,7 @@ int ipoib_set_mode(struct net_device *dev, const char *buf)
  		dev_set_mtu(dev, min(priv->mcast_mtu, dev->mtu));
  		rtnl_unlock();
  		ipoib_flush_paths(dev);

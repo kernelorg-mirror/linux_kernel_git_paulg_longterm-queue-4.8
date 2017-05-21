@@ -1,4 +1,4 @@
-From 25cdb64510644f3e854d502d69c73f21c6df88a9 Mon Sep 17 00:00:00 2001
+From ad0eb9ac8a859ca2f02fdd4767b9ca0712ed4277 Mon Sep 17 00:00:00 2001
 From: Mauricio Faria de Oliveira <mauricfo@linux.vnet.ibm.com>
 Date: Thu, 15 Dec 2016 11:48:18 -0600
 Subject: [PATCH] block: allow WRITE_SAME commands with the SG_IO ioctl
@@ -57,6 +57,7 @@ Signed-off-by: Brahadambal Srinivasan <latha@linux.vnet.ibm.com>
 Reported-by: Manjunatha H R <manjuhr1@in.ibm.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Jens Axboe <axboe@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/scsi_ioctl.c b/block/scsi_ioctl.c
 index 0774799942e0..c6fee7437be4 100644

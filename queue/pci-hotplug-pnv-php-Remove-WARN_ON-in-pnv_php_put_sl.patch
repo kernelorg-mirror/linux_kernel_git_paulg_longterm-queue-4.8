@@ -1,4 +1,4 @@
-From 36c7c9da40c408a71e5e6bfe12e57dcf549a296d Mon Sep 17 00:00:00 2001
+From a57c28c18d89d1e04598342e2562dd99692407a3 Mon Sep 17 00:00:00 2001
 From: Gavin Shan <gwshan@linux.vnet.ibm.com>
 Date: Thu, 16 Feb 2017 10:22:32 +1100
 Subject: [PATCH] pci/hotplug/pnv-php: Remove WARN_ON() in pnv_php_put_slot()
@@ -26,12 +26,13 @@ Signed-off-by: Gavin Shan <gwshan@linux.vnet.ibm.com>
 Reviewed-by: Andrew Donnellan <andrew.donnellan@au1.ibm.com>
 Tested-by: Vaibhav Jain <vaibhav@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/hotplug/pnv_php.c b/drivers/pci/hotplug/pnv_php.c
-index 63cd9f354b79..da1bbf3eda55 100644
+index e6245b03f0a1..4308690b2ff3 100644
 --- a/drivers/pci/hotplug/pnv_php.c
 +++ b/drivers/pci/hotplug/pnv_php.c
-@@ -76,7 +76,7 @@ static void pnv_php_free_slot(struct kref *kref)
+@@ -42,7 +42,7 @@ static void pnv_php_free_slot(struct kref *kref)
  static inline void pnv_php_put_slot(struct pnv_php_slot *php_slot)
  {
  

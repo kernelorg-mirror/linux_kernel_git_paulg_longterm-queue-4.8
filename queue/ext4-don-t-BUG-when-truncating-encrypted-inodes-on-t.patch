@@ -1,4 +1,4 @@
-From 0d06863f903ac5f4f6efb0273079d27de3e53a28 Mon Sep 17 00:00:00 2001
+From 7cd7b1d4a6eca08bfdc6752671771a7c03e1e77c Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Tue, 14 Feb 2017 11:31:15 -0500
 Subject: [PATCH] ext4: don't BUG when truncating encrypted inodes on the
@@ -77,12 +77,13 @@ encrypted inodes).
 Addresses-Google-Bug: #35209576
 
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index bc282f9d0969..f622d4a577e3 100644
+index 00ece902a3ff..b99d1335eb26 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -3944,6 +3944,10 @@ static int ext4_block_truncate_page(handle_t *handle,
+@@ -3828,6 +3828,10 @@ static int ext4_block_truncate_page(handle_t *handle,
  	unsigned blocksize;
  	struct inode *inode = mapping->host;
  

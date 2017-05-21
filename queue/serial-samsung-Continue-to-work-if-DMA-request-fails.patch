@@ -1,4 +1,4 @@
-From f98c7bce570bdbe344b74ff5daa7dfeef3f22929 Mon Sep 17 00:00:00 2001
+From 772cc073ee28844cc20a48fe0f538b5aee8788bb Mon Sep 17 00:00:00 2001
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Date: Sat, 25 Feb 2017 18:36:44 +0200
 Subject: [PATCH] serial: samsung: Continue to work if DMA request fails
@@ -26,12 +26,13 @@ Fixes: 62c37eedb74c ("serial: samsung: add dma reqest/release functions")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/samsung.c b/drivers/tty/serial/samsung.c
-index b4f86c219db1..7a17aedbf902 100644
+index ae2095a66708..1ca103c9ddef 100644
 --- a/drivers/tty/serial/samsung.c
 +++ b/drivers/tty/serial/samsung.c
-@@ -1031,8 +1031,10 @@ static int s3c64xx_serial_startup(struct uart_port *port)
+@@ -1036,8 +1036,10 @@ static int s3c64xx_serial_startup(struct uart_port *port)
  	if (ourport->dma) {
  		ret = s3c24xx_serial_request_dma(ourport);
  		if (ret < 0) {

@@ -1,4 +1,4 @@
-From a9e9200d8661c1a0be8c39f93deb383dc940de35 Mon Sep 17 00:00:00 2001
+From 321e3f5d8dc609a264238e6ba9b3692a7c060cfb Mon Sep 17 00:00:00 2001
 From: Matt Chen <matt.chen@intel.com>
 Date: Sun, 22 Jan 2017 02:16:58 +0800
 Subject: [PATCH] mac80211: flush delayed work when entering suspend
@@ -19,9 +19,10 @@ in a delayed_work during suspend. Add a flush_delayed_work to fix it.
 Cc: stable@vger.kernel.org
 Signed-off-by: Matt Chen <matt.chen@intel.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/pm.c b/net/mac80211/pm.c
-index 28a3a0957c9e..76a8bcd8ef11 100644
+index 00a43a70e1fc..0402fa45b343 100644
 --- a/net/mac80211/pm.c
 +++ b/net/mac80211/pm.c
 @@ -168,6 +168,7 @@ int __ieee80211_suspend(struct ieee80211_hw *hw, struct cfg80211_wowlan *wowlan)

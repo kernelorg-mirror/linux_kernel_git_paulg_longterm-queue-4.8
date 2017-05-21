@@ -1,4 +1,4 @@
-From 3856081eede297b617560b85e948cfb00bb395ec Mon Sep 17 00:00:00 2001
+From 2c201b886317451b3d5fc1b01547f9c46720e4c4 Mon Sep 17 00:00:00 2001
 From: "Y.C. Chen" <yc_chen@aspeedtech.com>
 Date: Thu, 23 Feb 2017 15:52:33 +0800
 Subject: [PATCH] drm/ast: Fix AST2400 POST failure without BMC FW or VBIOS
@@ -15,12 +15,13 @@ Tested-by: Y.C. Chen <yc_chen@aspeedtech.com>
 Acked-by: Joel Stanley <joel@jms.id.au>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ast/ast_post.c b/drivers/gpu/drm/ast/ast_post.c
-index 5331ee1df086..6c5391cb90eb 100644
+index 50836e549867..30672a3df8a9 100644
 --- a/drivers/gpu/drm/ast/ast_post.c
 +++ b/drivers/gpu/drm/ast/ast_post.c
-@@ -1638,12 +1638,44 @@ static void ast_init_dram_2300(struct drm_device *dev)
+@@ -1626,12 +1626,44 @@ static void ast_init_dram_2300(struct drm_device *dev)
  		temp |= 0x73;
  		ast_write32(ast, 0x12008, temp);
  

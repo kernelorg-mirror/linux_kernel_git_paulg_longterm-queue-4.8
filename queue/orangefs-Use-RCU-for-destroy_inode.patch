@@ -1,4 +1,4 @@
-From 0695d7dc1d9f19b82ec2cae24856bddce278cfe6 Mon Sep 17 00:00:00 2001
+From 1db82d5615256b0d90818d8bd1fd28a85a285f17 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 24 Feb 2017 16:43:36 +0100
 Subject: [PATCH] orangefs: Use RCU for destroy_inode
@@ -10,12 +10,13 @@ freeing of inodes must be RCU-delayed on all filesystems
 Cc: stable@vger.kernel.org
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/orangefs/super.c b/fs/orangefs/super.c
-index c48859f16e7b..67c24351a67f 100644
+index b9da9a0281c9..06c716aabcfb 100644
 --- a/fs/orangefs/super.c
 +++ b/fs/orangefs/super.c
-@@ -115,6 +115,13 @@ static struct inode *orangefs_alloc_inode(struct super_block *sb)
+@@ -114,6 +114,13 @@ static struct inode *orangefs_alloc_inode(struct super_block *sb)
  	return &orangefs_inode->vfs_inode;
  }
  
@@ -29,7 +30,7 @@ index c48859f16e7b..67c24351a67f 100644
  static void orangefs_destroy_inode(struct inode *inode)
  {
  	struct orangefs_inode_s *orangefs_inode = ORANGEFS_I(inode);
-@@ -123,7 +130,7 @@ static void orangefs_destroy_inode(struct inode *inode)
+@@ -122,7 +129,7 @@ static void orangefs_destroy_inode(struct inode *inode)
  			"%s: deallocated %p destroying inode %pU\n",
  			__func__, orangefs_inode, get_khandle_from_ino(inode));
  

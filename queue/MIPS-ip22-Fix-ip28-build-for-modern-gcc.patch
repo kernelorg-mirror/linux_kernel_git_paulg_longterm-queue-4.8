@@ -1,4 +1,4 @@
-From 23ca9b522383d3b9b7991d8586db30118992af4a Mon Sep 17 00:00:00 2001
+From 08424d146c9f6a9204d4391a2f6a3be51237f1cc Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 17 Jan 2017 16:18:46 +0100
 Subject: [PATCH] MIPS: ip22: Fix ip28 build for modern gcc
@@ -20,6 +20,7 @@ Cc: linux-mips@linux-mips.org
 Cc: linux-kernel@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/15049/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/sgi-ip22/Platform b/arch/mips/sgi-ip22/Platform
 index b7a4b7e04c38..e8f6b3a42a48 100644

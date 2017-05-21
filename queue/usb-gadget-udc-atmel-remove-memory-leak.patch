@@ -1,4 +1,4 @@
-From 32856eea7bf75dfb99b955ada6e147f553a11366 Mon Sep 17 00:00:00 2001
+From 04fa9ccd4952b5f5fcc6dd52ad7526d92b44c5c3 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Date: Wed, 11 Jan 2017 13:11:08 +0100
 Subject: [PATCH] usb: gadget: udc: atmel: remove memory leak
@@ -12,9 +12,10 @@ usba_ep so it is freed when the endpoint is.
 
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/atmel_usba_udc.c b/drivers/usb/gadget/udc/atmel_usba_udc.c
-index f3212db9bc37..12c7687216e6 100644
+index 45bc997d0711..a95b3e75f750 100644
 --- a/drivers/usb/gadget/udc/atmel_usba_udc.c
 +++ b/drivers/usb/gadget/udc/atmel_usba_udc.c
 @@ -1978,7 +1978,8 @@ static struct usba_ep * atmel_udc_of_init(struct platform_device *pdev,

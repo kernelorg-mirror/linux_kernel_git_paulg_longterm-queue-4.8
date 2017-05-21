@@ -1,4 +1,4 @@
-From ea58fca1842a5dc410cae4167b01643db971a4e2 Mon Sep 17 00:00:00 2001
+From f7ccff68d86a96a55e386dc413ec2d0871847b56 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Wed, 11 Jan 2017 15:29:50 +0100
 Subject: [PATCH] MIPS: Update ip27_defconfig for SCSI_DH change
@@ -18,9 +18,10 @@ Cc: linux-mips@linux-mips.org
 Cc: linux-kernel@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/15001/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/configs/ip27_defconfig b/arch/mips/configs/ip27_defconfig
-index 2b74aee320a1..18f024967dcd 100644
+index a7979fd22ee3..e582069b44fd 100644
 --- a/arch/mips/configs/ip27_defconfig
 +++ b/arch/mips/configs/ip27_defconfig
 @@ -133,7 +133,7 @@ CONFIG_LIBFC=m

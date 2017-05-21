@@ -1,4 +1,4 @@
-From 79e49503efe53a8c51d8b695bedc8a346c5e4a87 Mon Sep 17 00:00:00 2001
+From 8a07dbd91f5b38a12e47f1a57f34a3cefc1639fd Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Mon, 13 Mar 2017 16:24:28 +0100
 Subject: [PATCH] ipv6: avoid write to a possibly cloned skb
@@ -26,12 +26,13 @@ Cc: Hannes Frederic Sowa <hannes@stressinduktion.org>
 Reported-by: Andreas Karis <akaris@redhat.com>
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index df42096e1f04..58f6288e9ba5 100644
+index 1dfc402d9ad1..02d18d64a565 100644
 --- a/net/ipv6/ip6_output.c
 +++ b/net/ipv6/ip6_output.c
-@@ -768,13 +768,14 @@ slow_path:
+@@ -741,13 +741,14 @@ slow_path:
  	 *	Fragment the datagram.
  	 */
  
@@ -47,7 +48,7 @@ index df42096e1f04..58f6288e9ba5 100644
  		len = left;
  		/* IF: it doesn't fit, use 'mtu' - the data space left */
  		if (len > mtu)
-@@ -819,6 +820,10 @@ slow_path:
+@@ -792,6 +793,10 @@ slow_path:
  		 */
  		skb_copy_from_linear_data(skb, skb_network_header(frag), hlen);
  

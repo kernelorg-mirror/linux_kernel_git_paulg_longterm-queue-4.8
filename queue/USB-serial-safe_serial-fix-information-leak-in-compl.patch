@@ -1,4 +1,4 @@
-From 8c76d7cd520ebffc1ea9ea0850d87a224a50c7f2 Mon Sep 17 00:00:00 2001
+From e37e54513f05d81def171ed2a4c3920c29c79732 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 6 Mar 2017 17:36:41 +0100
 Subject: [PATCH] USB: serial: safe_serial: fix information leak in completion
@@ -15,6 +15,7 @@ user space.
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/safe_serial.c b/drivers/usb/serial/safe_serial.c
 index 93c6c9b08daa..8a069aa154ed 100644

@@ -1,4 +1,4 @@
-From 4920e3cf77347d7d7373552d4839e8d832321313 Mon Sep 17 00:00:00 2001
+From 908479ab1b2d3842bcd436fd28e484292f07f113 Mon Sep 17 00:00:00 2001
 From: Heiko Carstens <heiko.carstens@de.ibm.com>
 Date: Sun, 5 Feb 2017 23:03:18 +0100
 Subject: [PATCH] s390: use correct input data address for setup_randomness
@@ -20,12 +20,13 @@ length.
 Fixes: bcfcbb6bae64 ("s390: add system information as device randomness")
 Signed-off-by: Heiko Carstens <heiko.carstens@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/setup.c b/arch/s390/kernel/setup.c
-index aaef71ff7ab7..f92c78277680 100644
+index d2bc8fa8b4e6..e974e53ab597 100644
 --- a/arch/s390/kernel/setup.c
 +++ b/arch/s390/kernel/setup.c
-@@ -824,7 +824,7 @@ static void __init setup_randomness(void)
+@@ -821,7 +821,7 @@ static void __init setup_randomness(void)
  
  	vmms = (struct sysinfo_3_2_2 *) memblock_alloc(PAGE_SIZE, PAGE_SIZE);
  	if (stsi(vmms, 3, 2, 2) == 0 && vmms->count)

@@ -1,4 +1,4 @@
-From ef947b2529f918d9606533eb9c32b187ed6a5ede Mon Sep 17 00:00:00 2001
+From 84ab6c21113b8ff4fe1ec002d3bd8ccef35fbb90 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Thu, 9 Mar 2017 16:16:42 -0800
 Subject: [PATCH] x86, mm: fix gup_pte_range() vs DAX mappings
@@ -24,9 +24,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/mm/gup.c b/arch/x86/mm/gup.c
-index 99c7805a9693..9d32ee608807 100644
+index b8b6a60b32cf..5421c8e1113c 100644
 --- a/arch/x86/mm/gup.c
 +++ b/arch/x86/mm/gup.c
 @@ -120,6 +120,11 @@ static noinline int gup_pte_range(pmd_t pmd, unsigned long addr,

@@ -1,4 +1,4 @@
-From 2d380889215fe20b8523345649dee0579821800c Mon Sep 17 00:00:00 2001
+From f4ef71028b5707e8d7acca89aaa4bf7a85b685c0 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 31 Jan 2017 17:17:27 +0100
 Subject: [PATCH] USB: serial: digi_acceleport: fix OOB data sanity check
@@ -16,6 +16,7 @@ Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@vger.kernel.org>	# v2.6.30
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/digi_acceleport.c b/drivers/usb/serial/digi_acceleport.c
 index 6a1df9e824ca..3b610f1e3f7c 100644

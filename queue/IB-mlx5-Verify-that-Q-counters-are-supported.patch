@@ -1,4 +1,4 @@
-From 976301d7327640809d0d61c19fa1ba069eea3587 Mon Sep 17 00:00:00 2001
+From 03be4e50d62c97cdf424966190f2643fecfad01a Mon Sep 17 00:00:00 2001
 From: Kamal Heib <kamalh@mellanox.com>
 Date: Wed, 18 Jan 2017 14:10:32 +0200
 Subject: [PATCH] IB/mlx5: Verify that Q counters are supported

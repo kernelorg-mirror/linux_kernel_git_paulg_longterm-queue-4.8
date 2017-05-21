@@ -1,4 +1,4 @@
-From 40e952f9d687928b32db20226f085ae660a7237c Mon Sep 17 00:00:00 2001
+From b5f190012191e011ec7e7476914ae588632aad18 Mon Sep 17 00:00:00 2001
 From: Tahsin Erdogan <tahsin@google.com>
 Date: Thu, 9 Mar 2017 16:17:26 -0800
 Subject: [PATCH] mm: do not call mem_cgroup_free() from within
@@ -44,12 +44,13 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 76f513cc1b0e..2bd7541d7c11 100644
+index 8bdb49e3b625..face124e24e9 100644
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
-@@ -4138,17 +4138,22 @@ static void free_mem_cgroup_per_node_info(struct mem_cgroup *memcg, int node)
+@@ -4167,17 +4167,22 @@ static void free_mem_cgroup_per_node_info(struct mem_cgroup *memcg, int node)
  	kfree(memcg->nodeinfo[node]);
  }
  
@@ -74,7 +75,7 @@ index 76f513cc1b0e..2bd7541d7c11 100644
  static struct mem_cgroup *mem_cgroup_alloc(void)
  {
  	struct mem_cgroup *memcg;
-@@ -4199,7 +4204,7 @@ static struct mem_cgroup *mem_cgroup_alloc(void)
+@@ -4228,7 +4233,7 @@ static struct mem_cgroup *mem_cgroup_alloc(void)
  fail:
  	if (memcg->id.id > 0)
  		idr_remove(&mem_cgroup_idr, memcg->id.id);

@@ -1,4 +1,4 @@
-From 2a32b9b1866a2ee9f01fbf2a48d99012f0120739 Mon Sep 17 00:00:00 2001
+From 6d5f39779bb3b8bd2960044030173873b28590f6 Mon Sep 17 00:00:00 2001
 From: Ben Skeggs <bskeggs@redhat.com>
 Date: Wed, 16 Nov 2016 14:49:35 +1000
 Subject: [PATCH] drm/nouveau/disp/nv50-: specify ctrl/user separately when
@@ -7,9 +7,10 @@ Subject: [PATCH] drm/nouveau/disp/nv50-: specify ctrl/user separately when
 commit 2a32b9b1866a2ee9f01fbf2a48d99012f0120739 upstream.
 
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.c
-index 566d2d1b8cb2..524a24eae1a0 100644
+index 376f2c6132a5..9d90d8b4b7e6 100644
 --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.c
 +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.c
 @@ -263,7 +263,7 @@ nv50_disp_chan = {
@@ -50,7 +51,7 @@ index 566d2d1b8cb2..524a24eae1a0 100644
 +				   head, oclass, chan);
  }
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.h b/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.h
-index de8db9cfe87d..1897e5b674a8 100644
+index 7b5a2eaff174..737b38f6fbd2 100644
 --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.h
 +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/channv50.h
 @@ -29,11 +29,11 @@ struct nv50_disp_chan_func {
@@ -86,7 +87,7 @@ index de8db9cfe87d..1897e5b674a8 100644
  };
  
  extern const struct nv50_disp_pioc_oclass nv50_disp_oimm_oclass;
-@@ -121,12 +124,12 @@ extern const struct nv50_disp_pioc_oclass gk104_disp_curs_oclass;
+@@ -123,12 +126,12 @@ extern const struct nv50_disp_pioc_oclass gp102_disp_curs_oclass;
  
  int nv50_disp_curs_new(const struct nv50_disp_chan_func *,
  		       const struct nv50_disp_chan_mthd *,
@@ -261,10 +262,10 @@ index 3940b9c966ec..07540f3d32dc 100644
 +	.chid = { 5, 5 },
  };
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/rootnv50.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/rootnv50.c
-index c1158b22a721..e70dc6a9ff7d 100644
+index 2f9cecd81d04..05c829a603d1 100644
 --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/rootnv50.c
 +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/rootnv50.c
-@@ -250,8 +250,8 @@ nv50_disp_root_pioc_new_(const struct nvkm_oclass *oclass,
+@@ -207,8 +207,8 @@ nv50_disp_root_pioc_new_(const struct nvkm_oclass *oclass,
  {
  	const struct nv50_disp_pioc_oclass *sclass = oclass->priv;
  	struct nv50_disp_root *root = nv50_disp_root(oclass->parent);

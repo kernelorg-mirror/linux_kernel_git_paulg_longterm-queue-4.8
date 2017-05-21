@@ -1,4 +1,4 @@
-From 2e4757150a8b69ed52ab5d59ef1f72d964a1290d Mon Sep 17 00:00:00 2001
+From 5cef2384c1f080e5b10e95d18285a89c80cb4a9c Mon Sep 17 00:00:00 2001
 From: Michael Cyr <mikecyr@us.ibm.com>
 Date: Thu, 13 Oct 2016 11:02:38 -0500
 Subject: [PATCH] scsi: ibmvscsis: Rearrange functions for future patches

@@ -1,4 +1,4 @@
-From 9c48568b3692f1a56cbf1935e4eea835e6b185b1 Mon Sep 17 00:00:00 2001
+From 566e2f8cfa1250f200a042fa5c4f68e6b812a7fc Mon Sep 17 00:00:00 2001
 From: John Crispin <john@phrozen.org>
 Date: Tue, 20 Dec 2016 19:12:46 +0100
 Subject: [PATCH] MIPS: ralink: Cosmetic change to prom_init().
@@ -13,6 +13,7 @@ Signed-off-by: John Crispin <john@phrozen.org>
 Cc: linux-mips@linux-mips.org
 Patchwork: https://patchwork.linux-mips.org/patch/14902/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/ralink/prom.c b/arch/mips/ralink/prom.c
 index 5a73c5e14221..23198c9050e5 100644

@@ -1,4 +1,4 @@
-From ab03cf46c9d3cb6b9278dc877a743b5f3ad6b8dc Mon Sep 17 00:00:00 2001
+From 68459692806a6df99b4337140aee9c4f1e610f19 Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bart.vanassche@sandisk.com>
 Date: Tue, 14 Feb 2017 10:56:29 -0800
 Subject: [PATCH] IB/SRP: Avoid using IB_MR_TYPE_SG_GAPS

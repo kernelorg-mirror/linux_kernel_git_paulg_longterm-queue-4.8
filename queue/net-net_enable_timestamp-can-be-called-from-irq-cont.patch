@@ -1,4 +1,4 @@
-From 13baa00ad01bb3a9f893e3a08cbc2d072fc0c15d Mon Sep 17 00:00:00 2001
+From 5ff631437c88b77ba3cc771b46820a1a0a851203 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 1 Mar 2017 14:28:39 -0800
 Subject: [PATCH] net: net_enable_timestamp() can be called from irq contexts
@@ -25,12 +25,13 @@ Fixes: b90e5794c5bd ("net: dont call jump_label_dec from irq context")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index e63bf61b19be..8637b2b71f3d 100644
+index 0913c32c0b9b..afffe665b3ed 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -1698,27 +1698,54 @@ EXPORT_SYMBOL_GPL(net_dec_egress_queue);
+@@ -1697,27 +1697,54 @@ EXPORT_SYMBOL_GPL(net_dec_egress_queue);
  static struct static_key netstamp_needed __read_mostly;
  #ifdef HAVE_JUMP_LABEL
  static atomic_t netstamp_needed_deferred;

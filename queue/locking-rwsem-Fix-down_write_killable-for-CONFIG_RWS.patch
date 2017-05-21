@@ -1,4 +1,4 @@
-From 1b6ed02607c05e85e16b47ac7b4c836965be5c25 Mon Sep 17 00:00:00 2001
+From cfcc00dd4d13313e7d3f58019b8d31f2e77561a8 Mon Sep 17 00:00:00 2001
 From: Niklas Cassel <niklas.cassel@axis.com>
 Date: Sat, 25 Feb 2017 01:17:53 +0100
 Subject: [PATCH] locking/rwsem: Fix down_write_killable() for

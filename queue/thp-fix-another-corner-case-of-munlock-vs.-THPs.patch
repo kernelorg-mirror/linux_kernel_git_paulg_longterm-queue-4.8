@@ -1,4 +1,4 @@
-From 6ebb4a1b848fe75323135f93e72c78f8780fd268 Mon Sep 17 00:00:00 2001
+From bb4175f76901482f72d62940b070a2ad8078905b Mon Sep 17 00:00:00 2001
 From: "Kirill A. Shutemov" <kirill.shutemov@linux.intel.com>
 Date: Thu, 9 Mar 2017 16:17:23 -0800
 Subject: [PATCH] thp: fix another corner case of munlock() vs. THPs
@@ -41,12 +41,13 @@ Cc: Andrea Arcangeli <aarcange@redhat.com>
 Cc: <stable@vger.kernel.org>    [4.5+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/mlock.c b/mm/mlock.c
-index 1050511f8b2b..02f138244bf5 100644
+index 9c91acc0e328..afda53fc2213 100644
 --- a/mm/mlock.c
 +++ b/mm/mlock.c
-@@ -442,7 +442,7 @@ void munlock_vma_pages_range(struct vm_area_struct *vma,
+@@ -441,7 +441,7 @@ void munlock_vma_pages_range(struct vm_area_struct *vma,
  
  	while (start < end) {
  		struct page *page;
@@ -55,7 +56,7 @@ index 1050511f8b2b..02f138244bf5 100644
  		unsigned long page_increm;
  		struct pagevec pvec;
  		struct zone *zone;
-@@ -456,8 +456,7 @@ void munlock_vma_pages_range(struct vm_area_struct *vma,
+@@ -455,8 +455,7 @@ void munlock_vma_pages_range(struct vm_area_struct *vma,
  		 * suits munlock very well (and if somehow an abnormal page
  		 * has sneaked into the range, we won't oops here: great).
  		 */
@@ -65,7 +66,7 @@ index 1050511f8b2b..02f138244bf5 100644
  
  		if (page && !IS_ERR(page)) {
  			if (PageTransTail(page)) {
-@@ -468,8 +467,8 @@ void munlock_vma_pages_range(struct vm_area_struct *vma,
+@@ -467,8 +466,8 @@ void munlock_vma_pages_range(struct vm_area_struct *vma,
  				/*
  				 * Any THP page found by follow_page_mask() may
  				 * have gotten split before reaching

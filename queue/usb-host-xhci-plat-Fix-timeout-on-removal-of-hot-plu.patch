@@ -1,4 +1,4 @@
-From dcc7620cad5ad1326a78f4031a7bf4f0e5b42984 Mon Sep 17 00:00:00 2001
+From b52846503cb5bca93cd27f17e3ccba6095de1afe Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Thu, 9 Mar 2017 15:39:37 +0200
 Subject: [PATCH] usb: host: xhci-plat: Fix timeout on removal of hot pluggable
@@ -24,12 +24,13 @@ Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
-index 6d33b42ffcf5..bd02a6cd8e2c 100644
+index abe360684f0b..5895e84f9dcc 100644
 --- a/drivers/usb/host/xhci-plat.c
 +++ b/drivers/usb/host/xhci-plat.c
-@@ -286,6 +286,8 @@ static int xhci_plat_remove(struct platform_device *dev)
+@@ -274,6 +274,8 @@ static int xhci_plat_remove(struct platform_device *dev)
  	struct xhci_hcd	*xhci = hcd_to_xhci(hcd);
  	struct clk *clk = xhci->clk;
  

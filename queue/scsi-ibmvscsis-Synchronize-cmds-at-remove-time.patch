@@ -1,4 +1,4 @@
-From 8bf11557d44d00562360d370de8aa70ba89aa0d5 Mon Sep 17 00:00:00 2001
+From 99c6ebe3a1874a370818b86a3af1b2b8a55f7df8 Mon Sep 17 00:00:00 2001
 From: Michael Cyr <mikecyr@us.ibm.com>
 Date: Thu, 13 Oct 2016 11:02:40 -0500
 Subject: [PATCH] scsi: ibmvscsis: Synchronize cmds at remove time
@@ -13,12 +13,13 @@ Signed-off-by: Michael Cyr <mikecyr@us.ibm.com>
 Signed-off-by: Bryant G. Ly <bryantly@linux.vnet.ibm.com>
 Tested-by: Steven Royer <seroyer@linux.vnet.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-index 2ce1d73033b2..41af435a8943 100644
+index 9ccb2f2e88fa..77afe6dd7be9 100644
 --- a/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
 +++ b/drivers/scsi/ibmvscsi_tgt/ibmvscsi_tgt.c
-@@ -469,6 +469,18 @@ static void ibmvscsis_disconnect(struct work_struct *work)
+@@ -470,6 +470,18 @@ static void ibmvscsis_disconnect(struct work_struct *work)
  
  	case WAIT_ENABLED:
  		switch (new_state) {
@@ -37,7 +38,7 @@ index 2ce1d73033b2..41af435a8943 100644
  		/* should never happen */
  		case ERR_DISCONNECT:
  		case ERR_DISCONNECT_RECONNECT:
-@@ -481,6 +493,13 @@ static void ibmvscsis_disconnect(struct work_struct *work)
+@@ -482,6 +494,13 @@ static void ibmvscsis_disconnect(struct work_struct *work)
  
  	case WAIT_IDLE:
  		switch (new_state) {
@@ -51,7 +52,7 @@ index 2ce1d73033b2..41af435a8943 100644
  		case ERR_DISCONNECT:
  		case ERR_DISCONNECT_RECONNECT:
  			vscsi->state = new_state;
-@@ -1186,6 +1205,15 @@ static void ibmvscsis_adapter_idle(struct scsi_info *vscsi)
+@@ -1187,6 +1206,15 @@ static void ibmvscsis_adapter_idle(struct scsi_info *vscsi)
  		free_qs = true;
  
  	switch (vscsi->state) {
@@ -67,7 +68,7 @@ index 2ce1d73033b2..41af435a8943 100644
  	case ERR_DISCONNECT_RECONNECT:
  		ibmvscsis_reset_queue(vscsi);
  		pr_debug("adapter_idle, disc_rec: flags 0x%x\n", vscsi->flags);
-@@ -3338,6 +3366,7 @@ static int ibmvscsis_probe(struct vio_dev *vdev,
+@@ -3356,6 +3384,7 @@ static int ibmvscsis_probe(struct vio_dev *vdev,
  		     (unsigned long)vscsi);
  
  	init_completion(&vscsi->wait_idle);
@@ -75,7 +76,7 @@ index 2ce1d73033b2..41af435a8943 100644
  
  	snprintf(wq_name, 24, "ibmvscsis%s", dev_name(&vdev->dev));
  	vscsi->work_q = create_workqueue(wq_name);
-@@ -3393,10 +3422,11 @@ static int ibmvscsis_remove(struct vio_dev *vdev)
+@@ -3411,10 +3440,11 @@ static int ibmvscsis_remove(struct vio_dev *vdev)
  
  	pr_debug("remove (%s)\n", dev_name(&vscsi->dma_dev->dev));
  
@@ -91,7 +92,7 @@ index 2ce1d73033b2..41af435a8943 100644
  
  	vio_disable_interrupts(vdev);
  	free_irq(vdev->irq, vscsi);
-@@ -3405,7 +3435,6 @@ static int ibmvscsis_remove(struct vio_dev *vdev)
+@@ -3423,7 +3453,6 @@ static int ibmvscsis_remove(struct vio_dev *vdev)
  			 DMA_BIDIRECTIONAL);
  	kfree(vscsi->map_buf);
  	tasklet_kill(&vscsi->work_task);
