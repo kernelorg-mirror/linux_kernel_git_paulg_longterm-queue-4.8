@@ -134,7 +134,6 @@ PCI-Don-t-update-VF-BARs-while-VF-memory-space-is-en.patch
 PCI-Update-BARs-using-property-bits-appropriate-for-.patch
 PCI-Ignore-BAR-updates-on-virtual-functions.patch
 PCI-Do-any-VF-BAR-updates-before-enabling-the-BARs.patch
-ibmveth-calculate-gso_segs-for-large-packets.patch
 Drivers-hv-ring_buffer-count-on-wrap-around-mappings.patch
 vfio-spapr-Postpone-allocation-of-userspace-version-.patch
 powerpc-iommu-Pass-mm_struct-to-init-cleanup-helpers.patch
