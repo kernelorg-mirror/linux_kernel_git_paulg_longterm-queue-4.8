@@ -102,7 +102,6 @@ dccp-Unlock-sock-before-calling-sk_free.patch
 tcp-fix-various-issues-for-sockets-morphing-to-liste.patch
 net-fix-socket-refcounting-in-skb_complete_wifi_ack.patch
 net-fix-socket-refcounting-in-skb_complete_tx_timest.patch
-net-sched-act_skbmod-remove-unneeded-rcu_read_unlock.patch
 dccp-fix-use-after-free-in-dccp_feat_activate_values.patch
 vrf-Fix-use-after-free-in-vrf_xmit.patch
 net-tunnel-set-inner-protocol-in-network-gro-hooks.patch
