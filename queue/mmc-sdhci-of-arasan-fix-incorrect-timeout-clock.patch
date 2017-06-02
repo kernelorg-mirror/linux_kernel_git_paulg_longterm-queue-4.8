@@ -1,4 +1,4 @@
-From 16681037e75ce08f2980ac5dbb03414429c7a55d Mon Sep 17 00:00:00 2001
+From efdf2f9f0c35fcd5cfd9faa7996eebe8593507de Mon Sep 17 00:00:00 2001
 From: Anssi Hannula <anssi.hannula@bitwise.fi>
 Date: Mon, 13 Feb 2017 14:06:10 +0200
 Subject: [PATCH] mmc: sdhci-of-arasan: fix incorrect timeout clock
@@ -40,12 +40,12 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
 
 diff --git a/drivers/mmc/host/sdhci-of-arasan.c b/drivers/mmc/host/sdhci-of-arasan.c
-index 410a55b1c25f..1cfd7f900339 100644
+index e0f193f7e3e5..34d25988b962 100644
 --- a/drivers/mmc/host/sdhci-of-arasan.c
 +++ b/drivers/mmc/host/sdhci-of-arasan.c
-@@ -28,13 +28,9 @@
+@@ -27,13 +27,9 @@
+ #include <linux/regmap.h>
  #include "sdhci-pltfm.h"
- #include <linux/of.h>
  
 -#define SDHCI_ARASAN_CLK_CTRL_OFFSET	0x2c
  #define SDHCI_ARASAN_VENDOR_REGISTER	0x78
@@ -55,9 +55,9 @@ index 410a55b1c25f..1cfd7f900339 100644
 -#define CLK_CTRL_TIMEOUT_MASK		(0xf << CLK_CTRL_TIMEOUT_SHIFT)
 -#define CLK_CTRL_TIMEOUT_MIN_EXP	13
  
- #define PHY_CLK_TOO_SLOW_HZ		400000
- 
-@@ -163,15 +159,15 @@ static int sdhci_arasan_syscon_write(struct sdhci_host *host,
+ /*
+  * On some SoCs the syscon area has a feature where the upper 16-bits of
+@@ -151,15 +147,15 @@ static int sdhci_arasan_syscon_write(struct sdhci_host *host,
  
  static unsigned int sdhci_arasan_get_timeout_clock(struct sdhci_host *host)
  {
