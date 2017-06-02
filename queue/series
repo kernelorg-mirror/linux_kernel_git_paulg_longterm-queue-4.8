@@ -71,7 +71,6 @@ powerpc-64s-Fix-idle-wakeup-potential-to-clobber-reg.patch
 mmc-sdhci-of-at91-Support-external-regulators.patch
 mmc-sdhci-of-arasan-fix-incorrect-timeout-clock.patch
 mmc-sdhci-Do-not-disable-interrupts-while-waiting-fo.patch
-mmc-sdhci-pci-Do-not-disable-interrupts-in-sdhci_int.patch
 clk-sunxi-ng-mp-Adjust-parent-rate-for-pre-dividers.patch
 crypto-ccp-Assign-DMA-commands-to-the-channel-s-CCP.patch
 xen-acpi-upload-PM-state-from-init-domain-to-Xen.patch
