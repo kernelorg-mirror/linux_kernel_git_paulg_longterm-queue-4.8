@@ -1,4 +1,4 @@
-From c520ff3d03f0b5db7146d9beed6373ad5d2a5e0e Mon Sep 17 00:00:00 2001
+From fd33b527c316d79f7a311b67815c076c3e946dd2 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Tue, 21 Mar 2017 13:56:04 +0100
 Subject: [PATCH] ALSA: seq: Fix racy cell insertions during
@@ -22,11 +22,11 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 
 diff --git a/sound/core/seq/seq_clientmgr.c b/sound/core/seq/seq_clientmgr.c
-index 4c935202ce23..f3b1d7f50b81 100644
+index d6d9419d8bac..4b381435b5b9 100644
 --- a/sound/core/seq/seq_clientmgr.c
 +++ b/sound/core/seq/seq_clientmgr.c
-@@ -1832,6 +1832,7 @@ static int snd_seq_ioctl_set_client_pool(struct snd_seq_client *client,
- 	     info->output_pool != client->pool->size)) {
+@@ -1934,6 +1934,7 @@ static int snd_seq_ioctl_set_client_pool(struct snd_seq_client *client,
+ 	     info.output_pool != client->pool->size)) {
  		if (snd_seq_write_pool_allocated(client)) {
  			/* remove all existing cells */
 +			snd_seq_pool_mark_closing(client->pool);
@@ -34,10 +34,10 @@ index 4c935202ce23..f3b1d7f50b81 100644
  			snd_seq_pool_done(client->pool);
  		}
 diff --git a/sound/core/seq/seq_fifo.c b/sound/core/seq/seq_fifo.c
-index 448efd4e980e..33980d1c8037 100644
+index 86240d02b530..3f4efcb85df5 100644
 --- a/sound/core/seq/seq_fifo.c
 +++ b/sound/core/seq/seq_fifo.c
-@@ -72,6 +72,9 @@ void snd_seq_fifo_delete(struct snd_seq_fifo **fifo)
+@@ -70,6 +70,9 @@ void snd_seq_fifo_delete(struct snd_seq_fifo **fifo)
  		return;
  	*fifo = NULL;
  
@@ -48,10 +48,10 @@ index 448efd4e980e..33980d1c8037 100644
  
  	/* wake up clients if any */
 diff --git a/sound/core/seq/seq_memory.c b/sound/core/seq/seq_memory.c
-index 1a1acf3ddda4..d4c61ec9be13 100644
+index dfa5156f3585..5847c4475bf3 100644
 --- a/sound/core/seq/seq_memory.c
 +++ b/sound/core/seq/seq_memory.c
-@@ -415,6 +415,18 @@ int snd_seq_pool_init(struct snd_seq_pool *pool)
+@@ -414,6 +414,18 @@ int snd_seq_pool_init(struct snd_seq_pool *pool)
  	return 0;
  }
  
@@ -70,7 +70,7 @@ index 1a1acf3ddda4..d4c61ec9be13 100644
  /* remove events */
  int snd_seq_pool_done(struct snd_seq_pool *pool)
  {
-@@ -425,10 +437,6 @@ int snd_seq_pool_done(struct snd_seq_pool *pool)
+@@ -424,10 +436,6 @@ int snd_seq_pool_done(struct snd_seq_pool *pool)
  		return -EINVAL;
  
  	/* wait for closing all threads */
@@ -81,7 +81,7 @@ index 1a1acf3ddda4..d4c61ec9be13 100644
  	if (waitqueue_active(&pool->output_sleep))
  		wake_up(&pool->output_sleep);
  
-@@ -485,6 +493,7 @@ int snd_seq_pool_delete(struct snd_seq_pool **ppool)
+@@ -484,6 +492,7 @@ int snd_seq_pool_delete(struct snd_seq_pool **ppool)
  	*ppool = NULL;
  	if (pool == NULL)
  		return 0;
