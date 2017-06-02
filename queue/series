@@ -150,5 +150,4 @@ MIPS-Lantiq-Fix-cascaded-IRQ-setup.patch
 mm-workingset-fix-premature-shadow-node-shrinking-wi.patch
 blk-improve-order-of-bio-handling-in-generic_make_re.patch
 padata-avoid-race-in-reordering.patch
-nvme-core-Fix-race-kicking-freed-request_queue.patch
 nvme-pci-Disable-on-removal-when-disconnected.patch
