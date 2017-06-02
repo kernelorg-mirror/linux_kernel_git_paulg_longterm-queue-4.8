@@ -1,0 +1,22 @@
+From 7d0bcfc5b705b764756017268852df4898791745 Mon Sep 17 00:00:00 2001
+From: Paul Gortmaker <paul.gortmaker@windriver.com>
+Date: Fri, 2 Jun 2017 16:15:01 -0400
+Subject: [PATCH] Linux v4.8.24
+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+
+diff --git a/Makefile b/Makefile
+index e89a1b15a85c..d80dfbc68b52 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,6 +1,6 @@
+ VERSION = 4
+ PATCHLEVEL = 8
+-SUBLEVEL = 23
++SUBLEVEL = 24
+ EXTRAVERSION =
+ NAME = Psychotic Stoned Sheep
+ 
+-- 
+2.12.0
+

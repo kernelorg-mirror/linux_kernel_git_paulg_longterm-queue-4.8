@@ -152,3 +152,4 @@ mm-workingset-fix-premature-shadow-node-shrinking-wi.patch
 blk-improve-order-of-bio-handling-in-generic_make_re.patch
 padata-avoid-race-in-reordering.patch
 nvme-pci-Disable-on-removal-when-disconnected.patch
+Linux-v4.8.24.patch
