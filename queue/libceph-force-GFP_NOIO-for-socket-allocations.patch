@@ -81,7 +81,7 @@ index 38dcf1eb427d..f76bb3332613 100644
  #include <linux/kthread.h>
  #include <linux/net.h>
  #include <linux/nsproxy.h>
-+#include <linux/sched/mm.h>
++#include <linux/mm.h>
  #include <linux/slab.h>
  #include <linux/socket.h>
  #include <linux/string.h>
