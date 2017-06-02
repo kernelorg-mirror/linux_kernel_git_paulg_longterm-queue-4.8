@@ -17,7 +17,6 @@ isdn-gigaset-fix-NULL-deref-at-probe.patch
 gfs2-Avoid-alignment-hole-in-struct-lm_lockname.patch
 percpu-acquire-pcpu_lock-when-updating-pcpu_nr_empty.patch
 cgroup-pids-remove-spurious-suspicious-RCU-usage-war.patch
-drm-amdgpu-si-add-dpm-quirk-for-Oland.patch
 net-openvswitch-Set-the-ipv6-source-tunnel-key-addre.patch
 net-bcmgenet-Do-not-suspend-PHY-if-Wake-on-LAN-is-en.patch
 net-properly-release-sk_frag.page.patch
