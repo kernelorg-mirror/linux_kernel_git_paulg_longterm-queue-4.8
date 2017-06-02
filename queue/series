@@ -4,7 +4,6 @@ give-up-on-gcc-ilog2-constant-optimizations.patch
 qla2xxx-Fix-memory-leak-for-abts-processing.patch
 qla2xxx-Fix-request-queue-corruption.patch
 parisc-Optimize-flush_kernel_vmap_range-and-invalida.patch
-parisc-Fix-system-shutdown-halt.patch
 perf-core-Fix-use-after-free-in-perf_release.patch
 perf-core-Fix-event-inheritance-on-fork.patch
 cpufreq-Fix-and-clean-up-show_cpuinfo_cur_freq.patch
@@ -130,8 +129,6 @@ ASoC-Intel-Skylake-fix-invalid-memory-access-due-to-.patch
 mmc-sdhci-Disable-runtime-pm-when-the-sdio_irq-is-en.patch
 mmc-sdhci-of-at91-fix-MMC_DDR_52-timing-selection.patch
 nfsd-map-the-ENOKEY-to-nfserr_perm-for-avoiding-warn.patch
-parisc-Clean-up-fixup-routines-for-get_user-put_user.patch
-parisc-Fix-access-fault-handling-in-pa_memcpy.patch
 ACPI-Fix-incompatibility-with-mcount-based-function-.patch
 ACPI-Do-not-create-a-platform_device-for-IOAPIC-IOxA.patch
 tty-serial-atmel-fix-race-condition-TX-DMA.patch
