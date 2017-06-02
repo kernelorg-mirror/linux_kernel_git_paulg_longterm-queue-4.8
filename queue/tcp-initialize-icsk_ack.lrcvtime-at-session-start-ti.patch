@@ -1,4 +1,4 @@
-From 15bb7745e94a665caf42bfaabf0ce062845b533b Mon Sep 17 00:00:00 2001
+From 69717a40b716488b7f3cc2cb977496df3e2b0fcd Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 22 Mar 2017 08:10:21 -0700
 Subject: [PATCH] tcp: initialize icsk_ack.lrcvtime at session start time
@@ -18,10 +18,10 @@ Acked-by: Neal Cardwell <ncardwell@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 39c393cc0fd3..c43119726a62 100644
+index fe182835cd9c..fd812d32db4f 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -5541,6 +5541,7 @@ void tcp_finish_connect(struct sock *sk, struct sk_buff *skb)
+@@ -5486,6 +5486,7 @@ void tcp_finish_connect(struct sock *sk, struct sk_buff *skb)
  	struct inet_connection_sock *icsk = inet_csk(sk);
  
  	tcp_set_state(sk, TCP_ESTABLISHED);
@@ -29,7 +29,7 @@ index 39c393cc0fd3..c43119726a62 100644
  
  	if (skb) {
  		icsk->icsk_af_ops->sk_rx_dst_set(sk, skb);
-@@ -5759,7 +5760,6 @@ static int tcp_rcv_synsent_state_process(struct sock *sk, struct sk_buff *skb,
+@@ -5704,7 +5705,6 @@ static int tcp_rcv_synsent_state_process(struct sock *sk, struct sk_buff *skb,
  			 * to stand against the temptation 8)     --ANK
  			 */
  			inet_csk_schedule_ack(sk);
@@ -38,12 +38,12 @@ index 39c393cc0fd3..c43119726a62 100644
  			inet_csk_reset_xmit_timer(sk, ICSK_TIME_DACK,
  						  TCP_DELACK_MAX, TCP_RTO_MAX);
 diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
-index 7e16243cdb58..65c0f3d13eca 100644
+index 4b95ec4ed2c8..e183eeebe962 100644
 --- a/net/ipv4/tcp_minisocks.c
 +++ b/net/ipv4/tcp_minisocks.c
-@@ -460,6 +460,7 @@ struct sock *tcp_create_openreq_child(const struct sock *sk,
+@@ -466,6 +466,7 @@ struct sock *tcp_create_openreq_child(const struct sock *sk,
  		newtp->mdev_us = jiffies_to_usecs(TCP_TIMEOUT_INIT);
- 		minmax_reset(&newtp->rtt_min, tcp_time_stamp, ~0U);
+ 		newtp->rtt_min[0].rtt = ~0U;
  		newicsk->icsk_rto = TCP_TIMEOUT_INIT;
 +		newicsk->icsk_ack.lrcvtime = tcp_time_stamp;
  
