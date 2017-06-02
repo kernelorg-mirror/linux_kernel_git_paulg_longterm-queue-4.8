@@ -1,4 +1,4 @@
-From 1d18c2747f937f1b5ec65ce6bf4ccb9ca1aea9e8 Mon Sep 17 00:00:00 2001
+From f6718fa014a41898f077ee2fe896d441cac374ac Mon Sep 17 00:00:00 2001
 From: Tejun Heo <tj@kernel.org>
 Date: Wed, 1 Mar 2017 15:39:07 -0500
 Subject: [PATCH] cgroup/pids: remove spurious suspicious RCU usage warning
@@ -63,10 +63,10 @@ Cc: Kenny Yu <kennyyu@fb.com>
 Cc: stable@vger.kernel.org # v4.8+
 Signed-off-by: Tejun Heo <tj@kernel.org>
 
-diff --git a/kernel/cgroup/pids.c b/kernel/cgroup/pids.c
-index e756dae49300..2237201d66d5 100644
---- a/kernel/cgroup/pids.c
-+++ b/kernel/cgroup/pids.c
+diff --git a/kernel/cgroup_pids.c b/kernel/cgroup_pids.c
+index 2bd673783f1a..a57242e0d5a6 100644
+--- a/kernel/cgroup_pids.c
++++ b/kernel/cgroup_pids.c
 @@ -229,7 +229,7 @@ static int pids_can_fork(struct task_struct *task)
  		/* Only log the first time events_limit is incremented. */
  		if (atomic64_inc_return(&pids->events_limit) == 1) {
