@@ -1,4 +1,4 @@
-From 6e347b5e05ea2ac4ac467a5a1cfaebb2c7f06f80 Mon Sep 17 00:00:00 2001
+From 8dd5ef85b23e02ef182a9aec5bd55e690506d072 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Thu, 9 Mar 2017 11:27:07 -0600
 Subject: [PATCH] PCI: iproc: Save host bridge window resource in struct
@@ -27,21 +27,21 @@ Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 CC: stable@vger.kernel.org	# v4.8+
 
 diff --git a/drivers/pci/host/pcie-iproc-bcma.c b/drivers/pci/host/pcie-iproc-bcma.c
-index bd4c9ec25edc..384c27e664fe 100644
+index 0d7bee4a0d26..54bd3bafc1f9 100644
 --- a/drivers/pci/host/pcie-iproc-bcma.c
 +++ b/drivers/pci/host/pcie-iproc-bcma.c
-@@ -44,8 +44,7 @@ static int iproc_pcie_bcma_probe(struct bcma_device *bdev)
+@@ -43,8 +43,7 @@ static int iproc_pcie_bcma_map_irq(const struct pci_dev *dev, u8 slot, u8 pin)
+ static int iproc_pcie_bcma_probe(struct bcma_device *bdev)
  {
- 	struct device *dev = &bdev->dev;
  	struct iproc_pcie *pcie;
 -	LIST_HEAD(res);
 -	struct resource res_mem;
 +	LIST_HEAD(resources);
  	int ret;
  
- 	pcie = devm_kzalloc(dev, sizeof(*pcie), GFP_KERNEL);
-@@ -63,22 +62,23 @@ static int iproc_pcie_bcma_probe(struct bcma_device *bdev)
- 
+ 	pcie = devm_kzalloc(&bdev->dev, sizeof(*pcie), GFP_KERNEL);
+@@ -57,21 +56,22 @@ static int iproc_pcie_bcma_probe(struct bcma_device *bdev)
+ 	pcie->base = bdev->io_addr;
  	pcie->base_addr = bdev->addr;
  
 -	res_mem.start = bdev->addr_s[0];
@@ -61,33 +61,32 @@ index bd4c9ec25edc..384c27e664fe 100644
 -	if (ret)
 +	ret = iproc_pcie_setup(pcie, &resources);
 +	if (ret) {
- 		dev_err(dev, "PCIe controller setup failed\n");
--
--	pci_free_resource_list(&res);
+ 		dev_err(pcie->dev, "PCIe controller setup failed\n");
 +		pci_free_resource_list(&resources);
 +		return ret;
 +	}
  
- 	bcma_set_drvdata(bdev, pcie);
+-	pci_free_resource_list(&res);
+-
 -	return ret;
 +	return 0;
  }
  
  static void iproc_pcie_bcma_remove(struct bcma_device *bdev)
 diff --git a/drivers/pci/host/pcie-iproc-platform.c b/drivers/pci/host/pcie-iproc-platform.c
-index f4909bb0b2ad..8c6a327ca6cd 100644
+index 1738c5288eb6..48480d56823d 100644
 --- a/drivers/pci/host/pcie-iproc-platform.c
 +++ b/drivers/pci/host/pcie-iproc-platform.c
-@@ -51,7 +51,7 @@ static int iproc_pcie_pltfm_probe(struct platform_device *pdev)
- 	struct device_node *np = dev->of_node;
+@@ -45,7 +45,7 @@ static int iproc_pcie_pltfm_probe(struct platform_device *pdev)
+ 	struct device_node *np = pdev->dev.of_node;
  	struct resource reg;
  	resource_size_t iobase = 0;
 -	LIST_HEAD(res);
 +	LIST_HEAD(resources);
  	int ret;
  
- 	pcie = devm_kzalloc(dev, sizeof(*pcie), GFP_KERNEL);
-@@ -96,10 +96,10 @@ static int iproc_pcie_pltfm_probe(struct platform_device *pdev)
+ 	of_id = of_match_device(iproc_pcie_of_match_table, &pdev->dev);
+@@ -108,22 +108,23 @@ static int iproc_pcie_pltfm_probe(struct platform_device *pdev)
  		pcie->phy = NULL;
  	}
  
@@ -95,38 +94,35 @@ index f4909bb0b2ad..8c6a327ca6cd 100644
 +	ret = of_pci_get_host_bridge_resources(np, 0, 0xff, &resources,
 +					       &iobase);
  	if (ret) {
--		dev_err(dev,
+-		dev_err(pcie->dev,
 -			"unable to get PCI host bridge resources\n");
-+		dev_err(dev, "unable to get PCI host bridge resources\n");
++		dev_err(pcie->dev, "unable to get PCI host bridge resources\n");
  		return ret;
  	}
  
-@@ -112,14 +112,15 @@ static int iproc_pcie_pltfm_probe(struct platform_device *pdev)
- 		pcie->map_irq = of_irq_parse_and_map_pci;
- 	}
+ 	pcie->map_irq = of_irq_parse_and_map_pci;
  
 -	ret = iproc_pcie_setup(pcie, &res);
 -	if (ret)
 +	ret = iproc_pcie_setup(pcie, &resources);
 +	if (ret) {
- 		dev_err(dev, "PCIe controller setup failed\n");
--
--	pci_free_resource_list(&res);
+ 		dev_err(pcie->dev, "PCIe controller setup failed\n");
 +		pci_free_resource_list(&resources);
 +		return ret;
 +	}
  
- 	platform_set_drvdata(pdev, pcie);
+-	pci_free_resource_list(&res);
+-
 -	return ret;
 +	return 0;
  }
  
  static int iproc_pcie_pltfm_remove(struct platform_device *pdev)
 diff --git a/drivers/pci/host/pcie-iproc.h b/drivers/pci/host/pcie-iproc.h
-index 04fed8e907f1..0bbe2ea44f3e 100644
+index e84d93c53c7b..fa4226742bcd 100644
 --- a/drivers/pci/host/pcie-iproc.h
 +++ b/drivers/pci/host/pcie-iproc.h
-@@ -90,6 +90,7 @@ struct iproc_pcie {
+@@ -68,6 +68,7 @@ struct iproc_pcie {
  #ifdef CONFIG_ARM
  	struct pci_sys_data sysdata;
  #endif
