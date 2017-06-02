@@ -1,4 +1,4 @@
-From 31ca2c63fdc0aee725cbd4f207c1256f5deaabde Mon Sep 17 00:00:00 2001
+From e041838edacaf3c812ea976ddbb238388a705b5f Mon Sep 17 00:00:00 2001
 From: Richard Genoud <richard.genoud@gmail.com>
 Date: Mon, 20 Mar 2017 11:52:41 +0100
 Subject: [PATCH] tty/serial: atmel: fix race condition (TX+DMA)
@@ -15,12 +15,13 @@ Tested-by: Nicolas Ferre <nicolas.ferre@microchip.com>
 Signed-off-by: Richard Genoud <richard.genoud@gmail.com>
 Cc: stable <stable@vger.kernel.org> # 3.12+
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel_serial.c
-index dcebb28ffbc4..5f644515ed33 100644
+index 6deae1824894..0a57e20c4d44 100644
 --- a/drivers/tty/serial/atmel_serial.c
 +++ b/drivers/tty/serial/atmel_serial.c
-@@ -1951,6 +1951,11 @@ static void atmel_flush_buffer(struct uart_port *port)
+@@ -1930,6 +1930,11 @@ static void atmel_flush_buffer(struct uart_port *port)
  		atmel_uart_writel(port, ATMEL_PDC_TCR, 0);
  		atmel_port->pdc_tx.ofs = 0;
  	}

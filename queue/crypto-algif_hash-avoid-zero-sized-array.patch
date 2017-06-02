@@ -1,4 +1,4 @@
-From 6207119444595d287b1e9e83a2066c17209698f3 Mon Sep 17 00:00:00 2001
+From 1c5206bec526c1e4a6245590626fc1b794f3184f Mon Sep 17 00:00:00 2001
 From: Jiri Slaby <jslaby@suse.cz>
 Date: Thu, 15 Dec 2016 14:31:01 +0100
 Subject: [PATCH] crypto: algif_hash - avoid zero-sized array
@@ -49,12 +49,13 @@ Cc: Herbert Xu <herbert@gondor.apana.org.au>
 Cc: "David S. Miller" <davem@davemloft.net> (maintainer:CRYPTO API)
 Reported-by: Sasha Levin <sasha.levin@oracle.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/algif_hash.c b/crypto/algif_hash.c
-index d19b09cdf284..54fc90e8339c 100644
+index 68a5ceaa04c8..8d8b3eeba725 100644
 --- a/crypto/algif_hash.c
 +++ b/crypto/algif_hash.c
-@@ -245,7 +245,7 @@ static int hash_accept(struct socket *sock, struct socket *newsock, int flags)
+@@ -184,7 +184,7 @@ static int hash_accept(struct socket *sock, struct socket *newsock, int flags)
  	struct alg_sock *ask = alg_sk(sk);
  	struct hash_ctx *ctx = ask->private;
  	struct ahash_request *req = &ctx->req;

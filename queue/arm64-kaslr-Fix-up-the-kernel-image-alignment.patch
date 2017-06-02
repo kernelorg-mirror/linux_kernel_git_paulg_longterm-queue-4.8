@@ -1,4 +1,4 @@
-From afd0e5a876703accb95894f23317a13e2c49b523 Mon Sep 17 00:00:00 2001
+From a59910080c757349d16102afa8d49bc1864973f8 Mon Sep 17 00:00:00 2001
 From: Neeraj Upadhyay <neeraju@codeaurora.org>
 Date: Wed, 22 Mar 2017 17:08:25 +0530
 Subject: [PATCH] arm64: kaslr: Fix up the kernel image alignment
@@ -51,12 +51,13 @@ Reviewed-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Neeraj Upadhyay <neeraju@codeaurora.org>
 Signed-off-by: Srinivas Ramana <sramana@codeaurora.org>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/kaslr.c b/arch/arm64/kernel/kaslr.c
-index 769f24ef628c..d7e90d97f5c4 100644
+index b05469173ba5..310f2f463cd4 100644
 --- a/arch/arm64/kernel/kaslr.c
 +++ b/arch/arm64/kernel/kaslr.c
-@@ -131,11 +131,15 @@ u64 __init kaslr_early_init(u64 dt_phys, u64 modulo_offset)
+@@ -130,11 +130,15 @@ u64 __init kaslr_early_init(u64 dt_phys, u64 modulo_offset)
  	/*
  	 * The kernel Image should not extend across a 1GB/32MB/512MB alignment
  	 * boundary (for 4KB/16KB/64KB granule kernels, respectively). If this

@@ -1,4 +1,4 @@
-From 619bd4a71874a8fd78eb6ccf9f272c5e98bcc7b7 Mon Sep 17 00:00:00 2001
+From 29a273a7bae4d9e38876d63a342c4ea53c1194ce Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 24 Jan 2017 15:40:06 +0100
 Subject: [PATCH] sched/rt: Add a missing rescheduling point
@@ -35,12 +35,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: fd7a4bed1835 ("sched, rt: Convert switched_{from, to}_rt() prio_changed_rt() to balance callbacks")
 Link: http://lkml.kernel.org/r/20170124144006.29821-1-bigeasy@linutronix.de
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 491ff663e1b6..27737f34757d 100644
+index 1ce8867283dc..e02592f4103e 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -1729,12 +1729,11 @@ static void switched_to_dl(struct rq *rq, struct task_struct *p)
+@@ -1730,12 +1730,11 @@ static void switched_to_dl(struct rq *rq, struct task_struct *p)
  #ifdef CONFIG_SMP
  		if (tsk_nr_cpus_allowed(p) > 1 && rq->dl.overloaded)
  			queue_push_tasks(rq);
@@ -55,10 +56,10 @@ index 491ff663e1b6..27737f34757d 100644
  }
  
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
-index 88254be118b0..704f2b89abf1 100644
+index d5690b722691..2fe006e128bf 100644
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -2198,10 +2198,9 @@ static void switched_to_rt(struct rq *rq, struct task_struct *p)
+@@ -2199,10 +2199,9 @@ static void switched_to_rt(struct rq *rq, struct task_struct *p)
  #ifdef CONFIG_SMP
  		if (tsk_nr_cpus_allowed(p) > 1 && rq->rt.overloaded)
  			queue_push_tasks(rq);

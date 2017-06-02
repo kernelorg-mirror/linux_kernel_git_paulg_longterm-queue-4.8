@@ -1,4 +1,4 @@
-From c3466654ea339ae37c716b721d9c1a539c6c4205 Mon Sep 17 00:00:00 2001
+From ad283292428421e824bf67aebac1b0bead944e16 Mon Sep 17 00:00:00 2001
 From: Alexander Potapenko <glider@google.com>
 Date: Tue, 21 Mar 2017 17:14:27 +0100
 Subject: [PATCH] ipv6: make sure to initialize sockc.tsflags before first use
@@ -15,6 +15,7 @@ Fixes: c14ac9451c34 ("sock: enable timestamping using control messages")
 Signed-off-by: Alexander Potapenko <glider@google.com>
 Acked-by: Soheil Hassas Yeganeh <soheil@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
 index fa39ab8ec1fc..f10f5dbb35c9 100644

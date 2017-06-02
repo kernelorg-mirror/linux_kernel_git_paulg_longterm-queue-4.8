@@ -1,4 +1,4 @@
-From 68c32f9c2a36d410aa242e661506e5b2c2764179 Mon Sep 17 00:00:00 2001
+From 6467f0f173654950aabfb8000fe3044fd90cc354 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 13 Mar 2017 13:39:01 +0100
 Subject: [PATCH] isdn/gigaset: fix NULL-deref at probe
@@ -15,9 +15,10 @@ Cc: Hansjoerg Lipp <hjlipp@web.de>
 
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/isdn/gigaset/bas-gigaset.c b/drivers/isdn/gigaset/bas-gigaset.c
-index 11e13c56126f..2da3ff650e1d 100644
+index aecec6d32463..7f1c625b08ec 100644
 --- a/drivers/isdn/gigaset/bas-gigaset.c
 +++ b/drivers/isdn/gigaset/bas-gigaset.c
 @@ -2317,6 +2317,9 @@ static int gigaset_probe(struct usb_interface *interface,

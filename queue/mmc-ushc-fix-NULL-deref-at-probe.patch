@@ -1,4 +1,4 @@
-From 181302dc7239add8ab1449c23ecab193f52ee6ab Mon Sep 17 00:00:00 2001
+From 9f7545b3d75401e048e76beaec0bad06fc8ab1d4 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 13 Mar 2017 13:40:22 +0100
 Subject: [PATCH] mmc: ushc: fix NULL-deref at probe
@@ -13,6 +13,7 @@ Cc: stable <stable@vger.kernel.org>	# 2.6.37
 Cc: David Vrabel <david.vrabel@csr.com>
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/ushc.c b/drivers/mmc/host/ushc.c
 index d2c386f09d69..1d843357422e 100644

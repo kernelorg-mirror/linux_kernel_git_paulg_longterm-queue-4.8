@@ -1,4 +1,4 @@
-From 26a37ab319a26d330bab298770d692bb9c852aff Mon Sep 17 00:00:00 2001
+From 90c6b9e54a96652f4f2354332573d6c70d29b833 Mon Sep 17 00:00:00 2001
 From: Tony Luck <tony.luck@intel.com>
 Date: Mon, 20 Mar 2017 14:40:30 -0700
 Subject: [PATCH] x86/mce: Fix copy/paste error in exception table entries
@@ -35,12 +35,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: 92b0729c34cab ("x86/mm, x86/mce: Add memcpy_mcsafe()")
 Link: http://lkml.kernel.org/r/1490046030-25862-1-git-send-email-tony.luck@intel.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/lib/memcpy_64.S b/arch/x86/lib/memcpy_64.S
-index 779782f58324..9a53a06e5a3e 100644
+index 2ec0b0abbfaa..cd30e44bea77 100644
 --- a/arch/x86/lib/memcpy_64.S
 +++ b/arch/x86/lib/memcpy_64.S
-@@ -290,7 +290,7 @@ EXPORT_SYMBOL_GPL(memcpy_mcsafe_unrolled)
+@@ -286,7 +286,7 @@ ENDPROC(memcpy_mcsafe)
  	_ASM_EXTABLE_FAULT(.L_copy_leading_bytes, .L_memcpy_mcsafe_fail)
  	_ASM_EXTABLE_FAULT(.L_cache_w0, .L_memcpy_mcsafe_fail)
  	_ASM_EXTABLE_FAULT(.L_cache_w1, .L_memcpy_mcsafe_fail)

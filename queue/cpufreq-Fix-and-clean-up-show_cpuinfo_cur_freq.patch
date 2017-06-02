@@ -1,4 +1,4 @@
-From 9b4f603e7a9f4282aec451063ffbbb8bb410dcd9 Mon Sep 17 00:00:00 2001
+From 675211cc82ec39f4f4a2f3275dc42c20d9bb64a2 Mon Sep 17 00:00:00 2001
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Date: Wed, 15 Mar 2017 00:12:16 +0100
 Subject: [PATCH] cpufreq: Fix and clean up show_cpuinfo_cur_freq()
@@ -11,9 +11,10 @@ but while at it clean that function up somewhat too.
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 Cc: All applicable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 38b9fdf854a4..b8ff617d449d 100644
+index 3dd4884c6f9e..ffba27cefebf 100644
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
 @@ -680,9 +680,11 @@ static ssize_t show_cpuinfo_cur_freq(struct cpufreq_policy *policy,

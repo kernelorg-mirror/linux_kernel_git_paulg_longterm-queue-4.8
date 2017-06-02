@@ -1,4 +1,4 @@
-From c64c0b3cac4c5b8cb093727d2c19743ea3965c0b Mon Sep 17 00:00:00 2001
+From 46371fca9966a908a6e3408bcd1a5607ca1270ef Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 21 Mar 2017 19:22:28 -0700
 Subject: [PATCH] ipv4: provide stronger user input validation in
@@ -18,12 +18,13 @@ at sendmsg() time a too small buffer.
 Reported-by: Alexander Potapenko <glider@google.com>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/fib_frontend.c b/net/ipv4/fib_frontend.c
-index 42bfd08109dd..8f2133ffc2ff 100644
+index 680043ee3c6f..760c008d1643 100644
 --- a/net/ipv4/fib_frontend.c
 +++ b/net/ipv4/fib_frontend.c
-@@ -1083,7 +1083,8 @@ static void nl_fib_input(struct sk_buff *skb)
+@@ -1100,7 +1100,8 @@ static void nl_fib_input(struct sk_buff *skb)
  
  	net = sock_net(skb->sk);
  	nlh = nlmsg_hdr(skb);

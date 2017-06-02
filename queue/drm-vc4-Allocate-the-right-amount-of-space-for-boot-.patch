@@ -1,4 +1,4 @@
-From 6d6e500391875cc372336c88e9a8af377be19c36 Mon Sep 17 00:00:00 2001
+From abd273b3d9153a8415c144166e1e1bb59275482a Mon Sep 17 00:00:00 2001
 From: Eric Anholt <eric@anholt.net>
 Date: Tue, 28 Mar 2017 13:13:43 -0700
 Subject: [PATCH] drm/vc4: Allocate the right amount of space for boot-time
@@ -15,12 +15,13 @@ Link: http://patchwork.freedesktop.org/patch/msgid/20170328201343.4884-1-eric@an
 Fixes: d8dbf44f13b9 ("drm/vc4: Make the CRTCs cooperate on allocating display lists.")
 Cc: <stable@vger.kernel.org> # v4.6+
 Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index 0c06844af445..9fcf05ca492b 100644
+index 343b67a9d762..063a457d0479 100644
 --- a/drivers/gpu/drm/vc4/vc4_crtc.c
 +++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -846,6 +846,17 @@ static void vc4_crtc_destroy_state(struct drm_crtc *crtc,
+@@ -809,6 +809,17 @@ static void vc4_crtc_destroy_state(struct drm_crtc *crtc,
  	drm_atomic_helper_crtc_destroy_state(crtc, state);
  }
  
@@ -38,7 +39,7 @@ index 0c06844af445..9fcf05ca492b 100644
  static const struct drm_crtc_funcs vc4_crtc_funcs = {
  	.set_config = drm_atomic_helper_set_config,
  	.destroy = vc4_crtc_destroy,
-@@ -853,7 +864,7 @@ static const struct drm_crtc_funcs vc4_crtc_funcs = {
+@@ -816,7 +827,7 @@ static const struct drm_crtc_funcs vc4_crtc_funcs = {
  	.set_property = NULL,
  	.cursor_set = NULL, /* handled by drm_mode_cursor_universal */
  	.cursor_move = NULL, /* handled by drm_mode_cursor_universal */

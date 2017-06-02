@@ -1,4 +1,4 @@
-From 0e339ef8556d9e567aa7925f8892c263d79430d9 Mon Sep 17 00:00:00 2001
+From 1e39764d09f652d1339737d054b13bff74d0ad98 Mon Sep 17 00:00:00 2001
 From: Brian Foster <bfoster@redhat.com>
 Date: Mon, 13 Feb 2017 22:48:18 -0800
 Subject: [PATCH] xfs: handle indlen shortage on delalloc extent merge
@@ -34,12 +34,13 @@ indlen reservations held by each of the individual extents.
 Signed-off-by: Brian Foster <bfoster@redhat.com>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index 1cee514de19e..73c95466c225 100644
+index bafb8bfc5ee8..ebee5b9c8a0e 100644
 --- a/fs/xfs/libxfs/xfs_bmap.c
 +++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -2805,7 +2805,8 @@ xfs_bmap_add_extent_hole_delay(
+@@ -2833,7 +2833,8 @@ xfs_bmap_add_extent_hole_delay(
  		oldlen = startblockval(left.br_startblock) +
  			startblockval(new->br_startblock) +
  			startblockval(right.br_startblock);
@@ -49,7 +50,7 @@ index 1cee514de19e..73c95466c225 100644
  		xfs_bmbt_set_startblock(xfs_iext_get_ext(ifp, *idx),
  			nullstartblock((int)newlen));
  		trace_xfs_bmap_post_update(ip, *idx, state, _THIS_IP_);
-@@ -2826,7 +2827,8 @@ xfs_bmap_add_extent_hole_delay(
+@@ -2854,7 +2855,8 @@ xfs_bmap_add_extent_hole_delay(
  		xfs_bmbt_set_blockcount(xfs_iext_get_ext(ifp, *idx), temp);
  		oldlen = startblockval(left.br_startblock) +
  			startblockval(new->br_startblock);
@@ -59,7 +60,7 @@ index 1cee514de19e..73c95466c225 100644
  		xfs_bmbt_set_startblock(xfs_iext_get_ext(ifp, *idx),
  			nullstartblock((int)newlen));
  		trace_xfs_bmap_post_update(ip, *idx, state, _THIS_IP_);
-@@ -2842,7 +2844,8 @@ xfs_bmap_add_extent_hole_delay(
+@@ -2870,7 +2872,8 @@ xfs_bmap_add_extent_hole_delay(
  		temp = new->br_blockcount + right.br_blockcount;
  		oldlen = startblockval(new->br_startblock) +
  			startblockval(right.br_startblock);

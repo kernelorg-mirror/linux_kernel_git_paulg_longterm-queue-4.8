@@ -1,4 +1,4 @@
-From ba340d7b83703768ce566f53f857543359aa1b98 Mon Sep 17 00:00:00 2001
+From 68483ea334fd72aba51e9d08e34ff832e671869e Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 16 Mar 2017 11:39:29 -0700
 Subject: [PATCH] Input: hanwang - validate number of endpoints before using
@@ -13,6 +13,7 @@ Fixes: bba5394ad3bd ("Input: add support for Hanwang tablets")
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Cc: stable@vger.kernel.org	# 2.6.37
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/tablet/hanwang.c b/drivers/input/tablet/hanwang.c
 index cd852059b99e..df4bea96d7ed 100644

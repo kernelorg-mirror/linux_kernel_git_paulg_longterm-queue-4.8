@@ -1,4 +1,4 @@
-From b581a5854eee4b7851dedb0f8c2ceb54fb902c06 Mon Sep 17 00:00:00 2001
+From 24da4b9b6fad5a000c8595df76f6582ba68db6a0 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Wed, 1 Mar 2017 17:33:27 +0100
 Subject: [PATCH] libceph: don't set weight to IN when OSD is destroyed
@@ -18,12 +18,13 @@ Fixes: 930c53286977 ("libceph: apply new_state before new_up_client on increment
 Link: http://tracker.ceph.com/issues/19122
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Sage Weil <sage@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
-index cc22dd282a3e..ffe9e904d4d1 100644
+index d2436880b305..d3f6c26425b3 100644
 --- a/net/ceph/osdmap.c
 +++ b/net/ceph/osdmap.c
-@@ -1379,7 +1379,6 @@ static int decode_new_up_state_weight(void **p, void *end,
+@@ -1334,7 +1334,6 @@ static int decode_new_up_state_weight(void **p, void *end,
  		if ((map->osd_state[osd] & CEPH_OSD_EXISTS) &&
  		    (xorstate & CEPH_OSD_EXISTS)) {
  			pr_info("osd%d does not exist\n", osd);

@@ -1,4 +1,4 @@
-From 3272fe37f09836d809b58ff00c0c48310df3e8c0 Mon Sep 17 00:00:00 2001
+From 78a647ebfa0f7475d261c7347b40aa7f71d619ec Mon Sep 17 00:00:00 2001
 From: Christoph Hellwig <hch@lst.de>
 Date: Thu, 16 Feb 2017 17:12:51 -0800
 Subject: [PATCH] xfs: tune down agno asserts in the bmap code
@@ -23,6 +23,7 @@ from any AG instead of limiting it in any way.
 Signed-off-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
 index fbc46ef02ff3..a9d3fcc35ca7 100644

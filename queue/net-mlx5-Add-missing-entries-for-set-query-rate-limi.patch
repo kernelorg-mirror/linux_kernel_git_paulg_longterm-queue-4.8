@@ -1,4 +1,4 @@
-From 1f30a86c58093046dc3e49c23d2618894e098f7a Mon Sep 17 00:00:00 2001
+From 76f729e1cd093fb4dcd984e3c898d63ab8cb501a Mon Sep 17 00:00:00 2001
 From: Or Gerlitz <ogerlitz@mellanox.com>
 Date: Tue, 21 Mar 2017 15:59:12 +0200
 Subject: [PATCH] net/mlx5: Add missing entries for set/query rate limit
@@ -15,12 +15,13 @@ Signed-off-by: Or Gerlitz <ogerlitz@mellanox.com>
 Reviewed-by: Hadar Hen Zion <hadarh@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/cmd.c b/drivers/net/ethernet/mellanox/mlx5/core/cmd.c
-index caa837e5e2b9..a380353a78c2 100644
+index c2ec01a22d55..3d7ffec4ade7 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/cmd.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/cmd.c
-@@ -361,6 +361,8 @@ static int mlx5_internal_err_ret_value(struct mlx5_core_dev *dev, u16 op,
+@@ -369,6 +369,8 @@ static int mlx5_internal_err_ret_value(struct mlx5_core_dev *dev, u16 op,
  	case MLX5_CMD_OP_QUERY_VPORT_COUNTER:
  	case MLX5_CMD_OP_ALLOC_Q_COUNTER:
  	case MLX5_CMD_OP_QUERY_Q_COUNTER:

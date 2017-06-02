@@ -1,4 +1,4 @@
-From 42962a1bd24f81a4666c18e1bd5ce102bb99eceb Mon Sep 17 00:00:00 2001
+From 2a2746caac815371808b752fbea6ac3385c8519f Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 14 Mar 2017 17:55:46 +0100
 Subject: [PATCH] USB: usbtmc: fix probe error path

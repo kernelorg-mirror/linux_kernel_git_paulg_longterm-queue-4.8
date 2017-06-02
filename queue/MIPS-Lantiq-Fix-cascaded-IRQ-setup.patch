@@ -1,4 +1,4 @@
-From 6c356eda225e3ee134ed4176b9ae3a76f793f4dd Mon Sep 17 00:00:00 2001
+From 30539e4c7e406d75c8c2fa520c58e00779079acb Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Thu, 19 Jan 2017 12:28:22 +0100
 Subject: [PATCH] MIPS: Lantiq: Fix cascaded IRQ setup
@@ -24,6 +24,7 @@ Cc: linux-mips@linux-mips.org
 Patchwork: https://patchwork.linux-mips.org/patch/15077/
 [james.hogan@imgtec.com: tweaked commit message]
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/lantiq/irq.c b/arch/mips/lantiq/irq.c
 index 8ac0e5994ed2..0ddf3698b85d 100644

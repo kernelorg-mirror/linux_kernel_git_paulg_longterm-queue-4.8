@@ -1,4 +1,4 @@
-From d5a91baeb6033c3392121e4d5c011cdc08dfa9f7 Mon Sep 17 00:00:00 2001
+From 4ac4e93deab3625db6150ef36ca56200c647a257 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Thu, 2 Feb 2017 15:13:58 -0800
 Subject: [PATCH] xfs: filter out obviously bad btree pointers
@@ -10,12 +10,13 @@ come from disk, we must return an error, not just ASSERT.
 
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Eric Sandeen <sandeen@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index d3da53e6a927..2e91eb66d32f 100644
+index 5a069245802e..bafb8bfc5ee8 100644
 --- a/fs/xfs/libxfs/xfs_bmap.c
 +++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -1267,7 +1267,6 @@ xfs_bmap_read_extents(
+@@ -1225,7 +1225,6 @@ xfs_bmap_read_extents(
  	/* REFERENCED */
  	xfs_extnum_t		room;	/* number of entries there's room for */
  
@@ -23,7 +24,7 @@ index d3da53e6a927..2e91eb66d32f 100644
  	mp = ip->i_mount;
  	ifp = XFS_IFORK_PTR(ip, whichfork);
  	exntf = (whichfork != XFS_DATA_FORK) ? XFS_EXTFMT_NOSTATE :
-@@ -1280,9 +1279,7 @@ xfs_bmap_read_extents(
+@@ -1238,9 +1237,7 @@ xfs_bmap_read_extents(
  	ASSERT(level > 0);
  	pp = XFS_BMAP_BROOT_PTR_ADDR(mp, block, 1, ifp->if_broot_bytes);
  	bno = be64_to_cpu(*pp);
@@ -35,10 +36,10 @@ index d3da53e6a927..2e91eb66d32f 100644
  	 * Go down the tree until leaf level is reached, following the first
  	 * pointer (leftmost) at each level.
 diff --git a/fs/xfs/libxfs/xfs_btree.c b/fs/xfs/libxfs/xfs_btree.c
-index 421efa0ef778..c3decedc9455 100644
+index edb6c80191ae..1b33a4f25ba5 100644
 --- a/fs/xfs/libxfs/xfs_btree.c
 +++ b/fs/xfs/libxfs/xfs_btree.c
-@@ -826,7 +826,8 @@ xfs_btree_read_bufl(
+@@ -809,7 +809,8 @@ xfs_btree_read_bufl(
  	xfs_daddr_t		d;		/* real disk block address */
  	int			error;
  
@@ -49,10 +50,10 @@ index 421efa0ef778..c3decedc9455 100644
  	error = xfs_trans_read_buf(mp, tp, mp->m_ddev_targp, d,
  				   mp->m_bsize, lock, &bp, ops);
 diff --git a/fs/xfs/libxfs/xfs_btree.h b/fs/xfs/libxfs/xfs_btree.h
-index cdd4f05a5976..4bb62580a7fd 100644
+index 04d0865e5e6d..e41b78eb0a2c 100644
 --- a/fs/xfs/libxfs/xfs_btree.h
 +++ b/fs/xfs/libxfs/xfs_btree.h
-@@ -458,7 +458,7 @@ static inline int xfs_btree_get_level(struct xfs_btree_block *block)
+@@ -487,7 +487,7 @@ static inline int xfs_btree_get_level(struct xfs_btree_block *block)
  #define	XFS_FILBLKS_MAX(a,b)	max_t(xfs_filblks_t, (a), (b))
  
  #define	XFS_FSB_SANITY_CHECK(mp,fsb)	\

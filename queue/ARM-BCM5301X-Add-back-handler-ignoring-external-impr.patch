@@ -1,4 +1,4 @@
-From 09f3510fb70a46c8921f2cf4a90dbcae460a6820 Mon Sep 17 00:00:00 2001
+From 8687de9768f186c628ad2f2c7dab62d7c0260a12 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
 Date: Sat, 29 Oct 2016 13:12:29 +0200
 Subject: [PATCH] ARM: BCM5301X: Add back handler ignoring external imprecise
@@ -26,6 +26,7 @@ issue.
 
 Signed-off-by: Rafał Miłecki <rafal@milecki.pl>
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-bcm/bcm_5301x.c b/arch/arm/mach-bcm/bcm_5301x.c
 index c8830a2b0d60..fe067f6cebb6 100644

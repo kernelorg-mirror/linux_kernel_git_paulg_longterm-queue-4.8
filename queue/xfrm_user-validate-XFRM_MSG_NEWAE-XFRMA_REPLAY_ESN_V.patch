@@ -1,4 +1,4 @@
-From 677e806da4d916052585301785d847c3b3e6186a Mon Sep 17 00:00:00 2001
+From 411e81fb0a915987100417db6a22bea241bdedbe Mon Sep 17 00:00:00 2001
 From: Andy Whitcroft <apw@canonical.com>
 Date: Wed, 22 Mar 2017 07:29:31 +0000
 Subject: [PATCH] xfrm_user: validate XFRM_MSG_NEWAE XFRMA_REPLAY_ESN_VAL
@@ -28,9 +28,10 @@ CVE-2017-7184
 Signed-off-by: Andy Whitcroft <apw@canonical.com>
 Acked-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index 9705c279494b..cdf887fa61d5 100644
+index 08892091cfe3..81c4112a493e 100644
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
 @@ -415,6 +415,9 @@ static inline int xfrm_replay_verify_len(struct xfrm_replay_state_esn *replay_es

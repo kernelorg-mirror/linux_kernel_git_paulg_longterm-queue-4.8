@@ -1,4 +1,4 @@
-From ee2d404263c81e420a304b6db72b345be214c498 Mon Sep 17 00:00:00 2001
+From 28c93318d01e6839745d60ba2229a446df5a766f Mon Sep 17 00:00:00 2001
 From: Gary R Hook <ghook@amd.com>
 Date: Fri, 10 Mar 2017 12:28:18 -0600
 Subject: [PATCH] crypto: ccp - Assign DMA commands to the channel's CCP
@@ -21,6 +21,7 @@ support.
 Cc: <stable@vger.kernel.org> # 4.9.x-
 Signed-off-by: Gary R Hook <gary.hook@amd.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccp/ccp-dev.c b/drivers/crypto/ccp/ccp-dev.c
 index 87b9f2bfa623..87a153ec577f 100644

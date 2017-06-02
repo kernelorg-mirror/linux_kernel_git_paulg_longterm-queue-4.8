@@ -1,4 +1,4 @@
-From e749065038a6388e04c3423dc52fce1a9ad759e2 Mon Sep 17 00:00:00 2001
+From 9307e07698317fcddcff040cc963e1bd19b9c149 Mon Sep 17 00:00:00 2001
 From: Bjorn Andersson <bjorn.andersson@linaro.org>
 Date: Tue, 14 Mar 2017 08:23:26 -0700
 Subject: [PATCH] pinctrl: qcom: Don't clear status bit on irq_unmask
@@ -15,6 +15,7 @@ Cc: Stephen Boyd <sboyd@codeaurora.org>
 Reported-by: Timur Tabi <timur@codeaurora.org>
 Signed-off-by: Bjorn Andersson <bjorn.andersson@linaro.org>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/qcom/pinctrl-msm.c b/drivers/pinctrl/qcom/pinctrl-msm.c
 index 775c88303017..bedce3453dd3 100644

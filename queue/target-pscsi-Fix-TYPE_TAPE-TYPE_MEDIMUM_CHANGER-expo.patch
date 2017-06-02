@@ -1,4 +1,4 @@
-From a04e54f2c35823ca32d56afcd5cea5b783e2f51a Mon Sep 17 00:00:00 2001
+From 7c1c805b58fa4753753cb8315771c110193080b0 Mon Sep 17 00:00:00 2001
 From: Nicholas Bellinger <nab@linux-iscsi.org>
 Date: Thu, 3 Nov 2016 23:06:53 -0700
 Subject: [PATCH] target/pscsi: Fix TYPE_TAPE + TYPE_MEDIMUM_CHANGER export
@@ -22,9 +22,10 @@ via target_sense_desc_format() during CHECK_CONDITION.
 Reported-by: Malcolm Haak <insanemal@gmail.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/target_core_pscsi.c b/drivers/target/target_core_pscsi.c
-index a8f8e53f2f57..44d92f23a3f0 100644
+index 9125d9358dea..ef1c8c158f66 100644
 --- a/drivers/target/target_core_pscsi.c
 +++ b/drivers/target/target_core_pscsi.c
 @@ -154,7 +154,7 @@ static void pscsi_tape_read_blocksize(struct se_device *dev,
@@ -134,7 +135,7 @@ index a8f8e53f2f57..44d92f23a3f0 100644
  
  		pdv->pdv_sd = NULL;
  	}
-@@ -1064,7 +1042,6 @@ static sector_t pscsi_get_blocks(struct se_device *dev)
+@@ -1069,7 +1047,6 @@ static sector_t pscsi_get_blocks(struct se_device *dev)
  	if (pdv->pdv_bd && pdv->pdv_bd->bd_part)
  		return pdv->pdv_bd->bd_part->nr_sects;
  

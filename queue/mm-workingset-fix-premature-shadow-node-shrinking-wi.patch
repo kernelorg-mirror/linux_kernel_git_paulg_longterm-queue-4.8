@@ -1,4 +1,4 @@
-From 380fb7dca6bd1931b218e7b92983e4cbb7f5fe1b Mon Sep 17 00:00:00 2001
+From 923bb0a68709d1cc1d42a4da920ada4d223a7953 Mon Sep 17 00:00:00 2001
 From: Johannes Weiner <hannes@cmpxchg.org>
 Date: Fri, 31 Mar 2017 15:11:52 -0700
 Subject: [PATCH] mm: workingset: fix premature shadow node shrinking with
@@ -26,6 +26,7 @@ Cc: Michal Hocko <mhocko@suse.com>
 Cc: <stable@vger.kernel.org>	[4.6+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/workingset.c b/mm/workingset.c
 index fb1f9183d89a..3aebbecaa42f 100644

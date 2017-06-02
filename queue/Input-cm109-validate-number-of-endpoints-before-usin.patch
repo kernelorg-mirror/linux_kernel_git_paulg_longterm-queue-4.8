@@ -1,4 +1,4 @@
-From ac2ee9ba953afe88f7a673e1c0c839227b1d7891 Mon Sep 17 00:00:00 2001
+From 81312d4a4d84ac8a6e073a897fc19561a9b52764 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 16 Mar 2017 11:35:12 -0700
 Subject: [PATCH] Input: cm109 - validate number of endpoints before using them
@@ -12,6 +12,7 @@ Fixes: c04148f915e5 ("Input: add driver for USB VoIP phones with CM109...")
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Cc: stable@vger.kernel.org	# 2.6.28
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/misc/cm109.c b/drivers/input/misc/cm109.c
 index 9cc6d057c302..23c191a2a071 100644

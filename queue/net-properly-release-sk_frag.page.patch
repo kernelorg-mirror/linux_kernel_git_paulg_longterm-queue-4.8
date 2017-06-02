@@ -1,4 +1,4 @@
-From 22a0e18eac7a9e986fec76c60fa4a2926d1291e2 Mon Sep 17 00:00:00 2001
+From 70afa5a486db58d9362cfd45b7ae8f58945c1f23 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 15 Mar 2017 13:21:28 -0700
 Subject: [PATCH] net: properly release sk_frag.page
@@ -16,12 +16,13 @@ iSCSI is using such sockets.
 Fixes: 5640f7685831 ("net: use a per task frag allocator")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/sock.c b/net/core/sock.c
-index a96d5f7a5734..acb0d4137499 100644
+index aa583ac84744..0cb67c14e2ba 100644
 --- a/net/core/sock.c
 +++ b/net/core/sock.c
-@@ -1442,6 +1442,11 @@ static void __sk_destruct(struct rcu_head *head)
+@@ -1457,6 +1457,11 @@ static void __sk_destruct(struct rcu_head *head)
  		pr_debug("%s: optmem leakage (%d bytes) detected\n",
  			 __func__, atomic_read(&sk->sk_omem_alloc));
  
@@ -33,7 +34,7 @@ index a96d5f7a5734..acb0d4137499 100644
  	if (sk->sk_peer_cred)
  		put_cred(sk->sk_peer_cred);
  	put_pid(sk->sk_peer_pid);
-@@ -2787,11 +2792,6 @@ void sk_common_release(struct sock *sk)
+@@ -2760,11 +2765,6 @@ void sk_common_release(struct sock *sk)
  
  	sk_refcnt_debug_release(sk);
  

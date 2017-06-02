@@ -1,4 +1,4 @@
-From 1633682053a7ee8058e10c76722b9b28e97fb73f Mon Sep 17 00:00:00 2001
+From bde0f4fa079dc81ab3288f205343f7f25460cbbb Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Fri, 24 Mar 2017 13:38:28 -0400
 Subject: [PATCH] USB: fix linked-list corruption in rh_call_control()
@@ -17,12 +17,13 @@ Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
 Reported-and-tested-by: Dmitry Vyukov <dvyukov@google.com>
 CC: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/hcd.c b/drivers/usb/core/hcd.c
-index 612fab6e54fb..79bdca5cb9c7 100644
+index d2e3f655c26f..7fdfda105b8a 100644
 --- a/drivers/usb/core/hcd.c
 +++ b/drivers/usb/core/hcd.c
-@@ -520,8 +520,10 @@ static int rh_call_control (struct usb_hcd *hcd, struct urb *urb)
+@@ -519,8 +519,10 @@ static int rh_call_control (struct usb_hcd *hcd, struct urb *urb)
  	 */
  	tbuf_size =  max_t(u16, sizeof(struct usb_hub_descriptor), wLength);
  	tbuf = kzalloc(tbuf_size, GFP_KERNEL);
@@ -35,7 +36,7 @@ index 612fab6e54fb..79bdca5cb9c7 100644
  
  	bufp = tbuf;
  
-@@ -734,6 +736,7 @@ error:
+@@ -733,6 +735,7 @@ error:
  	}
  
  	kfree(tbuf);

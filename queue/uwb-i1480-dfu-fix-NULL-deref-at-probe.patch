@@ -1,4 +1,4 @@
-From 4ce362711d78a4999011add3115b8f4b0bc25e8c Mon Sep 17 00:00:00 2001
+From e9245caf509b891512e5628c9401ca297ccb8cdc Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 13 Mar 2017 13:47:53 +0100
 Subject: [PATCH] uwb: i1480-dfu: fix NULL-deref at probe
@@ -17,6 +17,7 @@ Cc: Inaky Perez-Gonzalez <inaky.perez-gonzalez@intel.com>
 Cc: David Vrabel <david.vrabel@csr.com>
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/uwb/i1480/dfu/usb.c b/drivers/uwb/i1480/dfu/usb.c
 index 2bfc846ac071..6345e85822a4 100644

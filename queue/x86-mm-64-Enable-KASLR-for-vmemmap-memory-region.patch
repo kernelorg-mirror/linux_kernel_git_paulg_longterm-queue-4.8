@@ -1,4 +1,4 @@
-From be78e484203929c556859d8b2792406557063840 Mon Sep 17 00:00:00 2001
+From 402db94832d0de0b86faa4d826525457e7ba6384 Mon Sep 17 00:00:00 2001
 From: Thomas Garnier <thgarnie@google.com>
 Date: Wed, 27 Jul 2016 08:59:56 -0700
 Subject: [PATCH] x86/mm/64: Enable KASLR for vmemmap memory region
@@ -26,6 +26,7 @@ Cc: kernel-hardening@lists.openwall.com
 Link: http://lkml.kernel.org/r/1469635196-122447-1-git-send-email-thgarnie@google.com
 [ Minor edits. ]
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/kaslr.h b/arch/x86/include/asm/kaslr.h
 index 2674ee3de748..1052a797d71d 100644

@@ -1,4 +1,4 @@
-From 28ea06c46fbcab63fd9a55531387b7928a18a590 Mon Sep 17 00:00:00 2001
+From 85e61ee26a21849d7555972eeb7bfb9c1491f0fd Mon Sep 17 00:00:00 2001
 From: Andreas Gruenbacher <agruenba@redhat.com>
 Date: Mon, 6 Mar 2017 12:58:42 -0500
 Subject: [PATCH] gfs2: Avoid alignment hole in struct lm_lockname
@@ -14,9 +14,10 @@ Get rid of that hole.
 Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
 Signed-off-by: Bob Peterson <rpeterso@redhat.com>
 CC: <stable@vger.kernel.org> #v4.3+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/gfs2/incore.h b/fs/gfs2/incore.h
-index c45084ac642d..511e1ed7e2de 100644
+index a6a3389a07fc..51519c2836b5 100644
 --- a/fs/gfs2/incore.h
 +++ b/fs/gfs2/incore.h
 @@ -207,7 +207,7 @@ struct lm_lockname {

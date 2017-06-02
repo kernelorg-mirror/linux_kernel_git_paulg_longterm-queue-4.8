@@ -1,4 +1,4 @@
-From 61b79e16c68d703dde58c25d3935d67210b7d71b Mon Sep 17 00:00:00 2001
+From c70a299b8ed5794b66e7e61668a59101bf19a6ef Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Thu, 16 Mar 2017 08:56:28 -0500
 Subject: [PATCH] ACPI: Fix incompatibility with mcount-based function graph
@@ -37,9 +37,10 @@ Signed-off-by: Josh Poimboeuf <jpoimboe@redhat.com>
 Acked-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Cc: All applicable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/Makefile b/drivers/acpi/Makefile
-index a391bbc48105..d94f92f88ca1 100644
+index 5ae9d85c5159..48e9bc61efba 100644
 --- a/drivers/acpi/Makefile
 +++ b/drivers/acpi/Makefile
 @@ -2,7 +2,6 @@

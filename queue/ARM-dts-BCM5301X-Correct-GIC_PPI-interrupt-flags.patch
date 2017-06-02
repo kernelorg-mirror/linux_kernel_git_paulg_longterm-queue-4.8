@@ -1,4 +1,4 @@
-From 0c2bf9f95983fe30aa2f6463cb761cd42c2d521a Mon Sep 17 00:00:00 2001
+From 56a0cba6c6e3f465570e2e63b55f35915a512518 Mon Sep 17 00:00:00 2001
 From: Jon Mason <jon.mason@broadcom.com>
 Date: Thu, 2 Mar 2017 19:21:32 -0500
 Subject: [PATCH] ARM: dts: BCM5301X: Correct GIC_PPI interrupt flags
@@ -18,9 +18,10 @@ Suggested-by: Rafał Miłecki <rafal@milecki.pl>
 Signed-off-by: Jon Mason <jon.mason@broadcom.com>
 Fixes: d27509f1 ("ARM: BCM5301X: add dts files for BCM4708 SoC")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/bcm5301x.dtsi b/arch/arm/boot/dts/bcm5301x.dtsi
-index 4fbb089cf5ad..00de62dc0042 100644
+index 8af47913b3b4..c5f716bec701 100644
 --- a/arch/arm/boot/dts/bcm5301x.dtsi
 +++ b/arch/arm/boot/dts/bcm5301x.dtsi
 @@ -66,14 +66,14 @@

@@ -1,4 +1,4 @@
-From 622c36f143fc9566ba49d7cec994c2da1182d9e2 Mon Sep 17 00:00:00 2001
+From eb61e10c4074471c457f4df51fe8ee87c6767cd6 Mon Sep 17 00:00:00 2001
 From: "Lendacky, Thomas" <Thomas.Lendacky@amd.com>
 Date: Wed, 15 Mar 2017 15:11:23 -0500
 Subject: [PATCH] amd-xgbe: Fix jumbo MTU processing on newer hardware
@@ -22,12 +22,13 @@ Tested and verified on both old and new hardware.
 
 Signed-off-by: Tom Lendacky <thomas.lendacky@amd.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-common.h b/drivers/net/ethernet/amd/xgbe/xgbe-common.h
-index 8a280e7d66bd..86f1626816ff 100644
+index bbef95973c27..1592e1cc77ce 100644
 --- a/drivers/net/ethernet/amd/xgbe/xgbe-common.h
 +++ b/drivers/net/ethernet/amd/xgbe/xgbe-common.h
-@@ -1148,8 +1148,8 @@
+@@ -917,8 +917,8 @@
  #define RX_PACKET_ATTRIBUTES_CSUM_DONE_WIDTH	1
  #define RX_PACKET_ATTRIBUTES_VLAN_CTAG_INDEX	1
  #define RX_PACKET_ATTRIBUTES_VLAN_CTAG_WIDTH	1
@@ -38,7 +39,7 @@ index 8a280e7d66bd..86f1626816ff 100644
  #define RX_PACKET_ATTRIBUTES_CONTEXT_NEXT_INDEX	3
  #define RX_PACKET_ATTRIBUTES_CONTEXT_NEXT_WIDTH	1
  #define RX_PACKET_ATTRIBUTES_CONTEXT_INDEX	4
-@@ -1158,6 +1158,8 @@
+@@ -927,6 +927,8 @@
  #define RX_PACKET_ATTRIBUTES_RX_TSTAMP_WIDTH	1
  #define RX_PACKET_ATTRIBUTES_RSS_HASH_INDEX	6
  #define RX_PACKET_ATTRIBUTES_RSS_HASH_WIDTH	1
@@ -48,10 +49,10 @@ index 8a280e7d66bd..86f1626816ff 100644
  #define RX_NORMAL_DESC0_OVT_INDEX		0
  #define RX_NORMAL_DESC0_OVT_WIDTH		16
 diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-dev.c b/drivers/net/ethernet/amd/xgbe/xgbe-dev.c
-index 937f37a5dcb2..24a687ce4388 100644
+index 1babcc11a248..ca106d4275cc 100644
 --- a/drivers/net/ethernet/amd/xgbe/xgbe-dev.c
 +++ b/drivers/net/ethernet/amd/xgbe/xgbe-dev.c
-@@ -1896,10 +1896,15 @@ static int xgbe_dev_read(struct xgbe_channel *channel)
+@@ -1721,10 +1721,15 @@ static int xgbe_dev_read(struct xgbe_channel *channel)
  
  	/* Get the header length */
  	if (XGMAC_GET_BITS_LE(rdesc->desc3, RX_NORMAL_DESC3, FD)) {
@@ -67,7 +68,7 @@ index 937f37a5dcb2..24a687ce4388 100644
  	}
  
  	/* Get the RSS hash */
-@@ -1922,19 +1927,16 @@ static int xgbe_dev_read(struct xgbe_channel *channel)
+@@ -1747,19 +1752,16 @@ static int xgbe_dev_read(struct xgbe_channel *channel)
  		}
  	}
  
@@ -94,10 +95,10 @@ index 937f37a5dcb2..24a687ce4388 100644
  	/* Set checksum done indicator as appropriate */
  	if (netdev->features & NETIF_F_RXCSUM)
 diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-index ffea9859f5a7..a713abd9d03e 100644
+index a9b2709567ec..e208416ad81a 100644
 --- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
 +++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-@@ -1971,13 +1971,12 @@ static struct sk_buff *xgbe_create_skb(struct xgbe_prv_data *pdata,
+@@ -1752,13 +1752,12 @@ static struct sk_buff *xgbe_create_skb(struct xgbe_prv_data *pdata,
  {
  	struct sk_buff *skb;
  	u8 *packet;
@@ -112,7 +113,7 @@ index ffea9859f5a7..a713abd9d03e 100644
  	 * or the header plus data
  	 */
  	dma_sync_single_range_for_cpu(pdata->dev, rdata->rx.hdr.dma_base,
-@@ -1986,30 +1985,49 @@ static struct sk_buff *xgbe_create_skb(struct xgbe_prv_data *pdata,
+@@ -1767,30 +1766,49 @@ static struct sk_buff *xgbe_create_skb(struct xgbe_prv_data *pdata,
  
  	packet = page_address(rdata->rx.hdr.pa.pages) +
  		 rdata->rx.hdr.pa.pages_offset;
@@ -182,7 +183,7 @@ index ffea9859f5a7..a713abd9d03e 100644
  static int xgbe_tx_poll(struct xgbe_channel *channel)
  {
  	struct xgbe_prv_data *pdata = channel->pdata;
-@@ -2092,8 +2110,8 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
+@@ -1873,8 +1891,8 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
  	struct napi_struct *napi;
  	struct sk_buff *skb;
  	struct skb_shared_hwtstamps *hwtstamps;
@@ -193,7 +194,7 @@ index ffea9859f5a7..a713abd9d03e 100644
  	unsigned int received = 0;
  	int packet_count = 0;
  
-@@ -2103,7 +2121,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
+@@ -1884,7 +1902,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
  	if (!ring)
  		return 0;
  
@@ -202,7 +203,7 @@ index ffea9859f5a7..a713abd9d03e 100644
  	context_next = 0;
  
  	napi = (pdata->per_channel_irq) ? &channel->napi : &pdata->napi;
-@@ -2137,9 +2155,8 @@ read_again:
+@@ -1918,9 +1936,8 @@ read_again:
  		received++;
  		ring->cur++;
  
@@ -214,7 +215,7 @@ index ffea9859f5a7..a713abd9d03e 100644
  		context_next = XGMAC_GET_BITS(packet->attributes,
  					      RX_PACKET_ATTRIBUTES,
  					      CONTEXT_NEXT);
-@@ -2148,7 +2165,7 @@ read_again:
+@@ -1929,7 +1946,7 @@ read_again:
  					 CONTEXT);
  
  		/* Earlier error, just drain the remaining data */
@@ -223,7 +224,7 @@ index ffea9859f5a7..a713abd9d03e 100644
  			goto read_again;
  
  		if (error || packet->errors) {
-@@ -2160,16 +2177,22 @@ read_again:
+@@ -1941,16 +1958,22 @@ read_again:
  		}
  
  		if (!context) {
@@ -253,7 +254,7 @@ index ffea9859f5a7..a713abd9d03e 100644
  				dma_sync_single_range_for_cpu(pdata->dev,
  							rdata->rx.buf.dma_base,
  							rdata->rx.buf.dma_off,
-@@ -2179,13 +2202,14 @@ read_again:
+@@ -1960,13 +1983,14 @@ read_again:
  				skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
  						rdata->rx.buf.pa.pages,
  						rdata->rx.buf.pa.pages_offset,
@@ -270,7 +271,7 @@ index ffea9859f5a7..a713abd9d03e 100644
  			goto read_again;
  
  		if (!skb)
-@@ -2243,7 +2267,7 @@ next_packet:
+@@ -2024,7 +2048,7 @@ next_packet:
  	}
  
  	/* Check if we need to save state before leaving */

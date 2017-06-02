@@ -1,4 +1,4 @@
-From de5540d088fe97ad583cc7d396586437b32149a5 Mon Sep 17 00:00:00 2001
+From d1b1608ab804003cb1c4511a163a058b3a2ae955 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Thu, 23 Mar 2017 12:24:43 +0100
 Subject: [PATCH] padata: avoid race in reordering
@@ -61,12 +61,13 @@ that block.
 Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
 Acked-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/padata.c b/kernel/padata.c
-index 05316c9f32da..3202aa17492c 100644
+index 993278895ccc..49075a521daa 100644
 --- a/kernel/padata.c
 +++ b/kernel/padata.c
-@@ -186,19 +186,20 @@ static struct padata_priv *padata_get_next(struct parallel_data *pd)
+@@ -189,19 +189,20 @@ static struct padata_priv *padata_get_next(struct parallel_data *pd)
  
  	reorder = &next_queue->reorder;
  

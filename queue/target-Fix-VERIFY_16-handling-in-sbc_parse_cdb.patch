@@ -1,4 +1,4 @@
-From 13603685c1f12c67a7a2427f00b63f39a2b6f7c9 Mon Sep 17 00:00:00 2001
+From b97909807eeeb6fe50461a14fc0188e999f8066e Mon Sep 17 00:00:00 2001
 From: Max Lohrmann <post@wickenrode.com>
 Date: Tue, 7 Mar 2017 22:09:56 -0800
 Subject: [PATCH] target: Fix VERIFY_16 handling in sbc_parse_cdb
@@ -17,12 +17,13 @@ CHECK_CONDITION.
 Signed-off-by: Max Lohrmann <post@wickenrode.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_core_sbc.c
-index 68d8aef7ab78..c194063f169b 100644
+index aabd6602da6c..a53fb23a0411 100644
 --- a/drivers/target/target_core_sbc.c
 +++ b/drivers/target/target_core_sbc.c
-@@ -1105,9 +1105,15 @@ sbc_parse_cdb(struct se_cmd *cmd, struct sbc_ops *ops)
+@@ -1104,9 +1104,15 @@ sbc_parse_cdb(struct se_cmd *cmd, struct sbc_ops *ops)
  			return ret;
  		break;
  	case VERIFY:

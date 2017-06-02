@@ -1,4 +1,4 @@
-From f3cd1b064f1179d9e6188c6d67297a2360880e10 Mon Sep 17 00:00:00 2001
+From ba66434b8c62588f4d40eab69ae2cded0f2eaa56 Mon Sep 17 00:00:00 2001
 From: Lucas Stach <l.stach@pengutronix.de>
 Date: Wed, 22 Mar 2017 12:07:23 +0100
 Subject: [PATCH] drm/etnaviv: (re-)protect fence allocation with GPU mutex
@@ -13,12 +13,13 @@ complete with monotonically increasing fence seqnos.
 Fixes: d9853490176c (drm/etnaviv: take GPU lock later in the submit process)
 CC: stable@vger.kernel.org #4.9+
 Signed-off-by: Lucas Stach <l.stach@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-index 130d7d517a19..da48819ff2e6 100644
+index b382cf505262..041e70abdc41 100644
 --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-@@ -1311,6 +1311,8 @@ int etnaviv_gpu_submit(struct etnaviv_gpu *gpu,
+@@ -1349,6 +1349,8 @@ int etnaviv_gpu_submit(struct etnaviv_gpu *gpu,
  		goto out_pm_put;
  	}
  
@@ -27,7 +28,7 @@ index 130d7d517a19..da48819ff2e6 100644
  	fence = etnaviv_gpu_fence_alloc(gpu);
  	if (!fence) {
  		event_free(gpu, event);
-@@ -1318,8 +1320,6 @@ int etnaviv_gpu_submit(struct etnaviv_gpu *gpu,
+@@ -1356,8 +1358,6 @@ int etnaviv_gpu_submit(struct etnaviv_gpu *gpu,
  		goto out_pm_put;
  	}
  

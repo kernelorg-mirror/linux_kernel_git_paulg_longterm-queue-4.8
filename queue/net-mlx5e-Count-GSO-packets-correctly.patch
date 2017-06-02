@@ -1,4 +1,4 @@
-From b0911defed7f6d591b40092bb340a1d0ce165c1b Mon Sep 17 00:00:00 2001
+From 3593127f84352fea212206926dbf4ccfb0a13e9b Mon Sep 17 00:00:00 2001
 From: Gal Pressman <galp@mellanox.com>
 Date: Tue, 21 Mar 2017 15:59:18 +0200
 Subject: [PATCH] net/mlx5e: Count GSO packets correctly
@@ -31,6 +31,7 @@ Cc: kernel-team@fb.com
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
 index eb0e72537f10..95301105c8ef 100644

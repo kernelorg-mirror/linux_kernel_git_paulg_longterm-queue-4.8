@@ -1,4 +1,4 @@
-From 316ec0624f951166daedbe446988ef92ae72b59f Mon Sep 17 00:00:00 2001
+From be5222e001e7b6a9b74b6425ee207825d5b75f21 Mon Sep 17 00:00:00 2001
 From: John David Anglin <dave.anglin@bell.net>
 Date: Sat, 11 Mar 2017 18:03:34 -0500
 Subject: [PATCH] parisc: Optimize flush_kernel_vmap_range and
@@ -20,12 +20,13 @@ weeks of testing with 4.10.0 and 4.10.1.
 Signed-off-by: John David Anglin <dave.anglin@bell.net>
 Cc: stable@vger.kernel.org      # v4.8+
 Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/parisc/include/asm/cacheflush.h b/arch/parisc/include/asm/cacheflush.h
-index 19c9c3c5f267..c7e15cc5c668 100644
+index 7bd69bd43a01..1d8c24dc04d4 100644
 --- a/arch/parisc/include/asm/cacheflush.h
 +++ b/arch/parisc/include/asm/cacheflush.h
-@@ -43,28 +43,9 @@ static inline void flush_kernel_dcache_page(struct page *page)
+@@ -45,28 +45,9 @@ static inline void flush_kernel_dcache_page(struct page *page)
  
  #define flush_kernel_dcache_range(start,size) \
  	flush_kernel_dcache_range_asm((start), (start)+(size));
@@ -57,10 +58,10 @@ index 19c9c3c5f267..c7e15cc5c668 100644
  #define flush_cache_vmap(start, end)		flush_cache_all()
  #define flush_cache_vunmap(start, end)		flush_cache_all()
 diff --git a/arch/parisc/kernel/cache.c b/arch/parisc/kernel/cache.c
-index 0dc72d5de861..c32a09095216 100644
+index bbb314eb7027..a83e3c7f6138 100644
 --- a/arch/parisc/kernel/cache.c
 +++ b/arch/parisc/kernel/cache.c
-@@ -616,3 +616,25 @@ flush_cache_page(struct vm_area_struct *vma, unsigned long vmaddr, unsigned long
+@@ -633,3 +633,25 @@ flush_cache_page(struct vm_area_struct *vma, unsigned long vmaddr, unsigned long
  		__flush_cache_page(vma, vmaddr, PFN_PHYS(pfn));
  	}
  }

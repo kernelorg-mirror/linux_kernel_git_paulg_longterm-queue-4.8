@@ -1,4 +1,4 @@
-From d0918764c17b94c30bbb2619929b1719ff52707a Mon Sep 17 00:00:00 2001
+From d78fb3dae76bfdce5ce7b143b400ac8cac5895d3 Mon Sep 17 00:00:00 2001
 From: Ludovic Desroches <ludovic.desroches@microchip.com>
 Date: Tue, 28 Mar 2017 11:00:45 +0200
 Subject: [PATCH] mmc: sdhci-of-at91: fix MMC_DDR_52 timing selection
@@ -14,9 +14,10 @@ Signed-off-by: Ludovic Desroches <ludovic.desroches@microchip.com>
 Fixes: bb5f8ea4d514 ("mmc: sdhci-of-at91: introduce driver for the Atmel SDMMC")
 Cc: <stable@vger.kernel.org> # 4.4+
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-of-at91.c b/drivers/mmc/host/sdhci-of-at91.c
-index 7fd964256faa..d5430ed02a67 100644
+index 387ae1cbf698..a8b430ff117b 100644
 --- a/drivers/mmc/host/sdhci-of-at91.c
 +++ b/drivers/mmc/host/sdhci-of-at91.c
 @@ -29,6 +29,8 @@

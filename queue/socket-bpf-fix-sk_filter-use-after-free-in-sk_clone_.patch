@@ -1,4 +1,4 @@
-From 409af9f9b0ce2ad89144e0a81782a1d8e1374c68 Mon Sep 17 00:00:00 2001
+From de919335aace42902fd40ea728728754eb0a1a6e Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Wed, 22 Mar 2017 13:08:08 +0100
 Subject: [PATCH] socket, bpf: fix sk_filter use after free in sk_clone_lock
@@ -40,6 +40,7 @@ Fixes: 278571baca2a ("net: filter: simplify socket charging")
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/sock.c b/net/core/sock.c
 index 0cb67c14e2ba..e00db7983093 100644

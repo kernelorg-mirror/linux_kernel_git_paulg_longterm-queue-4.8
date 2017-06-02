@@ -1,4 +1,4 @@
-From 8aac7f34369726d1a158788ae8aff3002d5eb528 Mon Sep 17 00:00:00 2001
+From a55b5f8c64d811ff03c2c9ce021162c3f0da691c Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Wed, 11 Jan 2017 17:09:50 +0100
 Subject: [PATCH] fbcon: Fix vc attr at deinit
@@ -31,12 +31,13 @@ factor out the relevant code, and call it from fbcon_deinit().
 Bugzilla: https://bugzilla.suse.com/show_bug.cgi?id=1000619
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/console/fbcon.c b/drivers/video/console/fbcon.c
-index a44f5627b82a..f4daadff8a6c 100644
+index b87f5cfdaea5..4db10d7990c9 100644
 --- a/drivers/video/console/fbcon.c
 +++ b/drivers/video/console/fbcon.c
-@@ -1165,6 +1165,8 @@ static void fbcon_free_font(struct display *p, bool freefont)
+@@ -1167,6 +1167,8 @@ static void fbcon_free_font(struct display *p, bool freefont)
  	p->userfont = 0;
  }
  
@@ -45,7 +46,7 @@ index a44f5627b82a..f4daadff8a6c 100644
  static void fbcon_deinit(struct vc_data *vc)
  {
  	struct display *p = &fb_display[vc->vc_num];
-@@ -1200,6 +1202,9 @@ finished:
+@@ -1202,6 +1204,9 @@ finished:
  	if (free_font)
  		vc->vc_font.data = NULL;
  
@@ -55,7 +56,7 @@ index a44f5627b82a..f4daadff8a6c 100644
  	if (!con_is_bound(&fb_con))
  		fbcon_exit();
  
-@@ -2436,32 +2441,10 @@ static int fbcon_get_font(struct vc_data *vc, struct console_font *font)
+@@ -2438,32 +2443,10 @@ static int fbcon_get_font(struct vc_data *vc, struct console_font *font)
  	return 0;
  }
  
@@ -91,7 +92,7 @@ index a44f5627b82a..f4daadff8a6c 100644
  		vc->vc_hi_font_mask = 0;
  		if (vc->vc_can_do_color) {
  			vc->vc_complement_mask >>= 1;
-@@ -2484,7 +2467,7 @@ static int fbcon_do_set_font(struct vc_data *vc, int w, int h,
+@@ -2486,7 +2469,7 @@ static int fbcon_do_set_font(struct vc_data *vc, int w, int h,
  			    ((c & 0xfe00) >> 1) | (c & 0xff);
  			vc->vc_attr >>= 1;
  		}
@@ -100,7 +101,7 @@ index a44f5627b82a..f4daadff8a6c 100644
  		vc->vc_hi_font_mask = 0x100;
  		if (vc->vc_can_do_color) {
  			vc->vc_complement_mask <<= 1;
-@@ -2516,8 +2499,38 @@ static int fbcon_do_set_font(struct vc_data *vc, int w, int h,
+@@ -2518,8 +2501,38 @@ static int fbcon_do_set_font(struct vc_data *vc, int w, int h,
  			} else
  				vc->vc_video_erase_char = c & ~0x100;
  		}

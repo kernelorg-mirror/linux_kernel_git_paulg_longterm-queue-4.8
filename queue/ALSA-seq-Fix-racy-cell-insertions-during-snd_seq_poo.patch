@@ -1,4 +1,4 @@
-From fd33b527c316d79f7a311b67815c076c3e946dd2 Mon Sep 17 00:00:00 2001
+From 2bf5fa26911cd61bc21bb3a90298583a9c074771 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Tue, 21 Mar 2017 13:56:04 +0100
 Subject: [PATCH] ALSA: seq: Fix racy cell insertions during
@@ -20,6 +20,7 @@ BugLink: http://lkml.kernel.org/r/CACT4Y+aqqy8bZA1fFieifNxR2fAfFQQABcBHj801+u5eP
 Reported-and-tested-by: Dmitry Vyukov <dvyukov@google.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/core/seq/seq_clientmgr.c b/sound/core/seq/seq_clientmgr.c
 index d6d9419d8bac..4b381435b5b9 100644

@@ -1,4 +1,4 @@
-From 3243367b209faed5c320a4e5f9a565ee2a2ba958 Mon Sep 17 00:00:00 2001
+From 3318eb29770d4b67bca7cb2ec756c810e620b37a Mon Sep 17 00:00:00 2001
 From: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Date: Mon, 13 Mar 2017 20:50:08 +0100
 Subject: [PATCH] usb-core: Add LINEAR_FRAME_INTR_BINTERVAL USB quirk
@@ -24,12 +24,13 @@ Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/config.c b/drivers/usb/core/config.c
-index 25dbd8c7aec7..4be52c602e9b 100644
+index 1f7036c8f57b..eef716bdc259 100644
 --- a/drivers/usb/core/config.c
 +++ b/drivers/usb/core/config.c
-@@ -280,6 +280,16 @@ static int usb_parse_endpoint(struct device *ddev, int cfgno, int inum,
+@@ -275,6 +275,16 @@ static int usb_parse_endpoint(struct device *ddev, int cfgno, int inum,
  
  			/*
  			 * Adjust bInterval for quirked devices.

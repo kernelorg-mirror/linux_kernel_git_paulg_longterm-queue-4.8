@@ -1,4 +1,4 @@
-From b9cf625d6ecde0d372e23ae022feead72b4228a6 Mon Sep 17 00:00:00 2001
+From 9b1c7b0e17c8744db1c75378d42b7f1c285bf36b Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Wed, 15 Mar 2017 14:52:02 -0400
 Subject: [PATCH] ext4: mark inode dirty after converting inline directory
@@ -22,12 +22,13 @@ Cc: stable@vger.kernel.org  # 3.10+
 Fixes: 3c47d54170b6a678875566b1b8d6dcf57904e49b
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-index 30a9f210d1e3..375fb1c05d49 100644
+index 37b521ed39df..73cbc01ef5ad 100644
 --- a/fs/ext4/inline.c
 +++ b/fs/ext4/inline.c
-@@ -1169,10 +1169,9 @@ static int ext4_finish_convert_inline_dir(handle_t *handle,
+@@ -1157,10 +1157,9 @@ static int ext4_finish_convert_inline_dir(handle_t *handle,
  	set_buffer_uptodate(dir_block);
  	err = ext4_handle_dirty_dirent_node(handle, inode, dir_block);
  	if (err)

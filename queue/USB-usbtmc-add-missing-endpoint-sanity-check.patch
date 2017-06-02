@@ -1,4 +1,4 @@
-From 687e0687f71ec00e0132a21fef802dee88c2f1ad Mon Sep 17 00:00:00 2001
+From 069dfbfc82f0744c377029e0d9c0993c6cb1090a Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 14 Mar 2017 17:55:45 +0100
 Subject: [PATCH] USB: usbtmc: add missing endpoint sanity check
@@ -23,12 +23,13 @@ Fixes: 5b775f672cc9 ("USB: add USB test and measurement class driver")
 Cc: stable <stable@vger.kernel.org>     # 2.6.28
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/class/usbtmc.c b/drivers/usb/class/usbtmc.c
-index f03692ec5520..5e3446db4513 100644
+index ffe9f8875311..e228b52303cd 100644
 --- a/drivers/usb/class/usbtmc.c
 +++ b/drivers/usb/class/usbtmc.c
-@@ -1381,7 +1381,7 @@ static int usbtmc_probe(struct usb_interface *intf,
+@@ -1380,7 +1380,7 @@ static int usbtmc_probe(struct usb_interface *intf,
  
  	dev_dbg(&intf->dev, "%s called\n", __func__);
  
@@ -37,7 +38,7 @@ index f03692ec5520..5e3446db4513 100644
  	if (!data)
  		return -ENOMEM;
  
-@@ -1444,6 +1444,13 @@ static int usbtmc_probe(struct usb_interface *intf,
+@@ -1443,6 +1443,13 @@ static int usbtmc_probe(struct usb_interface *intf,
  			break;
  		}
  	}
@@ -51,7 +52,7 @@ index f03692ec5520..5e3446db4513 100644
  	/* Find int endpoint */
  	for (n = 0; n < iface_desc->desc.bNumEndpoints; n++) {
  		endpoint = &iface_desc->endpoint[n].desc;
-@@ -1512,6 +1519,7 @@ error_register:
+@@ -1515,6 +1522,7 @@ error_register:
  	sysfs_remove_group(&intf->dev.kobj, &capability_attr_grp);
  	sysfs_remove_group(&intf->dev.kobj, &data_attr_grp);
  	usbtmc_free_int(data);

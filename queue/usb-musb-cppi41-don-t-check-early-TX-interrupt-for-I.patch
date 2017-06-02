@@ -1,4 +1,4 @@
-From 0090114d336a9604aa2d90bc83f20f7cd121b76c Mon Sep 17 00:00:00 2001
+From 2350e14e8559b43d08af0dc6ef2d1343685d3c6c Mon Sep 17 00:00:00 2001
 From: Bin Liu <b-liu@ti.com>
 Date: Fri, 10 Mar 2017 14:43:35 -0600
 Subject: [PATCH] usb: musb: cppi41: don't check early-TX-interrupt for Isoch
@@ -21,12 +21,13 @@ Acked-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Tested-by: Alexandre Bailon <abailon@baylibre.com>
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/musb/musb_cppi41.c b/drivers/usb/musb/musb_cppi41.c
-index 00e272bfee39..355655f8a3fb 100644
+index d4d7c56b48c7..cb443df1113e 100644
 --- a/drivers/usb/musb/musb_cppi41.c
 +++ b/drivers/usb/musb/musb_cppi41.c
-@@ -238,8 +238,27 @@ static void cppi41_dma_callback(void *private_data,
+@@ -232,8 +232,27 @@ static void cppi41_dma_callback(void *private_data)
  			transferred < cppi41_channel->packet_sz)
  		cppi41_channel->prog_len = 0;
  

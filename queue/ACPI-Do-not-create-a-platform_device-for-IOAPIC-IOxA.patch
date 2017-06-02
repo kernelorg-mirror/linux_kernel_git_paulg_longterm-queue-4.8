@@ -1,4 +1,4 @@
-From 08f63d97749185fab942a3a47ed80f5bd89b8b7d Mon Sep 17 00:00:00 2001
+From c2979ad561678c03652e1c381a297bcbbf9c1eb9 Mon Sep 17 00:00:00 2001
 From: Joerg Roedel <jroedel@suse.de>
 Date: Wed, 22 Mar 2017 18:33:25 +0100
 Subject: [PATCH] ACPI: Do not create a platform_device for IOAPIC/IOxAPIC
@@ -14,12 +14,13 @@ create them.
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
 Cc: All applicable <stable@vger.kernel.org>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/acpi_platform.c b/drivers/acpi/acpi_platform.c
-index b4c1a6a51da4..03250e1f1103 100644
+index 159f7f19abce..4e5771f2ca19 100644
 --- a/drivers/acpi/acpi_platform.c
 +++ b/drivers/acpi/acpi_platform.c
-@@ -25,9 +25,11 @@
+@@ -24,9 +24,11 @@
  ACPI_MODULE_NAME("platform");
  
  static const struct acpi_device_id forbidden_id_list[] = {

@@ -1,4 +1,4 @@
-From 85e8a23936ab3442de0c42da97d53b29f004ece1 Mon Sep 17 00:00:00 2001
+From 8231212451a90655877936dd38961bfdc919d0d2 Mon Sep 17 00:00:00 2001
 From: Anton Blanchard <anton@samba.org>
 Date: Mon, 13 Feb 2017 08:49:20 +1100
 Subject: [PATCH] scsi: lpfc: Add shutdown method for kexec
@@ -13,12 +13,13 @@ Signed-off-by: Anton Blanchard <anton@samba.org>
 Reviewed-by: Mauricio Faria de Oliveira <mauricfo@linux.vnet.ibm.com>
 Tested-by: Mauricio Faria de Oliveira <mauricfo@linux.vnet.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_init.c b/drivers/scsi/lpfc/lpfc_init.c
-index 661bd25a404a..2697d49da4d7 100644
+index 734a0428ef0e..f7e3f27bb5c5 100644
 --- a/drivers/scsi/lpfc/lpfc_init.c
 +++ b/drivers/scsi/lpfc/lpfc_init.c
-@@ -12059,6 +12059,7 @@ static struct pci_driver lpfc_driver = {
+@@ -11393,6 +11393,7 @@ static struct pci_driver lpfc_driver = {
  	.id_table	= lpfc_id_table,
  	.probe		= lpfc_pci_probe_one,
  	.remove		= lpfc_pci_remove_one,

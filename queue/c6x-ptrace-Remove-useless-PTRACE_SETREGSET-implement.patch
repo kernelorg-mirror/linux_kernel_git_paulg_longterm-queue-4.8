@@ -1,4 +1,4 @@
-From fb411b837b587a32046dc4f369acb93a10b1def8 Mon Sep 17 00:00:00 2001
+From daf310622a7b2d1dc3f3f728c6fa61c7031d9c2f Mon Sep 17 00:00:00 2001
 From: Dave Martin <Dave.Martin@arm.com>
 Date: Mon, 27 Mar 2017 15:10:53 +0100
 Subject: [PATCH] c6x/ptrace: Remove useless PTRACE_SETREGSET implementation
@@ -15,6 +15,7 @@ implementation is supplied.
 
 Signed-off-by: Dave Martin <Dave.Martin@arm.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/c6x/kernel/ptrace.c b/arch/c6x/kernel/ptrace.c
 index 3c494e84444d..a511ac16a8e3 100644

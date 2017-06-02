@@ -1,4 +1,4 @@
-From 782d09588eb699ef146022d431c907a6228720d0 Mon Sep 17 00:00:00 2001
+From 2a3dc9414a96addcc09c5c9ae0f147cfd573d298 Mon Sep 17 00:00:00 2001
 From: Eric Anholt <eric@anholt.net>
 Date: Fri, 4 Nov 2016 15:58:38 -0700
 Subject: [PATCH] drm/vc4: Use runtime autosuspend to avoid thrashing V3D power
@@ -15,6 +15,7 @@ device on until we've been idle for a couple of frames, we drop the
 overhead of runtime PM down to sub-.1%.
 
 Signed-off-by: Eric Anholt <eric@anholt.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
 index 9ecef9385491..0c48b362f710 100644

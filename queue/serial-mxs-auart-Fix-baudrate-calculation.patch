@@ -1,4 +1,4 @@
-From a6040bc610554c66088fda3608ae5d6307c548e4 Mon Sep 17 00:00:00 2001
+From 251d9d81c0ccd3512745f15ff4be085d5bf51f35 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>
 Date: Mon, 20 Mar 2017 10:05:38 +0100
 Subject: [PATCH] serial: mxs-auart: Fix baudrate calculation
@@ -21,12 +21,13 @@ actual baud rate improves from 115211.521 Bd (error ≅ 0.01 %) to
 Signed-off-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/mxs-auart.c b/drivers/tty/serial/mxs-auart.c
-index 6989b227d134..be94246b6fcc 100644
+index eb54e5c77ead..8cecc9b63d71 100644
 --- a/drivers/tty/serial/mxs-auart.c
 +++ b/drivers/tty/serial/mxs-auart.c
-@@ -1088,7 +1088,7 @@ static void mxs_auart_settermios(struct uart_port *u,
+@@ -1085,7 +1085,7 @@ static void mxs_auart_settermios(struct uart_port *u,
  					AUART_LINECTRL_BAUD_DIV_MAX);
  		baud_max = u->uartclk * 32 / AUART_LINECTRL_BAUD_DIV_MIN;
  		baud = uart_get_baud_rate(u, termios, old, baud_min, baud_max);

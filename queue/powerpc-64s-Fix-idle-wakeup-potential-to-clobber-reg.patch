@@ -1,4 +1,4 @@
-From 6d98ce0be541d4a3cfbb52cd75072c0339ebb500 Mon Sep 17 00:00:00 2001
+From af55b50e084ca8f153aef9587f63255735014d31 Mon Sep 17 00:00:00 2001
 From: Nicholas Piggin <npiggin@gmail.com>
 Date: Fri, 17 Mar 2017 15:13:20 +1000
 Subject: [PATCH] powerpc/64s: Fix idle wakeup potential to clobber registers
@@ -20,12 +20,13 @@ Cc: stable@vger.kernel.org # v4.8+
 Signed-off-by: Nicholas Piggin <npiggin@gmail.com>
 Acked-by: Gautham R. Shenoy <ego@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/idle_book3s.S b/arch/powerpc/kernel/idle_book3s.S
-index 995728736677..6fd08219248d 100644
+index 72dac0b58061..b350ac5e3111 100644
 --- a/arch/powerpc/kernel/idle_book3s.S
 +++ b/arch/powerpc/kernel/idle_book3s.S
-@@ -449,9 +449,23 @@ END_FTR_SECTION_IFSET(CPU_FTR_ARCH_300)
+@@ -439,9 +439,23 @@ END_FTR_SECTION_IFSET(CPU_FTR_ARCH_300)
  _GLOBAL(pnv_wakeup_tb_loss)
  	ld	r1,PACAR1(r13)
  	/*

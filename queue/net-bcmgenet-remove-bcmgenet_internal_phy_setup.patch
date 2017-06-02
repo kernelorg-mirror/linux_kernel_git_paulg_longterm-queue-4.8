@@ -1,4 +1,4 @@
-From 31739eae738ccbe8b9d627c3f2251017ca03f4d2 Mon Sep 17 00:00:00 2001
+From cb6a7601a6f4d13444d1d3f3b6d1698bbd15f08c Mon Sep 17 00:00:00 2001
 From: Doug Berger <opendmb@gmail.com>
 Date: Tue, 21 Mar 2017 14:01:06 -0700
 Subject: [PATCH] net: bcmgenet: remove bcmgenet_internal_phy_setup()
@@ -44,9 +44,10 @@ Fixes: 6ac3ce8295e6 ("net: bcmgenet: Remove excessive PHY reset")
 Signed-off-by: Doug Berger <opendmb@gmail.com>
 Reviewed-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmmii.c b/drivers/net/ethernet/broadcom/genet/bcmmii.c
-index e87607621e62..2f9281936f0e 100644
+index 457c3bc8cfff..845ef15b2993 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmmii.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmmii.c
 @@ -220,20 +220,6 @@ void bcmgenet_phy_power_set(struct net_device *dev, bool enable)

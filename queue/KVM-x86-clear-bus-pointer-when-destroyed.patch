@@ -1,4 +1,4 @@
-From df630b8c1e851b5e265dc2ca9c87222e342c093b Mon Sep 17 00:00:00 2001
+From 3aacf7df2762738d33cc6b925bc2cc4ee1598a90 Mon Sep 17 00:00:00 2001
 From: Peter Xu <peterx@redhat.com>
 Date: Wed, 15 Mar 2017 16:01:17 +0800
 Subject: [PATCH] KVM: x86: clear bus pointer when destroyed
@@ -14,12 +14,13 @@ done if we found the bus being released already.
 
 Signed-off-by: Peter Xu <peterx@redhat.com>
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index a17d78759727..7445566fadc1 100644
+index 690d15eaee05..185a8d0e6838 100644
 --- a/virt/kvm/kvm_main.c
 +++ b/virt/kvm/kvm_main.c
-@@ -727,8 +727,10 @@ static void kvm_destroy_vm(struct kvm *kvm)
+@@ -718,8 +718,10 @@ static void kvm_destroy_vm(struct kvm *kvm)
  	list_del(&kvm->vm_list);
  	spin_unlock(&kvm_lock);
  	kvm_free_irq_routing(kvm);
@@ -31,7 +32,7 @@ index a17d78759727..7445566fadc1 100644
  	kvm_coalesced_mmio_free(kvm);
  #if defined(CONFIG_MMU_NOTIFIER) && defined(KVM_ARCH_WANT_MMU_NOTIFIER)
  	mmu_notifier_unregister(&kvm->mmu_notifier, kvm->mm);
-@@ -3579,6 +3581,14 @@ int kvm_io_bus_unregister_dev(struct kvm *kvm, enum kvm_bus bus_idx,
+@@ -3531,6 +3533,14 @@ int kvm_io_bus_unregister_dev(struct kvm *kvm, enum kvm_bus bus_idx,
  	struct kvm_io_bus *new_bus, *bus;
  
  	bus = kvm->buses[bus_idx];

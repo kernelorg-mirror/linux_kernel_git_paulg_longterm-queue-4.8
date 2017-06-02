@@ -1,4 +1,4 @@
-From 1914f0cd203c941bba72f9452c8290324f1ef3dc Mon Sep 17 00:00:00 2001
+From 096dec75d5924641bdcd95f7dd8ec814e83310d3 Mon Sep 17 00:00:00 2001
 From: Ankur Arora <ankur.a.arora@oracle.com>
 Date: Tue, 21 Mar 2017 15:43:38 -0700
 Subject: [PATCH] xen/acpi: upload PM state from init-domain to Xen
@@ -22,9 +22,10 @@ Reviewed-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Reviewed-by: Stanislaw Gruszka <sgruszka@redhat.com>
 Signed-off-by: Ankur Arora <ankur.a.arora@oracle.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/xen/xen-acpi-processor.c b/drivers/xen/xen-acpi-processor.c
-index fac0d7b0edf7..23e391d3ec01 100644
+index 4ce10bcca18b..4b857463a2b4 100644
 --- a/drivers/xen/xen-acpi-processor.c
 +++ b/drivers/xen/xen-acpi-processor.c
 @@ -27,10 +27,10 @@

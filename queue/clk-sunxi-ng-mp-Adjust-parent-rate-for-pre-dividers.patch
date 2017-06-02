@@ -1,4 +1,4 @@
-From 5f2989d8ba6790e1416657dafcc197ccdd08720c Mon Sep 17 00:00:00 2001
+From 4edf19f7bdc9f86ab95c33ae40b8fa593db8fd4c Mon Sep 17 00:00:00 2001
 From: Chen-Yu Tsai <wens@csie.org>
 Date: Tue, 14 Feb 2017 11:35:22 +0800
 Subject: [PATCH] clk: sunxi-ng: mp: Adjust parent rate for pre-dividers
@@ -17,6 +17,7 @@ Cc: stable@vger.kernel.org
 Fixes: 2ab836db5097 ("clk: sunxi-ng: Add M-P factor clock support")
 Signed-off-by: Chen-Yu Tsai <wens@csie.org>
 Signed-off-by: Maxime Ripard <maxime.ripard@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/sunxi-ng/ccu_mp.c b/drivers/clk/sunxi-ng/ccu_mp.c
 index cbf33ef5faa9..3977aa951885 100644

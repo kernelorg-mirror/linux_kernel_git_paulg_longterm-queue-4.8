@@ -1,4 +1,4 @@
-From 4b5bd5bf3fb182dc504b1b64e0331300f156e756 Mon Sep 17 00:00:00 2001
+From c4c5a75de6101fd73e86407678d74453c2534fea Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Thu, 2 Feb 2017 15:13:57 -0800
 Subject: [PATCH] xfs: fix toctou race when locking an inode to access the data
@@ -20,12 +20,13 @@ directory if reading the bmbt to start directory readahead fails.
 
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_inode_fork.c b/fs/xfs/libxfs/xfs_inode_fork.c
-index 222e103356c6..421341f93bea 100644
+index 2ed398547707..a54ef04ef06f 100644
 --- a/fs/xfs/libxfs/xfs_inode_fork.c
 +++ b/fs/xfs/libxfs/xfs_inode_fork.c
-@@ -497,15 +497,14 @@ xfs_iread_extents(
+@@ -468,15 +468,14 @@ xfs_iread_extents(
  	 * We know that the size is valid (it's checked in iformat_btree)
  	 */
  	ifp->if_bytes = ifp->if_real_bytes = 0;

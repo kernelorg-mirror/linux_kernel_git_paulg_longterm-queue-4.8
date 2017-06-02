@@ -1,4 +1,4 @@
-From 474c90156c8dcc2fa815e6716cc9394d7930cb9c Mon Sep 17 00:00:00 2001
+From 87c8af56526cb226b95c112ffc50fbaa0b48da75 Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Thu, 2 Mar 2017 12:17:22 -0800
 Subject: [PATCH] give up on gcc ilog2() constant optimizations
@@ -43,9 +43,10 @@ Cc: John Stultz <john.stultz@linaro.org>,
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/log2.h b/include/linux/log2.h
-index ef3d4f67118c..c373295f359f 100644
+index fd7ff3d91e6a..f38fae23bdac 100644
 --- a/include/linux/log2.h
 +++ b/include/linux/log2.h
 @@ -16,12 +16,6 @@

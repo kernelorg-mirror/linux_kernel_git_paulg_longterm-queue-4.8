@@ -1,4 +1,4 @@
-From 69717a40b716488b7f3cc2cb977496df3e2b0fcd Mon Sep 17 00:00:00 2001
+From 39c4fe3f12024e19266373475c9e2a94b1f7b7ef Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 22 Mar 2017 08:10:21 -0700
 Subject: [PATCH] tcp: initialize icsk_ack.lrcvtime at session start time
@@ -16,6 +16,7 @@ tcp_create_openreq_child()
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Acked-by: Neal Cardwell <ncardwell@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
 index fe182835cd9c..fd812d32db4f 100644

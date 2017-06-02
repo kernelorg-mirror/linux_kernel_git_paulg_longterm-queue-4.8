@@ -1,4 +1,4 @@
-From 8dd5ef85b23e02ef182a9aec5bd55e690506d072 Mon Sep 17 00:00:00 2001
+From 9b641e276c3cfdf34fbbc3d9134c5c49a68d4062 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Thu, 9 Mar 2017 11:27:07 -0600
 Subject: [PATCH] PCI: iproc: Save host bridge window resource in struct
@@ -25,6 +25,7 @@ Fixes: c3245a566400 ("PCI: iproc: Request host bridge window resources")
 Reported-and-tested-by: Rafał Miłecki <zajec5@gmail.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 CC: stable@vger.kernel.org	# v4.8+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/host/pcie-iproc-bcma.c b/drivers/pci/host/pcie-iproc-bcma.c
 index 0d7bee4a0d26..54bd3bafc1f9 100644

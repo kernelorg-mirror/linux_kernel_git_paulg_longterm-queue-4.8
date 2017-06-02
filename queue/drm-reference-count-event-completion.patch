@@ -1,4 +1,4 @@
-From cfc0ba9044264fc74c070a5a7a280c70675c0633 Mon Sep 17 00:00:00 2001
+From fdb3152c6e9e6cd3bf7c684a368bcbffcbea0b65 Mon Sep 17 00:00:00 2001
 From: Daniel Vetter <daniel.vetter@ffwll.ch>
 Date: Wed, 21 Dec 2016 11:23:30 +0100
 Subject: [PATCH] drm: reference count event->completion
@@ -38,6 +38,7 @@ Cc: Jani Nikula <jani.nikula@linux.intel.com>
 Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Signed-off-by: Daniel Vetter <daniel.vetter@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/20161221102331.31033-1-daniel.vetter@ffwll.ch
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
 index 8f5a3eab9389..66dc275fbbee 100644

@@ -1,4 +1,4 @@
-From 7d0bcfc5b705b764756017268852df4898791745 Mon Sep 17 00:00:00 2001
+From 27d8ca604d971e796cb4e4f1705aef60f7aed68e Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Fri, 2 Jun 2017 16:15:01 -0400
 Subject: [PATCH] Linux v4.8.24

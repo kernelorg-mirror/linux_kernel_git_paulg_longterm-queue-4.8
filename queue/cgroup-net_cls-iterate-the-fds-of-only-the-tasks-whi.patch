@@ -1,4 +1,4 @@
-From a05d4fd9176003e0c1f9c3d083f4dac19fd346ab Mon Sep 17 00:00:00 2001
+From 7be1fcabfa10138b111755653cfe7bfc6056f11b Mon Sep 17 00:00:00 2001
 From: Tejun Heo <tj@kernel.org>
 Date: Tue, 14 Mar 2017 19:25:56 -0400
 Subject: [PATCH] cgroup, net_cls: iterate the fds of only the tasks which are
@@ -61,12 +61,13 @@ Cc: Nina Schiff <ninasc@fb.com>
 Cc: David S. Miller <davem@davemloft.net>
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/netclassid_cgroup.c b/net/core/netclassid_cgroup.c
-index 6ae56037bb13..029a61ac6cdd 100644
+index 11fce17274f6..46e8830c1979 100644
 --- a/net/core/netclassid_cgroup.c
 +++ b/net/core/netclassid_cgroup.c
-@@ -71,27 +71,17 @@ static int update_classid_sock(const void *v, struct file *file, unsigned n)
+@@ -69,27 +69,17 @@ static int update_classid_sock(const void *v, struct file *file, unsigned n)
  	return 0;
  }
  
@@ -99,7 +100,7 @@ index 6ae56037bb13..029a61ac6cdd 100644
  }
  
  static u64 read_classid(struct cgroup_subsys_state *css, struct cftype *cft)
-@@ -103,12 +93,22 @@ static int write_classid(struct cgroup_subsys_state *css, struct cftype *cft,
+@@ -101,12 +91,22 @@ static int write_classid(struct cgroup_subsys_state *css, struct cftype *cft,
  			 u64 value)
  {
  	struct cgroup_cls_state *cs = css_cls_state(css);

@@ -1,4 +1,4 @@
-From fc8653228c8588a120f6b5dad6983b7b61ff669e Mon Sep 17 00:00:00 2001
+From 8be84a993575ab5507c7134a2f752c002d7243be Mon Sep 17 00:00:00 2001
 From: Ladi Prosek <lprosek@redhat.com>
 Date: Thu, 23 Mar 2017 08:04:18 +0100
 Subject: [PATCH] virtio_balloon: init 1st buffer in stats vq
@@ -31,12 +31,13 @@ even for the legacy interface.
 Cc: stable@vger.kernel.org
 Signed-off-by: Ladi Prosek <lprosek@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
-index 4e1191508228..fcd06e16a1a2 100644
+index eaed3c8fdca4..f40279d0bece 100644
 --- a/drivers/virtio/virtio_balloon.c
 +++ b/drivers/virtio/virtio_balloon.c
-@@ -429,6 +429,8 @@ static int init_vqs(struct virtio_balloon *vb)
+@@ -427,6 +427,8 @@ static int init_vqs(struct virtio_balloon *vb)
  		 * Prime this virtqueue with one buffer so the hypervisor can
  		 * use it to signal us later (it can't be broken yet!).
  		 */

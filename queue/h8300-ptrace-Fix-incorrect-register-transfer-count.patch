@@ -1,4 +1,4 @@
-From 502585c7555083d4a949c08350306b9ec196779e Mon Sep 17 00:00:00 2001
+From 6fd869f490952a4351d2df7ffad02c8fbcda4097 Mon Sep 17 00:00:00 2001
 From: Dave Martin <Dave.Martin@arm.com>
 Date: Mon, 27 Mar 2017 15:10:54 +0100
 Subject: [PATCH] h8300/ptrace: Fix incorrect register transfer count
@@ -14,6 +14,7 @@ the length of register_offset[].
 
 Signed-off-by: Dave Martin <Dave.Martin@arm.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/h8300/kernel/ptrace.c b/arch/h8300/kernel/ptrace.c
 index 92075544a19a..0dc1c8f622bc 100644

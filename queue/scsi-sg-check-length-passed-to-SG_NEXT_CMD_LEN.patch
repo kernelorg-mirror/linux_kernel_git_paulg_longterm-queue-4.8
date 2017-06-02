@@ -1,4 +1,4 @@
-From bf33f87dd04c371ea33feb821b60d63d754e3124 Mon Sep 17 00:00:00 2001
+From 2273c19c94b518139f5bf0d74dcafcc6fe3ea096 Mon Sep 17 00:00:00 2001
 From: peter chang <dpf@google.com>
 Date: Wed, 15 Feb 2017 14:11:54 -0800
 Subject: [PATCH] scsi: sg: check length passed to SG_NEXT_CMD_LEN
@@ -13,12 +13,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Peter Chang <dpf@google.com>
 Acked-by: Douglas Gilbert <dgilbert@interlog.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/sg.c b/drivers/scsi/sg.c
-index e831e01f9fa6..849ff8104be2 100644
+index dedcff9cabb5..6514636431ab 100644
 --- a/drivers/scsi/sg.c
 +++ b/drivers/scsi/sg.c
-@@ -996,6 +996,8 @@ sg_ioctl(struct file *filp, unsigned int cmd_in, unsigned long arg)
+@@ -1008,6 +1008,8 @@ sg_ioctl(struct file *filp, unsigned int cmd_in, unsigned long arg)
  		result = get_user(val, ip);
  		if (result)
  			return result;

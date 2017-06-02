@@ -1,4 +1,4 @@
-From 9e10889a3177340dcda7d29c6d8fbd97247b007b Mon Sep 17 00:00:00 2001
+From 87ab2e2a53901dfba44dc3095d3de2197243d03d Mon Sep 17 00:00:00 2001
 From: Romain Izard <romain.izard.pro@gmail.com>
 Date: Fri, 17 Feb 2017 16:12:50 +0100
 Subject: [PATCH] Revert "ARM: at91/dt: sama5d2: Use new compatible for ohci
@@ -23,12 +23,13 @@ Fixes: cab43282682e ("ARM: at91/dt: sama5d2: Use new compatible for ohci node")
 Signed-off-by: Romain Izard <romain.izard.pro@gmail.com>
 cc: <stable@vger.kernel.org>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/sama5d2.dtsi b/arch/arm/boot/dts/sama5d2.dtsi
-index 22332be72140..528b4e9c6d3d 100644
+index 353d0e5ec83b..c885d2b153ca 100644
 --- a/arch/arm/boot/dts/sama5d2.dtsi
 +++ b/arch/arm/boot/dts/sama5d2.dtsi
-@@ -266,7 +266,7 @@
+@@ -237,7 +237,7 @@
  		};
  
  		usb1: ohci@00400000 {

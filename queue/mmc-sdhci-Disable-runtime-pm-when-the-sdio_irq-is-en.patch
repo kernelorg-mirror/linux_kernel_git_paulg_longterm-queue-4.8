@@ -1,4 +1,4 @@
-From 923713b357455cfb9aca2cd3429cb0806a724ed2 Mon Sep 17 00:00:00 2001
+From f30547a89e98f883781bbd330c8a5e9d485fc68f Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Sun, 26 Mar 2017 13:14:45 +0200
 Subject: [PATCH] mmc: sdhci: Disable runtime pm when the sdio_irq is enabled
@@ -43,12 +43,13 @@ Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Acked-by: Dong Aisheng <aisheng.dong@nxp.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci.c b/drivers/mmc/host/sdhci.c
-index 9c1a099afbbe..63bc33a54d0d 100644
+index b10073e5549f..bc9939498a69 100644
 --- a/drivers/mmc/host/sdhci.c
 +++ b/drivers/mmc/host/sdhci.c
-@@ -1830,6 +1830,9 @@ static void sdhci_enable_sdio_irq(struct mmc_host *mmc, int enable)
+@@ -1806,6 +1806,9 @@ static void sdhci_enable_sdio_irq(struct mmc_host *mmc, int enable)
  	struct sdhci_host *host = mmc_priv(mmc);
  	unsigned long flags;
  
@@ -58,7 +59,7 @@ index 9c1a099afbbe..63bc33a54d0d 100644
  	spin_lock_irqsave(&host->lock, flags);
  	if (enable)
  		host->flags |= SDHCI_SDIO_IRQ_ENABLED;
-@@ -1838,6 +1841,9 @@ static void sdhci_enable_sdio_irq(struct mmc_host *mmc, int enable)
+@@ -1814,6 +1817,9 @@ static void sdhci_enable_sdio_irq(struct mmc_host *mmc, int enable)
  
  	sdhci_enable_sdio_irq_nolock(host, enable);
  	spin_unlock_irqrestore(&host->lock, flags);

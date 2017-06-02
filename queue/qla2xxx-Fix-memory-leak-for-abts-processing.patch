@@ -1,4 +1,4 @@
-From ae940f2c472a62904dc18234de5cf3ed28f195ee Mon Sep 17 00:00:00 2001
+From 6685bb57e4bc041e2eb60884753eb60ac7c831df Mon Sep 17 00:00:00 2001
 From: Quinn Tran <quinn.tran@cavium.com>
 Date: Wed, 15 Mar 2017 09:48:44 -0700
 Subject: [PATCH] qla2xxx: Fix memory leak for abts processing
@@ -9,12 +9,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Quinn Tran <quinn.tran@cavium.com>
 Signed-off-by: Himanshu Madhani <himanshu.madhani@cavium.com>
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla2xxx/qla_target.c b/drivers/scsi/qla2xxx/qla_target.c
-index 45f5077684f0..ecf97c5993e8 100644
+index bff9689f5ca9..c6c3b97a1e93 100644
 --- a/drivers/scsi/qla2xxx/qla_target.c
 +++ b/drivers/scsi/qla2xxx/qla_target.c
-@@ -6642,6 +6642,8 @@ qlt_handle_abts_recv_work(struct work_struct *work)
+@@ -6794,6 +6794,8 @@ qlt_handle_abts_recv_work(struct work_struct *work)
  	spin_lock_irqsave(&ha->hardware_lock, flags);
  	qlt_response_pkt_all_vps(vha, (response_t *)&op->atio);
  	spin_unlock_irqrestore(&ha->hardware_lock, flags);

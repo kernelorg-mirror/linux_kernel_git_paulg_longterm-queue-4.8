@@ -1,4 +1,4 @@
-From 3d20f1f7bd575d147ffa75621fa560eea0aec690 Mon Sep 17 00:00:00 2001
+From 46a24c060a4efc594bff5b9336d0a8e6b37b0048 Mon Sep 17 00:00:00 2001
 From: Or Gerlitz <ogerlitz@mellanox.com>
 Date: Wed, 15 Mar 2017 18:10:47 +0200
 Subject: [PATCH] net/openvswitch: Set the ipv6 source tunnel key address
@@ -16,12 +16,13 @@ Reported-by: Paul Blakey <paulb@mellanox.com>
 Acked-by: Jiri Benc <jbenc@redhat.com>
 Acked-by: Joe Stringer <joe@ovn.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/openvswitch/flow_netlink.c b/net/openvswitch/flow_netlink.c
-index 6f5fa50f716d..a08ff834676b 100644
+index c78a6a1476fb..cae527b33de9 100644
 --- a/net/openvswitch/flow_netlink.c
 +++ b/net/openvswitch/flow_netlink.c
-@@ -604,7 +604,7 @@ static int ip_tun_from_nlattr(const struct nlattr *attr,
+@@ -588,7 +588,7 @@ static int ip_tun_from_nlattr(const struct nlattr *attr,
  			ipv4 = true;
  			break;
  		case OVS_TUNNEL_KEY_ATTR_IPV6_SRC:

@@ -1,4 +1,4 @@
-From 3f307834e695f59dac4337a40316bdecfb9d0508 Mon Sep 17 00:00:00 2001
+From c617be5f8da39d5a21144bec2e0396ae7b95dbde Mon Sep 17 00:00:00 2001
 From: Hui Wang <hui.wang@canonical.com>
 Date: Thu, 23 Mar 2017 10:00:25 +0800
 Subject: [PATCH] ALSA: hda - Adding a group of pin definition to fix headset
@@ -13,12 +13,13 @@ in the pin quirk table yet, now adding it to the table.
 Signed-off-by: Hui Wang <hui.wang@canonical.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 8d6b3703d0a2..7f989898cbd9 100644
+index 01c4dbe58289..e05b4cc64d4d 100644
 --- a/sound/pci/hda/patch_realtek.c
 +++ b/sound/pci/hda/patch_realtek.c
-@@ -6102,6 +6102,8 @@ static const struct snd_hda_pin_quirk alc269_pin_fixup_tbl[] = {
+@@ -6056,6 +6056,8 @@ static const struct snd_hda_pin_quirk alc269_pin_fixup_tbl[] = {
  		ALC295_STANDARD_PINS,
  		{0x17, 0x21014040},
  		{0x18, 0x21a19050}),

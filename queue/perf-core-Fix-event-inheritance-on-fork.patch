@@ -1,4 +1,4 @@
-From e7cc4865f0f31698ef2f7aac01a50e78968985b7 Mon Sep 17 00:00:00 2001
+From 6809e89b2be1efa8e330ce8f75a9b3a077f3f55a Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Thu, 16 Mar 2017 13:47:49 +0100
 Subject: [PATCH] perf/core: Fix event inheritance on fork()
@@ -29,12 +29,13 @@ Cc: stable@vger.kernel.org
 Fixes: 889ff0150661 ("perf/core: Split context's event group list into pinned and non-pinned lists")
 Link: http://lkml.kernel.org/r/20170316125823.190342547@infradead.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 4742909c56e6..fc7c9a85944d 100644
+index e0616896684a..95844fd35544 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -10679,7 +10679,7 @@ static int perf_event_init_context(struct task_struct *child, int ctxn)
+@@ -10403,7 +10403,7 @@ static int perf_event_init_context(struct task_struct *child, int ctxn)
  		ret = inherit_task_group(event, parent, parent_ctx,
  					 child, ctxn, &inherited_all);
  		if (ret)
@@ -43,7 +44,7 @@ index 4742909c56e6..fc7c9a85944d 100644
  	}
  
  	/*
-@@ -10695,7 +10695,7 @@ static int perf_event_init_context(struct task_struct *child, int ctxn)
+@@ -10419,7 +10419,7 @@ static int perf_event_init_context(struct task_struct *child, int ctxn)
  		ret = inherit_task_group(event, parent, parent_ctx,
  					 child, ctxn, &inherited_all);
  		if (ret)
@@ -52,7 +53,7 @@ index 4742909c56e6..fc7c9a85944d 100644
  	}
  
  	raw_spin_lock_irqsave(&parent_ctx->lock, flags);
-@@ -10723,6 +10723,7 @@ static int perf_event_init_context(struct task_struct *child, int ctxn)
+@@ -10447,6 +10447,7 @@ static int perf_event_init_context(struct task_struct *child, int ctxn)
  	}
  
  	raw_spin_unlock_irqrestore(&parent_ctx->lock, flags);

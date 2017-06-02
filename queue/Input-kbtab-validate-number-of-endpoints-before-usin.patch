@@ -1,4 +1,4 @@
-From cb1b494663e037253337623bf1ef2df727883cb7 Mon Sep 17 00:00:00 2001
+From 1d55e901fe4a5b4da1090ac958b2f74bb883f6aa Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 16 Mar 2017 11:41:55 -0700
 Subject: [PATCH] Input: kbtab - validate number of endpoints before using them
@@ -11,6 +11,7 @@ NULL-pointer should a malicious device lack endpoints.
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/tablet/kbtab.c b/drivers/input/tablet/kbtab.c
 index e850d7e8afbc..4d9d64908b59 100644

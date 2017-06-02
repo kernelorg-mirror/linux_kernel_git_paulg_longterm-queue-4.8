@@ -1,4 +1,4 @@
-From 8ee9fdbebc84b39f1d1c201c5e32277c61d034aa Mon Sep 17 00:00:00 2001
+From 756353ccfc39d073db71e9fe5c833688dd41b2c9 Mon Sep 17 00:00:00 2001
 From: Chandan Rajendra <chandan@linux.vnet.ibm.com>
 Date: Thu, 16 Feb 2017 17:12:16 -0800
 Subject: [PATCH] xfs: Use xfs_icluster_size_fsb() to calculate inode chunk
@@ -70,9 +70,10 @@ Signed-off-by: Chandan Rajendra <chandan@linux.vnet.ibm.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_ialloc.c b/fs/xfs/libxfs/xfs_ialloc.c
-index f272abff11e1..d41ade5d293e 100644
+index c482b9716347..ebd1395b7e1e 100644
 --- a/fs/xfs/libxfs/xfs_ialloc.c
 +++ b/fs/xfs/libxfs/xfs_ialloc.c
 @@ -51,8 +51,7 @@ xfs_ialloc_cluster_alignment(

@@ -1,4 +1,4 @@
-From 2beb6dad2e8f95d710159d5befb390e4f62ab5cf Mon Sep 17 00:00:00 2001
+From 2d58add5cff2ccd33384c838e1f9647ef9be2d3d Mon Sep 17 00:00:00 2001
 From: Paolo Bonzini <pbonzini@redhat.com>
 Date: Mon, 27 Mar 2017 17:53:50 +0200
 Subject: [PATCH] KVM: x86: cleanup the page tracking SRCU instance
@@ -14,12 +14,13 @@ Cc: stable@vger.kernel.org
 Fixes: 0eb05bf290cfe8610d9680b49abef37febd1c38a
 Reviewed-by: Xiao Guangrong <xiaoguangrong.eric@gmail.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/kvm_page_track.h b/arch/x86/include/asm/kvm_page_track.h
-index d74747b031ec..c4eda791f877 100644
+index c2b8d24a235c..6226cb0eca23 100644
 --- a/arch/x86/include/asm/kvm_page_track.h
 +++ b/arch/x86/include/asm/kvm_page_track.h
-@@ -46,6 +46,7 @@ struct kvm_page_track_notifier_node {
+@@ -35,6 +35,7 @@ struct kvm_page_track_notifier_node {
  };
  
  void kvm_page_track_init(struct kvm *kvm);
@@ -28,10 +29,10 @@ index d74747b031ec..c4eda791f877 100644
  void kvm_page_track_free_memslot(struct kvm_memory_slot *free,
  				 struct kvm_memory_slot *dont);
 diff --git a/arch/x86/kvm/page_track.c b/arch/x86/kvm/page_track.c
-index 37942e419c32..60168cdd0546 100644
+index b431539c3714..85024e0cfaa5 100644
 --- a/arch/x86/kvm/page_track.c
 +++ b/arch/x86/kvm/page_track.c
-@@ -160,6 +160,14 @@ bool kvm_page_track_is_active(struct kvm_vcpu *vcpu, gfn_t gfn,
+@@ -156,6 +156,14 @@ bool kvm_page_track_is_active(struct kvm_vcpu *vcpu, gfn_t gfn,
  	return !!ACCESS_ONCE(slot->arch.gfn_track[mode][index]);
  }
  
@@ -47,10 +48,10 @@ index 37942e419c32..60168cdd0546 100644
  {
  	struct kvm_page_track_notifier_head *head;
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 64697fe475c3..ccbd45ecd41a 100644
+index 5160871e3d79..435c6cddefe5 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -8158,6 +8158,7 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
+@@ -7928,6 +7928,7 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
  	kvm_free_vcpus(kvm);
  	kvfree(rcu_dereference_check(kvm->arch.apic_map, 1));
  	kvm_mmu_uninit_vm(kvm);

@@ -1,4 +1,4 @@
-From 2f726aec19a9d2c63bec9a8a53a3910ffdcd09f8 Mon Sep 17 00:00:00 2001
+From 732577e7675f5b0f43ecd999343156742ee75436 Mon Sep 17 00:00:00 2001
 From: Hui Wang <hui.wang@canonical.com>
 Date: Fri, 31 Mar 2017 10:31:40 +0800
 Subject: [PATCH] ALSA: hda - fix a problem for lineout on a Dell AIO machine
@@ -24,12 +24,13 @@ Fixes: 59ec4b57bcae ("ALSA: hda - Fix headset mic detection problem for two dell
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hui Wang <hui.wang@canonical.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 7f989898cbd9..299835d1fbaa 100644
+index e05b4cc64d4d..ca62750f6db5 100644
 --- a/sound/pci/hda/patch_realtek.c
 +++ b/sound/pci/hda/patch_realtek.c
-@@ -4858,6 +4858,7 @@ enum {
+@@ -4846,6 +4846,7 @@ enum {
  	ALC292_FIXUP_DISABLE_AAMIX,
  	ALC293_FIXUP_DISABLE_AAMIX_MULTIJACK,
  	ALC298_FIXUP_DELL1_MIC_NO_PRESENCE,
@@ -37,7 +38,7 @@ index 7f989898cbd9..299835d1fbaa 100644
  	ALC275_FIXUP_DELL_XPS,
  	ALC256_FIXUP_DELL_XPS_13_HEADPHONE_NOISE,
  	ALC293_FIXUP_LENOVO_SPK_NOISE,
-@@ -5470,6 +5471,15 @@ static const struct hda_fixup alc269_fixups[] = {
+@@ -5444,6 +5445,15 @@ static const struct hda_fixup alc269_fixups[] = {
  		.chained = true,
  		.chain_id = ALC269_FIXUP_HEADSET_MODE
  	},
@@ -53,7 +54,7 @@ index 7f989898cbd9..299835d1fbaa 100644
  	[ALC275_FIXUP_DELL_XPS] = {
  		.type = HDA_FIXUP_VERBS,
  		.v.verbs = (const struct hda_verb[]) {
-@@ -5542,7 +5552,7 @@ static const struct hda_fixup alc269_fixups[] = {
+@@ -5516,7 +5526,7 @@ static const struct hda_fixup alc269_fixups[] = {
  		.type = HDA_FIXUP_FUNC,
  		.v.func = alc298_fixup_speaker_volume,
  		.chained = true,

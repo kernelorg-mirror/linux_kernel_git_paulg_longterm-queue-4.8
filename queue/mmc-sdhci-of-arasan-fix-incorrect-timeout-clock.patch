@@ -1,4 +1,4 @@
-From efdf2f9f0c35fcd5cfd9faa7996eebe8593507de Mon Sep 17 00:00:00 2001
+From af9d5de8987a22e9b351eb6436caf5f7304afaa4 Mon Sep 17 00:00:00 2001
 From: Anssi Hannula <anssi.hannula@bitwise.fi>
 Date: Mon, 13 Feb 2017 14:06:10 +0200
 Subject: [PATCH] mmc: sdhci-of-arasan: fix incorrect timeout clock
@@ -38,6 +38,7 @@ Signed-off-by: Anssi Hannula <anssi.hannula@bitwise.fi>
 Fixes: e3ec3a3d11ad ("mmc: arasan: Add driver for Arasan SDHCI")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-of-arasan.c b/drivers/mmc/host/sdhci-of-arasan.c
 index e0f193f7e3e5..34d25988b962 100644

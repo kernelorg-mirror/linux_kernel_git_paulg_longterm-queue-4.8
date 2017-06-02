@@ -1,4 +1,4 @@
-From 2ce0c7b65505e0d915e99389cced45b478dc935d Mon Sep 17 00:00:00 2001
+From 1f76f2677c7c42985b00e94e3022339eb5272af7 Mon Sep 17 00:00:00 2001
 From: Romain Izard <romain.izard.pro@gmail.com>
 Date: Thu, 9 Mar 2017 16:18:20 +0100
 Subject: [PATCH] mmc: sdhci-of-at91: Support external regulators
@@ -20,9 +20,10 @@ Signed-off-by: Romain Izard <romain.izard.pro@gmail.com>
 Acked-by: Ludovic Desroches <ludovic.desroches@microchip.com>
 Cc: stable@vger.kernel.org #4.9+
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-of-at91.c b/drivers/mmc/host/sdhci-of-at91.c
-index 2f9ad213377a..7fd964256faa 100644
+index a9b7fc06c434..387ae1cbf698 100644
 --- a/drivers/mmc/host/sdhci-of-at91.c
 +++ b/drivers/mmc/host/sdhci-of-at91.c
 @@ -85,11 +85,30 @@ static void sdhci_at91_set_clock(struct sdhci_host *host, unsigned int clock)

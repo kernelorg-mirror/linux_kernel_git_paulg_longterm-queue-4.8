@@ -1,4 +1,4 @@
-From dac7a4b4b1f664934e8b713f529b629f67db313c Mon Sep 17 00:00:00 2001
+From 1d1f42f567f43a5410e8773867bae3bac83515d8 Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Sat, 25 Mar 2017 17:22:47 -0400
 Subject: [PATCH] ext4: lock the xattr block before checksuming it
@@ -13,12 +13,13 @@ https://bugzilla.kernel.org/show_bug.cgi?id=193661
 Reported-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-index 67636acf7624..996e7900d4c8 100644
+index 78f778719635..f43a88ea9627 100644
 --- a/fs/ext4/xattr.c
 +++ b/fs/ext4/xattr.c
-@@ -131,31 +131,26 @@ static __le32 ext4_xattr_block_csum(struct inode *inode,
+@@ -137,31 +137,26 @@ static __le32 ext4_xattr_block_csum(struct inode *inode,
  }
  
  static int ext4_xattr_block_csum_verify(struct inode *inode,
@@ -65,7 +66,7 @@ index 67636acf7624..996e7900d4c8 100644
  }
  
  static inline const struct xattr_handler *
-@@ -233,7 +228,7 @@ ext4_xattr_check_block(struct inode *inode, struct buffer_head *bh)
+@@ -222,7 +217,7 @@ ext4_xattr_check_block(struct inode *inode, struct buffer_head *bh)
  	if (BHDR(bh)->h_magic != cpu_to_le32(EXT4_XATTR_MAGIC) ||
  	    BHDR(bh)->h_blocks != cpu_to_le32(1))
  		return -EFSCORRUPTED;
@@ -74,7 +75,7 @@ index 67636acf7624..996e7900d4c8 100644
  		return -EFSBADCRC;
  	error = ext4_xattr_check_names(BFIRST(bh), bh->b_data + bh->b_size,
  				       bh->b_data);
-@@ -618,23 +613,22 @@ ext4_xattr_release_block(handle_t *handle, struct inode *inode,
+@@ -605,23 +600,22 @@ ext4_xattr_release_block(handle_t *handle, struct inode *inode,
  			}
  		}
  
@@ -102,7 +103,7 @@ index 67636acf7624..996e7900d4c8 100644
  		if (IS_SYNC(inode))
  			ext4_handle_sync(handle);
  		dquot_free_block(inode, EXT4_C2B(EXT4_SB(inode->i_sb), 1));
-@@ -863,13 +857,14 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
+@@ -851,13 +845,14 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
  				ext4_xattr_cache_insert(ext4_mb_cache,
  					bs->bh);
  			}
@@ -120,7 +121,7 @@ index 67636acf7624..996e7900d4c8 100644
  			if (error)
  				goto cleanup;
  			goto inserted;
-@@ -967,10 +962,11 @@ inserted:
+@@ -955,10 +950,11 @@ inserted:
  					ce->e_reusable = 0;
  				ea_bdebug(new_bh, "reusing; refcount now=%d",
  					  ref);
@@ -135,7 +136,7 @@ index 67636acf7624..996e7900d4c8 100644
  				if (error)
  					goto cleanup_dquot;
  			}
-@@ -1020,11 +1016,12 @@ getblk_failed:
+@@ -1008,11 +1004,12 @@ getblk_failed:
  				goto getblk_failed;
  			}
  			memcpy(new_bh->b_data, s->base, new_bh->b_size);

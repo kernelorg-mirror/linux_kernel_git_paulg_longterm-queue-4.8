@@ -1,4 +1,4 @@
-From c9d398fa237882ea07167e23bcfc5e6847066518 Mon Sep 17 00:00:00 2001
+From 527ee15abae93858c8655aac033a8cc520f506bf Mon Sep 17 00:00:00 2001
 From: Naoya Horiguchi <n-horiguchi@ah.jp.nec.com>
 Date: Fri, 31 Mar 2017 15:11:55 -0700
 Subject: [PATCH] mm, hugetlb: use pte_present() instead of pmd_present() in
@@ -69,12 +69,13 @@ Cc: Gerald Schaefer <gerald.schaefer@de.ibm.com>
 Cc: <stable@vger.kernel.org>        [4.0+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 3d0aab9ee80d..f501f14f14ce 100644
+index 44e6d9c19af6..0a030023693f 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -4651,6 +4651,7 @@ follow_huge_pmd(struct mm_struct *mm, unsigned long address,
+@@ -4471,6 +4471,7 @@ follow_huge_pmd(struct mm_struct *mm, unsigned long address,
  {
  	struct page *page = NULL;
  	spinlock_t *ptl;
@@ -82,7 +83,7 @@ index 3d0aab9ee80d..f501f14f14ce 100644
  retry:
  	ptl = pmd_lockptr(mm, pmd);
  	spin_lock(ptl);
-@@ -4660,12 +4661,13 @@ retry:
+@@ -4480,12 +4481,13 @@ retry:
  	 */
  	if (!pmd_huge(*pmd))
  		goto out;

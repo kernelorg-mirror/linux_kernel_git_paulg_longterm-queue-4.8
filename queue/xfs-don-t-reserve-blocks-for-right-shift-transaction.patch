@@ -1,4 +1,4 @@
-From 48af96ab92bc68fb645068b978ce36df2379e076 Mon Sep 17 00:00:00 2001
+From 090dad8d7f68f086a24111427b7356ac6813bf1e Mon Sep 17 00:00:00 2001
 From: Brian Foster <bfoster@redhat.com>
 Date: Wed, 15 Feb 2017 10:18:10 -0800
 Subject: [PATCH] xfs: don't reserve blocks for right shift transactions
@@ -32,12 +32,13 @@ Reported-by: Ross Zwisler <ross.zwisler@linux.intel.com>
 Signed-off-by: Brian Foster <bfoster@redhat.com>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_bmap_util.c b/fs/xfs/xfs_bmap_util.c
-index 7c3bfafffba8..6be5f26783a1 100644
+index ec5d281f978e..da1677dd1e65 100644
 --- a/fs/xfs/xfs_bmap_util.c
 +++ b/fs/xfs/xfs_bmap_util.c
-@@ -1385,10 +1385,16 @@ xfs_shift_file_space(
+@@ -1248,10 +1248,16 @@ xfs_shift_file_space(
  	xfs_fileoff_t		stop_fsb;
  	xfs_fileoff_t		next_fsb;
  	xfs_fileoff_t		shift_fsb;
@@ -54,7 +55,7 @@ index 7c3bfafffba8..6be5f26783a1 100644
  		next_fsb = XFS_B_TO_FSB(mp, offset + len);
  		stop_fsb = XFS_B_TO_FSB(mp, VFS_I(ip)->i_size);
  	} else {
-@@ -1396,6 +1402,7 @@ xfs_shift_file_space(
+@@ -1259,6 +1265,7 @@ xfs_shift_file_space(
  		 * If right shift, delegate the work of initialization of
  		 * next_fsb to xfs_bmap_shift_extent as it has ilock held.
  		 */
@@ -62,7 +63,7 @@ index 7c3bfafffba8..6be5f26783a1 100644
  		next_fsb = NULLFSBLOCK;
  		stop_fsb = XFS_B_TO_FSB(mp, offset);
  	}
-@@ -1437,21 +1444,14 @@ xfs_shift_file_space(
+@@ -1300,21 +1307,14 @@ xfs_shift_file_space(
  	}
  
  	while (!error && !done) {

@@ -1,4 +1,4 @@
-From 92ef6f97a66e580189a41a132d0f8a9f78d6ddce Mon Sep 17 00:00:00 2001
+From f39b1b8d75fa41e61c2a3c40420e3bebf9c8561a Mon Sep 17 00:00:00 2001
 From: Matjaz Hegedic <matjaz.hegedic@gmail.com>
 Date: Fri, 10 Mar 2017 14:33:09 -0800
 Subject: [PATCH] Input: elan_i2c - add ASUS EeeBook X205TA special touchpad fw
@@ -14,9 +14,10 @@ Signed-off-by: Matjaz Hegedic <matjaz.hegedic@gmail.com>
 Acked-by: KT Liao <kt.liao@emc.com.tw>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
-index 352050e9031d..d5ab9ddef3e3 100644
+index ed1935f300a7..da5458dfb1e3 100644
 --- a/drivers/input/mouse/elan_i2c_core.c
 +++ b/drivers/input/mouse/elan_i2c_core.c
 @@ -218,17 +218,19 @@ static int elan_query_product(struct elan_tp_data *data)

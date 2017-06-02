@@ -1,4 +1,4 @@
-From 6db28eda266052f86a6b402422de61eeb7d2e351 Mon Sep 17 00:00:00 2001
+From 74d85de089ed813499d62bf6105e3d4ff0ec1559 Mon Sep 17 00:00:00 2001
 From: Keith Busch <keith.busch@intel.com>
 Date: Fri, 10 Feb 2017 18:15:49 -0500
 Subject: [PATCH] nvme/pci: Disable on removal when disconnected
@@ -15,12 +15,13 @@ Reviewed-by: Johannes Thumshirn <jthumshirn@suse.de>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Sagi Grimberg <sagi@grimberg.me>
 Signed-off-by: Jens Axboe <axboe@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index ddc51adb594d..362a1468f99d 100644
+index da134a0df7d8..e30062f9e173 100644
 --- a/drivers/nvme/host/pci.c
 +++ b/drivers/nvme/host/pci.c
-@@ -2001,8 +2001,10 @@ static void nvme_remove(struct pci_dev *pdev)
+@@ -1999,8 +1999,10 @@ static void nvme_remove(struct pci_dev *pdev)
  
  	pci_set_drvdata(pdev, NULL);
  

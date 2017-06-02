@@ -1,4 +1,4 @@
-From b3bf607d58520ea8c0666aeb4be60dbb724cd3a2 Mon Sep 17 00:00:00 2001
+From d33e9af2b7da422b8fa70fa11f3026dbd7285f42 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Thu, 2 Feb 2017 15:13:59 -0800
 Subject: [PATCH] xfs: check for obviously bad level values in the bmbt root
@@ -11,9 +11,10 @@ so if we see this, send back an error code.
 
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_inode_fork.c b/fs/xfs/libxfs/xfs_inode_fork.c
-index 421341f93bea..25c1e078aef6 100644
+index a54ef04ef06f..7ff19d22aefd 100644
 --- a/fs/xfs/libxfs/xfs_inode_fork.c
 +++ b/fs/xfs/libxfs/xfs_inode_fork.c
 @@ -26,6 +26,7 @@
@@ -24,7 +25,7 @@ index 421341f93bea..25c1e078aef6 100644
  #include "xfs_bmap_btree.h"
  #include "xfs_bmap.h"
  #include "xfs_error.h"
-@@ -429,11 +430,13 @@ xfs_iformat_btree(
+@@ -400,11 +401,13 @@ xfs_iformat_btree(
  	/* REFERENCED */
  	int			nrecs;
  	int			size;
@@ -38,7 +39,7 @@ index 421341f93bea..25c1e078aef6 100644
  
  	/*
  	 * blow out if -- fork has less extents than can fit in
-@@ -446,7 +449,8 @@ xfs_iformat_btree(
+@@ -417,7 +420,8 @@ xfs_iformat_btree(
  					XFS_IFORK_MAXEXT(ip, whichfork) ||
  		     XFS_BMDR_SPACE_CALC(nrecs) >
  					XFS_DFORK_SIZE(dip, mp, whichfork) ||

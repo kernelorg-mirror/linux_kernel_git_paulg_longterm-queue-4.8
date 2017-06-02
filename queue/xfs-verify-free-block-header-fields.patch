@@ -1,4 +1,4 @@
-From de14c5f541e78c59006bee56f6c5c2ef1ca07272 Mon Sep 17 00:00:00 2001
+From 6a69650848083fa5c09777a83041fd0bb28f62cc Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Thu, 2 Feb 2017 15:14:00 -0800
 Subject: [PATCH] xfs: verify free block header fields
@@ -13,6 +13,7 @@ but that seems better than hanging...)
 
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_dir2_node.c b/fs/xfs/libxfs/xfs_dir2_node.c
 index 75a557432d0f..bbd1238852b3 100644

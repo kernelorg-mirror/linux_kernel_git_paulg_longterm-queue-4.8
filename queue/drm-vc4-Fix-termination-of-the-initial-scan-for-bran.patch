@@ -1,4 +1,4 @@
-From 457e67a728696c4f8e6423c64e93def50530db9a Mon Sep 17 00:00:00 2001
+From f3e62d802c5bb0fa711d98c09d7fad2c714c1dea Mon Sep 17 00:00:00 2001
 From: Eric Anholt <eric@anholt.net>
 Date: Thu, 20 Oct 2016 16:48:12 -0700
 Subject: [PATCH] drm/vc4: Fix termination of the initial scan for branch
@@ -18,6 +18,7 @@ but valgrind was complaining when about this up in the userland
 simulator mode.
 
 Signed-off-by: Eric Anholt <eric@anholt.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vc4/vc4_validate_shaders.c b/drivers/gpu/drm/vc4/vc4_validate_shaders.c
 index 2543cf5b8b51..917321ce832f 100644

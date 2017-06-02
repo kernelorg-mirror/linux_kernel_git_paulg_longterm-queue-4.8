@@ -1,4 +1,4 @@
-From 75d65361cf3c0dae2af970c305e19c727b28a510 Mon Sep 17 00:00:00 2001
+From 57cdff3e727f42b124ab0b8c22cdc214b3f15b44 Mon Sep 17 00:00:00 2001
 From: Brian Foster <bfoster@redhat.com>
 Date: Mon, 13 Feb 2017 22:48:30 -0800
 Subject: [PATCH] xfs: split indlen reservations fairly when under reserved
@@ -28,12 +28,13 @@ Reported-by: Patrick Dung <mpatdung@gmail.com>
 Signed-off-by: Brian Foster <bfoster@redhat.com>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index 73c95466c225..2ae55db8c977 100644
+index ebee5b9c8a0e..fbc46ef02ff3 100644
 --- a/fs/xfs/libxfs/xfs_bmap.c
 +++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -4795,34 +4795,59 @@ xfs_bmap_split_indlen(
+@@ -4719,34 +4719,59 @@ xfs_bmap_split_indlen(
  	xfs_filblks_t			len2 = *indlen2;
  	xfs_filblks_t			nres = len1 + len2; /* new total res. */
  	xfs_filblks_t			stolen = 0;

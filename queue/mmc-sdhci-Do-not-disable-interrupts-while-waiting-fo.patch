@@ -1,4 +1,4 @@
-From e2ebfb2142acefecc2496e71360f50d25726040b Mon Sep 17 00:00:00 2001
+From 9d2e6322322b9dd9c63f01ba2069726742e1da22 Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Mon, 20 Mar 2017 19:50:29 +0200
 Subject: [PATCH] mmc: sdhci: Do not disable interrupts while waiting for clock
@@ -22,12 +22,13 @@ Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
 Tested-by: Ludovic Desroches <ludovic.desroches@microchip.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci.c b/drivers/mmc/host/sdhci.c
-index 6fdd7a70f229..9c1a099afbbe 100644
+index e1b14c6eb319..b10073e5549f 100644
 --- a/drivers/mmc/host/sdhci.c
 +++ b/drivers/mmc/host/sdhci.c
-@@ -1362,7 +1362,9 @@ void sdhci_enable_clk(struct sdhci_host *host, u16 clk)
+@@ -1354,7 +1354,9 @@ void sdhci_set_clock(struct sdhci_host *host, unsigned int clock)
  			return;
  		}
  		timeout--;

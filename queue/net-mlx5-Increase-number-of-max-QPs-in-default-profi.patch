@@ -1,4 +1,4 @@
-From 5f40b4ed975c26016cf41953b7510fe90718e21c Mon Sep 17 00:00:00 2001
+From c53386d8876877eecbf9ed25b6d3f8d85f7285ab Mon Sep 17 00:00:00 2001
 From: Maor Gottlieb <maorg@mellanox.com>
 Date: Tue, 21 Mar 2017 15:59:17 +0200
 Subject: [PATCH] net/mlx5: Increase number of max QPs in default profile
@@ -13,12 +13,13 @@ Fixes: e126ba97dba9e ('mlx5: Add driver for Mellanox Connect-IB adapters')
 Signed-off-by: Maor Gottlieb <maorg@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
-index e2bd600d19de..60154a175bd3 100644
+index ed2cc34c8e6b..3bdc8ffca99c 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
-@@ -87,7 +87,7 @@ static struct mlx5_profile profile[] = {
+@@ -98,7 +98,7 @@ static struct mlx5_profile profile[] = {
  	[2] = {
  		.mask		= MLX5_PROF_MASK_QP_SIZE |
  				  MLX5_PROF_MASK_MR_CACHE,

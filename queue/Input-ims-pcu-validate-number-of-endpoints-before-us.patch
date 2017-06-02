@@ -1,4 +1,4 @@
-From 1916d319271664241b7aa0cd2b05e32bdb310ce9 Mon Sep 17 00:00:00 2001
+From 8f53bf9f91ee93974772d6be50358d3c2ec4407d Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 16 Mar 2017 11:36:13 -0700
 Subject: [PATCH] Input: ims-pcu - validate number of endpoints before using
@@ -13,6 +13,7 @@ Fixes: 628329d52474 ("Input: add IMS Passenger Control Unit driver")
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Cc: stable@vger.kernel.org	# 3.10
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/misc/ims-pcu.c b/drivers/input/misc/ims-pcu.c
 index 9c0ea36913b4..f4e8fbec6a94 100644

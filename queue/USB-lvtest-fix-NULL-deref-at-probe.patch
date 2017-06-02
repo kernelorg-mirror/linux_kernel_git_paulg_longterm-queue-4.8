@@ -1,4 +1,4 @@
-From 1dc56c52d2484be09c7398a5207d6b11a4256be9 Mon Sep 17 00:00:00 2001
+From 493cc8c86c227699978fc5a493469c124488bda7 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 13 Mar 2017 13:47:49 +0100
 Subject: [PATCH] USB: lvtest: fix NULL-deref at probe
@@ -15,12 +15,13 @@ Cc: stable <stable@vger.kernel.org>     # 3.17
 Cc: Pratyush Anand <pratyush.anand@gmail.com>
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/misc/lvstest.c b/drivers/usb/misc/lvstest.c
-index 77176511658f..d3d124753266 100644
+index 86b4e4b2ab9a..383fa007348f 100644
 --- a/drivers/usb/misc/lvstest.c
 +++ b/drivers/usb/misc/lvstest.c
-@@ -366,6 +366,10 @@ static int lvs_rh_probe(struct usb_interface *intf,
+@@ -370,6 +370,10 @@ static int lvs_rh_probe(struct usb_interface *intf,
  
  	hdev = interface_to_usbdev(intf);
  	desc = intf->cur_altsetting;

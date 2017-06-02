@@ -1,4 +1,4 @@
-From 03270c6ac6207fc55bbf9d20d195029dca210c79 Mon Sep 17 00:00:00 2001
+From b52f75d8730e4ed77745bb4cdb62b313345be2c6 Mon Sep 17 00:00:00 2001
 From: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 Date: Mon, 6 Mar 2017 23:23:42 +0000
 Subject: [PATCH] parport: fix attempt to write duplicate procfiles
@@ -22,9 +22,10 @@ Bugzilla: https://bugs.archlinux.org/task/52322
 Tested-by: James Feeney <james@nurealm.net>
 Signed-off-by: Sudip Mukherjee <sudip.mukherjee@codethink.co.uk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/parport/share.c b/drivers/parport/share.c
-index bc090daa850a..5dc53d420ca8 100644
+index 3308427ed9f7..4399de34054a 100644
 --- a/drivers/parport/share.c
 +++ b/drivers/parport/share.c
 @@ -939,8 +939,10 @@ parport_register_dev_model(struct parport *port, const char *name,

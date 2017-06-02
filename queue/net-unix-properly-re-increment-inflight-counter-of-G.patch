@@ -1,4 +1,4 @@
-From 7df9c24625b9981779afb8fcdbe2bb4765e61147 Mon Sep 17 00:00:00 2001
+From 12f59370cd443f198c89d9b1957351255d4b62e5 Mon Sep 17 00:00:00 2001
 From: Andrey Ulanov <andreyu@google.com>
 Date: Tue, 14 Mar 2017 20:16:42 -0700
 Subject: [PATCH] net: unix: properly re-increment inflight counter of GC
@@ -62,6 +62,7 @@ Signed-off-by: Andrey Ulanov <andreyu@google.com>
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Fixes: 6209344 ("net: unix: fix inflight counting bug in garbage collector")
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/unix/garbage.c b/net/unix/garbage.c
 index 6a0d48525fcf..c36757e72844 100644

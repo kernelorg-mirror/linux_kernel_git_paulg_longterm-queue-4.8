@@ -1,4 +1,4 @@
-From a36b926180cda375ac2ec89e1748b47137cfc51c Mon Sep 17 00:00:00 2001
+From 7366d8d14fc8d23624bf6d6be10e0f8ae1aa13d8 Mon Sep 17 00:00:00 2001
 From: Brian Foster <bfoster@redhat.com>
 Date: Fri, 27 Jan 2017 23:22:55 -0800
 Subject: [PATCH] xfs: pull up iolock from xfs_free_eofblocks()
@@ -21,12 +21,13 @@ Signed-off-by: Brian Foster <bfoster@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_bmap_util.c b/fs/xfs/xfs_bmap_util.c
-index c1417919ab0a..9319ee9759d4 100644
+index 3364fb2d87a9..191b77d84f9b 100644
 --- a/fs/xfs/xfs_bmap_util.c
 +++ b/fs/xfs/xfs_bmap_util.c
-@@ -917,17 +917,18 @@ xfs_can_free_eofblocks(struct xfs_inode *ip, bool force)
+@@ -778,17 +778,18 @@ xfs_can_free_eofblocks(struct xfs_inode *ip, bool force)
   */
  int
  xfs_free_eofblocks(
@@ -55,7 +56,7 @@ index c1417919ab0a..9319ee9759d4 100644
  
  	/*
  	 * Figure out if there are any blocks beyond the end
-@@ -944,6 +945,10 @@ xfs_free_eofblocks(
+@@ -805,6 +806,10 @@ xfs_free_eofblocks(
  	error = xfs_bmapi_read(ip, end_fsb, map_len, &imap, &nimaps, 0);
  	xfs_iunlock(ip, XFS_ILOCK_SHARED);
  
@@ -66,7 +67,7 @@ index c1417919ab0a..9319ee9759d4 100644
  	if (!error && (nimaps != 0) &&
  	    (imap.br_startblock != HOLESTARTBLOCK ||
  	     ip->i_delayed_blks)) {
-@@ -954,22 +959,10 @@ xfs_free_eofblocks(
+@@ -815,22 +820,10 @@ xfs_free_eofblocks(
  		if (error)
  			return error;
  
@@ -89,7 +90,7 @@ index c1417919ab0a..9319ee9759d4 100644
  			return error;
  		}
  
-@@ -997,8 +990,6 @@ xfs_free_eofblocks(
+@@ -858,8 +851,6 @@ xfs_free_eofblocks(
  		}
  
  		xfs_iunlock(ip, XFS_ILOCK_EXCL);
@@ -98,7 +99,7 @@ index c1417919ab0a..9319ee9759d4 100644
  	}
  	return error;
  }
-@@ -1415,7 +1406,7 @@ xfs_shift_file_space(
+@@ -1276,7 +1267,7 @@ xfs_shift_file_space(
  	 * into the accessible region of the file.
  	 */
  	if (xfs_can_free_eofblocks(ip, true)) {
@@ -122,10 +123,10 @@ index 68a621a8e0c0..f1005393785c 100644
  int	xfs_swap_extents(struct xfs_inode *ip, struct xfs_inode *tip,
  			 struct xfs_swapext *sx);
 diff --git a/fs/xfs/xfs_icache.c b/fs/xfs/xfs_icache.c
-index 70ca4f608321..c6b698f0fed9 100644
+index d13b5fb14059..ba0029a4ed0a 100644
 --- a/fs/xfs/xfs_icache.c
 +++ b/fs/xfs/xfs_icache.c
-@@ -1322,7 +1322,7 @@ xfs_inode_free_eofblocks(
+@@ -1291,7 +1291,7 @@ xfs_inode_free_eofblocks(
  	int			flags,
  	void			*args)
  {
@@ -134,7 +135,7 @@ index 70ca4f608321..c6b698f0fed9 100644
  	struct xfs_eofblocks *eofb = args;
  	bool need_iolock = true;
  	int match;
-@@ -1358,19 +1358,25 @@ xfs_inode_free_eofblocks(
+@@ -1327,19 +1327,25 @@ xfs_inode_free_eofblocks(
  			return 0;
  
  		/*
@@ -169,10 +170,10 @@ index 70ca4f608321..c6b698f0fed9 100644
  	return ret;
  }
 diff --git a/fs/xfs/xfs_inode.c b/fs/xfs/xfs_inode.c
-index de32f0fe47c8..edfa6a55b064 100644
+index f5128390baa6..03761d8aa92a 100644
 --- a/fs/xfs/xfs_inode.c
 +++ b/fs/xfs/xfs_inode.c
-@@ -1692,32 +1692,34 @@ xfs_release(
+@@ -1651,32 +1651,34 @@ xfs_release(
  	if (xfs_can_free_eofblocks(ip, false)) {
  
  		/*
@@ -228,7 +229,7 @@ index de32f0fe47c8..edfa6a55b064 100644
  
  		/* delalloc blocks after truncation means it really is dirty */
  		if (ip->i_delayed_blks)
-@@ -1904,8 +1906,11 @@ xfs_inactive(
+@@ -1861,8 +1863,11 @@ xfs_inactive(
  		 * cache. Post-eof blocks must be freed, lest we end up with
  		 * broken free space accounting.
  		 */

@@ -1,4 +1,4 @@
-From 5371bbf4b295eea334ed453efa286afa2c3ccff3 Mon Sep 17 00:00:00 2001
+From 90a5d3a914e275b0b9c887bcc7cb92106b89f6b9 Mon Sep 17 00:00:00 2001
 From: Florian Fainelli <f.fainelli@gmail.com>
 Date: Wed, 15 Mar 2017 12:57:21 -0700
 Subject: [PATCH] net: bcmgenet: Do not suspend PHY if Wake-on-LAN is enabled
@@ -11,12 +11,13 @@ may no longer allow us to do Wake-on-LAN.
 Fixes: cc013fb48898 ("net: bcmgenet: correctly suspend and resume PHY device")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-index 69015fa50f20..365895ed3c3e 100644
+index 842d8b90484e..6d3d895dce1e 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-@@ -3481,7 +3481,8 @@ static int bcmgenet_suspend(struct device *d)
+@@ -3524,7 +3524,8 @@ static int bcmgenet_suspend(struct device *d)
  
  	bcmgenet_netif_stop(dev);
  
@@ -26,7 +27,7 @@ index 69015fa50f20..365895ed3c3e 100644
  
  	netif_device_detach(dev);
  
-@@ -3578,7 +3579,8 @@ static int bcmgenet_resume(struct device *d)
+@@ -3621,7 +3622,8 @@ static int bcmgenet_resume(struct device *d)
  
  	netif_device_attach(dev);
  

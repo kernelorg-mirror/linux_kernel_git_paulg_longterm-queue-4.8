@@ -1,4 +1,4 @@
-From 320661b08dd6f1746d5c7ab4eb435ec64b97cd45 Mon Sep 17 00:00:00 2001
+From 143f758a5fcc36a7025176869d3758e892c5ef23 Mon Sep 17 00:00:00 2001
 From: Tahsin Erdogan <tahsin@google.com>
 Date: Sat, 25 Feb 2017 13:00:19 -0800
 Subject: [PATCH] percpu: acquire pcpu_lock when updating
@@ -14,12 +14,13 @@ Fixes: b539b87fed37 ("percpu: implmeent pcpu_nr_empty_pop_pages and chunk->nr_po
 Signed-off-by: Tahsin Erdogan <tahsin@google.com>
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Cc: stable@vger.kernel.org # v3.18+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/percpu.c b/mm/percpu.c
-index 5696039b5c07..60a6488e9e6d 100644
+index 9903830aaebb..6183c364a841 100644
 --- a/mm/percpu.c
 +++ b/mm/percpu.c
-@@ -1011,8 +1011,11 @@ area_found:
+@@ -1010,8 +1010,11 @@ area_found:
  		mutex_unlock(&pcpu_alloc_mutex);
  	}
  

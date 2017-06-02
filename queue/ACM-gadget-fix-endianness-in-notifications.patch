@@ -1,4 +1,4 @@
-From cdd7928df0d2efaa3270d711963773a08a4cc8ab Mon Sep 17 00:00:00 2001
+From 550076f3a2ca6004828ef0debd5bfda778f405f5 Mon Sep 17 00:00:00 2001
 From: Oliver Neukum <oneukum@suse.com>
 Date: Tue, 14 Mar 2017 12:09:56 +0100
 Subject: [PATCH] ACM gadget: fix endianness in notifications
@@ -16,6 +16,7 @@ Signed-off-by: Oliver Neukum <oneukum@suse.com>
 Tested-by: 家瑋 <momo1208@gmail.com>
 CC: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/function/f_acm.c b/drivers/usb/gadget/function/f_acm.c
 index a30766ca4226..5e3828d9dac7 100644

@@ -1,4 +1,4 @@
-From d614fd58a2834cfe4efa472c33c8f3ce2338b09b Mon Sep 17 00:00:00 2001
+From bb472b44822cacfc4c685597869e153baa981995 Mon Sep 17 00:00:00 2001
 From: Dave Martin <Dave.Martin@arm.com>
 Date: Mon, 27 Mar 2017 15:10:58 +0100
 Subject: [PATCH] mips/ptrace: Preserve previous registers for short regset
@@ -11,12 +11,13 @@ to fill all the registers, the thread's old registers are preserved.
 
 Signed-off-by: Dave Martin <Dave.Martin@arm.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/ptrace.c b/arch/mips/kernel/ptrace.c
-index c8ba26072132..5d2498eb2340 100644
+index 6103b24d1bfc..f51ec5e8d136 100644
 --- a/arch/mips/kernel/ptrace.c
 +++ b/arch/mips/kernel/ptrace.c
-@@ -485,7 +485,8 @@ static int fpr_set(struct task_struct *target,
+@@ -486,7 +486,8 @@ static int fpr_set(struct task_struct *target,
  					  &target->thread.fpu,
  					  0, sizeof(elf_fpregset_t));
  

@@ -1,4 +1,4 @@
-From 553af430e7c981e6e8fa5007c5b7b5773acc63dd Mon Sep 17 00:00:00 2001
+From 3cc1b9aa9328b9b449997b3d8380e31ff4db4f47 Mon Sep 17 00:00:00 2001
 From: Johannes Weiner <hannes@cmpxchg.org>
 Date: Fri, 31 Mar 2017 15:11:50 -0700
 Subject: [PATCH] mm: rmap: fix huge file mmap accounting in the memcg stats
@@ -17,12 +17,13 @@ Cc: Vladimir Davydov <vdavydov.dev@gmail.com>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 5af377303880..bb7250c45cb8 100644
+index b5ed2522e5d1..6a7f3f9ebe31 100644
 --- a/include/linux/memcontrol.h
 +++ b/include/linux/memcontrol.h
-@@ -740,6 +740,12 @@ static inline bool mem_cgroup_oom_synchronize(bool wait)
+@@ -724,6 +724,12 @@ static inline bool mem_cgroup_oom_synchronize(bool wait)
  	return false;
  }
  
@@ -36,10 +37,10 @@ index 5af377303880..bb7250c45cb8 100644
  					    enum mem_cgroup_stat_index idx)
  {
 diff --git a/mm/rmap.c b/mm/rmap.c
-index 49ed681ccc7b..f6838015810f 100644
+index 1ef36404e7b2..cd37c1c7e21b 100644
 --- a/mm/rmap.c
 +++ b/mm/rmap.c
-@@ -1159,7 +1159,7 @@ void page_add_file_rmap(struct page *page, bool compound)
+@@ -1295,7 +1295,7 @@ void page_add_file_rmap(struct page *page, bool compound)
  			goto out;
  	}
  	__mod_node_page_state(page_pgdat(page), NR_FILE_MAPPED, nr);
@@ -48,7 +49,7 @@ index 49ed681ccc7b..f6838015810f 100644
  out:
  	unlock_page_memcg(page);
  }
-@@ -1199,7 +1199,7 @@ static void page_remove_file_rmap(struct page *page, bool compound)
+@@ -1335,7 +1335,7 @@ static void page_remove_file_rmap(struct page *page, bool compound)
  	 * pte lock(a spinlock) is held, which implies preemption disabled.
  	 */
  	__mod_node_page_state(page_pgdat(page), NR_FILE_MAPPED, -nr);

@@ -1,4 +1,4 @@
-From 5cc4a1a9f5c179795c8a1f2b0f4361829d6a070e Mon Sep 17 00:00:00 2001
+From 0f63cd9d4f39c0e2ec09255ea8f59fb2ffe667e3 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 16 Mar 2017 11:37:01 -0700
 Subject: [PATCH] Input: yealink - validate number of endpoints before using
@@ -13,6 +13,7 @@ Fixes: aca951a22a1d ("[PATCH] input-driver-yealink-P1K-usb-phone")
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Cc: stable@vger.kernel.org	# 2.6.14
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/misc/yealink.c b/drivers/input/misc/yealink.c
 index 79c964c075f1..6e7ff9561d92 100644

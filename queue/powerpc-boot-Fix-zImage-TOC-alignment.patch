@@ -1,4 +1,4 @@
-From 97ee351b50a49717543533cfb85b4bf9d88c9680 Mon Sep 17 00:00:00 2001
+From 1bfd1921110fe4bede2139f35f54e495004985e8 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Tue, 7 Mar 2017 16:14:49 +1100
 Subject: [PATCH] powerpc/boot: Fix zImage TOC alignment
@@ -14,6 +14,7 @@ early in the zImage wrapper.
 Cc: stable@vger.kernel.org
 Suggested-by: Alan Modra <amodra@gmail.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/boot/zImage.lds.S b/arch/powerpc/boot/zImage.lds.S
 index 861e72109df2..f080abfc2f83 100644

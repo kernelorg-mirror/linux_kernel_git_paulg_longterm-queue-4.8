@@ -1,4 +1,4 @@
-From 5bbccb3aeaa53fd1a4ef5b7c7baaef9e5c4bf237 Mon Sep 17 00:00:00 2001
+From 69579e9ab6dd2cf8728b1560d2ea7c2f23d6201f Mon Sep 17 00:00:00 2001
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 Date: Fri, 30 Dec 2016 10:57:46 +0100
 Subject: [PATCH] drm/bridge: analogix dp: Fix runtime PM state on driver bind
@@ -53,6 +53,7 @@ Reviewed-by: Sean Paul <seanpaul@chromium.org>
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Archit Taneja <architt@codeaurora.org>
 Link: http://patchwork.freedesktop.org/patch/msgid/1483091866-1088-1-git-send-email-m.szyprowski@samsung.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 index 32715daf73cb..81d112aef7dd 100644

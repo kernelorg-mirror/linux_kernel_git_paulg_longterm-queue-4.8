@@ -1,4 +1,4 @@
-From 5fe81fe98123ce41265c65e95d34418d30d005d1 Mon Sep 17 00:00:00 2001
+From adf3abc3cf0fdaaa22715673570a151fb291362e Mon Sep 17 00:00:00 2001
 From: Dave Martin <Dave.Martin@arm.com>
 Date: Mon, 27 Mar 2017 15:10:56 +0100
 Subject: [PATCH] metag/ptrace: Provide default TXSTATUS for short NT_PRSTATUS
@@ -12,6 +12,7 @@ task's current value.
 Suggested-by: James Hogan <james.hogan@imgtec.com>
 Signed-off-by: Dave Martin <Dave.Martin@arm.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/metag/kernel/ptrace.c b/arch/metag/kernel/ptrace.c
 index ae659ba61948..2e4dfc15abd3 100644

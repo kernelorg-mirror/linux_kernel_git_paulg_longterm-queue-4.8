@@ -1,4 +1,4 @@
-From e83bb3e6f3efa21f4a9d883a25d0ecd9dfb431e1 Mon Sep 17 00:00:00 2001
+From ee3e92579456c4d59bfe0837d5ad331d5edbb853 Mon Sep 17 00:00:00 2001
 From: Michael Engl <michael.engl@wjw-solutions.com>
 Date: Tue, 3 Oct 2017 13:57:00 +0100
 Subject: [PATCH] iio: adc: ti_am335x_adc: fix fifo overrun recovery
@@ -32,12 +32,13 @@ support")
 Signed-off-by: Michael Engl <michael.engl@wjw-solutions.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <jic23@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/adc/ti_am335x_adc.c b/drivers/iio/adc/ti_am335x_adc.c
-index ad9dec30bb30..4282ceca3d8f 100644
+index c3cfacca2541..2de1f52f1b19 100644
 --- a/drivers/iio/adc/ti_am335x_adc.c
 +++ b/drivers/iio/adc/ti_am335x_adc.c
-@@ -169,7 +169,9 @@ static irqreturn_t tiadc_irq_h(int irq, void *private)
+@@ -151,7 +151,9 @@ static irqreturn_t tiadc_irq_h(int irq, void *private)
  {
  	struct iio_dev *indio_dev = private;
  	struct tiadc_device *adc_dev = iio_priv(indio_dev);
@@ -48,7 +49,7 @@ index ad9dec30bb30..4282ceca3d8f 100644
  	status = tiadc_readl(adc_dev, REG_IRQSTATUS);
  
  	/*
-@@ -183,6 +185,15 @@ static irqreturn_t tiadc_irq_h(int irq, void *private)
+@@ -165,6 +167,15 @@ static irqreturn_t tiadc_irq_h(int irq, void *private)
  		tiadc_writel(adc_dev, REG_CTRL, config);
  		tiadc_writel(adc_dev, REG_IRQSTATUS, IRQENB_FIFO1OVRRUN
  				| IRQENB_FIFO1UNDRFLW | IRQENB_FIFO1THRES);

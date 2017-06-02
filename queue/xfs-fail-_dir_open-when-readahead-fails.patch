@@ -1,4 +1,4 @@
-From 7a652bbe366464267190c2792a32ce4fff5595ef Mon Sep 17 00:00:00 2001
+From 1175c3acd51544b831e77a3459d07086ba04745d Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Thu, 2 Feb 2017 15:13:58 -0800
 Subject: [PATCH] xfs: fail _dir_open when readahead fails
@@ -18,6 +18,7 @@ the readahead directory block itself.
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Eric Sandeen <sandeen@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_da_btree.c b/fs/xfs/libxfs/xfs_da_btree.c
 index f2dc1a950c85..1bdf2888295b 100644
@@ -55,10 +56,10 @@ index 98c75cbe6ac2..4e29cb6a3627 100644
  				const struct xfs_buf_ops *ops);
  int	xfs_da_shrink_inode(xfs_da_args_t *args, xfs_dablk_t dead_blkno,
 diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index 0a29739f785e..032c8a74824a 100644
+index e612a0233710..ad02b0ed671f 100644
 --- a/fs/xfs/xfs_file.c
 +++ b/fs/xfs/xfs_file.c
-@@ -913,9 +913,9 @@ xfs_dir_open(
+@@ -1035,9 +1035,9 @@ xfs_dir_open(
  	 */
  	mode = xfs_ilock_data_map_shared(ip);
  	if (ip->i_d.di_nextents > 0)

@@ -1,4 +1,4 @@
-From 8b666809e10cda9814af3e8be339d35b83909056 Mon Sep 17 00:00:00 2001
+From a665e5ae1e4831b0f215184d154ad9654889dc7b Mon Sep 17 00:00:00 2001
 From: Quinn Tran <quinn.tran@cavium.com>
 Date: Wed, 15 Mar 2017 09:48:45 -0700
 Subject: [PATCH] qla2xxx: Fix request queue corruption.
@@ -13,12 +13,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Quinn Tran <quinn.tran@qlogic.com>
 Signed-off-by: Himanshu Madhani <himanshu.madhani@cavium.com>
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla2xxx/qla_target.c b/drivers/scsi/qla2xxx/qla_target.c
-index ecf97c5993e8..a463bcc57902 100644
+index c6c3b97a1e93..feab7ea8e823 100644
 --- a/drivers/scsi/qla2xxx/qla_target.c
 +++ b/drivers/scsi/qla2xxx/qla_target.c
-@@ -5079,16 +5079,22 @@ qlt_send_busy(struct scsi_qla_host *vha,
+@@ -5375,16 +5375,22 @@ qlt_send_busy(struct scsi_qla_host *vha,
  
  static int
  qlt_chk_qfull_thresh_hold(struct scsi_qla_host *vha,
@@ -42,7 +43,7 @@ index ecf97c5993e8..a463bcc57902 100644
  	return 1;
  }
  
-@@ -5133,7 +5139,7 @@ static void qlt_24xx_atio_pkt(struct scsi_qla_host *vha,
+@@ -5429,7 +5435,7 @@ static void qlt_24xx_atio_pkt(struct scsi_qla_host *vha,
  
  
  		if (likely(atio->u.isp24.fcp_cmnd.task_mgmt_flags == 0)) {
@@ -51,7 +52,7 @@ index ecf97c5993e8..a463bcc57902 100644
  			if (rc != 0) {
  				tgt->atio_irq_cmd_count--;
  				return;
-@@ -5256,7 +5262,7 @@ static void qlt_response_pkt(struct scsi_qla_host *vha, response_t *pkt)
+@@ -5552,7 +5558,7 @@ static void qlt_response_pkt(struct scsi_qla_host *vha, response_t *pkt)
  			break;
  		}
  

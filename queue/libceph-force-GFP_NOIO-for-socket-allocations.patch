@@ -1,4 +1,4 @@
-From 633ee407b9d15a75ac9740ba9d3338815e1fcb95 Mon Sep 17 00:00:00 2001
+From 77e4c52a9b8f337b1fa2008c080fce63228520b0 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Tue, 21 Mar 2017 13:44:28 +0100
 Subject: [PATCH] libceph: force GFP_NOIO for socket allocations
@@ -72,9 +72,10 @@ Link: http://tracker.ceph.com/issues/19309
 Reported-by: Sergey Jerusalimov <wintchester@gmail.com>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Jeff Layton <jlayton@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
-index 38dcf1eb427d..f76bb3332613 100644
+index 2efb335deada..4b975da3142e 100644
 --- a/net/ceph/messenger.c
 +++ b/net/ceph/messenger.c
 @@ -7,6 +7,7 @@

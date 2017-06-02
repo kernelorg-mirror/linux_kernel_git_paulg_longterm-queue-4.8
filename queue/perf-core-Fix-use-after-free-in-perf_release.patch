@@ -1,4 +1,4 @@
-From e552a8389aa409e257b7dcba74f67f128f979ccc Mon Sep 17 00:00:00 2001
+From 3b0f32551634f90042d860191ddcbfbc69705a6c Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Thu, 16 Mar 2017 13:47:48 +0100
 Subject: [PATCH] perf/core: Fix use-after-free in perf_release()
@@ -70,12 +70,13 @@ Fixes: c6e5b73242d2 ("perf: Synchronously clean up child events")
 Link: http://lkml.kernel.org/r/20170314155949.GE32474@worktop
 Link: http://lkml.kernel.org/r/20170316125823.140295131@infradead.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 1031bdf9f012..4742909c56e6 100644
+index 17510d4fc415..e0616896684a 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -10415,6 +10415,17 @@ void perf_event_free_task(struct task_struct *task)
+@@ -10139,6 +10139,17 @@ void perf_event_free_task(struct task_struct *task)
  			continue;
  
  		mutex_lock(&ctx->mutex);

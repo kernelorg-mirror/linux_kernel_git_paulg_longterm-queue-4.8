@@ -1,4 +1,4 @@
-From c42f8218610aa09d7d3795e5810387673c1f84b6 Mon Sep 17 00:00:00 2001
+From fb9c9bc6ad9a2dc1cfd0ea9d39056b99562c0645 Mon Sep 17 00:00:00 2001
 From: Lars-Peter Clausen <lars@metafoo.de>
 Date: Thu, 9 Mar 2017 17:20:04 +0100
 Subject: [PATCH] iio: sw-device: Fix config group initialization
@@ -20,6 +20,7 @@ Signed-off-by: Lars-Peter Clausen <lars@metafoo.de>
 Acked-by: Daniel Baluta <daniel.baluta@gmail.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <jic23@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/iio/sw_device.h b/include/linux/iio/sw_device.h
 index 23ca41515527..fa7931933067 100644

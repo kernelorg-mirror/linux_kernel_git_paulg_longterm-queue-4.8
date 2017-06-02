@@ -1,4 +1,4 @@
-From 6e9f44eaaef0df7b846e9316fa9ca72a02025d44 Mon Sep 17 00:00:00 2001
+From ba4ffde340a95874443041eb1d8c45ac2e511d10 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dcbw@redhat.com>
 Date: Thu, 9 Mar 2017 11:32:28 -0600
 Subject: [PATCH] USB: serial: option: add Quectel UC15, UC20, EC21, and EC25
@@ -13,6 +13,7 @@ device.
 Signed-off-by: Dan Williams <dcbw@redhat.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/option.c b/drivers/usb/serial/option.c
 index 42cc72e54c05..af67a0de6b5d 100644

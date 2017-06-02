@@ -1,4 +1,4 @@
-From 9702c67c6066f583b629cf037d2056245bb7a8e6 Mon Sep 17 00:00:00 2001
+From cc2a4f661a7567cf81cc64f42a551edc350c1059 Mon Sep 17 00:00:00 2001
 From: John Garry <john.garry@huawei.com>
 Date: Thu, 16 Mar 2017 23:07:28 +0800
 Subject: [PATCH] scsi: libsas: fix ata xfer length
@@ -20,6 +20,7 @@ Cc: <stable@vger.kernel.org>
 Fixes: ff2aeb1eb64c8a4770a6 ("libata: convert to chained sg")
 Signed-off-by: John Garry <john.garry@huawei.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/libsas/sas_ata.c b/drivers/scsi/libsas/sas_ata.c
 index 763f012fdeca..87f5e694dbed 100644

@@ -1,4 +1,4 @@
-From d5825712ee98d68a2c17bc89dad2c30276894cba Mon Sep 17 00:00:00 2001
+From a543b68abbf083cc88486d3a2b94d9b51684d4e5 Mon Sep 17 00:00:00 2001
 From: Chandan Rajendra <chandan@linux.vnet.ibm.com>
 Date: Thu, 2 Mar 2017 15:06:33 -0800
 Subject: [PATCH] xfs: Use xfs_icluster_size_fsb() to calculate inode alignment
@@ -23,12 +23,13 @@ to compute the inode chunk's agbno and offset within the chunk.
 Signed-off-by: Chandan Rajendra <chandan@linux.vnet.ibm.com>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_mount.c b/fs/xfs/xfs_mount.c
-index 450bde68bb75..688ebff1f663 100644
+index faeead671f9f..f90633ea4778 100644
 --- a/fs/xfs/xfs_mount.c
 +++ b/fs/xfs/xfs_mount.c
-@@ -513,8 +513,7 @@ STATIC void
+@@ -500,8 +500,7 @@ STATIC void
  xfs_set_inoalignment(xfs_mount_t *mp)
  {
  	if (xfs_sb_version_hasalign(&mp->m_sb) &&

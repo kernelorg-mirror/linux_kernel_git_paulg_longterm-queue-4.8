@@ -1,4 +1,4 @@
-From 7cb689fe42927281b8d98606ae5450173fcc66a9 Mon Sep 17 00:00:00 2001
+From 4484b46eef24797d6485da82a48ad2b3878ed927 Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bart.vanassche@sandisk.com>
 Date: Fri, 17 Mar 2017 17:02:02 -0700
 Subject: [PATCH] scsi: scsi_dh_alua: Ensure that alua_activate() calls the
@@ -17,9 +17,10 @@ Cc: Tang Junhui <tang.junhui@zte.com.cn>
 Cc: <stable@vger.kernel.org>
 Reviewed-by: Hannes Reinecke <hare@suse.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/device_handler/scsi_dh_alua.c b/drivers/scsi/device_handler/scsi_dh_alua.c
-index e0b15f3dd303..b6849d3ecefe 100644
+index 3e63895c91f1..5b52067bcedb 100644
 --- a/drivers/scsi/device_handler/scsi_dh_alua.c
 +++ b/drivers/scsi/device_handler/scsi_dh_alua.c
 @@ -113,7 +113,7 @@ struct alua_queue_data {
@@ -31,7 +32,7 @@ index e0b15f3dd303..b6849d3ecefe 100644
  			    struct scsi_device *sdev,
  			    struct alua_queue_data *qdata, bool force);
  static void alua_check(struct scsi_device *sdev, bool force);
-@@ -862,7 +862,13 @@ static void alua_rtpg_work(struct work_struct *work)
+@@ -861,7 +861,13 @@ static void alua_rtpg_work(struct work_struct *work)
  	kref_put(&pg->kref, release_port_group);
  }
  
@@ -46,7 +47,7 @@ index e0b15f3dd303..b6849d3ecefe 100644
  			    struct scsi_device *sdev,
  			    struct alua_queue_data *qdata, bool force)
  {
-@@ -871,7 +877,7 @@ static void alua_rtpg_queue(struct alua_port_group *pg,
+@@ -870,7 +876,7 @@ static void alua_rtpg_queue(struct alua_port_group *pg,
  	struct workqueue_struct *alua_wq = kaluad_wq;
  
  	if (!pg || scsi_device_get(sdev))
@@ -55,7 +56,7 @@ index e0b15f3dd303..b6849d3ecefe 100644
  
  	spin_lock_irqsave(&pg->lock, flags);
  	if (qdata) {
-@@ -907,6 +913,8 @@ static void alua_rtpg_queue(struct alua_port_group *pg,
+@@ -906,6 +912,8 @@ static void alua_rtpg_queue(struct alua_port_group *pg,
  	}
  	if (sdev)
  		scsi_device_put(sdev);
@@ -64,7 +65,7 @@ index e0b15f3dd303..b6849d3ecefe 100644
  }
  
  /*
-@@ -1007,11 +1015,13 @@ static int alua_activate(struct scsi_device *sdev,
+@@ -1006,11 +1014,13 @@ static int alua_activate(struct scsi_device *sdev,
  		mutex_unlock(&h->init_mutex);
  		goto out;
  	}
