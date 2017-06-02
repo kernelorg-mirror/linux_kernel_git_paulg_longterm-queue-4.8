@@ -80,7 +80,6 @@ arm64-kaslr-Fix-up-the-kernel-image-alignment.patch
 cpufreq-Restore-policy-min-max-limits-on-CPU-online.patch
 cgroup-net_cls-iterate-the-fds-of-only-the-tasks-whi.patch
 blk-mq-don-t-complete-un-started-request-in-timeout-.patch
-drm-amdgpu-reinstate-oland-workaround-for-sclk.patch
 intel_th-Don-t-leak-module-refcount-on-failure-to-ac.patch
 Drivers-hv-vmbus-Don-t-leak-channel-ids.patch
 libceph-don-t-set-weight-to-IN-when-OSD-is-destroyed.patch
