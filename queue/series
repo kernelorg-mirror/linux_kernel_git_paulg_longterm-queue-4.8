@@ -139,6 +139,7 @@ KVM-kvm_io_bus_unregister_dev-should-never-fail.patch
 drm-radeon-Override-fpfn-for-all-VRAM-placements-in-.patch
 drm-vc4-Allocate-the-right-amount-of-space-for-boot-.patch
 drm-etnaviv-re-protect-fence-allocation-with-GPU-mut.patch
+x86-mm-64-Enable-KASLR-for-vmemmap-memory-region.patch
 x86-mm-KASLR-Exclude-EFI-region-from-KASLR-VA-space-.patch
 x86-mce-Fix-copy-paste-error-in-exception-table-entr.patch
 mm-rmap-fix-huge-file-mmap-accounting-in-the-memcg-s.patch
