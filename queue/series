@@ -100,7 +100,6 @@ sparc-ptrace-Preserve-previous-registers-for-short-r.patch
 metag-ptrace-Preserve-previous-registers-for-short-r.patch
 metag-ptrace-Provide-default-TXSTATUS-for-short-NT_P.patch
 metag-ptrace-Reject-partial-NT_METAG_RPIPE-writes.patch
-fscrypt-remove-broken-support-for-detecting-keyring-.patch
 sched-rt-Add-a-missing-rescheduling-point.patch
 libceph-force-GFP_NOIO-for-socket-allocations.patch
 xen-setup-Don-t-relocate-p2m-over-existing-one.patch
