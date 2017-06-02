@@ -83,7 +83,6 @@ blk-mq-don-t-complete-un-started-request-in-timeout-.patch
 intel_th-Don-t-leak-module-refcount-on-failure-to-ac.patch
 Drivers-hv-vmbus-Don-t-leak-channel-ids.patch
 libceph-don-t-set-weight-to-IN-when-OSD-is-destroyed.patch
-device-dax-fix-pmd-pte-fault-fallback-handling.patch
 drm-bridge-analogix-dp-Fix-runtime-PM-state-on-drive.patch
 nl80211-fix-dumpit-error-path-RTNL-deadlocks.patch
 drm-reference-count-event-completion.patch
