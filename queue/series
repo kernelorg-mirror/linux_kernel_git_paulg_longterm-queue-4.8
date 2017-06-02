@@ -9,7 +9,6 @@ perf-core-Fix-use-after-free-in-perf_release.patch
 perf-core-Fix-event-inheritance-on-fork.patch
 cpufreq-Fix-and-clean-up-show_cpuinfo_cur_freq.patch
 powerpc-boot-Fix-zImage-TOC-alignment.patch
-md-raid1-10-fix-potential-deadlock.patch
 target-pscsi-Fix-TYPE_TAPE-TYPE_MEDIMUM_CHANGER-expo.patch
 scsi-lpfc-Add-shutdown-method-for-kexec.patch
 scsi-libiscsi-add-lock-around-task-lists-to-fix-list.patch
