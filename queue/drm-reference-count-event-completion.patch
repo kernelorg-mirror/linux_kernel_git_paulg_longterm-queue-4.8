@@ -1,4 +1,4 @@
-From 24835e442f289813aa568d142a755672a740503c Mon Sep 17 00:00:00 2001
+From cfc0ba9044264fc74c070a5a7a280c70675c0633 Mon Sep 17 00:00:00 2001
 From: Daniel Vetter <daniel.vetter@ffwll.ch>
 Date: Wed, 21 Dec 2016 11:23:30 +0100
 Subject: [PATCH] drm: reference count event->completion
@@ -40,10 +40,10 @@ Signed-off-by: Daniel Vetter <daniel.vetter@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/20161221102331.31033-1-daniel.vetter@ffwll.ch
 
 diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
-index 5e5224460042..9460f3a4c1c2 100644
+index 8f5a3eab9389..66dc275fbbee 100644
 --- a/drivers/gpu/drm/drm_atomic_helper.c
 +++ b/drivers/gpu/drm/drm_atomic_helper.c
-@@ -1355,6 +1355,15 @@ static int stall_checks(struct drm_crtc *crtc, bool nonblock)
+@@ -1354,6 +1354,15 @@ static int stall_checks(struct drm_crtc *crtc, bool nonblock)
  	return ret < 0 ? ret : 0;
  }
  
@@ -59,7 +59,7 @@ index 5e5224460042..9460f3a4c1c2 100644
  /**
   * drm_atomic_helper_setup_commit - setup possibly nonblocking commit
   * @state: new modeset state to be committed
-@@ -1447,6 +1456,8 @@ int drm_atomic_helper_setup_commit(struct drm_atomic_state *state,
+@@ -1446,6 +1455,8 @@ int drm_atomic_helper_setup_commit(struct drm_atomic_state *state,
  		}
  
  		crtc_state->event->base.completion = &commit->flip_done;
@@ -69,10 +69,10 @@ index 5e5224460042..9460f3a4c1c2 100644
  
  	return 0;
 diff --git a/drivers/gpu/drm/drm_fops.c b/drivers/gpu/drm/drm_fops.c
-index 48e106557c92..e22645375e60 100644
+index 323c238fcac7..44b3d8c5f912 100644
 --- a/drivers/gpu/drm/drm_fops.c
 +++ b/drivers/gpu/drm/drm_fops.c
-@@ -689,8 +689,8 @@ void drm_send_event_locked(struct drm_device *dev, struct drm_pending_event *e)
+@@ -687,8 +687,8 @@ void drm_send_event_locked(struct drm_device *dev, struct drm_pending_event *e)
  	assert_spin_locked(&dev->event_lock);
  
  	if (e->completion) {
@@ -83,16 +83,16 @@ index 48e106557c92..e22645375e60 100644
  	}
  
 diff --git a/include/drm/drmP.h b/include/drm/drmP.h
-index 8671ddd256fc..ffa8b6d6d367 100644
+index 988903a59007..df01dc44a7d4 100644
 --- a/include/drm/drmP.h
 +++ b/include/drm/drmP.h
-@@ -360,6 +360,7 @@ struct drm_ioctl_desc {
+@@ -286,6 +286,7 @@ struct drm_ioctl_desc {
  /* Event queued up for userspace to read */
  struct drm_pending_event {
  	struct completion *completion;
 +	void (*completion_release)(struct completion *completion);
  	struct drm_event *event;
- 	struct dma_fence *fence;
+ 	struct fence *fence;
  	struct list_head link;
 -- 
 2.12.0
