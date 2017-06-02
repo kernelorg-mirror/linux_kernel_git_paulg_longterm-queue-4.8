@@ -67,6 +67,7 @@ parport-fix-attempt-to-write-duplicate-procfiles.patch
 ext4-mark-inode-dirty-after-converting-inline-direct.patch
 ext4-lock-the-xattr-block-before-checksuming-it.patch
 powerpc-64s-Fix-idle-wakeup-potential-to-clobber-reg.patch
+mmc-sdhci-Rename-sdhci_set_power-to-sdhci_set_power_.patch
 mmc-sdhci-of-at91-Support-external-regulators.patch
 mmc-sdhci-of-arasan-fix-incorrect-timeout-clock.patch
 mmc-sdhci-Do-not-disable-interrupts-while-waiting-fo.patch
