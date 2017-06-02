@@ -145,7 +145,6 @@ x86-mce-Fix-copy-paste-error-in-exception-table-entr.patch
 mm-rmap-fix-huge-file-mmap-accounting-in-the-memcg-s.patch
 mm-hugetlb-use-pte_present-instead-of-pmd_present-in.patch
 ARM-BCM5301X-Add-back-handler-ignoring-external-impr.patch
-qla2xxx-Allow-vref-count-to-timeout-on-vport-delete.patch
 ARM-dts-BCM5301X-Correct-GIC_PPI-interrupt-flags.patch
 MIPS-Lantiq-Fix-cascaded-IRQ-setup.patch
 mm-workingset-fix-premature-shadow-node-shrinking-wi.patch
