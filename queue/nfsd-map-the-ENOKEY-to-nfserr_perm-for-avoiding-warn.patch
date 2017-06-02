@@ -1,4 +1,4 @@
-From c952cd4e949ab3d07287efc2e80246e03727d15d Mon Sep 17 00:00:00 2001
+From 2ded11f71953e607f4141f84955ae6a3479fc157 Mon Sep 17 00:00:00 2001
 From: Kinglong Mee <kinglongmee@gmail.com>
 Date: Fri, 10 Mar 2017 09:52:20 +0800
 Subject: [PATCH] nfsd: map the ENOKEY to nfserr_perm for avoiding warning
@@ -44,13 +44,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
 
 diff --git a/fs/nfsd/nfsproc.c b/fs/nfsd/nfsproc.c
-index fa82b7707e85..03a7e9da4da0 100644
+index e9214768cde9..460ce0d2d74b 100644
 --- a/fs/nfsd/nfsproc.c
 +++ b/fs/nfsd/nfsproc.c
-@@ -786,6 +786,7 @@ nfserrno (int errno)
+@@ -791,6 +791,7 @@ nfserrno (int errno)
+ 		{ nfserr_toosmall, -ETOOSMALL },
  		{ nfserr_serverfault, -ESERVERFAULT },
  		{ nfserr_serverfault, -ENFILE },
- 		{ nfserr_io, -EUCLEAN },
 +		{ nfserr_perm, -ENOKEY },
  	};
  	int	i;
