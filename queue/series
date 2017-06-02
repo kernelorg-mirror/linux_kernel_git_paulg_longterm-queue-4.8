@@ -64,7 +64,6 @@ mmc-ushc-fix-NULL-deref-at-probe.patch
 iio-adc-ti_am335x_adc-fix-fifo-overrun-recovery.patch
 iio-sw-device-Fix-config-group-initialization.patch
 iio-hid-sensor-trigger-Change-get-poll-value-functio.patch
-iio-magnetometer-ak8974-remove-incorrect-__exit-mark.patch
 parport-fix-attempt-to-write-duplicate-procfiles.patch
 ext4-mark-inode-dirty-after-converting-inline-direct.patch
 ext4-lock-the-xattr-block-before-checksuming-it.patch
