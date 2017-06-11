@@ -1,0 +1,46 @@
+From e7deb1570a527d3c74be4e21a72b1b459605c501 Mon Sep 17 00:00:00 2001
+From: Ping Cheng <pinglinux@gmail.com>
+Date: Mon, 30 Jan 2017 15:40:49 -0800
+Subject: [PATCH] HID: wacom: don't apply generic settings to old devices
+
+commit e7deb1570a527d3c74be4e21a72b1b459605c501 upstream.
+
+Non-generic devices have numbered_buttons set for both pen and
+touch interfaces by default. The actual number of buttons on the
+interface is normally manually decided later, which is different
+from what those HID generic devices are processed, where number
+of buttons are directly retrieved from HID descriptors.
+
+This patch adds the missed HID_GENERIC check and moves the statement
+to wacom_setup_pad_input_capabilities since it's not a quirk anymore.
+
+Signed-off-by: Ping Cheng <ping.cheng@wacom.com>
+Reviewed-by: Jason Gerecke <jason.gerecke@wacom.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+
+diff --git a/drivers/hid/wacom_wac.c b/drivers/hid/wacom_wac.c
+index 0dad786d2135..d51daf581488 100644
+--- a/drivers/hid/wacom_wac.c
++++ b/drivers/hid/wacom_wac.c
+@@ -2987,8 +2987,6 @@ void wacom_setup_device_quirks(struct wacom *wacom)
+ 	struct wacom_features *features = &wacom->wacom_wac.features;
+ 
+ 	/* The pen and pad share the same interface on most devices */
+-	if (features->numbered_buttons > 0)
+-		features->device_type |= WACOM_DEVICETYPE_PAD;
+ 	if (features->type == GRAPHIRE_BT || features->type == WACOM_G4 ||
+ 	    features->type == DTUS ||
+ 	    (features->type >= INTUOS3S && features->type <= WACOM_MO)) {
+@@ -3527,6 +3525,9 @@ int wacom_setup_pad_input_capabilities(struct input_dev *input_dev,
+ {
+ 	struct wacom_features *features = &wacom_wac->features;
+ 
++	if ((features->type == HID_GENERIC) && features->numbered_buttons > 0)
++		features->device_type |= WACOM_DEVICETYPE_PAD;
++
+ 	if (!(features->device_type & WACOM_DEVICETYPE_PAD))
+ 		return -ENODEV;
+ 
+-- 
+2.12.0
+
