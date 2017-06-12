@@ -57,6 +57,7 @@ clocksource-drivers-arm_arch_timer-Don-t-assume-cloc.patch
 scsi-ufs-introduce-UFSHCD_QUIRK_PRDT_BYTE_GRAN-quirk.patch
 HID-sensor-hub-add-quirk-for-Microsoft-Surface-3.patch
 HID-sensor-hub-add-quirk-for-Microchip-MM7150.patch
+HID-microsoft-Add-Surface-4-type-cover-pro-4-JP.patch
 HID-multitouch-enable-the-Surface-3-Type-Cover-to-re.patch
 HID-multitouch-do-not-retrieve-all-reports-for-all-d.patch
 mmc-sdhci-msm-Enable-few-quirks.patch
