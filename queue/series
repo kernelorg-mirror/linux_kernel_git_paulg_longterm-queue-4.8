@@ -52,7 +52,6 @@ clk-lpc32xx-add-a-quirk-for-PWM-and-MS-clock-divider.patch
 HID-usbhid-Add-quirks-for-Mayflash-Dragonrise-GameCu.patch
 HID-i2c-hid-add-a-simple-quirk-to-fix-device-defects.patch
 usb-dwc3-gadget-delay-unmap-of-bounced-requests.patch
-arm64-dts-hisi-fix-hip06-sas-am-max-trans-quirk.patch
 net-mlx4_core-Use-device-ID-defines.patch
 clocksource-drivers-arm_arch_timer-Don-t-assume-cloc.patch
 scsi-ufs-introduce-UFSHCD_QUIRK_PRDT_BYTE_GRAN-quirk.patch
