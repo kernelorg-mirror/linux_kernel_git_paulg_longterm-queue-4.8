@@ -84,7 +84,6 @@ ACPI-sysfs-Provide-quirk-mechanism-to-prevent-GPE-fl.patch
 HID-usbhid-Add-quirk-for-the-Futaba-TOSD-5711BB-VFD.patch
 HID-usbhid-Add-quirk-for-Mayflash-Dragonrise-Dolphin.patch
 drm-edid-constify-edid-quirk-list.patch
-drm-i915-fix-INTEL_BDW_IDS-definition.patch
 drm-i915-more-.is_mobile-cleanups-for-BDW.patch
 drm-i915-actually-drive-the-BDW-reserved-IDs.patch
 ASoC-Intel-bytcr_rt5640-quirks-for-Insyde-devices.patch
@@ -125,11 +124,9 @@ platform-x86-asus-wmi-Detect-quirk_no_rfkill-from-th.patch
 x86-reboot-quirks-Add-ASUS-EeeBook-X205TA-reboot-qui.patch
 x86-reboot-quirks-Add-ASUS-EeeBook-X205TA-W-reboot-q.patch
 usb-storage-Add-ignore-residue-quirk-for-Initio-INIC.patch
-x86-reboot-quirks-Fix-typo-in-ASUS-EeeBook-X205TA-re.patch
 drm-i915-gen9-Increase-PCODE-request-timeout-to-50ms.patch
 drm-i915-Nuke-debug-messages-from-the-pipe-update-cr.patch
 drm-i915-Avoid-tweaking-evaluation-thresholds-on-Bay.patch
-drm-i915-Only-enable-hotplug-interrupts-if-the-displ.patch
 drm-i915-Drop-support-for-I915_EXEC_CONSTANTS_-execb.patch
 drm-i915-Stop-using-RP_DOWN_EI-on-Baytrail.patch
 orangefs-fix-memory-leak-of-string-new-on-exit-path.patch
@@ -145,7 +142,6 @@ MIPS-Stack-unwinding-while-on-IRQ-stack.patch
 MIPS-Only-change-28-to-thread_info-if-coming-from-us.patch
 MIPS-Switch-to-the-irq_stack-in-interrupts.patch
 MIPS-Select-HAVE_IRQ_EXIT_ON_IRQ_STACK.patch
-MIPS-IRQ-Stack-Fix-erroneous-jal-to-plat_irq_dispatc.patch
 crypto-caam-fix-RNG-deinstantiation-error-checking.patch
 crypto-caam-fix-invalid-dereference-in-caam_rsa_init.patch
 Revert-drm-i915-execlists-Reset-RING-registers-upon-.patch
@@ -174,7 +170,6 @@ x86-signals-Fix-lower-upper-bound-reporting-in-compa.patch
 x86-pmem-fix-broken-__copy_user_nocache-cache-bypass.patch
 x86-vdso-Ensure-vdso32_enabled-gets-set-to-valid-val.patch
 x86-vdso-Plug-race-between-mapping-and-ELF-header-se.patch
-acpi-nfit-libnvdimm-fix-interleave-set-cookie-calcul.patch
 ACPI-scan-Set-the-visited-flag-for-all-enumerated-de.patch
 efi-libstub-Skip-GOP-with-PIXEL_BLT_ONLY-format.patch
 efi-fb-Avoid-reconfiguration-of-BAR-that-covers-the-.patch
@@ -188,7 +183,6 @@ target-Avoid-mappedlun-symlink-creation-during-lun-s.patch
 xen-fbfront-fix-connecting-to-backend.patch
 new-privimitive-iov_iter_revert.patch
 make-skb_copy_datagram_msg-et.al.-preserve-msg_iter-.patch
-libnvdimm-fix-blk-free-space-accounting.patch
 libnvdimm-fix-reconfig_mutex-mmap_sem-and-jbd2_handl.patch
 can-ifi-use-correct-register-to-read-rx-status.patch
 pwm-rockchip-State-of-PWM-clock-should-synchronize-w.patch
@@ -207,7 +201,6 @@ ext4-fix-inode-checksum-calculation-problem-if-i_ext.patch
 mm-memcontrol-use-special-workqueue-for-creating-per.patch
 drm-nouveau-disp-mcp7x-disable-dptmds-workaround.patch
 nbd-use-loff_t-for-blocksize-and-nbd_set_size-args.patch
-nbd-fix-64-bit-division.patch
 ASoC-Intel-select-DW_DMAC_CORE-since-it-s-mandatory.patch
 platform-x86-acer-wmi-setup-accelerometer-when-machi.patch
 x86-xen-Fix-APIC-id-mismatch-warning-on-Intel.patch
@@ -219,4 +212,3 @@ dvb-usb-firmware-don-t-do-DMA-on-stack.patch
 cxusb-Use-a-dma-capable-buffer-also-for-reading.patch
 virtio-console-avoid-DMA-from-stack.patch
 net-ipv6-check-route-protocol-when-deleting-routes.patch
-sctp-deny-peeloff-operation-on-asocs-with-threads-sl.patch
