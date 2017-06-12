@@ -1,4 +1,4 @@
-From 71af01a8c85ad89449209594133bdfdfaa9f1e2a Mon Sep 17 00:00:00 2001
+From 7e849b4cf416e8caf212f171a271a16ebd58c64b Mon Sep 17 00:00:00 2001
 From: HungNien Chen <hn.chen@weidahitech.com>
 Date: Thu, 10 Nov 2016 11:47:13 +0800
 Subject: [PATCH] HID: i2c-hid: add a simple quirk to fix device defects
@@ -14,12 +14,13 @@ device can be powered on afterwards.
 Signed-off-by: HungNien Chen <hn.chen@weidahitech.com>
 Reviewed-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index cd59c79eebdd..c36ec6d01b8b 100644
+index feb08fae0e54..7e7205fdcfd4 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -1030,6 +1030,10 @@
+@@ -1032,6 +1032,10 @@
  #define USB_DEVICE_ID_WALTOP_MEDIA_TABLET_14_1_INCH	0x0500
  #define USB_DEVICE_ID_WALTOP_SIRIUS_BATTERY_FREE_TABLET	0x0502
  
@@ -31,10 +32,10 @@ index cd59c79eebdd..c36ec6d01b8b 100644
  #define USB_DEVICE_ID_SMARTJOY_PLUS	0x0005
  #define USB_DEVICE_ID_SUPER_JOY_BOX_3	0x8888
 diff --git a/drivers/hid/i2c-hid/i2c-hid.c b/drivers/hid/i2c-hid/i2c-hid.c
-index fe6b4e0eab4a..ce518795cb30 100644
+index b3ec4f2de875..b1bce804fe97 100644
 --- a/drivers/hid/i2c-hid/i2c-hid.c
 +++ b/drivers/hid/i2c-hid/i2c-hid.c
-@@ -40,6 +40,11 @@
+@@ -41,6 +41,11 @@
  
  #include <linux/i2c/i2c-hid.h>
  
@@ -46,15 +47,15 @@ index fe6b4e0eab4a..ce518795cb30 100644
  /* flags */
  #define I2C_HID_STARTED		0
  #define I2C_HID_RESET_PENDING	1
-@@ -142,6 +147,7 @@ struct i2c_hid {
+@@ -143,6 +148,7 @@ struct i2c_hid {
  	char			*argsbuf;	/* Command arguments buffer */
  
  	unsigned long		flags;		/* device flags */
 +	unsigned long		quirks;		/* Various quirks */
  
  	wait_queue_head_t	wait;		/* For waiting the interrupt */
- 
-@@ -151,6 +157,39 @@ struct i2c_hid {
+ 	struct gpio_desc	*desc;
+@@ -154,6 +160,39 @@ struct i2c_hid {
  	struct mutex		reset_lock;
  };
  
@@ -94,7 +95,7 @@ index fe6b4e0eab4a..ce518795cb30 100644
  static int __i2c_hid_command(struct i2c_client *client,
  		const struct i2c_hid_cmd *command, u8 reportID,
  		u8 reportType, u8 *args, int args_len,
-@@ -343,11 +382,27 @@ static int i2c_hid_set_power(struct i2c_client *client, int power_state)
+@@ -346,11 +385,27 @@ static int i2c_hid_set_power(struct i2c_client *client, int power_state)
  
  	i2c_hid_dbg(ihid, "%s\n", __func__);
  
@@ -122,7 +123,7 @@ index fe6b4e0eab4a..ce518795cb30 100644
  	return ret;
  }
  
-@@ -1032,6 +1087,8 @@ static int i2c_hid_probe(struct i2c_client *client,
+@@ -1050,6 +1105,8 @@ static int i2c_hid_probe(struct i2c_client *client,
  		 client->name, hid->vendor, hid->product);
  	strlcpy(hid->phys, dev_name(&client->dev), sizeof(hid->phys));
  
