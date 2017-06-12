@@ -1,4 +1,4 @@
-From cf903e9d3a97f89b224d2d07be37c0f160db8192 Mon Sep 17 00:00:00 2001
+From 35a2d95ce59ed6443c6359a6add3b5be894f5b15 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 3 Apr 2017 15:53:34 +0200
 Subject: [PATCH] Documentation: stable-kernel-rules: fix stable-tag format
@@ -16,20 +16,21 @@ Drop the minus sign to avoid any confusion.
 Fixes: fdc81b7910ad ("stable_kernel_rules: Add clause about specification of kernel versions to patch.")
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
-diff --git a/Documentation/process/stable-kernel-rules.rst b/Documentation/process/stable-kernel-rules.rst
-index 11ec2d93a5e0..61e9c78bd6d1 100644
---- a/Documentation/process/stable-kernel-rules.rst
-+++ b/Documentation/process/stable-kernel-rules.rst
-@@ -124,7 +124,7 @@ specified in the following format in the sign-off area:
- 
- .. code-block:: none
+diff --git a/Documentation/stable_kernel_rules.txt b/Documentation/stable_kernel_rules.txt
+index ffd4575ec9f2..3f728d6f7f78 100644
+--- a/Documentation/stable_kernel_rules.txt
++++ b/Documentation/stable_kernel_rules.txt
+@@ -93,7 +93,7 @@ format in the sign-off area:
+ Also, some patches may have kernel version prerequisites.  This can be
+ specified in the following format in the sign-off area:
  
 -     Cc: <stable@vger.kernel.org> # 3.3.x-
 +     Cc: <stable@vger.kernel.org> # 3.3.x
  
- The tag has the meaning of:
- 
+    The tag has the meaning of:
+      git cherry-pick <this commit>
 -- 
 2.12.0
 
