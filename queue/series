@@ -35,7 +35,6 @@ powerpc-Don-t-try-to-fix-up-misaligned-load-with-res.patch
 powerpc-crypto-crc32c-vpmsum-Fix-missing-preempt_dis.patch
 dm-raid-fix-NULL-pointer-dereference-for-raid1-witho.patch
 nios2-reserve-boot-memory-for-device-tree.patch
-xtensa-make-__pa-work-with-uncached-KSEG-addresses.patch
 s390-decompressor-fix-initrd-corruption-caused-by-bs.patch
 s390-uaccess-get_user-should-zero-on-failure-again.patch
 MIPS-Force-o32-fp64-support-on-32bit-MIPS64r6-kernel.patch
