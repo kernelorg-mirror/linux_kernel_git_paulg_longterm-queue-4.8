@@ -17,7 +17,6 @@ mm-page_alloc.c-fix-print-order-in-show_free_areas.patch
 ptrace-fix-PTRACE_LISTEN-race-corrupting-task-state.patch
 dm-verity-fec-limit-error-correction-recursion.patch
 dm-verity-fec-fix-bufio-leaks.patch
-Kbuild-use-cc-disable-warning-consistently-for-maybe.patch
 orangefs-move-features-validation-to-fix-filesystem-.patch
 xfs-Honor-FALLOC_FL_KEEP_SIZE-when-punching-ends-of-.patch
 ring-buffer-Fix-return-value-check-in-test_ringbuffe.patch
