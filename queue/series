@@ -29,6 +29,7 @@ metag-usercopy-Fix-src-fixup-in-from-user-rapf-loops.patch
 metag-usercopy-Add-missing-fixups.patch
 powerpc-Disable-HFSCR-TM-if-TM-is-not-supported.patch
 powerpc-mm-Add-missing-global-TLB-invalidate-if-cxl-.patch
+powerpc-kernel-Use-kprobe-blacklist-for-asm-function.patch
 powerpc-64-Fix-flush_-d-i-cache_range-called-from-mo.patch
 powerpc-Don-t-try-to-fix-up-misaligned-load-with-res.patch
 powerpc-crypto-crc32c-vpmsum-Fix-missing-preempt_dis.patch
