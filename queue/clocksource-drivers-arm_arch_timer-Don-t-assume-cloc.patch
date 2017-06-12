@@ -1,4 +1,4 @@
-From d8ec7595a013237f82d965dcf981571aeb41855b Mon Sep 17 00:00:00 2001
+From c072f3d7a7d9ba3e5a11f7571fe26417985d5f52 Mon Sep 17 00:00:00 2001
 From: Brian Norris <briannorris@chromium.org>
 Date: Tue, 4 Oct 2016 11:12:09 -0700
 Subject: [PATCH] clocksource/drivers/arm_arch_timer: Don't assume clock runs
@@ -17,12 +17,13 @@ Signed-off-by: Brian Norris <briannorris@chromium.org>
 Reviewed-by: Douglas Anderson <dianders@chromium.org>
 Acked-by: Marc Zyngier <marc.zyngier@arm.com>
 Signed-off-by: Daniel Lezcano <daniel.lezcano@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/devicetree/bindings/arm/arch_timer.txt b/Documentation/devicetree/bindings/arm/arch_timer.txt
-index ef5fbe9a77c7..ad440a2b8051 100644
+index e774128935d5..3919b82dabae 100644
 --- a/Documentation/devicetree/bindings/arm/arch_timer.txt
 +++ b/Documentation/devicetree/bindings/arm/arch_timer.txt
-@@ -38,6 +38,11 @@ to deliver its interrupts via SPIs.
+@@ -32,6 +32,11 @@ to deliver its interrupts via SPIs.
    architecturally-defined reset values. Only supported for 32-bit
    systems which follow the ARMv7 architected reset values.
  
@@ -35,7 +36,7 @@ index ef5fbe9a77c7..ad440a2b8051 100644
  Example:
  
 diff --git a/drivers/clocksource/arm_arch_timer.c b/drivers/clocksource/arm_arch_timer.c
-index 73c487da6d2a..a2503db7e533 100644
+index 57700541f951..81fca7d97db0 100644
 --- a/drivers/clocksource/arm_arch_timer.c
 +++ b/drivers/clocksource/arm_arch_timer.c
 @@ -81,6 +81,7 @@ static struct clock_event_device __percpu *arch_timer_evt;
@@ -46,7 +47,7 @@ index 73c487da6d2a..a2503db7e533 100644
  
  static bool evtstrm_enable = IS_ENABLED(CONFIG_ARM_ARCH_TIMER_EVTSTREAM);
  
-@@ -576,7 +577,7 @@ static struct clocksource clocksource_counter = {
+@@ -490,7 +491,7 @@ static struct clocksource clocksource_counter = {
  	.rating	= 400,
  	.read	= arch_counter_read,
  	.mask	= CLOCKSOURCE_MASK(56),
@@ -55,8 +56,8 @@ index 73c487da6d2a..a2503db7e533 100644
  };
  
  static struct cyclecounter cyclecounter = {
-@@ -616,6 +617,8 @@ static void __init arch_counter_register(unsigned type)
- 		arch_timer_read_counter = arch_counter_get_cntvct_mem;
+@@ -526,6 +527,8 @@ static void __init arch_counter_register(unsigned type)
+ 		clocksource_counter.name = "arch_mem_counter";
  	}
  
 +	if (!arch_counter_suspend_stop)
@@ -64,7 +65,7 @@ index 73c487da6d2a..a2503db7e533 100644
  	start_count = arch_timer_read_counter();
  	clocksource_register_hz(&clocksource_counter, arch_timer_rate);
  	cyclecounter.mult = clocksource_counter.mult;
-@@ -907,6 +910,10 @@ static int __init arch_timer_of_init(struct device_node *np)
+@@ -808,6 +811,10 @@ static int __init arch_timer_of_init(struct device_node *np)
  	    of_property_read_bool(np, "arm,cpu-registers-not-fw-configured"))
  		arch_timer_uses_ppi = PHYS_SECURE_PPI;
  
