@@ -148,7 +148,6 @@ tcmu-Skip-Data-Out-blocks-before-gathering-Data-In-b.patch
 thp-fix-MADV_DONTNEED-vs.-MADV_FREE-race.patch
 thp-fix-MADV_DONTNEED-vs-clear-soft-dirty-race.patch
 zsmalloc-expand-class-bit.patch
-orangefs-free-superblock-when-mount-fails.patch
 drm-nouveau-mpeg-mthd-returns-true-on-success-now.patch
 drm-nouveau-mmu-nv4a-use-nv04-mmu-rather-than-the-nv.patch
 CIFS-reconnect-thread-reschedule-itself.patch
