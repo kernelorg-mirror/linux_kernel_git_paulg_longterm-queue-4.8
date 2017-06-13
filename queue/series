@@ -78,6 +78,7 @@ ACPI-sysfs-Provide-quirk-mechanism-to-prevent-GPE-fl.patch
 HID-usbhid-Add-quirk-for-the-Futaba-TOSD-5711BB-VFD.patch
 HID-usbhid-Add-quirk-for-Mayflash-Dragonrise-Dolphin.patch
 drm-edid-constify-edid-quirk-list.patch
+drm-i915-Remove-.is_mobile-field-from-platform-struc.patch
 drm-i915-more-.is_mobile-cleanups-for-BDW.patch
 drm-i915-actually-drive-the-BDW-reserved-IDs.patch
 ASoC-Intel-bytcr_rt5640-quirks-for-Insyde-devices.patch
