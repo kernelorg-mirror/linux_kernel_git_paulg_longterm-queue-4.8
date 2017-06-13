@@ -104,7 +104,6 @@ ASoC-Intel-cht_bsw_rt5645-harden-ACPI-device-detecti.patch
 ASoC-Intel-cht_bsw_rt5645-add-Baytrail-MCLK-support.patch
 ACPI-save-NVS-memory-for-Lenovo-G50-45.patch
 ASoC-sun4i-i2s-Add-quirks-to-handle-a31-compatible.patch
-HID-wacom-don-t-apply-generic-settings-to-old-device.patch
 arm-kernel-Add-SMC-structure-parameter.patch
 firmware-qcom-scm-Fix-interrupted-SCM-calls.patch
 drm-msm-adreno-move-function-declarations-to-header-.patch
