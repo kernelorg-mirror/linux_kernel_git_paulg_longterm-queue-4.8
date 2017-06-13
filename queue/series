@@ -54,6 +54,7 @@ HID-i2c-hid-add-a-simple-quirk-to-fix-device-defects.patch
 usb-dwc3-gadget-delay-unmap-of-bounced-requests.patch
 net-mlx4_core-Use-device-ID-defines.patch
 clocksource-drivers-arm_arch_timer-Don-t-assume-cloc.patch
+scsi-ufs-Enable-no-vccq-quirk-for-skhynix-device.patch
 scsi-ufs-introduce-UFSHCD_QUIRK_PRDT_BYTE_GRAN-quirk.patch
 HID-sensor-hub-add-quirk-for-Microsoft-Surface-3.patch
 HID-sensor-hub-add-quirk-for-Microchip-MM7150.patch
