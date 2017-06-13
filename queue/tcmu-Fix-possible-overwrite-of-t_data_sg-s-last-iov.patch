@@ -1,4 +1,4 @@
-From ab22d2604c86ceb01bb2725c9860b88a7dd383bb Mon Sep 17 00:00:00 2001
+From fd058ecfe97b25bf4db3bbfc703ddb9a566786f4 Mon Sep 17 00:00:00 2001
 From: Xiubo Li <lixiubo@cmss.chinamobile.com>
 Date: Mon, 27 Mar 2017 17:07:40 +0800
 Subject: [PATCH] tcmu: Fix possible overwrite of t_data_sg's last iov[]
@@ -23,12 +23,13 @@ Reviewed-by: Bryant G. Ly <bryantly@linux.vnet.ibm.com>
 Signed-off-by: Xiubo Li <lixiubo@cmss.chinamobile.com>
 Cc: stable@vger.kernel.org # 3.18+
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
-index 6a17c78e4662..e58dfd4fe448 100644
+index b8a986c2c567..2ffd4177feaa 100644
 --- a/drivers/target/target_core_user.c
 +++ b/drivers/target/target_core_user.c
-@@ -394,6 +394,20 @@ static bool is_ring_space_avail(struct tcmu_dev *udev, size_t cmd_size, size_t d
+@@ -389,6 +389,20 @@ static bool is_ring_space_avail(struct tcmu_dev *udev, size_t cmd_size, size_t d
  	return true;
  }
  
@@ -46,10 +47,10 @@ index 6a17c78e4662..e58dfd4fe448 100644
 +	return data_length;
 +}
 +
- static sense_reason_t
- tcmu_queue_cmd_ring(struct tcmu_cmd *tcmu_cmd)
+ static int tcmu_queue_cmd_ring(struct tcmu_cmd *tcmu_cmd)
  {
-@@ -407,7 +421,7 @@ tcmu_queue_cmd_ring(struct tcmu_cmd *tcmu_cmd)
+ 	struct tcmu_dev *udev = tcmu_cmd->tcmu_dev;
+@@ -401,7 +415,7 @@ static int tcmu_queue_cmd_ring(struct tcmu_cmd *tcmu_cmd)
  	uint32_t cmd_head;
  	uint64_t cdb_off;
  	bool copy_to_data_area;
@@ -58,7 +59,7 @@ index 6a17c78e4662..e58dfd4fe448 100644
  	DECLARE_BITMAP(old_bitmap, DATA_BLOCK_BITS);
  
  	if (test_bit(TCMU_DEV_BIT_BROKEN, &udev->flags))
-@@ -433,11 +447,6 @@ tcmu_queue_cmd_ring(struct tcmu_cmd *tcmu_cmd)
+@@ -427,11 +441,6 @@ static int tcmu_queue_cmd_ring(struct tcmu_cmd *tcmu_cmd)
  
  	mb = udev->mb_addr;
  	cmd_head = mb->cmd_head % udev->cmdr_size; /* UAM */
@@ -67,10 +68,10 @@ index 6a17c78e4662..e58dfd4fe448 100644
 -		BUG_ON(!(se_cmd->t_bidi_data_sg && se_cmd->t_bidi_data_nents));
 -		data_length += se_cmd->t_bidi_data_sg->length;
 -	}
- 	if ((command_size > (udev->cmdr_size / 2)) ||
- 	    data_length > udev->data_size) {
- 		pr_warn("TCMU: Request of size %zu/%zu is too big for %u/%zu "
-@@ -511,11 +520,14 @@ tcmu_queue_cmd_ring(struct tcmu_cmd *tcmu_cmd)
+ 	if ((command_size > (udev->cmdr_size / 2))
+ 	    || data_length > udev->data_size)
+ 		pr_warn("TCMU: Request of size %zu/%zu may be too big for %u/%zu "
+@@ -500,11 +509,14 @@ static int tcmu_queue_cmd_ring(struct tcmu_cmd *tcmu_cmd)
  	entry->req.iov_dif_cnt = 0;
  
  	/* Handle BIDI commands */

@@ -82,7 +82,6 @@ drm-i915-Remove-.is_mobile-field-from-platform-struc.patch
 drm-i915-fix-INTEL_BDW_IDS-definition.patch
 drm-i915-more-.is_mobile-cleanups-for-BDW.patch
 drm-i915-actually-drive-the-BDW-reserved-IDs.patch
-ASoC-Intel-bytcr_rt5640-quirks-for-Insyde-devices.patch
 scsi-ufs-introduce-a-new-ufshcd_statea-UFSHCD_STATE_.patch
 scsi-ufs-issue-link-starup-2-times-if-device-isn-t-a.patch
 usb-chipidea-msm-Rely-on-core-to-override-AHBBURST.patch
