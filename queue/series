@@ -74,7 +74,6 @@ PCI-Expand-VPD-access-disabled-quirk-message.patch
 ALSA-usb-audio-Add-native-DSD-support-for-TEAC-501-5.patch
 platform-x86-acer-wmi-Only-supports-AMW0_GUID1-on-ac.patch
 nvme-simplify-stripe-quirk.patch
-ACPI-sysfs-Provide-quirk-mechanism-to-prevent-GPE-fl.patch
 HID-usbhid-Add-quirk-for-the-Futaba-TOSD-5711BB-VFD.patch
 HID-usbhid-Add-quirk-for-Mayflash-Dragonrise-Dolphin.patch
 drm-edid-constify-edid-quirk-list.patch
