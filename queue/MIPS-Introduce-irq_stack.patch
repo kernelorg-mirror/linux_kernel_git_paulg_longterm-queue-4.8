@@ -1,4 +1,4 @@
-From fe8bd18ffea5327344d4ec2bf11f47951212abd0 Mon Sep 17 00:00:00 2001
+From 37c3da995797ca5035fb063153228c88244cf1fd Mon Sep 17 00:00:00 2001
 From: Matt Redfearn <matt.redfearn@imgtec.com>
 Date: Mon, 19 Dec 2016 14:20:56 +0000
 Subject: [PATCH] MIPS: Introduce irq_stack
@@ -24,9 +24,10 @@ Cc: linux-kernel@vger.kernel.org
 Cc: linux-mips@linux-mips.org
 Patchwork: https://patchwork.linux-mips.org/patch/14740/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/include/asm/irq.h b/arch/mips/include/asm/irq.h
-index 6bf10e796553..956db6e201d1 100644
+index 15e0fecbc300..ebb9efb02502 100644
 --- a/arch/mips/include/asm/irq.h
 +++ b/arch/mips/include/asm/irq.h
 @@ -17,6 +17,18 @@
@@ -49,7 +50,7 @@ index 6bf10e796553..956db6e201d1 100644
  static inline int irq_canonicalize(int irq)
  {
 diff --git a/arch/mips/kernel/asm-offsets.c b/arch/mips/kernel/asm-offsets.c
-index 6080582a26d1..a7277698d328 100644
+index fae2f9447792..4be2763f835d 100644
 --- a/arch/mips/kernel/asm-offsets.c
 +++ b/arch/mips/kernel/asm-offsets.c
 @@ -102,6 +102,7 @@ void output_thread_info_defines(void)
@@ -61,12 +62,12 @@ index 6080582a26d1..a7277698d328 100644
  }
  
 diff --git a/arch/mips/kernel/irq.c b/arch/mips/kernel/irq.c
-index f8f5836eb3c1..ba150c755fcc 100644
+index f25f7eab7307..2b0a371b42af 100644
 --- a/arch/mips/kernel/irq.c
 +++ b/arch/mips/kernel/irq.c
 @@ -25,6 +25,8 @@
  #include <linux/atomic.h>
- #include <linux/uaccess.h>
+ #include <asm/uaccess.h>
  
 +void *irq_stack[NR_CPUS];
 +
