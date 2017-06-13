@@ -1,4 +1,4 @@
-From 56d4a1866d748732fd8d690b2c2156bbc9c9eb02 Mon Sep 17 00:00:00 2001
+From 4a54eccc93c7394af236cb82dd4eeda1214cd7a3 Mon Sep 17 00:00:00 2001
 From: Subhash Jadavani <subhashj@codeaurora.org>
 Date: Mon, 5 Dec 2016 19:25:32 -0800
 Subject: [PATCH] scsi: ufs: add quirk to increase host PA_SaveConfigTime
@@ -16,9 +16,10 @@ PA_SaveConfigTime parameter.
 Reviewed-by: Venkat Gopalakrishnan <venkatg@codeaurora.org>
 Signed-off-by: Subhash Jadavani <subhashj@codeaurora.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ufs/ufs-qcom.c b/drivers/scsi/ufs/ufs-qcom.c
-index ff614613bf89..2943a68b6d69 100644
+index 3aedf73f1131..462bf42dd19c 100644
 --- a/drivers/scsi/ufs/ufs-qcom.c
 +++ b/drivers/scsi/ufs/ufs-qcom.c
 @@ -23,6 +23,7 @@
@@ -64,7 +65,7 @@ index ff614613bf89..2943a68b6d69 100644
  static u32 ufs_qcom_get_ufs_hci_version(struct ufs_hba *hba)
  {
  	struct ufs_qcom_host *host = ufshcd_get_variant(hba);
-@@ -1618,6 +1647,7 @@ static struct ufs_hba_variant_ops ufs_hba_qcom_vops = {
+@@ -1616,6 +1645,7 @@ static struct ufs_hba_variant_ops ufs_hba_qcom_vops = {
  	.hce_enable_notify      = ufs_qcom_hce_enable_notify,
  	.link_startup_notify    = ufs_qcom_link_startup_notify,
  	.pwr_change_notify	= ufs_qcom_pwr_change_notify,
@@ -128,10 +129,10 @@ index f7983058f3f7..08b799d4efcc 100644
 -};
  #endif /* UFS_QUIRKS_H_ */
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
-index 7af70aa0b750..af7e0285f004 100644
+index b2440abf4a23..bf4498f7900e 100644
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -185,6 +185,30 @@ ufs_get_pm_lvl_to_link_pwr_state(enum ufs_pm_level lvl)
+@@ -188,6 +188,30 @@ ufs_get_pm_lvl_to_link_pwr_state(enum ufs_pm_level lvl)
  	return ufs_pm_lvl_states[lvl].link_state;
  }
  
@@ -162,7 +163,7 @@ index 7af70aa0b750..af7e0285f004 100644
  static void ufshcd_tmc_handler(struct ufs_hba *hba);
  static void ufshcd_async_scan(void *data, async_cookie_t cookie);
  static int ufshcd_reset_and_restore(struct ufs_hba *hba);
-@@ -5213,6 +5237,8 @@ static void ufshcd_tune_unipro_params(struct ufs_hba *hba)
+@@ -5059,6 +5083,8 @@ static void ufshcd_tune_unipro_params(struct ufs_hba *hba)
  
  	if (hba->dev_quirks & UFS_DEVICE_QUIRK_HOST_PA_TACTIVATE)
  		ufshcd_quirk_tune_host_pa_tactivate(hba);
@@ -172,30 +173,27 @@ index 7af70aa0b750..af7e0285f004 100644
  
  /**
 diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
-index 7d9ff22acfea..08cd26ed2382 100644
+index 5b65441110fa..04509827fe64 100644
 --- a/drivers/scsi/ufs/ufshcd.h
 +++ b/drivers/scsi/ufs/ufshcd.h
-@@ -266,7 +266,7 @@ struct ufs_pwr_mode_info {
-  * @setup_task_mgmt: called before any task management request is issued
-  *                  to set some things
-  * @hibern8_notify: called around hibern8 enter/exit
-- *		    to configure some things
+@@ -261,6 +261,7 @@ struct ufs_pwr_mode_info {
+  * @pwr_change_notify: called before and after a power mode change
+  *			is carried out to allow vendor spesific capabilities
+  *			to be set.
 + * @apply_dev_quirks: called to apply device specific quirks
   * @suspend: called during host controller PM callback
   * @resume: called during host controller PM callback
   * @dbg_register_dump: used to dump controller debug information
-@@ -293,7 +293,8 @@ struct ufs_hba_variant_ops {
- 	void	(*setup_xfer_req)(struct ufs_hba *, int, bool);
- 	void	(*setup_task_mgmt)(struct ufs_hba *, int, u8);
- 	void    (*hibern8_notify)(struct ufs_hba *, enum uic_cmd_dme,
--				       enum ufs_notify_change_status);
-+					enum ufs_notify_change_status);
+@@ -283,6 +284,7 @@ struct ufs_hba_variant_ops {
+ 					enum ufs_notify_change_status status,
+ 					struct ufs_pa_layer_attr *,
+ 					struct ufs_pa_layer_attr *);
 +	int	(*apply_dev_quirks)(struct ufs_hba *);
  	int     (*suspend)(struct ufs_hba *, enum ufs_pm_op);
  	int     (*resume)(struct ufs_hba *, enum ufs_pm_op);
  	void	(*dbg_register_dump)(struct ufs_hba *hba);
-@@ -839,6 +840,13 @@ static inline void ufshcd_vops_hibern8_notify(struct ufs_hba *hba,
- 		return hba->vops->hibern8_notify(hba, cmd, status);
+@@ -805,6 +807,13 @@ static inline int ufshcd_vops_pwr_change_notify(struct ufs_hba *hba,
+ 	return -ENOTSUPP;
  }
  
 +static inline int ufshcd_vops_apply_dev_quirks(struct ufs_hba *hba)
