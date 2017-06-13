@@ -136,7 +136,6 @@ MIPS-Switch-to-the-irq_stack-in-interrupts.patch
 MIPS-Select-HAVE_IRQ_EXIT_ON_IRQ_STACK.patch
 crypto-caam-fix-RNG-deinstantiation-error-checking.patch
 crypto-caam-fix-invalid-dereference-in-caam_rsa_init.patch
-Revert-drm-i915-execlists-Reset-RING-registers-upon-.patch
 net-packet-fix-overflow-in-check-for-priv-area-size.patch
 blk-mq-Avoid-memory-reclaim-when-remapping-queues.patch
 usb-hub-Wait-for-connection-to-be-reestablished-afte.patch
