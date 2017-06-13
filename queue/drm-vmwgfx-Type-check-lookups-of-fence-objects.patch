@@ -14,20 +14,13 @@ gnome-shell/Wayland.
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Thomas Hellstrom <thellstrom@vmware.com>
 Reviewed-by: Sinclair Yeh <syeh@vmware.com>
+[PG: drop pointless whitespace error introduction in original.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
 index 6541dd8b82dc..4076063e0fdd 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
-@@ -538,7 +538,7 @@ int vmw_fence_create(struct vmw_fence_manager *fman,
- 		     struct vmw_fence_obj **p_fence)
- {
- 	struct vmw_fence_obj *fence;
--	int ret;
-+ 	int ret;
- 
- 	fence = kzalloc(sizeof(*fence), GFP_KERNEL);
- 	if (unlikely(fence == NULL))
 @@ -701,6 +701,41 @@ void vmw_fence_fifo_up(struct vmw_fence_manager *fman)
  }
  
