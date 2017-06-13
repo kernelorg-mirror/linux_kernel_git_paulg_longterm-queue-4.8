@@ -123,8 +123,6 @@ drm-i915-gen9-Increase-PCODE-request-timeout-to-50ms.patch
 drm-i915-Nuke-debug-messages-from-the-pipe-update-cr.patch
 drm-i915-Avoid-tweaking-evaluation-thresholds-on-Bay.patch
 drm-i915-Stop-using-RP_DOWN_EI-on-Baytrail.patch
-orangefs-fix-memory-leak-of-string-new-on-exit-path.patch
-orangefs-Dan-Carpenter-influenced-cleanups.patch
 orangefs-fix-buffer-size-mis-match-between-kernel-sp.patch
 i2c-bcm2835-Fix-hang-for-writing-messages-larger-tha.patch
 rt2x00usb-fix-anchor-initialization.patch
