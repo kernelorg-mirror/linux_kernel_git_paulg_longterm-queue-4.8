@@ -1,4 +1,4 @@
-From 9121b15b5628b38b4695282dc18c553440e0f79b Mon Sep 17 00:00:00 2001
+From 7767b78837e24e96dc973c9ab02a6690e8763337 Mon Sep 17 00:00:00 2001
 From: Juergen Gross <jgross@suse.com>
 Date: Fri, 7 Apr 2017 17:28:23 +0200
 Subject: [PATCH] xen, fbfront: fix connecting to backend
@@ -15,12 +15,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/xen-fbfront.c b/drivers/video/fbdev/xen-fbfront.c
-index d0115a7af0a9..3ee309c50b2d 100644
+index 0567d517eed3..ea2f19f5fbde 100644
 --- a/drivers/video/fbdev/xen-fbfront.c
 +++ b/drivers/video/fbdev/xen-fbfront.c
-@@ -643,7 +643,6 @@ static void xenfb_backend_changed(struct xenbus_device *dev,
+@@ -644,7 +644,6 @@ static void xenfb_backend_changed(struct xenbus_device *dev,
  		break;
  
  	case XenbusStateInitWait:
@@ -28,7 +29,7 @@ index d0115a7af0a9..3ee309c50b2d 100644
  		xenbus_switch_state(dev, XenbusStateConnected);
  		break;
  
-@@ -654,7 +653,8 @@ InitWait:
+@@ -655,7 +654,8 @@ InitWait:
  		 * get Connected twice here.
  		 */
  		if (dev->state != XenbusStateConnected)
@@ -36,8 +37,8 @@ index d0115a7af0a9..3ee309c50b2d 100644
 +			/* no InitWait seen yet, fudge it */
 +			xenbus_switch_state(dev, XenbusStateConnected);
  
- 		if (xenbus_read_unsigned(info->xbdev->otherend,
- 					 "request-update", 0))
+ 		if (xenbus_scanf(XBT_NIL, info->xbdev->otherend,
+ 				 "request-update", "%d", &val) < 0)
 -- 
 2.12.0
 
