@@ -150,7 +150,6 @@ thp-fix-MADV_DONTNEED-vs-clear-soft-dirty-race.patch
 zsmalloc-expand-class-bit.patch
 drm-nouveau-mpeg-mthd-returns-true-on-success-now.patch
 drm-nouveau-mmu-nv4a-use-nv04-mmu-rather-than-the-nv.patch
-CIFS-reconnect-thread-reschedule-itself.patch
 CIFS-store-results-of-cifs_reopen_file-to-avoid-infi.patch
 Input-xpad-add-support-for-Razer-Wildcat-gamepad.patch
 perf-x86-Avoid-exposing-wrong-stale-data-in-intel_pm.patch
