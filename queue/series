@@ -174,7 +174,6 @@ pwm-rockchip-State-of-PWM-clock-should-synchronize-w.patch
 irqchip-irq-imx-gpcv2-Fix-spinlock-initialization.patch
 ftrace-Fix-removing-of-second-function-probe.patch
 char-lack-of-bool-string-made-CONFIG_DEVPORT-always-.patch
-Revert-MIPS-Lantiq-Fix-cascaded-IRQ-setup.patch
 kvm-fix-page-struct-leak-in-handle_vmon.patch
 zram-do-not-use-copy_page-with-non-page-aligned-addr.patch
 ftrace-Fix-function-pid-filter-on-instances.patch
