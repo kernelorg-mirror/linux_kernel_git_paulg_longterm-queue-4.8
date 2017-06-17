@@ -187,7 +187,6 @@ drm-nouveau-disp-mcp7x-disable-dptmds-workaround.patch
 nbd-use-loff_t-for-blocksize-and-nbd_set_size-args.patch
 platform-x86-acer-wmi-setup-accelerometer-when-machi.patch
 x86-xen-Fix-APIC-id-mismatch-warning-on-Intel.patch
-ACPI-EC-Use-busy-polling-mode-when-GPE-is-not-enable.patch
 rtc-tegra-Implement-clock-handling.patch
 mm-Tighten-x86-dev-mem-with-zeroing-reads.patch
 dvb-usb-don-t-use-stack-for-firmware-load.patch
