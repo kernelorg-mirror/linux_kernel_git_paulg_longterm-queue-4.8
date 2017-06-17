@@ -1,4 +1,4 @@
-From 5fa4086987506b2ab8c92f8f99f2295db9918856 Mon Sep 17 00:00:00 2001
+From 5c4b69afd763584d59c8d15cbfa859752004827a Mon Sep 17 00:00:00 2001
 From: Thierry Reding <treding@nvidia.com>
 Date: Thu, 12 Jan 2017 17:07:43 +0100
 Subject: [PATCH] rtc: tegra: Implement clock handling
@@ -37,20 +37,21 @@ Reported-by: Martin Michlmayr <tbm@cyrius.com>
 Acked-By Peter De Schrijver <pdeschrijver@nvidia.com>
 Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-tegra.c b/drivers/rtc/rtc-tegra.c
-index 38e662ff1a70..d30d57b048d3 100644
+index 15ac597d54da..c24886770181 100644
 --- a/drivers/rtc/rtc-tegra.c
 +++ b/drivers/rtc/rtc-tegra.c
-@@ -18,6 +18,7 @@
+@@ -17,6 +17,7 @@
+  * with this program; if not, write to the Free Software Foundation, Inc.,
   * 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
   */
- 
 +#include <linux/clk.h>
- #include <linux/delay.h>
+ #include <linux/kernel.h>
  #include <linux/init.h>
- #include <linux/io.h>
-@@ -60,6 +61,7 @@ struct tegra_rtc_info {
+ #include <linux/module.h>
+@@ -59,6 +60,7 @@ struct tegra_rtc_info {
  	struct platform_device	*pdev;
  	struct rtc_device	*rtc_dev;
  	void __iomem		*rtc_base; /* NULL if not initialized. */
@@ -58,7 +59,7 @@ index 38e662ff1a70..d30d57b048d3 100644
  	int			tegra_rtc_irq; /* alarm and periodic irq */
  	spinlock_t		tegra_rtc_lock;
  };
-@@ -327,6 +329,14 @@ static int __init tegra_rtc_probe(struct platform_device *pdev)
+@@ -326,6 +328,14 @@ static int __init tegra_rtc_probe(struct platform_device *pdev)
  	if (info->tegra_rtc_irq <= 0)
  		return -EBUSY;
  
@@ -73,7 +74,7 @@ index 38e662ff1a70..d30d57b048d3 100644
  	/* set context info. */
  	info->pdev = pdev;
  	spin_lock_init(&info->tegra_rtc_lock);
-@@ -347,7 +357,7 @@ static int __init tegra_rtc_probe(struct platform_device *pdev)
+@@ -346,7 +356,7 @@ static int __init tegra_rtc_probe(struct platform_device *pdev)
  		ret = PTR_ERR(info->rtc_dev);
  		dev_err(&pdev->dev, "Unable to register device (err=%d).\n",
  			ret);
@@ -82,7 +83,7 @@ index 38e662ff1a70..d30d57b048d3 100644
  	}
  
  	ret = devm_request_irq(&pdev->dev, info->tegra_rtc_irq,
-@@ -357,12 +367,25 @@ static int __init tegra_rtc_probe(struct platform_device *pdev)
+@@ -356,12 +366,25 @@ static int __init tegra_rtc_probe(struct platform_device *pdev)
  		dev_err(&pdev->dev,
  			"Unable to request interrupt for device (err=%d).\n",
  			ret);
@@ -109,7 +110,7 @@ index 38e662ff1a70..d30d57b048d3 100644
  }
  
  #ifdef CONFIG_PM_SLEEP
-@@ -414,6 +437,7 @@ static void tegra_rtc_shutdown(struct platform_device *pdev)
+@@ -413,6 +436,7 @@ static void tegra_rtc_shutdown(struct platform_device *pdev)
  
  MODULE_ALIAS("platform:tegra_rtc");
  static struct platform_driver tegra_rtc_driver = {
