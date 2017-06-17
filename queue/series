@@ -168,8 +168,6 @@ scsi-qla2xxx-Add-fix-to-read-correct-register-value-.patch
 scsi-sd-Fix-capacity-calculation-with-32-bit-sector_.patch
 target-Avoid-mappedlun-symlink-creation-during-lun-s.patch
 xen-fbfront-fix-connecting-to-backend.patch
-new-privimitive-iov_iter_revert.patch
-make-skb_copy_datagram_msg-et.al.-preserve-msg_iter-.patch
 libnvdimm-fix-reconfig_mutex-mmap_sem-and-jbd2_handl.patch
 can-ifi-use-correct-register-to-read-rx-status.patch
 pwm-rockchip-State-of-PWM-clock-should-synchronize-w.patch
