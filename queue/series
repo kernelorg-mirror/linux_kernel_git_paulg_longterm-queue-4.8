@@ -185,7 +185,6 @@ ext4-fix-inode-checksum-calculation-problem-if-i_ext.patch
 mm-memcontrol-use-special-workqueue-for-creating-per.patch
 drm-nouveau-disp-mcp7x-disable-dptmds-workaround.patch
 nbd-use-loff_t-for-blocksize-and-nbd_set_size-args.patch
-ASoC-Intel-select-DW_DMAC_CORE-since-it-s-mandatory.patch
 platform-x86-acer-wmi-setup-accelerometer-when-machi.patch
 x86-xen-Fix-APIC-id-mismatch-warning-on-Intel.patch
 ACPI-EC-Use-busy-polling-mode-when-GPE-is-not-enable.patch
