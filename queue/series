@@ -191,6 +191,5 @@ rtc-tegra-Implement-clock-handling.patch
 mm-Tighten-x86-dev-mem-with-zeroing-reads.patch
 media-dvb-usb-don-t-use-stack-for-firmware-load.patch
 media-dvb-usb-firmware-don-t-do-DMA-on-stack.patch
-cxusb-Use-a-dma-capable-buffer-also-for-reading.patch
 virtio-console-avoid-DMA-from-stack.patch
 net-ipv6-check-route-protocol-when-deleting-routes.patch
