@@ -189,8 +189,8 @@ platform-x86-acer-wmi-setup-accelerometer-when-machi.patch
 x86-xen-Fix-APIC-id-mismatch-warning-on-Intel.patch
 rtc-tegra-Implement-clock-handling.patch
 mm-Tighten-x86-dev-mem-with-zeroing-reads.patch
-dvb-usb-don-t-use-stack-for-firmware-load.patch
-dvb-usb-firmware-don-t-do-DMA-on-stack.patch
+media-dvb-usb-don-t-use-stack-for-firmware-load.patch
+media-dvb-usb-firmware-don-t-do-DMA-on-stack.patch
 cxusb-Use-a-dma-capable-buffer-also-for-reading.patch
 virtio-console-avoid-DMA-from-stack.patch
 net-ipv6-check-route-protocol-when-deleting-routes.patch
