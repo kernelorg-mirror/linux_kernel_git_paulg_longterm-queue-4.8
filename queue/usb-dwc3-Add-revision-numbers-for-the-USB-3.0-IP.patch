@@ -1,0 +1,28 @@
+From 512e47572f7d6c9bb43a03fee26928763447728b Mon Sep 17 00:00:00 2001
+From: John Youn <johnyoun@synopsys.com>
+Date: Fri, 19 Aug 2016 11:57:52 -0700
+Subject: [PATCH] usb: dwc3: Add revision numbers for the USB 3.0 IP
+
+commit 512e47572f7d6c9bb43a03fee26928763447728b upstream.
+
+Add revision number constants for the 3.00a and 3.10a releases.
+
+Signed-off-by: John Youn <johnyoun@synopsys.com>
+Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+
+diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+index 3d94acd14897..002e6477d586 100644
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -902,6 +902,8 @@ struct dwc3 {
+ #define DWC3_REVISION_260A	0x5533260a
+ #define DWC3_REVISION_270A	0x5533270a
+ #define DWC3_REVISION_280A	0x5533280a
++#define DWC3_REVISION_300A	0x5533300a
++#define DWC3_REVISION_310A	0x5533310a
+ 
+ /*
+  * NOTICE: we're using bit 31 as a "is usb 3.1" flag. This is really
+-- 
+2.12.0
+

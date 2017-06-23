@@ -88,6 +88,7 @@ Input-gpio_keys-add-support-for-GPIO-descriptors.patch
 ARM-davinci-PM-support-da8xx-DT-platforms.patch
 usb-xhci-add-quirk-flag-for-broken-PED-bits.patch
 usb-host-xhci-plat-enable-BROKEN_PED-quirk-if-platfo.patch
+usb-dwc3-Add-revision-numbers-for-the-USB-3.0-IP.patch
 usb-dwc3-host-pass-quirk-broken-port-ped-property-fo.patch
 drm-mga-remove-device_is_agp-callback.patch
 ARM-dts-STiH407-family-set-snps-dis_u3_susphy_quirk.patch
