@@ -192,3 +192,6 @@ media-dvb-usb-don-t-use-stack-for-firmware-load.patch
 media-dvb-usb-firmware-don-t-do-DMA-on-stack.patch
 virtio-console-avoid-DMA-from-stack.patch
 net-ipv6-check-route-protocol-when-deleting-routes.patch
+mm-larger-stack-guard-gap-between-vmas.patch
+mm-fix-new-crash-in-unmapped_area_topdown.patch
+Allow-stack-to-grow-up-to-address-space-limit.patch
