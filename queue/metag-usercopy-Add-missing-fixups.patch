@@ -1,4 +1,4 @@
-From b884a190afcecdbef34ca508ea5ee88bb7c77861 Mon Sep 17 00:00:00 2001
+From 70955b68798fb06f8220ba0cb575e464455d81c9 Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Tue, 4 Apr 2017 08:51:34 +0100
 Subject: [PATCH] metag/usercopy: Add missing fixups
@@ -16,6 +16,7 @@ Fixes: 373cd784d0fc ("metag: Memory handling")
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
 Cc: linux-metag@vger.kernel.org
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/metag/lib/usercopy.c b/arch/metag/lib/usercopy.c
 index e09c95ba028c..2792fc621088 100644

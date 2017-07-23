@@ -1,4 +1,4 @@
-From 7dfee6827780d4228148263545af936d0cae8930 Mon Sep 17 00:00:00 2001
+From c408c5cc4badca5f305a2770fcd465042af91614 Mon Sep 17 00:00:00 2001
 From: Ben Skeggs <bskeggs@redhat.com>
 Date: Mon, 9 Jan 2017 10:22:15 +1000
 Subject: [PATCH] drm/nouveau/disp/mcp7x: disable dptmds workaround
@@ -10,9 +10,10 @@ inspection of RM traces, NVIDIA don't appear to do it on them either.
 
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
 Tested-by: Roy Spliet <nouveau@spliet.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
-index 567466f93cd5..0db8efbf1c2e 100644
+index fbb8c7dc18fd..0d65e7f15451 100644
 --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
 +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
 @@ -433,8 +433,6 @@ nv50_disp_dptmds_war(struct nvkm_device *device)

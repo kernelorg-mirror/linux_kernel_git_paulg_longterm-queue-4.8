@@ -1,4 +1,4 @@
-From a9c60674853ca9b58b06f62f60dffdec11ee2197 Mon Sep 17 00:00:00 2001
+From 154d7249a6ca1e2c4d3e86cac8950c6bcabbaa22 Mon Sep 17 00:00:00 2001
 From: Hauke Mehrtens <hauke@hauke-m.de>
 Date: Wed, 15 Mar 2017 23:26:42 +0100
 Subject: [PATCH] MIPS: Lantiq: fix missing xbar kernel panic

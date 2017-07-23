@@ -1,4 +1,4 @@
-From a5d68ba85801a78c892a0eb8efb711e293ed314b Mon Sep 17 00:00:00 2001
+From 937f5d98213fb1a93ed85e7180fd3254688a70a1 Mon Sep 17 00:00:00 2001
 From: Xiubo Li <lixiubo@cmss.chinamobile.com>
 Date: Fri, 31 Mar 2017 10:35:25 +0800
 Subject: [PATCH] tcmu: Skip Data-Out blocks before gathering Data-In buffer
@@ -18,12 +18,13 @@ Tested-by: Ilias Tsitsimpis <iliastsi@arrikto.com>
 Signed-off-by: Xiubo Li <lixiubo@cmss.chinamobile.com>
 Cc: stable@vger.kernel.org # 4.6+
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
-index 9885d1b521fe..f615c3bbb73e 100644
+index 48e29a2ed326..1a82f81eed84 100644
 --- a/drivers/target/target_core_user.c
 +++ b/drivers/target/target_core_user.c
-@@ -311,24 +311,50 @@ static void free_data_area(struct tcmu_dev *udev, struct tcmu_cmd *cmd)
+@@ -306,24 +306,50 @@ static void free_data_area(struct tcmu_dev *udev, struct tcmu_cmd *cmd)
  		   DATA_BLOCK_BITS);
  }
  
@@ -79,7 +80,7 @@ index 9885d1b521fe..f615c3bbb73e 100644
  			}
  			copy_bytes = min_t(size_t, sg_remaining,
  					block_remaining);
-@@ -610,19 +636,11 @@ static void tcmu_handle_completion(struct tcmu_cmd *cmd, struct tcmu_cmd_entry *
+@@ -597,19 +623,11 @@ static void tcmu_handle_completion(struct tcmu_cmd *cmd, struct tcmu_cmd_entry *
  			       se_cmd->scsi_sense_length);
  		free_data_area(udev, cmd);
  	} else if (se_cmd->se_cmd_flags & SCF_BIDI) {

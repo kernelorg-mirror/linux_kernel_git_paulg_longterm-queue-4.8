@@ -1,4 +1,4 @@
-From 98b2f01c8dfc8922a2af1fe82a1c40cac4911634 Mon Sep 17 00:00:00 2001
+From 180e0a795204673454e4810ad905355de2f5bf79 Mon Sep 17 00:00:00 2001
 From: Paulo Zanoni <paulo.r.zanoni@intel.com>
 Date: Tue, 3 Jan 2017 18:04:20 -0200
 Subject: [PATCH] drm/i915: actually drive the BDW reserved IDs
@@ -38,12 +38,13 @@ Cc: Jani Nikula <jani.nikula@intel.com>
 Signed-off-by: Paulo Zanoni <paulo.r.zanoni@intel.com>
 Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1483473860-17644-3-git-send-email-paulo.r.zanoni@intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/i915_pci.c b/drivers/gpu/drm/i915/i915_pci.c
-index 7435a73f6bc6..ecb487b5356f 100644
+index 2b6c0d214e55..f21a0d14a0d9 100644
 --- a/drivers/gpu/drm/i915/i915_pci.c
 +++ b/drivers/gpu/drm/i915/i915_pci.c
-@@ -456,6 +456,7 @@ static const struct pci_device_id pciidlist[] = {
+@@ -365,6 +365,7 @@ static const struct pci_device_id pciidlist[] = {
  	INTEL_VLV_IDS(&intel_valleyview_info),
  	INTEL_BDW_GT12_IDS(&intel_broadwell_info),
  	INTEL_BDW_GT3_IDS(&intel_broadwell_gt3_info),

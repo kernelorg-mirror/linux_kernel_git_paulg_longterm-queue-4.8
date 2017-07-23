@@ -1,4 +1,4 @@
-From 97fbfef6bd597888485b653175fb846c6998b60c Mon Sep 17 00:00:00 2001
+From 0a6a6d88ae2622e7cf2793f511b73c17ada547f7 Mon Sep 17 00:00:00 2001
 From: Shuxiao Zhang <zhangshuxiao@xiaomi.com>
 Date: Thu, 6 Apr 2017 22:30:29 +0800
 Subject: [PATCH] staging: android: ashmem: lseek failed due to no FMODE_LSEEK.
@@ -21,12 +21,13 @@ Signed-off-by: Shuxiao Zhang <zhangshuxiao@xiaomi.com>
 Tested-by: Greg Hackmann <ghackmann@google.com>
 Cc: stable <stable@vger.kernel.org> # 3.18+
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/android/ashmem.c b/drivers/staging/android/ashmem.c
-index 7cbad0d45b9c..6ba270e0494d 100644
+index ca9a53c03f0f..2b770cb0c488 100644
 --- a/drivers/staging/android/ashmem.c
 +++ b/drivers/staging/android/ashmem.c
-@@ -409,6 +409,7 @@ static int ashmem_mmap(struct file *file, struct vm_area_struct *vma)
+@@ -405,6 +405,7 @@ static int ashmem_mmap(struct file *file, struct vm_area_struct *vma)
  			ret = PTR_ERR(vmfile);
  			goto out;
  		}

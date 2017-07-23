@@ -1,4 +1,4 @@
-From 033cffeedbd11c140952b98e8639bf652091a17d Mon Sep 17 00:00:00 2001
+From 17ae90d852c081fae4ce2926ac0f3bce88399442 Mon Sep 17 00:00:00 2001
 From: Huacai Chen <chenhc@lemote.com>
 Date: Thu, 16 Mar 2017 21:00:25 +0800
 Subject: [PATCH] MIPS: Add MIPS_CPU_FTLB for Loongson-3A R2
@@ -17,9 +17,10 @@ Cc: linux-mips@linux-mips.org
 Cc: stable@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/15752/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/cpu-probe.c b/arch/mips/kernel/cpu-probe.c
-index 07718bb5fc9d..12422fd4af23 100644
+index dd3175442c9e..921211bcd2ba 100644
 --- a/arch/mips/kernel/cpu-probe.c
 +++ b/arch/mips/kernel/cpu-probe.c
 @@ -1824,7 +1824,7 @@ static inline void cpu_probe_loongson(struct cpuinfo_mips *c, unsigned int cpu)

@@ -1,4 +1,4 @@
-From 4bdc9029685ac03be50b320b29691766d2326c2b Mon Sep 17 00:00:00 2001
+From 9d7075f646e86e83b25387b0293b2db081d49e6d Mon Sep 17 00:00:00 2001
 From: Quentin Schulz <quentin.schulz@free-electrons.com>
 Date: Tue, 21 Mar 2017 16:52:14 +0100
 Subject: [PATCH] iio: bmg160: reset chip when probing
@@ -19,6 +19,7 @@ and the BMI055 give the same reset register and bits.
 Signed-off-by: Quentin Schulz <quentin.schulz@free-electrons.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <jic23@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/gyro/bmg160_core.c b/drivers/iio/gyro/bmg160_core.c
 index f7fcfa886f72..821919dd245b 100644

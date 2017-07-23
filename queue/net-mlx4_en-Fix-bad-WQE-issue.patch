@@ -1,4 +1,4 @@
-From 6496bbf0ec481966ef9ffe5b6660d8d1b55c60cc Mon Sep 17 00:00:00 2001
+From 7b5641a39a9f5808f0cc2ae9a5e7defbd1788596 Mon Sep 17 00:00:00 2001
 From: Eugenia Emantayev <eugenia@mellanox.com>
 Date: Thu, 29 Dec 2016 18:37:10 +0200
 Subject: [PATCH] net/mlx4_en: Fix bad WQE issue
@@ -13,12 +13,13 @@ Fixes: 9f519f68cfff ('mlx4_en: Not using Shared Receive Queues')
 Signed-off-by: Eugenia Emantayev <eugenia@mellanox.com>
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/en_rx.c b/drivers/net/ethernet/mellanox/mlx4/en_rx.c
-index 3c37e216bbf3..eac527e25ec9 100644
+index 134370869cef..f24c195ea8d8 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/en_rx.c
 +++ b/drivers/net/ethernet/mellanox/mlx4/en_rx.c
-@@ -445,8 +445,14 @@ int mlx4_en_activate_rx_rings(struct mlx4_en_priv *priv)
+@@ -443,8 +443,14 @@ int mlx4_en_activate_rx_rings(struct mlx4_en_priv *priv)
  		ring->cqn = priv->rx_cq[ring_ind]->mcq.cqn;
  
  		ring->stride = stride;

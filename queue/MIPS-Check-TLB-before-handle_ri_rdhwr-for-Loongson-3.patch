@@ -1,4 +1,4 @@
-From 5a34133167dce36666ea054e30a561b7f4413b7f Mon Sep 17 00:00:00 2001
+From 306d2efb9583e05e05929d5bece817644a0a0ad7 Mon Sep 17 00:00:00 2001
 From: Huacai Chen <chenhc@lemote.com>
 Date: Thu, 16 Mar 2017 21:00:26 +0800
 Subject: [PATCH] MIPS: Check TLB before handle_ri_rdhwr() for Loongson-3
@@ -35,12 +35,13 @@ Cc: linux-mips@linux-mips.org
 Cc: stable@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/15753/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/genex.S b/arch/mips/kernel/genex.S
-index 7ec9612cb007..2ac6c2625c13 100644
+index dc0b29612891..52a4fdfc8513 100644
 --- a/arch/mips/kernel/genex.S
 +++ b/arch/mips/kernel/genex.S
-@@ -519,7 +519,7 @@ NESTED(nmi_handler, PT_SIZE, sp)
+@@ -448,7 +448,7 @@ NESTED(nmi_handler, PT_SIZE, sp)
  	BUILD_HANDLER reserved reserved sti verbose	/* others */
  
  	.align	5
@@ -49,7 +50,7 @@ index 7ec9612cb007..2ac6c2625c13 100644
  	.set	push
  	.set	noat
  	.set	noreorder
-@@ -538,7 +538,7 @@ NESTED(nmi_handler, PT_SIZE, sp)
+@@ -467,7 +467,7 @@ NESTED(nmi_handler, PT_SIZE, sp)
  	.set	pop
  	bltz	k1, handle_ri	/* slow path */
  	/* fall thru */
@@ -59,10 +60,10 @@ index 7ec9612cb007..2ac6c2625c13 100644
  	LEAF(handle_ri_rdhwr)
  	.set	push
 diff --git a/arch/mips/kernel/traps.c b/arch/mips/kernel/traps.c
-index c7d17cfb32f6..b49e7bf9f950 100644
+index 3de85be2486a..137ac7e93054 100644
 --- a/arch/mips/kernel/traps.c
 +++ b/arch/mips/kernel/traps.c
-@@ -83,7 +83,7 @@ extern asmlinkage void handle_dbe(void);
+@@ -79,7 +79,7 @@ extern asmlinkage void handle_dbe(void);
  extern asmlinkage void handle_sys(void);
  extern asmlinkage void handle_bp(void);
  extern asmlinkage void handle_ri(void);
@@ -71,7 +72,7 @@ index c7d17cfb32f6..b49e7bf9f950 100644
  extern asmlinkage void handle_ri_rdhwr(void);
  extern asmlinkage void handle_cpu(void);
  extern asmlinkage void handle_ov(void);
-@@ -2408,9 +2408,18 @@ void __init trap_init(void)
+@@ -2296,9 +2296,18 @@ void __init trap_init(void)
  
  	set_except_vector(EXCCODE_SYS, handle_sys);
  	set_except_vector(EXCCODE_BP, handle_bp);

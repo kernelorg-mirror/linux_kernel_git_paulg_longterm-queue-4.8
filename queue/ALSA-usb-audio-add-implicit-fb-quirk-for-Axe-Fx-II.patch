@@ -1,4 +1,4 @@
-From 17f08b0d9aafccdb10038ab6dbd9ddb6433c13e2 Mon Sep 17 00:00:00 2001
+From cb923783b79c88dd8c92295cde1c03a7cd2618fe Mon Sep 17 00:00:00 2001
 From: Alberto Aguirre <albaguirre@gmail.com>
 Date: Thu, 8 Dec 2016 00:36:48 -0600
 Subject: [PATCH] ALSA: usb-audio: add implicit fb quirk for Axe-Fx II
@@ -11,9 +11,10 @@ endpoint is properly configured.
 
 Signed-off-by: Alberto Aguirre <albaguirre@gmail.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-index a522c9af1f34..34c6d4f2c0b6 100644
+index 48afae053c56..cf8459a6fad8 100644
 --- a/sound/usb/pcm.c
 +++ b/sound/usb/pcm.c
 @@ -348,6 +348,16 @@ static int set_sync_ep_implicit_fb_quirk(struct snd_usb_substream *subs,

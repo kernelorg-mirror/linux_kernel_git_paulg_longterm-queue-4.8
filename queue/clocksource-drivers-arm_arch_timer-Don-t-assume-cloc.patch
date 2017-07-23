@@ -1,4 +1,4 @@
-From c072f3d7a7d9ba3e5a11f7571fe26417985d5f52 Mon Sep 17 00:00:00 2001
+From 4ab10417085fae142c7fa40f53de1475467abe53 Mon Sep 17 00:00:00 2001
 From: Brian Norris <briannorris@chromium.org>
 Date: Tue, 4 Oct 2016 11:12:09 -0700
 Subject: [PATCH] clocksource/drivers/arm_arch_timer: Don't assume clock runs

@@ -1,4 +1,4 @@
-From cd3e2eb8905d14fe28a2fc75362b8ecec16f0fb6 Mon Sep 17 00:00:00 2001
+From de0f47871e6b77bf1cde9ce0e1cee01c62b00154 Mon Sep 17 00:00:00 2001
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Date: Tue, 14 Feb 2017 12:59:37 +0200
 Subject: [PATCH] PCI: Sort the list of devices with D3 delay quirk by ID
@@ -12,12 +12,13 @@ There is no functional change.
 
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 1800befa8b8b..e2fd20d56add 100644
+index 825d62a897f4..dd9262e67209 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -3113,30 +3113,32 @@ static void quirk_remove_d3_delay(struct pci_dev *dev)
+@@ -3125,30 +3125,32 @@ static void quirk_remove_d3_delay(struct pci_dev *dev)
  {
  	dev->d3_delay = 0;
  }

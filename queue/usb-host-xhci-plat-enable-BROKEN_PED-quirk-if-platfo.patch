@@ -1,4 +1,4 @@
-From 21939f003ad09355d9c975735750bb22aa37d8de Mon Sep 17 00:00:00 2001
+From 5f485b0ea588bfa4d38f4dcf5895b0a87cc73a51 Mon Sep 17 00:00:00 2001
 From: Felipe Balbi <balbi@ti.com>
 Date: Mon, 23 Jan 2017 14:19:59 +0200
 Subject: [PATCH] usb: host: xhci-plat: enable BROKEN_PED quirk if platform
@@ -16,12 +16,13 @@ Signed-off-by: Felipe Balbi <balbi@ti.com>
 Signed-off-by: Roger Quadros <rogerq@ti.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/devicetree/bindings/usb/usb-xhci.txt b/Documentation/devicetree/bindings/usb/usb-xhci.txt
-index 0b7d8576001c..2d80b60eeabe 100644
+index 966885c636d0..7790c819859a 100644
 --- a/Documentation/devicetree/bindings/usb/usb-xhci.txt
 +++ b/Documentation/devicetree/bindings/usb/usb-xhci.txt
-@@ -27,6 +27,7 @@ Required properties:
+@@ -26,6 +26,7 @@ Required properties:
  Optional properties:
    - clocks: reference to a clock
    - usb3-lpm-capable: determines if platform is USB3 LPM capable
@@ -30,10 +31,10 @@ index 0b7d8576001c..2d80b60eeabe 100644
  Example:
  	usb@f0931000 {
 diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
-index c0cd98e804a3..6d33b42ffcf5 100644
+index 5895e84f9dcc..be1572331a64 100644
 --- a/drivers/usb/host/xhci-plat.c
 +++ b/drivers/usb/host/xhci-plat.c
-@@ -232,6 +232,9 @@ static int xhci_plat_probe(struct platform_device *pdev)
+@@ -223,6 +223,9 @@ static int xhci_plat_probe(struct platform_device *pdev)
  	if (device_property_read_bool(&pdev->dev, "usb3-lpm-capable"))
  		xhci->quirks |= XHCI_LPM_SUPPORT;
  

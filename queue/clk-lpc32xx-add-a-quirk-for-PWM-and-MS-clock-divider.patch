@@ -1,4 +1,4 @@
-From f84d42a9cffc4ecd96f1ce3a038f841782142eb2 Mon Sep 17 00:00:00 2001
+From 971461272ae911bb6732c7734f29919dcccf87df Mon Sep 17 00:00:00 2001
 From: Vladimir Zapolskiy <vz@mleia.com>
 Date: Fri, 7 Oct 2016 04:16:55 +0300
 Subject: [PATCH] clk: lpc32xx: add a quirk for PWM and MS clock dividers
@@ -22,9 +22,10 @@ a gate clock will work as expected.
 Signed-off-by: Vladimir Zapolskiy <vz@mleia.com>
 Reviewed-by: Sylvain Lemieux <slemieux.tyco@gmail.com>
 Signed-off-by: Stephen Boyd <sboyd@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/nxp/clk-lpc32xx.c b/drivers/clk/nxp/clk-lpc32xx.c
-index 34c97353cdeb..5b98ff9076f3 100644
+index 90d740a2fc0d..86c00d99e231 100644
 --- a/drivers/clk/nxp/clk-lpc32xx.c
 +++ b/drivers/clk/nxp/clk-lpc32xx.c
 @@ -1282,13 +1282,13 @@ static struct clk_hw_proto clk_hw_proto[LPC32XX_CLK_HW_MAX] = {
@@ -74,7 +75,7 @@ index 34c97353cdeb..5b98ff9076f3 100644
  static void __init lpc32xx_clk_init(struct device_node *np)
  {
  	unsigned int i;
-@@ -1517,6 +1530,17 @@ static void __init lpc32xx_clk_init(struct device_node *np)
+@@ -1516,6 +1529,17 @@ static void __init lpc32xx_clk_init(struct device_node *np)
  		return;
  	}
  

@@ -1,4 +1,4 @@
-From cf33ea153081d47ca5155a5ad9da33adf15b8076 Mon Sep 17 00:00:00 2001
+From 110742d03c45dbf965c0a2f05a26dada892dfacd Mon Sep 17 00:00:00 2001
 From: Kai-Chuan Hsieh <kai.chiuan@gmail.com>
 Date: Thu, 1 Sep 2016 23:55:55 +0800
 Subject: [PATCH] platform/x86: asus-wmi: Set specified XUSB2PR value for

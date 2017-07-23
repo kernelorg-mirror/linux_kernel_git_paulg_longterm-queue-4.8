@@ -1,4 +1,4 @@
-From fe25deb7737ce6c0879ccf79c99fa1221d428bf2 Mon Sep 17 00:00:00 2001
+From 719503741289ed90f1eb123c5d365445c9c2f375 Mon Sep 17 00:00:00 2001
 From: Thomas Hellstrom <thellstrom@vmware.com>
 Date: Mon, 27 Mar 2017 11:21:25 +0200
 Subject: [PATCH] drm/ttm, drm/vmwgfx: Relax permission checking when opening
@@ -17,9 +17,10 @@ surface is used recursively to obtain surface information.
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Thomas Hellstrom <thellstrom@vmware.com>
 Reviewed-by: Sinclair Yeh <syeh@vmware.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ttm/ttm_object.c b/drivers/gpu/drm/ttm/ttm_object.c
-index fdb451e3ec01..d750140bafbc 100644
+index 4f5fa8d65fe9..144367c0c28f 100644
 --- a/drivers/gpu/drm/ttm/ttm_object.c
 +++ b/drivers/gpu/drm/ttm/ttm_object.c
 @@ -179,7 +179,7 @@ int ttm_base_object_init(struct ttm_object_file *tfile,
@@ -61,7 +62,7 @@ index fdb451e3ec01..d750140bafbc 100644
  	dma_buf_put(dma_buf);
  
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
-index 4076063e0fdd..6b2708b4eafe 100644
+index ac07f5b5dfbf..2f64c91679b3 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
 @@ -1075,10 +1075,8 @@ int vmw_fence_event_ioctl(struct drm_device *dev, void *data,
@@ -78,10 +79,10 @@ index 4076063e0fdd..6b2708b4eafe 100644
  				DRM_ERROR("Failed to reference a fence "
  					  "object.\n");
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_resource.c b/drivers/gpu/drm/vmwgfx/vmwgfx_resource.c
-index 65b3f0369636..bf23153d4f55 100644
+index 6a328d507a28..196df7016d47 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_resource.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_resource.c
-@@ -589,7 +589,7 @@ static int vmw_user_dmabuf_synccpu_grab(struct vmw_user_dma_buffer *user_bo,
+@@ -591,7 +591,7 @@ static int vmw_user_dmabuf_synccpu_grab(struct vmw_user_dma_buffer *user_bo,
  		return ret;
  
  	ret = ttm_ref_object_add(tfile, &user_bo->prime.base,
@@ -90,7 +91,7 @@ index 65b3f0369636..bf23153d4f55 100644
  	if (ret != 0 || existed)
  		ttm_bo_synccpu_write_release(&user_bo->dma.base);
  
-@@ -773,7 +773,7 @@ int vmw_user_dmabuf_reference(struct ttm_object_file *tfile,
+@@ -775,7 +775,7 @@ int vmw_user_dmabuf_reference(struct ttm_object_file *tfile,
  
  	*handle = user_bo->prime.base.hash.key;
  	return ttm_ref_object_add(tfile, &user_bo->prime.base,
@@ -100,10 +101,10 @@ index 65b3f0369636..bf23153d4f55 100644
  
  /*
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-index f410502cb075..adc023fe67f3 100644
+index 55b7f527ea8c..8423f0f46b27 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-@@ -891,17 +891,16 @@ vmw_surface_handle_reference(struct vmw_private *dev_priv,
+@@ -901,17 +901,16 @@ vmw_surface_handle_reference(struct vmw_private *dev_priv,
  	uint32_t handle;
  	struct ttm_base_object *base;
  	int ret;
@@ -125,7 +126,7 @@ index f410502cb075..adc023fe67f3 100644
  		if (ACCESS_ONCE(vmw_fpriv(file_priv)->locked_master)) {
  			DRM_ERROR("Locked master refused legacy "
  				  "surface reference.\n");
-@@ -929,17 +928,14 @@ vmw_surface_handle_reference(struct vmw_private *dev_priv,
+@@ -939,17 +938,14 @@ vmw_surface_handle_reference(struct vmw_private *dev_priv,
  
  		/*
  		 * Make sure the surface creator has the same

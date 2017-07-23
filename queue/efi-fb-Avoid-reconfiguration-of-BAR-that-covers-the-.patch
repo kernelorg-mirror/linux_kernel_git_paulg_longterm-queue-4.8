@@ -1,4 +1,4 @@
-From 8330c6ed1ad205f29cd7d6ffbd6455bdc8fd66a4 Mon Sep 17 00:00:00 2001
+From 40a29dd73f37285c26b22be9bba5a98427868583 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Tue, 4 Apr 2017 16:27:44 +0100
 Subject: [PATCH] efi/fb: Avoid reconfiguration of BAR that covers the

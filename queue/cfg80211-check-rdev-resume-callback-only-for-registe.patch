@@ -1,4 +1,4 @@
-From b3ef5520c1eabb56064474043c7c55a1a65b8708 Mon Sep 17 00:00:00 2001
+From 494d9b18582c35926d9173cae2e70853434d8741 Mon Sep 17 00:00:00 2001
 From: Arend Van Spriel <arend.vanspriel@broadcom.com>
 Date: Tue, 28 Mar 2017 09:11:31 +0100
 Subject: [PATCH] cfg80211: check rdev resume callback only for registered
@@ -106,12 +106,13 @@ Reviewed-by: Pieter-Paul Giesberts <pieter-paul.giesberts@broadcom.com>
 Reviewed-by: Franky Lin <franky.lin@broadcom.com>
 Signed-off-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/wireless/sysfs.c b/net/wireless/sysfs.c
-index 16b6b5988be9..570a2b67ca10 100644
+index e46469bc130f..0f51db4b2979 100644
 --- a/net/wireless/sysfs.c
 +++ b/net/wireless/sysfs.c
-@@ -132,12 +132,10 @@ static int wiphy_resume(struct device *dev)
+@@ -127,12 +127,10 @@ static int wiphy_resume(struct device *dev)
  	/* Age scan results with time spent in suspend */
  	cfg80211_bss_age(rdev, get_seconds() - rdev->suspend_at);
  

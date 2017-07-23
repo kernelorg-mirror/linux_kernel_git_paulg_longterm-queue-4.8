@@ -1,4 +1,4 @@
-From c8a139d001a1aab1ea8734db14b22dac9dd143b6 Mon Sep 17 00:00:00 2001
+From dcc81937c1f03c020444fab09c67ab77b517c5a6 Mon Sep 17 00:00:00 2001
 From: NeilBrown <neilb@suse.com>
 Date: Mon, 3 Apr 2017 11:30:34 +1000
 Subject: [PATCH] sysfs: be careful of error returns from ops->show()
@@ -44,6 +44,7 @@ Signed-off-by: NeilBrown <neilb@suse.com>
 Acked-by: Tejun Heo <tj@kernel.org>
 Reported-and-tested-by: Miroslav Benes <mbenes@suse.cz>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
 index b803213d1307..39c75a86c67f 100644

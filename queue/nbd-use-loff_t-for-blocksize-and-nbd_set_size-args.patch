@@ -1,4 +1,4 @@
-From c4fe05b47060bcb19876f6cf6860f05da380f9a7 Mon Sep 17 00:00:00 2001
+From be7b1c46fa4033879ea7c85726f58b7370995b71 Mon Sep 17 00:00:00 2001
 From: Josef Bacik <jbacik@fb.com>
 Date: Fri, 2 Dec 2016 16:19:12 -0500
 Subject: [PATCH] nbd: use loff_t for blocksize and nbd_set_size args

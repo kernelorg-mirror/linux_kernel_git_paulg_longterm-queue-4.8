@@ -1,4 +1,4 @@
-From 3cc3434fd6307d06b53b98ce83e76bf9807689b9 Mon Sep 17 00:00:00 2001
+From 0a18093d6aa2f90bf7ebee802a4fe4f6a954ae69 Mon Sep 17 00:00:00 2001
 From: Matt Redfearn <matt.redfearn@imgtec.com>
 Date: Mon, 19 Dec 2016 14:21:00 +0000
 Subject: [PATCH] MIPS: Select HAVE_IRQ_EXIT_ON_IRQ_STACK
@@ -16,9 +16,10 @@ Cc: linux-mips@linux-mips.org
 Cc: linux-kernel@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/14744/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index b3c5bde43d34..80832aa8e4fb 100644
+index e6f5a4a1f021..3f3563f9da66 100644
 --- a/arch/mips/Kconfig
 +++ b/arch/mips/Kconfig
 @@ -9,6 +9,7 @@ config MIPS

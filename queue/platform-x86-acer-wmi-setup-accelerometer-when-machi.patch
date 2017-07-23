@@ -1,4 +1,4 @@
-From 98d610c3739ac354319a6590b915f4624d9151e6 Mon Sep 17 00:00:00 2001
+From 1d950daef01fa35d26600c34e4820485f56a0f19 Mon Sep 17 00:00:00 2001
 From: "Lee, Chun-Yi" <joeyli.kernel@gmail.com>
 Date: Thu, 3 Nov 2016 08:18:52 +0800
 Subject: [PATCH] platform/x86: acer-wmi: setup accelerometer when machine has
@@ -23,6 +23,7 @@ Cc: Darren Hart <dvhart@infradead.org>
 Signed-off-by: Lee, Chun-Yi <jlee@suse.com>
 [andy: slightly massage commit message]
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
 index a66192f692e3..c29b9b611ab2 100644

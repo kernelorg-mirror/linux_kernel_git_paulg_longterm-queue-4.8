@@ -1,4 +1,4 @@
-From 5402e97af667e35e54177af8f6575518bf251d51 Mon Sep 17 00:00:00 2001
+From d13edb33989cb84e8331cdc1aea69521870d5312 Mon Sep 17 00:00:00 2001
 From: "bsegall@google.com" <bsegall@google.com>
 Date: Fri, 7 Apr 2017 16:04:51 -0700
 Subject: [PATCH] ptrace: fix PTRACE_LISTEN race corrupting task->state
@@ -28,12 +28,13 @@ Acked-by: Oleg Nesterov <oleg@redhat.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/ptrace.c b/kernel/ptrace.c
-index 0af928712174..266ddcc1d8bb 100644
+index 7b20baea41e7..4baf6d6a6d8c 100644
 --- a/kernel/ptrace.c
 +++ b/kernel/ptrace.c
-@@ -184,11 +184,17 @@ static void ptrace_unfreeze_traced(struct task_struct *task)
+@@ -150,11 +150,17 @@ static void ptrace_unfreeze_traced(struct task_struct *task)
  
  	WARN_ON(!task->ptrace || task->parent != current);
  

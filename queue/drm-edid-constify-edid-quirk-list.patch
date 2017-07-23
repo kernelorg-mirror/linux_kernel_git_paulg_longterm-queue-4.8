@@ -1,4 +1,4 @@
-From 23c4cfbdab494568600ae6073a2bf02be4b10f4e Mon Sep 17 00:00:00 2001
+From 4af289f7b2e7200b5d760937594beafbb4455b74 Mon Sep 17 00:00:00 2001
 From: Jani Nikula <jani.nikula@intel.com>
 Date: Wed, 28 Dec 2016 13:06:26 +0200
 Subject: [PATCH] drm/edid: constify edid quirk list
@@ -10,12 +10,13 @@ No reason not to be const.
 Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1482923186-22430-1-git-send-email-jani.nikula@intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index 67d6a73731d8..4ff04aa84dd0 100644
+index bab1a9405e02..52fee53a8dfa 100644
 --- a/drivers/gpu/drm/drm_edid.c
 +++ b/drivers/gpu/drm/drm_edid.c
-@@ -91,7 +91,7 @@ struct detailed_mode_closure {
+@@ -90,7 +90,7 @@ struct detailed_mode_closure {
  #define LEVEL_GTF2	2
  #define LEVEL_CVT	3
  
@@ -24,7 +25,7 @@ index 67d6a73731d8..4ff04aa84dd0 100644
  	char vendor[4];
  	int product_id;
  	u32 quirks;
-@@ -1478,7 +1478,7 @@ EXPORT_SYMBOL(drm_edid_duplicate);
+@@ -1449,7 +1449,7 @@ EXPORT_SYMBOL(drm_edid_duplicate);
   *
   * Returns true if @vendor is in @edid, false otherwise
   */
@@ -33,7 +34,7 @@ index 67d6a73731d8..4ff04aa84dd0 100644
  {
  	char edid_vendor[3];
  
-@@ -1498,7 +1498,7 @@ static bool edid_vendor(struct edid *edid, char *vendor)
+@@ -1469,7 +1469,7 @@ static bool edid_vendor(struct edid *edid, char *vendor)
   */
  static u32 edid_get_quirks(struct edid *edid)
  {

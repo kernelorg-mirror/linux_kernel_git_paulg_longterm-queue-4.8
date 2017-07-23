@@ -1,4 +1,4 @@
-From fd40eee1290ad7add7aa665e3ce6b0f9fe9734b4 Mon Sep 17 00:00:00 2001
+From 5466c954e2637fd484714a7fe738c7c900f9e0e8 Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Tue, 4 Apr 2017 11:43:26 +0100
 Subject: [PATCH] metag/usercopy: Set flags before ADDZ
@@ -20,6 +20,7 @@ Fixes: 373cd784d0fc ("metag: Memory handling")
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
 Cc: linux-metag@vger.kernel.org
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/metag/lib/usercopy.c b/arch/metag/lib/usercopy.c
 index e1d553872fd7..4422928a1746 100644

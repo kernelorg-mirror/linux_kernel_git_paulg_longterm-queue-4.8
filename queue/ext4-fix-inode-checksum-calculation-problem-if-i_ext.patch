@@ -1,4 +1,4 @@
-From 05ac5aa18abd7db341e54df4ae2b4c98ea0e43b7 Mon Sep 17 00:00:00 2001
+From 2be00cb9a01ce34b600cf958fe209e6d1926f797 Mon Sep 17 00:00:00 2001
 From: Daeho Jeong <daeho.jeong@samsung.com>
 Date: Thu, 1 Dec 2016 11:49:12 -0500
 Subject: [PATCH] ext4: fix inode checksum calculation problem if i_extra_size
@@ -18,12 +18,13 @@ Signed-off-by: Daeho Jeong <daeho.jeong@samsung.com>
 Signed-off-by: Youngjin Gil <youngjin.gil@samsung.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 7d95b6174980..b48ca0392b9c 100644
+index b99d1335eb26..20fbbc34ddb8 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -72,10 +72,9 @@ static __u32 ext4_inode_csum(struct inode *inode, struct ext4_inode *raw,
+@@ -71,10 +71,9 @@ static __u32 ext4_inode_csum(struct inode *inode, struct ext4_inode *raw,
  			csum = ext4_chksum(sbi, csum, (__u8 *)&dummy_csum,
  					   csum_size);
  			offset += csum_size;

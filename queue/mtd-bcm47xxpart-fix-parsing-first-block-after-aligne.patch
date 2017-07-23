@@ -1,4 +1,4 @@
-From bd5d21310133921021d78995ad6346f908483124 Mon Sep 17 00:00:00 2001
+From af833a75f58559eef4ae318a64d3bd01a2c7ba8e Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
 Date: Sun, 20 Nov 2016 16:09:30 +0100
 Subject: [PATCH] mtd: bcm47xxpart: fix parsing first block after aligned TRX
@@ -17,6 +17,7 @@ This fixes calculation and simplifies the comment.
 
 Signed-off-by: Rafał Miłecki <rafal@milecki.pl>
 Signed-off-by: Brian Norris <computersforpeace@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/bcm47xxpart.c b/drivers/mtd/bcm47xxpart.c
 index 377947580203..283ff7e17a0f 100644

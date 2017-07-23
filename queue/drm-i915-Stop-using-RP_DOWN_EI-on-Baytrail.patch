@@ -1,4 +1,4 @@
-From 686403c22d88722c3563caab43a89dbc9a12d677 Mon Sep 17 00:00:00 2001
+From e334044be8157785f15c5a6534f84d04ed2adbf5 Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Mon, 13 Mar 2017 17:06:17 +0000
 Subject: [PATCH] drm/i915: Stop using RP_DOWN_EI on Baytrail

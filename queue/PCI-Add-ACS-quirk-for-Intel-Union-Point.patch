@@ -1,4 +1,4 @@
-From 7184f5b451cf3dc61de79091d235b5d2bba2782d Mon Sep 17 00:00:00 2001
+From 8b4638e153e6aafc73d497869121961491a92a51 Mon Sep 17 00:00:00 2001
 From: Alex Williamson <alex.williamson@redhat.com>
 Date: Thu, 19 Jan 2017 08:51:30 -0700
 Subject: [PATCH] PCI: Add ACS quirk for Intel Union Point
@@ -12,12 +12,13 @@ existing quirk.
 
 Signed-off-by: Alex Williamson <alex.williamson@redhat.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 1800befa8b8b..a0b3cd5726dc 100644
+index 5e8abe005b29..12ab283cf7c9 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -4150,15 +4150,35 @@ static int pci_quirk_intel_pch_acs(struct pci_dev *dev, u16 acs_flags)
+@@ -4140,15 +4140,35 @@ static int pci_quirk_intel_pch_acs(struct pci_dev *dev, u16 acs_flags)
   *
   * N.B. This doesn't fix what lspci shows.
   *

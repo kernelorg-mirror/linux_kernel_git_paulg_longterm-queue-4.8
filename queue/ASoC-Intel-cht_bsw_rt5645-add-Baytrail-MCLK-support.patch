@@ -1,4 +1,4 @@
-From a50477e55fff69e1028f25624ee9fc9182d59b1f Mon Sep 17 00:00:00 2001
+From 1e54c7b4f3bfead6b10f8d1335f04c0e518b938c Mon Sep 17 00:00:00 2001
 From: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Date: Thu, 26 Jan 2017 14:09:38 -0600
 Subject: [PATCH] ASoC: Intel: cht_bsw_rt5645: add Baytrail MCLK support
@@ -17,9 +17,10 @@ and RT5645 such as Asus X205TA
 
 Signed-off-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/intel/boards/cht_bsw_rt5645.c b/sound/soc/intel/boards/cht_bsw_rt5645.c
-index f504a0e18f91..468228b73b0b 100644
+index 5b3418af6a88..90525614c20a 100644
 --- a/sound/soc/intel/boards/cht_bsw_rt5645.c
 +++ b/sound/soc/intel/boards/cht_bsw_rt5645.c
 @@ -24,6 +24,9 @@
@@ -146,7 +147,7 @@ index f504a0e18f91..468228b73b0b 100644
  static int snd_cht_mc_probe(struct platform_device *pdev)
  {
  	int ret_val = 0;
-@@ -391,6 +439,16 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
+@@ -401,6 +449,16 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
  		cht_dailink[dai_index].codec_name = cht_rt5640_codec_name;
  	}
  

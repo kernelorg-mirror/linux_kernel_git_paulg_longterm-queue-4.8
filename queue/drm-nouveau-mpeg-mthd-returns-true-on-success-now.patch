@@ -1,4 +1,4 @@
-From 83bce9c2baa51e439480a713119a73d3c8b61083 Mon Sep 17 00:00:00 2001
+From f9e541dea46bfe0ca928e96e531f024e90aa09c2 Mon Sep 17 00:00:00 2001
 From: Ilia Mirkin <imirkin@alum.mit.edu>
 Date: Sat, 18 Mar 2017 21:53:05 -0400
 Subject: [PATCH] drm/nouveau/mpeg: mthd returns true on success now
@@ -9,6 +9,7 @@ Signed-off-by: Ilia Mirkin <imirkin@alum.mit.edu>
 Fixes: 590801c1a3 ("drm/nouveau/mpeg: remove dependence on namedb/engctx lookup")
 Cc: stable@vger.kernel.org # v4.3+
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/mpeg/nv31.c b/drivers/gpu/drm/nouveau/nvkm/engine/mpeg/nv31.c
 index 003ac915eaad..8a8895246d26 100644

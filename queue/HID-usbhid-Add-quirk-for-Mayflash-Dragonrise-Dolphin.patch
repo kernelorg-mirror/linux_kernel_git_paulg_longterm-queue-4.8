@@ -1,4 +1,4 @@
-From 8aa2cc7e747881d1fd52db28261b201d4e3e5565 Mon Sep 17 00:00:00 2001
+From 21d06bd44ea8493174c7a7ecfd02a1c768981983 Mon Sep 17 00:00:00 2001
 From: Marcel Hasler <mahasler@gmail.com>
 Date: Tue, 20 Dec 2016 22:08:13 +0100
 Subject: [PATCH] HID: usbhid: Add quirk for Mayflash/Dragonrise DolphinBar.
@@ -12,12 +12,13 @@ quirk the adapter is falsely recognized as a tablet. See also bug 115841
 
 Signed-off-by: Marcel Hasler <mahasler@gmail.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 62b03d53ecd1..54bd22dc1411 100644
+index b8197ecfcdbf..f24d96962f3b 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -319,6 +319,7 @@
+@@ -320,6 +320,7 @@
  #define USB_VENDOR_ID_DRAGONRISE		0x0079
  #define USB_DEVICE_ID_DRAGONRISE_WIIU		0x1800
  #define USB_DEVICE_ID_DRAGONRISE_PS3		0x1801
@@ -26,7 +27,7 @@ index 62b03d53ecd1..54bd22dc1411 100644
  
  #define USB_VENDOR_ID_DWAV		0x0eef
 diff --git a/drivers/hid/usbhid/hid-quirks.c b/drivers/hid/usbhid/hid-quirks.c
-index 6fd49788fbe6..e9d6cc7cdfc5 100644
+index 2677fd4d7d22..a4ccc07bbc1f 100644
 --- a/drivers/hid/usbhid/hid-quirks.c
 +++ b/drivers/hid/usbhid/hid-quirks.c
 @@ -83,6 +83,7 @@ static const struct hid_blacklist {

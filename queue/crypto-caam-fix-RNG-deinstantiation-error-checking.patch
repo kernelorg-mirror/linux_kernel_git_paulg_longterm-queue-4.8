@@ -1,4 +1,4 @@
-From 40c98cb57cdbc377456116ad4582c89e329721b0 Mon Sep 17 00:00:00 2001
+From 5a4499716192ffca226bd76acc3c8c0033a5200f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Horia=20Geant=C4=83?= <horia.geanta@nxp.com>
 Date: Wed, 5 Apr 2017 11:41:03 +0300
 Subject: [PATCH] crypto: caam - fix RNG deinstantiation error checking
@@ -20,9 +20,10 @@ Cc: <stable@vger.kernel.org> # 3.13+
 Fixes: 1005bccd7a4a6 ("crypto: caam - enable instantiation of all RNG4 state handles")
 Signed-off-by: Horia Geantă <horia.geanta@nxp.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/caam/ctrl.c b/drivers/crypto/caam/ctrl.c
-index 220f94bd1635..5d7f73d60515 100644
+index 2341f3799591..0c97f56f8854 100644
 --- a/drivers/crypto/caam/ctrl.c
 +++ b/drivers/crypto/caam/ctrl.c
 @@ -281,7 +281,8 @@ static int deinstantiate_rng(struct device *ctrldev, int state_handle_mask)

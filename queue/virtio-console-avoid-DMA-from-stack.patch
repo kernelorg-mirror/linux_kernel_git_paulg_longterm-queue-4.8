@@ -1,4 +1,4 @@
-From c4baad50297d84bde1a7ad45e50c73adae4a2192 Mon Sep 17 00:00:00 2001
+From 6e161d6fe6ae7397abe82ed347f6f64aaa447e86 Mon Sep 17 00:00:00 2001
 From: Omar Sandoval <osandov@fb.com>
 Date: Wed, 1 Feb 2017 00:02:27 -0800
 Subject: [PATCH] virtio-console: avoid DMA from stack
@@ -12,12 +12,13 @@ manifested as printks getting turned into NUL bytes).
 Signed-off-by: Omar Sandoval <osandov@fb.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Reviewed-by: Amit Shah <amit.shah@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index 6266c0568e1d..e9b7e0b3cabe 100644
+index 4aae0d27e382..d87f3e72c5fb 100644
 --- a/drivers/char/virtio_console.c
 +++ b/drivers/char/virtio_console.c
-@@ -1136,6 +1136,8 @@ static int put_chars(u32 vtermno, const char *buf, int count)
+@@ -1137,6 +1137,8 @@ static int put_chars(u32 vtermno, const char *buf, int count)
  {
  	struct port *port;
  	struct scatterlist sg[1];
@@ -26,7 +27,7 @@ index 6266c0568e1d..e9b7e0b3cabe 100644
  
  	if (unlikely(early_put_chars))
  		return early_put_chars(vtermno, buf, count);
-@@ -1144,8 +1146,14 @@ static int put_chars(u32 vtermno, const char *buf, int count)
+@@ -1145,8 +1147,14 @@ static int put_chars(u32 vtermno, const char *buf, int count)
  	if (!port)
  		return -EPIPE;
  

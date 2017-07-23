@@ -1,4 +1,4 @@
-From 63774069d9527a1aeaa4aa20e929ef5e8e9ecc38 Mon Sep 17 00:00:00 2001
+From 8d44b63983d6ae4b47a97aa490df08255628d84e Mon Sep 17 00:00:00 2001
 From: Murray McAllister <murray.mcallister@insomniasec.com>
 Date: Mon, 27 Mar 2017 11:15:12 +0200
 Subject: [PATCH] drm/vmwgfx: avoid calling vzalloc with a 0 size in
@@ -15,6 +15,7 @@ Add check to avoid a size of 0.
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Murray McAllister <murray.mcallister@insomniasec.com>
 Reviewed-by: Sinclair Yeh <syeh@vmware.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_ioctl.c b/drivers/gpu/drm/vmwgfx/vmwgfx_ioctl.c
 index b8c6a03c8c54..1802d0e7fab8 100644

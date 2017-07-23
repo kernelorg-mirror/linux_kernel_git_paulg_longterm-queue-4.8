@@ -1,4 +1,4 @@
-From 09a6adf53d42ca3088fa3fb41f40b768efc711ed Mon Sep 17 00:00:00 2001
+From 04f8cc954037d6574723b4035f101e6c57b63553 Mon Sep 17 00:00:00 2001
 From: Victor Kamensky <kamensky@cisco.com>
 Date: Mon, 3 Apr 2017 22:51:01 -0700
 Subject: [PATCH] arm64: mm: unaligned access by user-land should be received
@@ -21,12 +21,13 @@ Cc: <stable@vger.kernel.org>
 Fixes: 52d7523 (arm64: mm: allow the kernel to handle alignment faults on user accesses)
 Signed-off-by: Victor Kamensky <kamensky@cisco.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
-index 4bf899fb451b..1b35b8bddbfb 100644
+index 67506c3c5476..5a7c435cde3e 100644
 --- a/arch/arm64/mm/fault.c
 +++ b/arch/arm64/mm/fault.c
-@@ -42,7 +42,20 @@
+@@ -41,7 +41,20 @@
  #include <asm/pgtable.h>
  #include <asm/tlbflush.h>
  
@@ -48,7 +49,7 @@ index 4bf899fb451b..1b35b8bddbfb 100644
  
  #ifdef CONFIG_KPROBES
  static inline int notify_page_fault(struct pt_regs *regs, unsigned int esr)
-@@ -197,10 +210,12 @@ static void __do_user_fault(struct task_struct *tsk, unsigned long addr,
+@@ -196,10 +209,12 @@ static void __do_user_fault(struct task_struct *tsk, unsigned long addr,
  			    struct pt_regs *regs)
  {
  	struct siginfo si;
@@ -62,7 +63,7 @@ index 4bf899fb451b..1b35b8bddbfb 100644
  			addr, esr);
  		show_pte(tsk->mm, addr);
  		show_regs(regs);
-@@ -219,14 +234,16 @@ static void do_bad_area(unsigned long addr, unsigned int esr, struct pt_regs *re
+@@ -218,14 +233,16 @@ static void do_bad_area(unsigned long addr, unsigned int esr, struct pt_regs *re
  {
  	struct task_struct *tsk = current;
  	struct mm_struct *mm = tsk->active_mm;
@@ -82,7 +83,7 @@ index 4bf899fb451b..1b35b8bddbfb 100644
  		__do_kernel_fault(mm, addr, esr, regs);
  }
  
-@@ -488,12 +505,7 @@ static int do_bad(unsigned long addr, unsigned int esr, struct pt_regs *regs)
+@@ -482,12 +499,7 @@ static int do_bad(unsigned long addr, unsigned int esr, struct pt_regs *regs)
  	return 1;
  }
  
@@ -96,7 +97,7 @@ index 4bf899fb451b..1b35b8bddbfb 100644
  	{ do_bad,		SIGBUS,  0,		"ttbr address size fault"	},
  	{ do_bad,		SIGBUS,  0,		"level 1 address size fault"	},
  	{ do_bad,		SIGBUS,  0,		"level 2 address size fault"	},
-@@ -560,19 +572,13 @@ static const struct fault_info {
+@@ -554,19 +566,13 @@ static const struct fault_info {
  	{ do_bad,		SIGBUS,  0,		"unknown 63"			},
  };
  

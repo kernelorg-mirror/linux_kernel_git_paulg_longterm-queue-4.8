@@ -1,4 +1,4 @@
-From c2ed1880fd61a998e3ce40254a99a2ad000f1a7d Mon Sep 17 00:00:00 2001
+From 206cdb3a765fa3a7fcacf6f32bbc0722823d8455 Mon Sep 17 00:00:00 2001
 From: Mantas M <grawity@gmail.com>
 Date: Fri, 16 Dec 2016 10:30:59 +0200
 Subject: [PATCH] net: ipv6: check route protocol when deleting routes
@@ -16,12 +16,13 @@ This can be verified using `ip -6 route del <prefix> proto something`.
 
 Signed-off-by: Mantas Mikulėnas <grawity@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 2413a0637d99..890acace01d0 100644
+index a5351aa492b3..9fd2414836c1 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -2174,6 +2174,8 @@ static int ip6_route_del(struct fib6_config *cfg)
+@@ -2155,6 +2155,8 @@ static int ip6_route_del(struct fib6_config *cfg)
  				continue;
  			if (cfg->fc_metric && cfg->fc_metric != rt->rt6i_metric)
  				continue;

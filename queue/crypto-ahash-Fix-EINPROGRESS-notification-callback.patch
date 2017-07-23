@@ -1,4 +1,4 @@
-From ef0579b64e93188710d48667cb5e014926af9f1b Mon Sep 17 00:00:00 2001
+From 0ddb6e98c3f64ab9030fa2ee112697ace5b3d41c Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Mon, 10 Apr 2017 17:27:57 +0800
 Subject: [PATCH] crypto: ahash - Fix EINPROGRESS notification callback
@@ -27,12 +27,13 @@ Cc: <stable@vger.kernel.org>
 Reported-by: Sabrina Dubroca <sd@queasysnail.net>
 Tested-by: Sabrina Dubroca <sd@queasysnail.net>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/ahash.c b/crypto/ahash.c
-index e58c4970c22b..826cd7ab4d4a 100644
+index 2ce8bcb9049c..cce0268a13fe 100644
 --- a/crypto/ahash.c
 +++ b/crypto/ahash.c
-@@ -32,6 +32,7 @@ struct ahash_request_priv {
+@@ -31,6 +31,7 @@ struct ahash_request_priv {
  	crypto_completion_t complete;
  	void *data;
  	u8 *result;
@@ -40,7 +41,7 @@ index e58c4970c22b..826cd7ab4d4a 100644
  	void *ubuf[] CRYPTO_MINALIGN_ATTR;
  };
  
-@@ -253,6 +254,8 @@ static int ahash_save_req(struct ahash_request *req, crypto_completion_t cplt)
+@@ -252,6 +253,8 @@ static int ahash_save_req(struct ahash_request *req, crypto_completion_t cplt)
  	priv->result = req->result;
  	priv->complete = req->base.complete;
  	priv->data = req->base.data;
@@ -49,7 +50,7 @@ index e58c4970c22b..826cd7ab4d4a 100644
  	/*
  	 * WARNING: We do not backup req->priv here! The req->priv
  	 *          is for internal use of the Crypto API and the
-@@ -267,38 +270,44 @@ static int ahash_save_req(struct ahash_request *req, crypto_completion_t cplt)
+@@ -266,38 +269,44 @@ static int ahash_save_req(struct ahash_request *req, crypto_completion_t cplt)
  	return 0;
  }
  
@@ -105,7 +106,7 @@ index e58c4970c22b..826cd7ab4d4a 100644
  	/*
  	 * Restore the original request, see ahash_op_unaligned() for what
  	 * goes where.
-@@ -309,7 +318,7 @@ static void ahash_op_unaligned_done(struct crypto_async_request *req, int err)
+@@ -308,7 +317,7 @@ static void ahash_op_unaligned_done(struct crypto_async_request *req, int err)
  	 */
  
  	/* First copy req->result into req->priv.result */
@@ -114,7 +115,7 @@ index e58c4970c22b..826cd7ab4d4a 100644
  
  	/* Complete the ORIGINAL request. */
  	areq->base.complete(&areq->base, err);
-@@ -325,7 +334,12 @@ static int ahash_op_unaligned(struct ahash_request *req,
+@@ -324,7 +333,12 @@ static int ahash_op_unaligned(struct ahash_request *req,
  		return err;
  
  	err = op(req);
@@ -128,7 +129,7 @@ index e58c4970c22b..826cd7ab4d4a 100644
  
  	return err;
  }
-@@ -360,25 +374,14 @@ int crypto_ahash_digest(struct ahash_request *req)
+@@ -359,25 +373,14 @@ int crypto_ahash_digest(struct ahash_request *req)
  }
  EXPORT_SYMBOL_GPL(crypto_ahash_digest);
  
@@ -157,7 +158,7 @@ index e58c4970c22b..826cd7ab4d4a 100644
  
  	areq->base.complete(&areq->base, err);
  }
-@@ -389,11 +392,15 @@ static int ahash_def_finup_finish1(struct ahash_request *req, int err)
+@@ -388,11 +391,15 @@ static int ahash_def_finup_finish1(struct ahash_request *req, int err)
  		goto out;
  
  	req->base.complete = ahash_def_finup_done2;
@@ -175,7 +176,7 @@ index e58c4970c22b..826cd7ab4d4a 100644
  	return err;
  }
  
-@@ -401,7 +408,16 @@ static void ahash_def_finup_done1(struct crypto_async_request *req, int err)
+@@ -400,7 +407,16 @@ static void ahash_def_finup_done1(struct crypto_async_request *req, int err)
  {
  	struct ahash_request *areq = req->data;
  
@@ -192,7 +193,7 @@ index e58c4970c22b..826cd7ab4d4a 100644
  
  	areq->base.complete(&areq->base, err);
  }
-@@ -416,6 +432,11 @@ static int ahash_def_finup(struct ahash_request *req)
+@@ -415,6 +431,11 @@ static int ahash_def_finup(struct ahash_request *req)
  		return err;
  
  	err = tfm->update(req);

@@ -1,4 +1,4 @@
-From 2b6867c2ce76c596676bec7d2d525af525fdc6e2 Mon Sep 17 00:00:00 2001
+From bfca70a1e25a461b55452dc370a6006518f44239 Mon Sep 17 00:00:00 2001
 From: Andrey Konovalov <andreyknvl@google.com>
 Date: Wed, 29 Mar 2017 16:11:20 +0200
 Subject: [PATCH] net/packet: fix overflow in check for priv area size
@@ -17,12 +17,13 @@ it can overflow inside BLK_PLUS_PRIV otherwise.
 Signed-off-by: Andrey Konovalov <andreyknvl@google.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index a0dbe7ca8f72..2323ee35dc09 100644
+index b3dc668b0da7..4df49bae4f1f 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -4193,8 +4193,8 @@ static int packet_set_ring(struct sock *sk, union tpacket_req_u *req_u,
+@@ -4222,8 +4222,8 @@ static int packet_set_ring(struct sock *sk, union tpacket_req_u *req_u,
  		if (unlikely(!PAGE_ALIGNED(req->tp_block_size)))
  			goto out;
  		if (po->tp_version >= TPACKET_V3 &&

@@ -1,4 +1,4 @@
-From 90b28ded88dda8bea82b4a86923e73ba0746d884 Mon Sep 17 00:00:00 2001
+From 74b79b6ca17c272a7956c68f9a5bdf95dfab0e69 Mon Sep 17 00:00:00 2001
 From: Matjaz Hegedic <matjaz.hegedic@gmail.com>
 Date: Sun, 19 Feb 2017 19:32:48 +0100
 Subject: [PATCH] x86/reboot/quirks: Add ASUS EeeBook X205TA reboot quirk
@@ -20,9 +20,10 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/reboot.c b/arch/x86/kernel/reboot.c
-index e244c19a2451..01c9cda3e1b7 100644
+index 63bf27d972b7..00bd3751352d 100644
 --- a/arch/x86/kernel/reboot.c
 +++ b/arch/x86/kernel/reboot.c
 @@ -223,6 +223,14 @@ static struct dmi_system_id __initdata reboot_dmi_table[] = {

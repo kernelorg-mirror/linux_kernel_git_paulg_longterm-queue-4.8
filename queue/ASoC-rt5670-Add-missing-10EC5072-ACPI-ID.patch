@@ -1,4 +1,4 @@
-From d25280060835e1b2b84c242905da8334ab15c5b4 Mon Sep 17 00:00:00 2001
+From 09b014d178d78801fcd3f6acd2754b2e33b00863 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Wed, 30 Nov 2016 14:55:29 +0100
 Subject: [PATCH] ASoC: rt5670: Add missing 10EC5072 ACPI ID
@@ -10,12 +10,13 @@ This was found on Dell Wyse 3040 box.
 
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/rt5670.c b/sound/soc/codecs/rt5670.c
-index d32ebe73c2c9..97bafac3bc15 100644
+index 8ef467f64f03..7b94b8d2d10f 100644
 --- a/sound/soc/codecs/rt5670.c
 +++ b/sound/soc/codecs/rt5670.c
-@@ -2813,6 +2813,7 @@ MODULE_DEVICE_TABLE(i2c, rt5670_i2c_id);
+@@ -2811,6 +2811,7 @@ MODULE_DEVICE_TABLE(i2c, rt5670_i2c_id);
  #ifdef CONFIG_ACPI
  static const struct acpi_device_id rt5670_acpi_match[] = {
  	{ "10EC5670", 0},

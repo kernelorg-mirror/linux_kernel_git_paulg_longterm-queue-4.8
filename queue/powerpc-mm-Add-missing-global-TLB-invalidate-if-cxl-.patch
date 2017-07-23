@@ -1,4 +1,4 @@
-From 88b1bf7268f56887ca88eb09c6fb0f4fc970121a Mon Sep 17 00:00:00 2001
+From ff72ea3c1011509fa0d9d1506ce4093beafcce34 Mon Sep 17 00:00:00 2001
 From: Frederic Barrat <fbarrat@linux.vnet.ibm.com>
 Date: Wed, 29 Mar 2017 19:19:42 +0200
 Subject: [PATCH] powerpc/mm: Add missing global TLB invalidate if cxl is
@@ -21,12 +21,13 @@ Cc: stable@vger.kernel.org # v3.18+
 Signed-off-by: Frederic Barrat <fbarrat@linux.vnet.ibm.com>
 Reviewed-by: Aneesh Kumar K.V <aneesh.kumar@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/hash_native_64.c b/arch/powerpc/mm/hash_native_64.c
-index cc332608e656..65bb8f33b399 100644
+index 1d83e933bef5..5e44a2257bdf 100644
 --- a/arch/powerpc/mm/hash_native_64.c
 +++ b/arch/powerpc/mm/hash_native_64.c
-@@ -638,6 +638,10 @@ static void native_flush_hash_range(unsigned long number, int local)
+@@ -674,6 +674,10 @@ static void native_flush_hash_range(unsigned long number, int local)
  	unsigned long psize = batch->psize;
  	int ssize = batch->ssize;
  	int i;
@@ -37,7 +38,7 @@ index cc332608e656..65bb8f33b399 100644
  
  	local_irq_save(flags);
  
-@@ -667,8 +671,7 @@ static void native_flush_hash_range(unsigned long number, int local)
+@@ -703,8 +707,7 @@ static void native_flush_hash_range(unsigned long number, int local)
  		} pte_iterate_hashed_end();
  	}
  

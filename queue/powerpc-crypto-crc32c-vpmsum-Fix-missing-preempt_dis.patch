@@ -1,4 +1,4 @@
-From 4749228f022893faf54a3dbc70796f78b7d4f342 Mon Sep 17 00:00:00 2001
+From 8ec3265f11ee910f8b66a4743cb2327fb1e32dcf Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Thu, 6 Apr 2017 23:34:38 +1000
 Subject: [PATCH] powerpc/crypto/crc32c-vpmsum: Fix missing preempt_disable()
@@ -48,6 +48,7 @@ disables.
 Fixes: 6dd7a82cc54e ("crypto: powerpc - Add POWER8 optimised crc32c")
 Cc: stable@vger.kernel.org # v4.8+
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/crypto/crc32c-vpmsum_glue.c b/arch/powerpc/crypto/crc32c-vpmsum_glue.c
 index 411994551afc..f058e0c3e4d4 100644

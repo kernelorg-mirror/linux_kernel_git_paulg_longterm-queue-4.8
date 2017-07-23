@@ -1,4 +1,4 @@
-From 37c3da995797ca5035fb063153228c88244cf1fd Mon Sep 17 00:00:00 2001
+From a16c4bd6090cfa4f2c04f9583756a9734620e1c4 Mon Sep 17 00:00:00 2001
 From: Matt Redfearn <matt.redfearn@imgtec.com>
 Date: Mon, 19 Dec 2016 14:20:56 +0000
 Subject: [PATCH] MIPS: Introduce irq_stack

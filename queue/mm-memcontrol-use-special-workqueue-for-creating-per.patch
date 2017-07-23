@@ -1,4 +1,4 @@
-From 13583c3d3224508582ec03d881d0b68dd3ee8e10 Mon Sep 17 00:00:00 2001
+From 1019d14540ff92e9719de7ab56769efd3a8d6a6f Mon Sep 17 00:00:00 2001
 From: Vladimir Davydov <vdavydov.dev@gmail.com>
 Date: Mon, 12 Dec 2016 16:41:29 -0800
 Subject: [PATCH] mm: memcontrol: use special workqueue for creating per-memcg
@@ -36,12 +36,13 @@ Cc: Joonsoo Kim <iamjoonsoo.kim@lge.com>
 Cc: Pekka Enberg <penberg@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 0f870ba43942..91dfc7c5ce8f 100644
+index face124e24e9..a6da3f1aca60 100644
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
-@@ -2154,6 +2154,8 @@ struct memcg_kmem_cache_create_work {
+@@ -2182,6 +2182,8 @@ struct memcg_kmem_cache_create_work {
  	struct work_struct work;
  };
  
@@ -50,7 +51,7 @@ index 0f870ba43942..91dfc7c5ce8f 100644
  static void memcg_kmem_cache_create_func(struct work_struct *w)
  {
  	struct memcg_kmem_cache_create_work *cw =
-@@ -2185,7 +2187,7 @@ static void __memcg_schedule_kmem_cache_create(struct mem_cgroup *memcg,
+@@ -2213,7 +2215,7 @@ static void __memcg_schedule_kmem_cache_create(struct mem_cgroup *memcg,
  	cw->cachep = cachep;
  	INIT_WORK(&cw->work, memcg_kmem_cache_create_func);
  
@@ -59,7 +60,7 @@ index 0f870ba43942..91dfc7c5ce8f 100644
  }
  
  static void memcg_schedule_kmem_cache_create(struct mem_cgroup *memcg,
-@@ -5783,6 +5785,17 @@ static int __init mem_cgroup_init(void)
+@@ -5806,6 +5808,17 @@ static int __init mem_cgroup_init(void)
  {
  	int cpu, node;
  

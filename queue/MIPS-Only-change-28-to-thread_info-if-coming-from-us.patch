@@ -1,4 +1,4 @@
-From 510d86362a27577f5ee23f46cfb354ad49731e61 Mon Sep 17 00:00:00 2001
+From 62418a5b5ca62429b4984bb9b7d6e865a676d4ae Mon Sep 17 00:00:00 2001
 From: Matt Redfearn <matt.redfearn@imgtec.com>
 Date: Mon, 19 Dec 2016 14:20:58 +0000
 Subject: [PATCH] MIPS: Only change $28 to thread_info if coming from user mode
@@ -31,6 +31,7 @@ Cc: linux-mips@linux-mips.org
 Cc: linux-kernel@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/14742/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/include/asm/stackframe.h b/arch/mips/include/asm/stackframe.h
 index eebf39549606..2f182bdf024f 100644

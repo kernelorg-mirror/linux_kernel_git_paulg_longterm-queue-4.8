@@ -1,4 +1,4 @@
-From 005145378c9ad7575a01b6ce1ba118fb427f583a Mon Sep 17 00:00:00 2001
+From 4a73d7e9f7b10d89e01a892f1f8c3c390977e0fc Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Thu, 2 Feb 2017 12:36:01 -0200
 Subject: [PATCH] [media] dvb-usb-v2: avoid use-after-free
@@ -23,12 +23,13 @@ as both printk() and kfree() are able to deal with NULL pointers.
 
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-index 298c91a6f1f9..955fb0d07507 100644
+index 3fbb2cd19f5e..0f1f69d64c18 100644
 --- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
 +++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-@@ -1012,8 +1012,8 @@ EXPORT_SYMBOL(dvb_usbv2_probe);
+@@ -1015,8 +1015,8 @@ EXPORT_SYMBOL(dvb_usbv2_probe);
  void dvb_usbv2_disconnect(struct usb_interface *intf)
  {
  	struct dvb_usb_device *d = usb_get_intfdata(intf);
@@ -39,7 +40,7 @@ index 298c91a6f1f9..955fb0d07507 100644
  
  	dev_dbg(&d->udev->dev, "%s: bInterfaceNumber=%d\n", __func__,
  			intf->cur_altsetting->desc.bInterfaceNumber);
-@@ -1023,8 +1023,9 @@ void dvb_usbv2_disconnect(struct usb_interface *intf)
+@@ -1026,8 +1026,9 @@ void dvb_usbv2_disconnect(struct usb_interface *intf)
  
  	dvb_usbv2_exit(d);
  

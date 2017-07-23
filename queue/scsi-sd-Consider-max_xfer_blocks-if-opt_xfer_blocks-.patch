@@ -1,4 +1,4 @@
-From 6780414519f91c2a84da9baa963a940ac916f803 Mon Sep 17 00:00:00 2001
+From 91c1d865c42e375780f1d4989961d69b946eb0a9 Mon Sep 17 00:00:00 2001
 From: Fam Zheng <famz@redhat.com>
 Date: Tue, 28 Mar 2017 12:41:26 +0800
 Subject: [PATCH] scsi: sd: Consider max_xfer_blocks if opt_xfer_blocks is
@@ -16,12 +16,13 @@ Cc: <stable@vger.kernel.org> # v4.4+
 Fixes: ca369d51b3e ("block/sd: Fix device-imposed transfer length limits")
 Signed-off-by: Fam Zheng <famz@redhat.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index fb9b4d29af0b..906cd6bfa2a9 100644
+index d3e852ad5aa3..3a5208c53e4a 100644
 --- a/drivers/scsi/sd.c
 +++ b/drivers/scsi/sd.c
-@@ -2956,7 +2956,8 @@ static int sd_revalidate_disk(struct gendisk *disk)
+@@ -2876,7 +2876,8 @@ static int sd_revalidate_disk(struct gendisk *disk)
  		q->limits.io_opt = logical_to_bytes(sdp, sdkp->opt_xfer_blocks);
  		rw_max = logical_to_sectors(sdp, sdkp->opt_xfer_blocks);
  	} else

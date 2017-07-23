@@ -1,4 +1,4 @@
-From b897f6db3ae2cd9a42377f8b1865450f34ceff0e Mon Sep 17 00:00:00 2001
+From 43c232fb4aa97db4bcb734326fc9ef0cc9e4e547 Mon Sep 17 00:00:00 2001
 From: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Date: Fri, 25 Nov 2016 14:27:22 +0100
 Subject: [PATCH] HID: multitouch: do not retrieve all reports for all devices
@@ -17,6 +17,7 @@ feature report.
 
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
 index 84c56e645fe8..89e9032ab1e7 100644

@@ -1,4 +1,4 @@
-From 6f698df10cb24d466b9a790b9daedb9e7bcd5d2a Mon Sep 17 00:00:00 2001
+From 7891f34ac45a3dfcc387959954e66f9df9ee7b65 Mon Sep 17 00:00:00 2001
 From: Nicholas Piggin <npiggin@gmail.com>
 Date: Fri, 16 Sep 2016 20:48:17 +1000
 Subject: [PATCH] powerpc/kernel: Use kprobe blacklist for asm functions
@@ -14,6 +14,7 @@ cleanup.
 
 Signed-off-by: Nicholas Piggin <npiggin@gmail.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/ppc_asm.h b/arch/powerpc/include/asm/ppc_asm.h
 index d5d5b5e348f2..cd39ac127786 100644
@@ -83,7 +84,7 @@ index d5d5b5e348f2..cd39ac127786 100644
  #define FUNC_END(name)
  
 diff --git a/arch/powerpc/kernel/misc_32.S b/arch/powerpc/kernel/misc_32.S
-index d9c912b6e632..03756ffdcd71 100644
+index f2f787ec3cd6..e3d9d5562e01 100644
 --- a/arch/powerpc/kernel/misc_32.S
 +++ b/arch/powerpc/kernel/misc_32.S
 @@ -328,7 +328,7 @@ END_FTR_SECTION_IFSET(CPU_FTR_UNIFIED_ID_CACHE)

@@ -1,4 +1,4 @@
-From fb8ea062a8f2e85256e13f55696c5c5f0dfdcc8b Mon Sep 17 00:00:00 2001
+From 623977be918a8fd5884955b6234ae14d188ef7de Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Fri, 31 Mar 2017 13:35:01 +0100
 Subject: [PATCH] metag/usercopy: Add early abort to copy_to_user
@@ -15,6 +15,7 @@ Reported-by: Al Viro <viro@zeniv.linux.org.uk>
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
 Cc: linux-metag@vger.kernel.org
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/metag/lib/usercopy.c b/arch/metag/lib/usercopy.c
 index a6ced9691ddb..714d8562aa20 100644

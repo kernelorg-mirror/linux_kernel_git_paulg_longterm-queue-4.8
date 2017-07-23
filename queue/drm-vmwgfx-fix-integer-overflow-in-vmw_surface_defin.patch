@@ -1,4 +1,4 @@
-From e7e11f99564222d82f0ce84bd521e57d78a6b678 Mon Sep 17 00:00:00 2001
+From bfa66065a1032c9c46fd8d277a0d922e0fb442d1 Mon Sep 17 00:00:00 2001
 From: Li Qiang <liq3ea@gmail.com>
 Date: Mon, 27 Mar 2017 20:10:53 -0700
 Subject: [PATCH] drm/vmwgfx: fix integer overflow in
@@ -16,12 +16,13 @@ used as the loop count. This can lead an oob write. Add the check of
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Li Qiang <liqiang6-s@360.cn>
 Reviewed-by: Thomas Hellstrom <thellstrom@vmware.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-index adc023fe67f3..05fa092c942b 100644
+index 8423f0f46b27..27f0c3b06cd0 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-@@ -713,8 +713,11 @@ int vmw_surface_define_ioctl(struct drm_device *dev, void *data,
+@@ -715,8 +715,11 @@ int vmw_surface_define_ioctl(struct drm_device *dev, void *data,
  			128;
  
  	num_sizes = 0;

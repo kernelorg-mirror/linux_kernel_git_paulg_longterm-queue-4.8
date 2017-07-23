@@ -1,4 +1,4 @@
-From d77facb88448cdeaaa3adba5b9704a48ac2ac8d6 Mon Sep 17 00:00:00 2001
+From 773d3de75a771e47240e429d039578fdaa513d10 Mon Sep 17 00:00:00 2001
 From: Arend Van Spriel <arend.vanspriel@broadcom.com>
 Date: Tue, 28 Mar 2017 09:11:30 +0100
 Subject: [PATCH] brcmfmac: use local iftype avoiding use-after-free of virtual
@@ -19,6 +19,7 @@ Reviewed-by: Pieter-Paul Giesberts <pieter-paul.giesberts@broadcom.com>
 Reviewed-by: Franky Lin <franky.lin@broadcom.com>
 Signed-off-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
 index de19c7c92bc6..85d949e03f79 100644

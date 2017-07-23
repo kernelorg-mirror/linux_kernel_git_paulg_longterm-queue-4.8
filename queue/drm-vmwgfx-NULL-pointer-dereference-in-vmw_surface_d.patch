@@ -1,4 +1,4 @@
-From 36274ab8c596f1240c606bb514da329add2a1bcd Mon Sep 17 00:00:00 2001
+From f113dba51cb7d1fbcbc36d1027cdbdfaa1f4b390 Mon Sep 17 00:00:00 2001
 From: Murray McAllister <murray.mcallister@insomniasec.com>
 Date: Mon, 27 Mar 2017 11:12:53 +0200
 Subject: [PATCH] drm/vmwgfx: NULL pointer dereference in
@@ -15,12 +15,13 @@ Add check to avoid NULL pointer dereferences.
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Murray McAllister <murray.mcallister@insomniasec.com>
 Reviewed-by: Sinclair Yeh <syeh@vmware.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-index b445ce9b9757..f410502cb075 100644
+index c2a721a8cef9..55b7f527ea8c 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-@@ -716,8 +716,8 @@ int vmw_surface_define_ioctl(struct drm_device *dev, void *data,
+@@ -718,8 +718,8 @@ int vmw_surface_define_ioctl(struct drm_device *dev, void *data,
  	for (i = 0; i < DRM_VMW_MAX_SURFACE_FACES; ++i)
  		num_sizes += req->mip_levels[i];
  

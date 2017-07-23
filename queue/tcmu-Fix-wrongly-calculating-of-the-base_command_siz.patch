@@ -1,4 +1,4 @@
-From 12c12283cd048760cd81cb828ed2c920149e32f8 Mon Sep 17 00:00:00 2001
+From 613903aadd4f0340566e361dde14598313da697b Mon Sep 17 00:00:00 2001
 From: Xiubo Li <lixiubo@cmss.chinamobile.com>
 Date: Mon, 27 Mar 2017 17:07:41 +0800
 Subject: [PATCH] tcmu: Fix wrongly calculating of the base_command_size

@@ -1,4 +1,4 @@
-From 85d492f28d056c40629fc25d79f54da618a29dc4 Mon Sep 17 00:00:00 2001
+From 3b4a2d0b6a1972877416ccb4376116b1e150680d Mon Sep 17 00:00:00 2001
 From: Minchan Kim <minchan@kernel.org>
 Date: Thu, 13 Apr 2017 14:56:40 -0700
 Subject: [PATCH] zsmalloc: expand class bit
@@ -26,12 +26,13 @@ Cc: Sergey Senozhatsky <sergey.senozhatsky@gmail.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index b7ee9c34dbd6..d41edd28298b 100644
+index b0bc023d25c5..1689bb58e0d1 100644
 --- a/mm/zsmalloc.c
 +++ b/mm/zsmalloc.c
-@@ -276,7 +276,7 @@ struct zs_pool {
+@@ -280,7 +280,7 @@ struct zs_pool {
  struct zspage {
  	struct {
  		unsigned int fullness:FULLNESS_BITS;

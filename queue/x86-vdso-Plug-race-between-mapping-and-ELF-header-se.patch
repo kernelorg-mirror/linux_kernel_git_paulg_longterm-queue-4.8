@@ -1,4 +1,4 @@
-From 6fdc6dd90272ce7e75d744f71535cfbd8d77da81 Mon Sep 17 00:00:00 2001
+From 967b271816a6366166728c25f8ca5daff2c1d285 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 10 Apr 2017 17:14:28 +0200
 Subject: [PATCH] x86/vdso: Plug race between mapping and ELF header setup
@@ -28,12 +28,13 @@ Cc: Mathias Krause <minipli@googlemail.com>
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/20170410151723.602367196@linutronix.de
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/elf.h b/arch/x86/include/asm/elf.h
-index 9d49c18b5ea9..3762536619f8 100644
+index e7f155c3045e..94aad6364b47 100644
 --- a/arch/x86/include/asm/elf.h
 +++ b/arch/x86/include/asm/elf.h
-@@ -287,7 +287,7 @@ struct task_struct;
+@@ -278,7 +278,7 @@ struct task_struct;
  
  #define	ARCH_DLINFO_IA32						\
  do {									\

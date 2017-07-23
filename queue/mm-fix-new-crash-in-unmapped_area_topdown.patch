@@ -1,4 +1,4 @@
-From f4cb767d76cf7ee72f97dd76f6cfa6c76a5edc89 Mon Sep 17 00:00:00 2001
+From 7a6702934290446bcfa4a34e55af96fc9db61aa1 Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Tue, 20 Jun 2017 02:10:44 -0700
 Subject: [PATCH] mm: fix new crash in unmapped_area_topdown()
@@ -19,12 +19,13 @@ Debugged-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Hugh Dickins <hughd@google.com>
 Acked-by: Michal Hocko <mhocko@suse.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/mmap.c b/mm/mmap.c
-index 8e07976d5e47..290b77d9a01e 100644
+index 7656743eed2f..5680e300e279 100644
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -1817,7 +1817,8 @@ unsigned long unmapped_area(struct vm_unmapped_area_info *info)
+@@ -1660,7 +1660,8 @@ check_current:
  		/* Check if current node has a suitable gap */
  		if (gap_start > high_limit)
  			return -ENOMEM;
@@ -34,7 +35,7 @@ index 8e07976d5e47..290b77d9a01e 100644
  			goto found;
  
  		/* Visit right subtree if it looks promising */
-@@ -1920,7 +1921,8 @@ unsigned long unmapped_area_topdown(struct vm_unmapped_area_info *info)
+@@ -1763,7 +1764,8 @@ check_current:
  		gap_end = vm_start_gap(vma);
  		if (gap_end < low_limit)
  			return -ENOMEM;

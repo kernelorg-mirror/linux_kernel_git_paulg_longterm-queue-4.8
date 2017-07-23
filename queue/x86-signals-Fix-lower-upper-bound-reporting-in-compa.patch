@@ -1,4 +1,4 @@
-From cfac6dfa42bddfa9711b20d486e521d1a41ab09f Mon Sep 17 00:00:00 2001
+From 8c1609dde53e97da64e1b451d45bb30bd8d4607d Mon Sep 17 00:00:00 2001
 From: Joerg Roedel <jroedel@suse.de>
 Date: Tue, 4 Apr 2017 18:15:01 +0200
 Subject: [PATCH] x86/signals: Fix lower/upper bound reporting in compat
@@ -28,12 +28,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: a4455082dc6f0 ('x86/signals: Add missing signal_compat code for x86 features')
 Link: http://lkml.kernel.org/r/1491322501-5054-1-git-send-email-joro@8bytes.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/signal_compat.c b/arch/x86/kernel/signal_compat.c
-index ec1f756f9dc9..71beb28600d4 100644
+index b44564bf86a8..0471763eefdd 100644
 --- a/arch/x86/kernel/signal_compat.c
 +++ b/arch/x86/kernel/signal_compat.c
-@@ -151,8 +151,8 @@ int __copy_siginfo_to_user32(compat_siginfo_t __user *to, const siginfo_t *from,
+@@ -132,8 +132,8 @@ int copy_siginfo_to_user32(compat_siginfo_t __user *to, const siginfo_t *from)
  
  				if (from->si_signo == SIGSEGV) {
  					if (from->si_code == SEGV_BNDERR) {

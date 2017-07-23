@@ -1,4 +1,4 @@
-From 58ceeb6bec86d9140f9d91d71a710e963523d063 Mon Sep 17 00:00:00 2001
+From 75ba5fda5962bf3a76e81b133634091d8a620d14 Mon Sep 17 00:00:00 2001
 From: "Kirill A. Shutemov" <kirill.shutemov@linux.intel.com>
 Date: Thu, 13 Apr 2017 14:56:26 -0700
 Subject: [PATCH] thp: fix MADV_DONTNEED vs. MADV_FREE race
@@ -39,12 +39,13 @@ Cc: Hillf Danton <hillf.zj@alibaba-inc.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 26769465af63..f3c4f9d22821 100644
+index 9036d6067df4..14c9374c6466 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -1568,8 +1568,7 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+@@ -1320,8 +1320,7 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
  		deactivate_page(page);
  
  	if (pmd_young(orig_pmd) || pmd_dirty(orig_pmd)) {

@@ -1,4 +1,4 @@
-From 40bea976c72b9ee60f8d097852deb53ccbeaffbe Mon Sep 17 00:00:00 2001
+From 1f235074bc4ace6e476aa5d6f889eadb95ed0903 Mon Sep 17 00:00:00 2001
 From: Miaoqing Pan <miaoqing@codeaurora.org>
 Date: Wed, 16 Nov 2016 17:23:08 +0800
 Subject: [PATCH] ath9k: fix NULL pointer dereference
@@ -39,6 +39,7 @@ Reported-by: Devin Tuchsen <devin.tuchsen@gmail.com>
 Tested-by: Devin Tuchsen <devin.tuchsen@gmail.com>
 Signed-off-by: Miaoqing Pan <miaoqing@codeaurora.org>
 Signed-off-by: Kalle Valo <kvalo@qca.qualcomm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath9k/common-spectral.c b/drivers/net/wireless/ath/ath9k/common-spectral.c
 index e2512d5bc0e1..eedf86b67cf5 100644

@@ -1,4 +1,4 @@
-From 2257211942bbbf6c798ab70b487d7e62f7835a1a Mon Sep 17 00:00:00 2001
+From 87ff3c11abc7d560f9f9b43ec576a4c7329ad4c4 Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Fri, 31 Mar 2017 11:23:18 +0100
 Subject: [PATCH] metag/usercopy: Fix alignment error checking
@@ -19,6 +19,7 @@ Fixes: 373cd784d0fc ("metag: Memory handling")
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
 Cc: linux-metag@vger.kernel.org
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/metag/lib/usercopy.c b/arch/metag/lib/usercopy.c
 index b4eb1f17069f..a6ced9691ddb 100644

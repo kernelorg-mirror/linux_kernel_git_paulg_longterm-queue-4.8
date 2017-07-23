@@ -1,4 +1,4 @@
-From 1f06b81aea5ecba2c1f8afd87e0ba1b9f8f90160 Mon Sep 17 00:00:00 2001
+From d17a3f0cf865350e0e9050e8c2ee9d095b66fc27 Mon Sep 17 00:00:00 2001
 From: Alexander Polakov <apolyakov@beget.ru>
 Date: Fri, 7 Apr 2017 16:04:45 -0700
 Subject: [PATCH] mm/page_alloc.c: fix print order in show_free_areas()
@@ -14,12 +14,13 @@ Cc: Vlastimil Babka <vbabka@suse.cz>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 6cbde310abed..d6a665057d61 100644
+index 091c57712846..a549a6a6a338 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -4519,13 +4519,13 @@ void show_free_areas(unsigned int filter, nodemask_t *nodemask)
+@@ -4269,13 +4269,13 @@ void show_free_areas(unsigned int filter)
  			K(node_page_state(pgdat, NR_FILE_MAPPED)),
  			K(node_page_state(pgdat, NR_FILE_DIRTY)),
  			K(node_page_state(pgdat, NR_WRITEBACK)),

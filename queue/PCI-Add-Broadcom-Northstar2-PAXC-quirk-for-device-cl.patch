@@ -1,4 +1,4 @@
-From ce709f86501a013e941e9986cb072eae375ddf3e Mon Sep 17 00:00:00 2001
+From 1930f53009502f2c61fd23ec75030e0706a36234 Mon Sep 17 00:00:00 2001
 From: Jon Mason <jon.mason@broadcom.com>
 Date: Fri, 27 Jan 2017 16:44:09 -0500
 Subject: [PATCH] PCI: Add Broadcom Northstar2 PAXC quirk for device class and
@@ -14,12 +14,13 @@ are tied to zero (thus preventing them from being set).  These cannot be
 
 Signed-off-by: Jon Mason <jon.mason@broadcom.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 1800befa8b8b..c5ef20a6c937 100644
+index 12ab283cf7c9..7b267ab79cdb 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -2239,6 +2239,27 @@ DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_BROADCOM,
+@@ -2229,6 +2229,27 @@ DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_BROADCOM,
  			 PCI_DEVICE_ID_TIGON3_5719,
  			 quirk_brcm_5719_limit_mrrs);
  

@@ -1,4 +1,4 @@
-From 0be032c190abcdcfa948082b6a1e0d461184ba4d Mon Sep 17 00:00:00 2001
+From fa7f3c8ebf160bd8b0f84d8807366e3c50106836 Mon Sep 17 00:00:00 2001
 From: Huacai Chen <chenhc@lemote.com>
 Date: Thu, 16 Mar 2017 21:00:29 +0800
 Subject: [PATCH] MIPS: c-r4k: Fix Loongson-3's vcache/scache waysize
@@ -19,12 +19,13 @@ Cc: linux-mips@linux-mips.org
 Cc: stable@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/15756/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/mm/c-r4k.c b/arch/mips/mm/c-r4k.c
-index e7f798d55fbc..3fe99cb271a9 100644
+index fa7d8d3790bf..320f87e029d7 100644
 --- a/arch/mips/mm/c-r4k.c
 +++ b/arch/mips/mm/c-r4k.c
-@@ -1562,6 +1562,7 @@ static void probe_vcache(void)
+@@ -1542,6 +1542,7 @@ static void probe_vcache(void)
  	vcache_size = c->vcache.sets * c->vcache.ways * c->vcache.linesz;
  
  	c->vcache.waybit = 0;
@@ -32,7 +33,7 @@ index e7f798d55fbc..3fe99cb271a9 100644
  
  	pr_info("Unified victim cache %ldkB %s, linesize %d bytes.\n",
  		vcache_size >> 10, way_string[c->vcache.ways], c->vcache.linesz);
-@@ -1664,6 +1665,7 @@ static void __init loongson3_sc_init(void)
+@@ -1644,6 +1645,7 @@ static void __init loongson3_sc_init(void)
  	/* Loongson-3 has 4 cores, 1MB scache for each. scaches are shared */
  	scache_size *= 4;
  	c->scache.waybit = 0;

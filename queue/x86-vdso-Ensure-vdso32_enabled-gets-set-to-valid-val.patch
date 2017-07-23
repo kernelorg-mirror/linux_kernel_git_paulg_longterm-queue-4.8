@@ -1,4 +1,4 @@
-From c06989da39cdb10604d572c8c7ea8c8c97f3c483 Mon Sep 17 00:00:00 2001
+From acff96ceed86abd7d62e6293b48f9612a2e5fedf Mon Sep 17 00:00:00 2001
 From: Mathias Krause <minipli@googlemail.com>
 Date: Mon, 10 Apr 2017 17:14:27 +0200
 Subject: [PATCH] x86/vdso: Ensure vdso32_enabled gets set to valid values only
@@ -24,6 +24,7 @@ Cc: Roland McGrath <roland@redhat.com>
 Link: http://lkml.kernel.org/r/1491424561-7187-1-git-send-email-minipli@googlemail.com
 Link: http://lkml.kernel.org/r/20170410151723.518412863@linutronix.de
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/entry/vdso/vdso32-setup.c b/arch/x86/entry/vdso/vdso32-setup.c
 index 7853b53959cd..3f9d1a83891a 100644

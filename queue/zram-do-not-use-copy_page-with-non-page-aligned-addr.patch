@@ -1,4 +1,4 @@
-From d72e9a7a93e4f8e9e52491921d99e0c8aa89eb4e Mon Sep 17 00:00:00 2001
+From 243409ba79547d237057e03b1343791fd729d51a Mon Sep 17 00:00:00 2001
 From: Minchan Kim <minchan@kernel.org>
 Date: Thu, 13 Apr 2017 14:56:37 -0700
 Subject: [PATCH] zram: do not use copy_page with non-page aligned address
@@ -38,12 +38,13 @@ Cc: Sergey Senozhatsky <sergey.senozhatsky@gmail.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 03a7408e090d..0c09d4256108 100644
+index d2ef51ca9cf4..f874e2a529f4 100644
 --- a/drivers/block/zram/zram_drv.c
 +++ b/drivers/block/zram/zram_drv.c
-@@ -523,7 +523,7 @@ static int zram_decompress_page(struct zram *zram, char *mem, u32 index)
+@@ -588,7 +588,7 @@ static int zram_decompress_page(struct zram *zram, char *mem, u32 index)
  
  	cmem = zs_map_object(meta->mem_pool, handle, ZS_MM_RO);
  	if (size == PAGE_SIZE) {
@@ -52,7 +53,7 @@ index 03a7408e090d..0c09d4256108 100644
  	} else {
  		struct zcomp_strm *zstrm = zcomp_stream_get(zram->comp);
  
-@@ -717,7 +717,7 @@ compress_again:
+@@ -780,7 +780,7 @@ compress_again:
  
  	if ((clen == PAGE_SIZE) && !is_partial_io(bvec)) {
  		src = kmap_atomic(page);

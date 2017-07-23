@@ -1,4 +1,4 @@
-From 3b3e78552d3077ec70d2640e629e07e3ab416a6a Mon Sep 17 00:00:00 2001
+From 3e07975a3a54f9ce9451d4d31f1ce4639f485614 Mon Sep 17 00:00:00 2001
 From: Matjaz Hegedic <matjaz.hegedic@gmail.com>
 Date: Sun, 5 Mar 2017 19:16:44 +0100
 Subject: [PATCH] x86/reboot/quirks: Add ASUS EeeBook X205TA/W reboot quirk
@@ -12,9 +12,10 @@ fixing the problem.
 Signed-off-by: Matjaz Hegedic <matjaz.hegedic@gmail.com>
 Link: http://lkml.kernel.org/r/1488737804-20681-1-git-send-email-matjaz.hegedic@gmail.com
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/reboot.c b/arch/x86/kernel/reboot.c
-index 01c9cda3e1b7..4194d6f9bb29 100644
+index 00bd3751352d..cb9397c459ba 100644
 --- a/arch/x86/kernel/reboot.c
 +++ b/arch/x86/kernel/reboot.c
 @@ -231,6 +231,14 @@ static struct dmi_system_id __initdata reboot_dmi_table[] = {

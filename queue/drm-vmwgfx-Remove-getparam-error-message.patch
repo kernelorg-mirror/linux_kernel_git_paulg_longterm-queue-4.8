@@ -1,4 +1,4 @@
-From 53e16798b0864464c5444a204e1bb93ae246c429 Mon Sep 17 00:00:00 2001
+From 25cd7195b7784a82f64c86997449f30018694959 Mon Sep 17 00:00:00 2001
 From: Thomas Hellstrom <thellstrom@vmware.com>
 Date: Mon, 27 Mar 2017 13:06:05 +0200
 Subject: [PATCH] drm/vmwgfx: Remove getparam error message
@@ -13,6 +13,7 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Thomas Hellstrom <thellstrom@vmware.com>
 Reviewed-by: Brian Paul <brianp@vmware.com>
 Reviewed-by: Sinclair Yeh <syeh@vmware.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_ioctl.c b/drivers/gpu/drm/vmwgfx/vmwgfx_ioctl.c
 index 1802d0e7fab8..5ec24fd801cd 100644

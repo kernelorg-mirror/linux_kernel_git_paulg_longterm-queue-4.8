@@ -1,4 +1,4 @@
-From 0beb2012a1722633515c8aaa263c73449636c893 Mon Sep 17 00:00:00 2001
+From 9437be02d9e2069342b3fc5b1955828d9aed6853 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Fri, 7 Apr 2017 09:47:24 -0700
 Subject: [PATCH] libnvdimm: fix reconfig_mutex, mmap_sem, and jbd2_handle
@@ -67,6 +67,7 @@ Fixes: 62232e45f4a2 ("libnvdimm: control (ioctl) messages for nvdimm_bus and nvd
 Cc: Dave Jiang <dave.jiang@intel.com>
 Reported-by: Vishal Verma <vishal.l.verma@intel.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvdimm/bus.c b/drivers/nvdimm/bus.c
 index 23d4a1728cdf..351bac8f6503 100644

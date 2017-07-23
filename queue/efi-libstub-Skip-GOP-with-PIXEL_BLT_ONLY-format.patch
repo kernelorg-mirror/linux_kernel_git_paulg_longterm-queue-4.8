@@ -1,4 +1,4 @@
-From 540f4c0e894f7e46a66dfa424b16424cbdc12c38 Mon Sep 17 00:00:00 2001
+From 42f3d3fc3bb27010b70abc899a691c33cb12e1a1 Mon Sep 17 00:00:00 2001
 From: "Cohen, Eugene" <eugene@hp.com>
 Date: Tue, 4 Apr 2017 16:27:43 +0100
 Subject: [PATCH] efi/libstub: Skip GOP with PIXEL_BLT_ONLY format
@@ -31,6 +31,7 @@ Cc: lorenzo.pieralisi@arm.com
 Fixes: 9822504c1fa5 ("efifb: Enable the efi-framebuffer platform driver ...")
 Link: http://lkml.kernel.org/r/20170404152744.26687-2-ard.biesheuvel@linaro.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/firmware/efi/libstub/gop.c b/drivers/firmware/efi/libstub/gop.c
 index 932742e4cf23..24c461dea7af 100644

@@ -1,4 +1,4 @@
-From 42648c2270ca0c96935dfc5d0f5c4f8d2406cf75 Mon Sep 17 00:00:00 2001
+From 404f6a94e8473b35f7ee6b2d8f732e211355e53e Mon Sep 17 00:00:00 2001
 From: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Date: Thu, 26 Jan 2017 14:09:41 -0600
 Subject: [PATCH] ASoC: Intel: cht_bsw_rt5645: harden ACPI device detection
@@ -12,12 +12,13 @@ configurations
 
 Signed-off-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/intel/boards/cht_bsw_rt5645.c b/sound/soc/intel/boards/cht_bsw_rt5645.c
-index 3684bdbd8598..3461e4a88ba8 100644
+index 16c94c45ce50..5b3418af6a88 100644
 --- a/sound/soc/intel/boards/cht_bsw_rt5645.c
 +++ b/sound/soc/intel/boards/cht_bsw_rt5645.c
-@@ -407,22 +407,32 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
+@@ -358,22 +358,32 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
  	struct sst_acpi_mach *mach;
  	const char *i2c_name = NULL;
  	int dai_index = 0;

@@ -1,4 +1,4 @@
-From ef62a2d81f73d9cddef14bc3d9097a57010d551c Mon Sep 17 00:00:00 2001
+From c54b8fe7f26ee6602fb78485e9283edbd9addc99 Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Fri, 31 Mar 2017 10:37:44 +0100
 Subject: [PATCH] metag/usercopy: Drop unused macros
@@ -13,6 +13,7 @@ Signed-off-by: James Hogan <james.hogan@imgtec.com>
 Cc: Al Viro <viro@zeniv.linux.org.uk>
 Cc: linux-metag@vger.kernel.org
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/metag/lib/usercopy.c b/arch/metag/lib/usercopy.c
 index b3ebfe9c8e88..b4eb1f17069f 100644

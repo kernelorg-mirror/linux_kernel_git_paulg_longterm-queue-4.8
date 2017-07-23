@@ -1,4 +1,4 @@
-From 4d712ef1db05c3aa5c3b690a50c37ebad584c53f Mon Sep 17 00:00:00 2001
+From 7c9526b1e36c4ead68cd0caa2aac02374b490ddc Mon Sep 17 00:00:00 2001
 From: Chuck Lever <chuck.lever@oracle.com>
 Date: Tue, 29 Nov 2016 11:04:34 -0500
 Subject: [PATCH] svcauth_gss: Close connection when dropping an incoming
@@ -33,12 +33,13 @@ Change those spots in a similar fashion.
 
 Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sunrpc/auth_gss/svcauth_gss.c b/net/sunrpc/auth_gss/svcauth_gss.c
-index 45662d7f0943..886e9d381771 100644
+index a16b5a3e983c..74a1b77d3697 100644
 --- a/net/sunrpc/auth_gss/svcauth_gss.c
 +++ b/net/sunrpc/auth_gss/svcauth_gss.c
-@@ -1548,7 +1548,7 @@ complete:
+@@ -1541,7 +1541,7 @@ complete:
  	ret = SVC_COMPLETE;
  	goto out;
  drop:
@@ -48,10 +49,10 @@ index 45662d7f0943..886e9d381771 100644
  	if (rsci)
  		cache_put(&rsci->h, sn->rsc_cache);
 diff --git a/net/sunrpc/svc.c b/net/sunrpc/svc.c
-index 7c8070ec93c8..75f290bddca1 100644
+index c5b0cb4f4056..463d417ed77c 100644
 --- a/net/sunrpc/svc.c
 +++ b/net/sunrpc/svc.c
-@@ -1155,8 +1155,7 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
+@@ -1138,8 +1138,7 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
  	case SVC_DENIED:
  		goto err_bad_auth;
  	case SVC_CLOSE:
@@ -61,7 +62,7 @@ index 7c8070ec93c8..75f290bddca1 100644
  	case SVC_DROP:
  		goto dropit;
  	case SVC_COMPLETE:
-@@ -1246,7 +1245,7 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
+@@ -1229,7 +1228,7 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
  
   sendit:
  	if (svc_authorise(rqstp))
@@ -70,7 +71,7 @@ index 7c8070ec93c8..75f290bddca1 100644
  	return 1;		/* Caller can now send it */
  
   dropit:
-@@ -1254,11 +1253,16 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
+@@ -1237,11 +1236,16 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
  	dprintk("svc: svc_process dropit\n");
  	return 0;
  

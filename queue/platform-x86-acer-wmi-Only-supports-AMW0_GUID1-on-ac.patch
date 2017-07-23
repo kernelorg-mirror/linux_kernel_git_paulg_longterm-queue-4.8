@@ -1,4 +1,4 @@
-From 5241b1938a4d33eee3d3b43f23067c8e5b96db45 Mon Sep 17 00:00:00 2001
+From 4d0f18b5c772a3df19998f98faac7883e6305bb5 Mon Sep 17 00:00:00 2001
 From: "Lee, Chun-Yi" <joeyli.kernel@gmail.com>
 Date: Tue, 1 Nov 2016 12:30:58 +0800
 Subject: [PATCH] platform/x86: acer-wmi: Only supports AMW0_GUID1 on acer
@@ -26,6 +26,7 @@ compatibility.
 Tested-by: Bjørn Mork <bjorn@mork.no>
 Signed-off-by: Lee, Chun-Yi <jlee@suse.com>
 Signed-off-by: Darren Hart <dvhart@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
 index 79d64ea00bfb..a66192f692e3 100644

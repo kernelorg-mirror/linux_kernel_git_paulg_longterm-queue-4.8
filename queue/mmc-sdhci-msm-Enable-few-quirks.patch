@@ -1,4 +1,4 @@
-From a0e3142869d29688de6f77be31aa7a401a4a88f1 Mon Sep 17 00:00:00 2001
+From f06666886de915a13d1c625524692b30906d41e8 Mon Sep 17 00:00:00 2001
 From: Ritesh Harjani <riteshh@codeaurora.org>
 Date: Mon, 21 Nov 2016 12:07:18 +0530
 Subject: [PATCH] mmc: sdhci-msm: Enable few quirks
@@ -12,12 +12,13 @@ Signed-off-by: Sahitya Tummala <stummala@codeaurora.org>
 Signed-off-by: Ritesh Harjani <riteshh@codeaurora.org>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
-index aaeaf475e395..15a8b8e70ff9 100644
+index 90ed2e12d345..437e4807727d 100644
 --- a/drivers/mmc/host/sdhci-msm.c
 +++ b/drivers/mmc/host/sdhci-msm.c
-@@ -592,7 +592,9 @@ static const struct sdhci_ops sdhci_msm_ops = {
+@@ -524,7 +524,9 @@ static const struct sdhci_ops sdhci_msm_ops = {
  static const struct sdhci_pltfm_data sdhci_msm_pdata = {
  	.quirks = SDHCI_QUIRK_BROKEN_CARD_DETECTION |
  		  SDHCI_QUIRK_NO_CARD_NO_RESET |

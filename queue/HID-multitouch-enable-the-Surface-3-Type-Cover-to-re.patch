@@ -1,4 +1,4 @@
-From 8fe89ef076fa104f514da6ef61d90f5bf93488e3 Mon Sep 17 00:00:00 2001
+From e509613e011514fd2ae4206a49fac79d7ea0d11d Mon Sep 17 00:00:00 2001
 From: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Date: Fri, 25 Nov 2016 14:27:23 +0100
 Subject: [PATCH] HID: multitouch: enable the Surface 3 Type Cover to report
@@ -16,9 +16,10 @@ also remove it from the list of ushbid quirks.
 
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-index 2b89c701076f..a5dd7e63ada3 100644
+index de7bb35b6a97..8226ae04909a 100644
 --- a/drivers/hid/hid-core.c
 +++ b/drivers/hid/hid-core.c
 @@ -728,7 +728,6 @@ static void hid_scan_collection(struct hid_parser *parser, unsigned type)
@@ -38,10 +39,10 @@ index 2b89c701076f..a5dd7e63ada3 100644
  	{ HID_USB_DEVICE(USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_DIGITAL_MEDIA_600) },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_DIGITAL_MEDIA_3KV1) },
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 575aa65436d1..10d15359cbae 100644
+index f434f0b622b6..39303015f495 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -719,7 +719,6 @@
+@@ -723,7 +723,6 @@
  #define USB_DEVICE_ID_MS_TYPE_COVER_PRO_3_2  0x07e2
  #define USB_DEVICE_ID_MS_TYPE_COVER_PRO_3_JP 0x07dd
  #define USB_DEVICE_ID_MS_TYPE_COVER_PRO_4_JP 0x07e9
@@ -50,10 +51,10 @@ index 575aa65436d1..10d15359cbae 100644
  
  #define USB_VENDOR_ID_MOJO		0x8282
 diff --git a/drivers/hid/hid-microsoft.c b/drivers/hid/hid-microsoft.c
-index c6cd392e9f99..ba02667beb80 100644
+index 56c586fb8449..2ac376ecdd42 100644
 --- a/drivers/hid/hid-microsoft.c
 +++ b/drivers/hid/hid-microsoft.c
-@@ -282,8 +282,6 @@ static const struct hid_device_id ms_devices[] = {
+@@ -290,8 +290,6 @@ static const struct hid_device_id ms_devices[] = {
  		.driver_data = MS_HIDINPUT },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_TYPE_COVER_PRO_4_JP),
  		.driver_data = MS_HIDINPUT },
@@ -78,10 +79,10 @@ index fb6f1f447279..84c56e645fe8 100644
  
  	/*
 diff --git a/drivers/hid/usbhid/hid-quirks.c b/drivers/hid/usbhid/hid-quirks.c
-index e6cfd323babc..18ae71503309 100644
+index f8923e8ef354..201906ab9ae0 100644
 --- a/drivers/hid/usbhid/hid-quirks.c
 +++ b/drivers/hid/usbhid/hid-quirks.c
-@@ -102,7 +102,6 @@ static const struct hid_blacklist {
+@@ -104,7 +104,6 @@ static const struct hid_blacklist {
  	{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_TYPE_COVER_PRO_3_2, HID_QUIRK_NO_INIT_REPORTS },
  	{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_TYPE_COVER_PRO_3_JP, HID_QUIRK_NO_INIT_REPORTS },
  	{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_TYPE_COVER_PRO_4_JP, HID_QUIRK_NO_INIT_REPORTS },

@@ -1,4 +1,4 @@
-From d82c0d12c92705ef468683c9b7a8298dd61ed191 Mon Sep 17 00:00:00 2001
+From 7579f0067c82b744bc4fbff8bb19593e7e278a08 Mon Sep 17 00:00:00 2001
 From: Marcelo Henrique Cerri <marcelo.cerri@canonical.com>
 Date: Mon, 13 Mar 2017 12:14:58 -0300
 Subject: [PATCH] s390/decompressor: fix initrd corruption caused by bss clear
@@ -23,9 +23,10 @@ Reviewed-by: Vineetha HariPai <vineetha.hari.pai@canonical.com>
 Signed-off-by: Marcelo Henrique Cerri <marcelo.cerri@canonical.com>
 Signed-off-by: Heiko Carstens <heiko.carstens@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/boot/compressed/misc.c b/arch/s390/boot/compressed/misc.c
-index fa95041fa9f6..33ca29333e18 100644
+index 4da604ebf6fd..ca15613eaaa4 100644
 --- a/arch/s390/boot/compressed/misc.c
 +++ b/arch/s390/boot/compressed/misc.c
 @@ -141,31 +141,34 @@ static void check_ipl_parmblock(void *start, unsigned long size)

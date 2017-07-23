@@ -1,4 +1,4 @@
-From 33be632b8443b6ac74aa293504f430604fb9abeb Mon Sep 17 00:00:00 2001
+From c24c5c2495da5eacd5346fd508db86fdcedcb45d Mon Sep 17 00:00:00 2001
 From: Sinan Kaya <okaya@codeaurora.org>
 Date: Thu, 16 Feb 2017 17:01:45 -0500
 Subject: [PATCH] PCI: Add ACS quirk for Qualcomm QDF2400 and QDF2432
@@ -25,12 +25,13 @@ Add an ACS quirk for the QDF2400 and QDF2432 products.
 Signed-off-by: Sinan Kaya <okaya@codeaurora.org>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Alex Williamson <alex.williamson@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index a0b3cd5726dc..29b75d7057c4 100644
+index dd9262e67209..c5f882bc68ea 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -4136,6 +4136,26 @@ static int pci_quirk_intel_pch_acs(struct pci_dev *dev, u16 acs_flags)
+@@ -4150,6 +4150,26 @@ static int pci_quirk_intel_pch_acs(struct pci_dev *dev, u16 acs_flags)
  }
  
  /*
@@ -57,7 +58,7 @@ index a0b3cd5726dc..29b75d7057c4 100644
   * Sunrise Point PCH root ports implement ACS, but unfortunately as shown in
   * the datasheet (Intel 100 Series Chipset Family PCH Datasheet, Vol. 2,
   * 12.1.46, 12.1.47)[1] this chipset uses dwords for the ACS capability and
-@@ -4291,6 +4311,9 @@ static const struct pci_dev_acs_enabled {
+@@ -4305,6 +4325,9 @@ static const struct pci_dev_acs_enabled {
  	/* I219 */
  	{ PCI_VENDOR_ID_INTEL, 0x15b7, pci_quirk_mf_endpoint_acs },
  	{ PCI_VENDOR_ID_INTEL, 0x15b8, pci_quirk_mf_endpoint_acs },

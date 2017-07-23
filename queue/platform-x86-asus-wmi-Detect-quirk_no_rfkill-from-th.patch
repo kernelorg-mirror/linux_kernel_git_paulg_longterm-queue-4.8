@@ -1,4 +1,4 @@
-From 71050ae7bf83e4d71a859257d11adc5de517073e Mon Sep 17 00:00:00 2001
+From 717aff9ea9d3895907f80d69703ea515fcd6d489 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jo=C3=A3o=20Paulo=20Rechi=20Vita?= <jprvita@gmail.com>
 Date: Mon, 20 Feb 2017 14:50:22 -0500
 Subject: [PATCH] platform/x86: asus-wmi: Detect quirk_no_rfkill from the DSDT
@@ -42,9 +42,10 @@ and ASUS_WMI_DSTS_USER_BIT avoids adding DMI-based quirks for at least
 
 Signed-off-by: João Paulo Rechi Vita <jprvita@endlessm.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/asus-wmi.c b/drivers/platform/x86/asus-wmi.c
-index 43cb680adbb4..8499d3ae4257 100644
+index 8cd689a4e3b8..f081008a19e1 100644
 --- a/drivers/platform/x86/asus-wmi.c
 +++ b/drivers/platform/x86/asus-wmi.c
 @@ -159,6 +159,8 @@ MODULE_LICENSE("GPL");
@@ -87,7 +88,7 @@ index 43cb680adbb4..8499d3ae4257 100644
  	if (!asus->driver->quirks->no_rfkill) {
  		err = asus_wmi_rfkill_init(asus);
  		if (err)
-@@ -2134,10 +2153,6 @@ static int asus_wmi_add(struct platform_device *pdev)
+@@ -2131,10 +2150,6 @@ static int asus_wmi_add(struct platform_device *pdev)
  	if (err)
  		goto fail_debugfs;
  

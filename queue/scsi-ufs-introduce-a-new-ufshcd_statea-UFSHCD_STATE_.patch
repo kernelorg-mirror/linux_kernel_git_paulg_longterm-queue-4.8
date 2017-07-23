@@ -1,4 +1,4 @@
-From 141f81651037ea109188a6bafdc5c9a318bd5a46 Mon Sep 17 00:00:00 2001
+From 068fd94744384488f7b88327d817fea11ef491f7 Mon Sep 17 00:00:00 2001
 From: Zang Leigang <zangleigang@hisilicon.com>
 Date: Wed, 16 Nov 2016 11:29:37 +0800
 Subject: [PATCH] scsi: ufs: introduce a new ufshcd_statea
@@ -12,12 +12,13 @@ immediately. Use UFSHCD_STATE_ERROR here looks not literaly correct.
 Signed-off-by: Zang Leigang <zangleigang@hisilicon.com>
 Reviewed-by: Subhash Jadavani <subhashj@codeaurora.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
-index 576b29c11d7a..421488161cf3 100644
+index bf4498f7900e..52986c0dec99 100644
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -125,6 +125,7 @@ enum {
+@@ -123,6 +123,7 @@ enum {
  	UFSHCD_STATE_RESET,
  	UFSHCD_STATE_ERROR,
  	UFSHCD_STATE_OPERATIONAL,
@@ -25,7 +26,7 @@ index 576b29c11d7a..421488161cf3 100644
  };
  
  /* UFSHCD error handling flags */
-@@ -1450,6 +1451,7 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
+@@ -1436,6 +1437,7 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
  	switch (hba->ufshcd_state) {
  	case UFSHCD_STATE_OPERATIONAL:
  		break;
@@ -33,7 +34,7 @@ index 576b29c11d7a..421488161cf3 100644
  	case UFSHCD_STATE_RESET:
  		err = SCSI_MLQUEUE_HOST_BUSY;
  		goto out_unlock;
-@@ -4212,7 +4214,7 @@ static void ufshcd_check_errors(struct ufs_hba *hba)
+@@ -4193,7 +4195,7 @@ static void ufshcd_check_errors(struct ufs_hba *hba)
  			/* block commands from scsi mid-layer */
  			scsi_block_requests(hba->host);
  

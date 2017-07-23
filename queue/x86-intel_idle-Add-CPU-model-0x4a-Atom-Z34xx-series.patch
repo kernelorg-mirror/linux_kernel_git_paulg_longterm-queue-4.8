@@ -1,4 +1,4 @@
-From 5e7ec268fd48d63cfd0e3a9be6c6443f01673bd4 Mon Sep 17 00:00:00 2001
+From e999470f70fc9b45cbf80df4fc466617e1822557 Mon Sep 17 00:00:00 2001
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Date: Tue, 25 Oct 2016 17:11:39 +0300
 Subject: [PATCH] x86/intel_idle: Add CPU model 0x4a (Atom Z34xx series)
@@ -11,9 +11,10 @@ So we just reuse the definition from official BSP code.
 
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Len Brown <len.brown@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/idle/intel_idle.c b/drivers/idle/intel_idle.c
-index 4466a2f969d7..5ded9b22b015 100644
+index 67ec58f9ef99..d523b5dc7523 100644
 --- a/drivers/idle/intel_idle.c
 +++ b/drivers/idle/intel_idle.c
 @@ -724,6 +724,50 @@ static struct cpuidle_state atom_cstates[] = {

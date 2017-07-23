@@ -1,4 +1,4 @@
-From 0d414268fb8d0844030f87027e904f69d96706be Mon Sep 17 00:00:00 2001
+From 8f6a5d734bc0d925b1cfe31da8207a49cfca8298 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Wed, 30 Nov 2016 23:57:56 -0600
 Subject: [PATCH] PCI: thunder-pem: Factor out resource lookup
@@ -10,6 +10,7 @@ easily add a corresponding lookup using ACPI.  No functional change
 intended.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/host/pci-thunder-pem.c b/drivers/pci/host/pci-thunder-pem.c
 index 6abaf80ffb39..c3276eede82a 100644

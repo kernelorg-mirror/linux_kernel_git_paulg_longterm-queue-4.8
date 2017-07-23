@@ -1,4 +1,4 @@
-From a4866aa812518ed1a37d8ea0c881dc946409de94 Mon Sep 17 00:00:00 2001
+From 893630eb8c4c1c1685fb5c7084b62936955014fe Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Wed, 5 Apr 2017 09:39:08 -0700
 Subject: [PATCH] mm: Tighten x86 /dev/mem with zeroing reads
@@ -21,9 +21,10 @@ hardened usercopy won't Oops the kernel.
 Reported-by: Tommi Rantala <tommi.t.rantala@nokia.com>
 Tested-by: Tommi Rantala <tommi.t.rantala@nokia.com>
 Signed-off-by: Kees Cook <keescook@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
-index 22af912d66d2..889e7619a091 100644
+index d28a2d741f9e..8a427715f541 100644
 --- a/arch/x86/mm/init.c
 +++ b/arch/x86/mm/init.c
 @@ -643,21 +643,40 @@ void __init init_mem_mapping(void)
@@ -79,7 +80,7 @@ index 22af912d66d2..889e7619a091 100644
  
  void free_init_pages(char *what, unsigned long begin, unsigned long end)
 diff --git a/drivers/char/mem.c b/drivers/char/mem.c
-index 6d9cc2d39d22..7e4a9d1296bb 100644
+index a33163dbb913..45b17ad779ae 100644
 --- a/drivers/char/mem.c
 +++ b/drivers/char/mem.c
 @@ -60,6 +60,10 @@ static inline int valid_mmap_phys_addr_range(unsigned long pfn, size_t size)

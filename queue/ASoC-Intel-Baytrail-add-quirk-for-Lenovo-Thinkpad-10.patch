@@ -1,4 +1,4 @@
-From fd0138dc5d17c636477b371d99265c406437c583 Mon Sep 17 00:00:00 2001
+From bb6da395393c459b26b78ec0d754c37fd9934ab6 Mon Sep 17 00:00:00 2001
 From: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Date: Thu, 26 Jan 2017 14:09:35 -0600
 Subject: [PATCH] ASoC: Intel: Baytrail: add quirk for Lenovo Thinkpad 10
@@ -10,12 +10,13 @@ quirk mechanism to use the cht_bsw_rt5672 machine driver
 
 Signed-off-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/intel/atom/sst/sst_acpi.c b/sound/soc/intel/atom/sst/sst_acpi.c
-index 4c0b89ec42e0..8cc30dfbf87d 100644
+index 4d3184971227..5471151d3121 100644
 --- a/sound/soc/intel/atom/sst/sst_acpi.c
 +++ b/sound/soc/intel/atom/sst/sst_acpi.c
-@@ -400,6 +400,7 @@ static int sst_acpi_remove(struct platform_device *pdev)
+@@ -327,6 +327,7 @@ static int sst_acpi_remove(struct platform_device *pdev)
  static unsigned long cht_machine_id;
  
  #define CHT_SURFACE_MACH 1
@@ -23,7 +24,7 @@ index 4c0b89ec42e0..8cc30dfbf87d 100644
  
  static int cht_surface_quirk_cb(const struct dmi_system_id *id)
  {
-@@ -407,6 +408,23 @@ static int cht_surface_quirk_cb(const struct dmi_system_id *id)
+@@ -334,6 +335,23 @@ static int cht_surface_quirk_cb(const struct dmi_system_id *id)
  	return 1;
  }
  
@@ -47,7 +48,7 @@ index 4c0b89ec42e0..8cc30dfbf87d 100644
  
  static const struct dmi_system_id cht_table[] = {
  	{
-@@ -424,6 +442,10 @@ static struct sst_acpi_mach cht_surface_mach = {
+@@ -350,6 +368,10 @@ static struct sst_acpi_mach cht_surface_mach = {
  	"10EC5640", "cht-bsw-rt5645", "intel/fw_sst_22a8.bin", "cht-bsw", NULL,
  								&chv_platform_data };
  
@@ -58,7 +59,7 @@ index 4c0b89ec42e0..8cc30dfbf87d 100644
  static struct sst_acpi_mach *cht_quirk(void *arg)
  {
  	struct sst_acpi_mach *mach = arg;
-@@ -436,8 +458,21 @@ static struct sst_acpi_mach *cht_quirk(void *arg)
+@@ -362,8 +384,21 @@ static struct sst_acpi_mach *cht_quirk(void *arg)
  		return mach;
  }
  

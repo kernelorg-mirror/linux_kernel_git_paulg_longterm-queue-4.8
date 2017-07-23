@@ -1,4 +1,4 @@
-From 82cc4fc2e70ec5baeff8f776f2773abc8b2cc0ae Mon Sep 17 00:00:00 2001
+From 98efe142c3d85a39b31461617bd734556e70e11c Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Fri, 14 Apr 2017 17:45:45 -0400
 Subject: [PATCH] ftrace: Fix removing of second function probe
@@ -89,12 +89,13 @@ Causes:
 Cc: stable@vger.kernel.org
 Fixes: 59df055f1991 ("ftrace: trace different functions with a different tracer")
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-index b9691ee8f6c1..27bb2e61276e 100644
+index b1d7f1b5e791..95af2dc4b394 100644
 --- a/kernel/trace/ftrace.c
 +++ b/kernel/trace/ftrace.c
-@@ -3755,23 +3755,24 @@ static void __enable_ftrace_function_probe(struct ftrace_ops_hash *old_hash)
+@@ -3730,23 +3730,24 @@ static void __enable_ftrace_function_probe(struct ftrace_ops_hash *old_hash)
  	ftrace_probe_registered = 1;
  }
  
@@ -122,7 +123,7 @@ index b9691ee8f6c1..27bb2e61276e 100644
  }
  
  
-@@ -3901,6 +3902,7 @@ static void
+@@ -3876,6 +3877,7 @@ static void
  __unregister_ftrace_function_probe(char *glob, struct ftrace_probe_ops *ops,
  				  void *data, int flags)
  {
@@ -130,7 +131,7 @@ index b9691ee8f6c1..27bb2e61276e 100644
  	struct ftrace_func_entry *rec_entry;
  	struct ftrace_func_probe *entry;
  	struct ftrace_func_probe *p;
-@@ -3912,6 +3914,7 @@ __unregister_ftrace_function_probe(char *glob, struct ftrace_probe_ops *ops,
+@@ -3887,6 +3889,7 @@ __unregister_ftrace_function_probe(char *glob, struct ftrace_probe_ops *ops,
  	struct hlist_node *tmp;
  	char str[KSYM_SYMBOL_LEN];
  	int i, ret;
@@ -138,7 +139,7 @@ index b9691ee8f6c1..27bb2e61276e 100644
  
  	if (glob && (strcmp(glob, "*") == 0 || !strlen(glob)))
  		func_g.search = NULL;
-@@ -3930,6 +3933,10 @@ __unregister_ftrace_function_probe(char *glob, struct ftrace_probe_ops *ops,
+@@ -3905,6 +3908,10 @@ __unregister_ftrace_function_probe(char *glob, struct ftrace_probe_ops *ops,
  
  	mutex_lock(&trace_probe_ops.func_hash->regex_lock);
  
@@ -149,7 +150,7 @@ index b9691ee8f6c1..27bb2e61276e 100644
  	hash = alloc_and_copy_ftrace_hash(FTRACE_HASH_DEFAULT_BITS, *orig_hash);
  	if (!hash)
  		/* Hmm, should report this somehow */
-@@ -3967,12 +3974,17 @@ __unregister_ftrace_function_probe(char *glob, struct ftrace_probe_ops *ops,
+@@ -3942,12 +3949,17 @@ __unregister_ftrace_function_probe(char *glob, struct ftrace_probe_ops *ops,
  		}
  	}
  	mutex_lock(&ftrace_lock);

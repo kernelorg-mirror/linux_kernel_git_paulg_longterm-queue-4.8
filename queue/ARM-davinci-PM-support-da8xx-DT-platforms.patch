@@ -1,4 +1,4 @@
-From 82382ed72411311f4d6d524d6d6bd784473aaae8 Mon Sep 17 00:00:00 2001
+From 582186a5e38f0f91770b672b5e9c1c21a0ff4690 Mon Sep 17 00:00:00 2001
 From: Kevin Hilman <khilman@baylibre.com>
 Date: Tue, 15 Nov 2016 11:54:21 -0800
 Subject: [PATCH] ARM: davinci: PM: support da8xx DT platforms

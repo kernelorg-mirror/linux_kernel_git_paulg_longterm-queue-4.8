@@ -1,4 +1,4 @@
-From a00a7862513089f17209b732f230922f1942e0b9 Mon Sep 17 00:00:00 2001
+From 27c7cb8c604577e44f299f2069199b1253ea9c7e Mon Sep 17 00:00:00 2001
 From: "Martin K. Petersen" <martin.petersen@oracle.com>
 Date: Fri, 17 Mar 2017 08:47:14 -0400
 Subject: [PATCH] scsi: sr: Sanity check returned mode data
@@ -13,12 +13,13 @@ Cc: <stable@vger.kernel.org>
 Reported-by: Kefeng Wang <wangkefeng.wang@huawei.com>
 Tested-by: Kefeng Wang <wangkefeng.wang@huawei.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/sr.c b/drivers/scsi/sr.c
-index 0b29b9329b1c..a8f630213a1a 100644
+index ed179348de80..8ecd57ebe45f 100644
 --- a/drivers/scsi/sr.c
 +++ b/drivers/scsi/sr.c
-@@ -836,6 +836,7 @@ static void get_capabilities(struct scsi_cd *cd)
+@@ -833,6 +833,7 @@ static void get_capabilities(struct scsi_cd *cd)
  	unsigned char *buffer;
  	struct scsi_mode_data data;
  	struct scsi_sense_hdr sshdr;
@@ -26,7 +27,7 @@ index 0b29b9329b1c..a8f630213a1a 100644
  	int rc, n;
  
  	static const char *loadmech[] =
-@@ -862,10 +863,11 @@ static void get_capabilities(struct scsi_cd *cd)
+@@ -859,10 +860,11 @@ static void get_capabilities(struct scsi_cd *cd)
  	scsi_test_unit_ready(cd->device, SR_TIMEOUT, MAX_RETRIES, &sshdr);
  
  	/* ask for mode page 0x2a */

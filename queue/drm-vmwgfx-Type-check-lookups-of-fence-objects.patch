@@ -1,4 +1,4 @@
-From f7652afa8eadb416b23eb57dec6f158529942041 Mon Sep 17 00:00:00 2001
+From a544baa254f0c2984c49bacd0acb110010afc45d Mon Sep 17 00:00:00 2001
 From: Thomas Hellstrom <thellstrom@vmware.com>
 Date: Mon, 27 Mar 2017 11:09:08 +0200
 Subject: [PATCH] drm/vmwgfx: Type-check lookups of fence objects
@@ -18,7 +18,7 @@ Reviewed-by: Sinclair Yeh <syeh@vmware.com>
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
-index 6541dd8b82dc..4076063e0fdd 100644
+index 26ac8e80a478..ac07f5b5dfbf 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_fence.c
 @@ -701,6 +701,41 @@ void vmw_fence_fifo_up(struct vmw_fence_manager *fman)

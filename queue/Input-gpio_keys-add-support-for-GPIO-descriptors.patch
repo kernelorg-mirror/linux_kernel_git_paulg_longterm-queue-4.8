@@ -1,4 +1,4 @@
-From 5feeca3c1e39c01f9ef5abc94dea94021ccf94fc Mon Sep 17 00:00:00 2001
+From a4dadee754e7d0161ab02e51859a4e175ee524b8 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Wed, 19 Oct 2016 15:47:21 -0700
 Subject: [PATCH] Input: gpio_keys - add support for GPIO descriptors
@@ -18,9 +18,10 @@ Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
 Tested-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/keyboard/gpio_keys.c b/drivers/input/keyboard/gpio_keys.c
-index d75a25c187ae..0f04cb1569a0 100644
+index 29093657f2ef..9b8079ca0fb4 100644
 --- a/drivers/input/keyboard/gpio_keys.c
 +++ b/drivers/input/keyboard/gpio_keys.c
 @@ -26,6 +26,7 @@

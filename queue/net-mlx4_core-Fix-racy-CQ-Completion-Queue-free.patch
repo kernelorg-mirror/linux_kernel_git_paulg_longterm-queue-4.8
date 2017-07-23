@@ -1,4 +1,4 @@
-From 291c566a28910614ce42d0ffe82196eddd6346f4 Mon Sep 17 00:00:00 2001
+From a043165eaf19bcc3451eae420422913d13bec273 Mon Sep 17 00:00:00 2001
 From: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Date: Mon, 16 Jan 2017 18:31:37 +0200
 Subject: [PATCH] net/mlx4_core: Fix racy CQ (Completion Queue) free
@@ -43,6 +43,7 @@ Signed-off-by: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Signed-off-by: Matan Barak <matanb@mellanox.com>
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/cq.c b/drivers/net/ethernet/mellanox/mlx4/cq.c
 index a849da92f857..6b8635378f1f 100644

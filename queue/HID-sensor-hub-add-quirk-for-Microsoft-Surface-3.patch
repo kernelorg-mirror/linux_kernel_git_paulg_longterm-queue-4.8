@@ -1,4 +1,4 @@
-From da809197a919942ab6ee0d008c20a011872181b1 Mon Sep 17 00:00:00 2001
+From d7336f18e2e7a6db6008dd5655829f4b50187301 Mon Sep 17 00:00:00 2001
 From: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Date: Fri, 25 Nov 2016 11:03:43 +0100
 Subject: [PATCH] HID: sensor-hub add quirk for Microsoft Surface 3
@@ -11,12 +11,13 @@ One more device requiring a quirk :/
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Tested-by: Bastien Nocera <hadess@hadess.net>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index 60875625cbdf..0646278db7b3 100644
+index 3d5ba5b51af3..41e4b05a8c56 100644
 --- a/drivers/hid/hid-sensor-hub.c
 +++ b/drivers/hid/hid-sensor-hub.c
-@@ -795,6 +795,9 @@ static const struct hid_device_id sensor_hub_devices[] = {
+@@ -780,6 +780,9 @@ static const struct hid_device_id sensor_hub_devices[] = {
  	{ HID_DEVICE(HID_BUS_ANY, HID_GROUP_SENSOR_HUB, USB_VENDOR_ID_MICROSOFT,
  			USB_DEVICE_ID_MS_TYPE_COVER_2),
  			.driver_data = HID_SENSOR_HUB_ENUM_QUIRK},

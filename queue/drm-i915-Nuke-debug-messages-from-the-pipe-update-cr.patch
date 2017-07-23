@@ -1,4 +1,4 @@
-From edd06b8353772dca7afcd4640dafa83b521edd55 Mon Sep 17 00:00:00 2001
+From c831c62e815e56ca3e2e052d4d422f3a4d685b91 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
 Date: Tue, 7 Mar 2017 22:54:19 +0200
 Subject: [PATCH] drm/i915: Nuke debug messages from the pipe update critical
@@ -27,12 +27,13 @@ Link: http://patchwork.freedesktop.org/patch/msgid/20170307205419.19447-1-ville.
 Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 (cherry picked from commit c3f8ad57a01a31397e5a0349a226a32f35ddc19c)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_display.c b/drivers/gpu/drm/i915/intel_display.c
-index 9a8b6a13233d..b3e0cd133b49 100644
+index 9ecd8df5e68a..fcdadc43a560 100644
 --- a/drivers/gpu/drm/i915/intel_display.c
 +++ b/drivers/gpu/drm/i915/intel_display.c
-@@ -3669,10 +3669,6 @@ static void intel_update_pipe_config(struct intel_crtc *crtc,
+@@ -3290,10 +3290,6 @@ static void intel_update_pipe_config(struct intel_crtc *crtc,
  	/* drm_atomic_helper_update_legacy_modeset_state might not be called. */
  	crtc->base.mode = crtc->base.state->mode;
  
@@ -43,7 +44,7 @@ index 9a8b6a13233d..b3e0cd133b49 100644
  	/*
  	 * Update pipe size and adjust fitter if needed: the reason for this is
  	 * that in compute_mode_changes we check the native mode (not the pfit
-@@ -4796,23 +4792,17 @@ static void skylake_pfit_enable(struct intel_crtc *crtc)
+@@ -4426,23 +4422,17 @@ static void skylake_pfit_enable(struct intel_crtc *crtc)
  	struct intel_crtc_scaler_state *scaler_state =
  		&crtc->config->scaler_state;
  

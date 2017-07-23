@@ -1,4 +1,4 @@
-From 2c0b1df88b987a12d95ea1d6beaf01894f3cc725 Mon Sep 17 00:00:00 2001
+From 57466eea16281789bac783158d98f884d0e0649a Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Mon, 3 Apr 2017 17:41:40 +0100
 Subject: [PATCH] metag/usercopy: Fix src fixup in from user rapf loops
@@ -20,6 +20,7 @@ Fixes: 373cd784d0fc ("metag: Memory handling")
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
 Cc: linux-metag@vger.kernel.org
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/metag/lib/usercopy.c b/arch/metag/lib/usercopy.c
 index 4422928a1746..e09c95ba028c 100644

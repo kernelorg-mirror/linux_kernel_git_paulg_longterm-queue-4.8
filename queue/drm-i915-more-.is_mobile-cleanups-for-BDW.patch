@@ -1,4 +1,4 @@
-From 0784bc624ae9be4269f8129572ee164ca680ca7c Mon Sep 17 00:00:00 2001
+From 1a7b315d5a3edd7f6933786ebdc0826e2f30684a Mon Sep 17 00:00:00 2001
 From: Paulo Zanoni <paulo.r.zanoni@intel.com>
 Date: Tue, 3 Jan 2017 18:04:19 -0200
 Subject: [PATCH] drm/i915: more .is_mobile cleanups for BDW
@@ -17,9 +17,10 @@ Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Signed-off-by: Paulo Zanoni <paulo.r.zanoni@intel.com>
 Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1483473860-17644-2-git-send-email-paulo.r.zanoni@intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/drm/i915_pciids.h b/include/drm/i915_pciids.h
-index 6588dd1d88c5..a1dd21d6b723 100644
+index 77b6bcb60f2b..61766a420f6b 100644
 --- a/include/drm/i915_pciids.h
 +++ b/include/drm/i915_pciids.h
 @@ -226,21 +226,18 @@

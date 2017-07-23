@@ -1,4 +1,4 @@
-From 8f5f525d5b83f7d76a6baf9c4e94d4bf312ea7f6 Mon Sep 17 00:00:00 2001
+From 875dc3141f9425ec982f96e494652ef2b3b6b2f5 Mon Sep 17 00:00:00 2001
 From: Oliver O'Halloran <oohall@gmail.com>
 Date: Mon, 3 Apr 2017 13:25:12 +1000
 Subject: [PATCH] powerpc/64: Fix flush_(d|i)cache_range() called from modules
@@ -22,12 +22,13 @@ Fixes: 721aeaa9fdf3 ("powerpc: Build little endian ppc64 kernel with ABIv2")
 Cc: stable@vger.kernel.org # v3.16+
 Signed-off-by: Oliver O'Halloran <oohall@gmail.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/misc_64.S b/arch/powerpc/kernel/misc_64.S
-index ae179cb1bb3c..c119044cad0d 100644
+index 5d7e583f1588..457b8dba021e 100644
 --- a/arch/powerpc/kernel/misc_64.S
 +++ b/arch/powerpc/kernel/misc_64.S
-@@ -67,7 +67,7 @@ PPC64_CACHES:
+@@ -66,7 +66,7 @@ PPC64_CACHES:
   *   flush all bytes from start through stop-1 inclusive
   */
  
@@ -36,7 +37,7 @@ index ae179cb1bb3c..c119044cad0d 100644
  BEGIN_FTR_SECTION
  	PURGE_PREFETCHED_INS
  	blr
-@@ -120,7 +120,7 @@ EXPORT_SYMBOL(flush_icache_range)
+@@ -118,7 +118,7 @@ _ASM_NOKPROBE_SYMBOL(flush_icache_range)
   *
   *    flush all bytes from start to stop-1 inclusive
   */

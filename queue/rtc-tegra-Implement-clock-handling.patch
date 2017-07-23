@@ -1,4 +1,4 @@
-From 5c4b69afd763584d59c8d15cbfa859752004827a Mon Sep 17 00:00:00 2001
+From 1bfaa614ab08df8ec4ccd52b41aa2651769d3984 Mon Sep 17 00:00:00 2001
 From: Thierry Reding <treding@nvidia.com>
 Date: Thu, 12 Jan 2017 17:07:43 +0100
 Subject: [PATCH] rtc: tegra: Implement clock handling

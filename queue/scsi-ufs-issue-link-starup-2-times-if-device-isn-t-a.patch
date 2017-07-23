@@ -1,4 +1,4 @@
-From 7caf489b99a42a9017ef3d733912aea8794677e7 Mon Sep 17 00:00:00 2001
+From 7ac5c96222d077f3ed4a98252e3bd4fa1744a7e3 Mon Sep 17 00:00:00 2001
 From: "subhashj@codeaurora.org" <subhashj@codeaurora.org>
 Date: Wed, 23 Nov 2016 16:32:20 -0800
 Subject: [PATCH] scsi: ufs: issue link starup 2 times if device isn't active
@@ -15,12 +15,13 @@ times to make sure that device moves to active state.
 Reviewed-by: Gilad Broner <gbroner@codeaurora.org>
 Signed-off-by: Subhash Jadavani <subhashj@codeaurora.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
-index 28cbca21c4dd..16c5c50d054d 100644
+index 52986c0dec99..f3005b798796 100644
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -3185,7 +3185,16 @@ static int ufshcd_link_startup(struct ufs_hba *hba)
+@@ -3127,7 +3127,16 @@ static int ufshcd_link_startup(struct ufs_hba *hba)
  {
  	int ret;
  	int retries = DME_LINKSTARTUP_RETRIES;
@@ -37,7 +38,7 @@ index 28cbca21c4dd..16c5c50d054d 100644
  	do {
  		ufshcd_vops_link_startup_notify(hba, PRE_CHANGE);
  
-@@ -3211,6 +3220,12 @@ static int ufshcd_link_startup(struct ufs_hba *hba)
+@@ -3153,6 +3162,12 @@ static int ufshcd_link_startup(struct ufs_hba *hba)
  		/* failed to get the link up... retire */
  		goto out;
  
@@ -50,7 +51,7 @@ index 28cbca21c4dd..16c5c50d054d 100644
  	if (hba->quirks & UFSHCD_QUIRK_BROKEN_LCC) {
  		ret = ufshcd_disable_device_tx_lcc(hba);
  		if (ret)
-@@ -6744,10 +6759,12 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -6626,10 +6641,12 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  	pm_runtime_get_sync(dev);
  
  	/*

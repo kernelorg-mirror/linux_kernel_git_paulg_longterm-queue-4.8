@@ -1,4 +1,4 @@
-From 1fa839b4986d648b907d117275869a0e46c324b9 Mon Sep 17 00:00:00 2001
+From eae4f373b3685e8f7be5b4d5b5d5a355e4c2c20b Mon Sep 17 00:00:00 2001
 From: Germano Percossi <germano.percossi@citrix.com>
 Date: Fri, 7 Apr 2017 12:29:38 +0100
 Subject: [PATCH] CIFS: store results of cifs_reopen_file to avoid infinite
@@ -27,12 +27,13 @@ Signed-off-by: Germano Percossi <germano.percossi@citrix.com>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
 Signed-off-by: Steve French <smfrench@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/file.c b/fs/cifs/file.c
-index aa3debbba826..21d404535739 100644
+index 605438afe7ef..3243348d1643 100644
 --- a/fs/cifs/file.c
 +++ b/fs/cifs/file.c
-@@ -2597,7 +2597,7 @@ cifs_write_from_iter(loff_t offset, size_t len, struct iov_iter *from,
+@@ -2553,7 +2553,7 @@ cifs_write_from_iter(loff_t offset, size_t len, struct iov_iter *from,
  		wdata->credits = credits;
  
  		if (!wdata->cfile->invalidHandle ||
@@ -41,7 +42,7 @@ index aa3debbba826..21d404535739 100644
  			rc = server->ops->async_writev(wdata,
  					cifs_uncached_writedata_release);
  		if (rc) {
-@@ -3022,7 +3022,7 @@ cifs_send_async_read(loff_t offset, size_t len, struct cifsFileInfo *open_file,
+@@ -2955,7 +2955,7 @@ cifs_send_async_read(loff_t offset, size_t len, struct cifsFileInfo *open_file,
  		rdata->credits = credits;
  
  		if (!rdata->cfile->invalidHandle ||
@@ -50,7 +51,7 @@ index aa3debbba826..21d404535739 100644
  			rc = server->ops->async_readv(rdata);
  error:
  		if (rc) {
-@@ -3617,7 +3617,7 @@ static int cifs_readpages(struct file *file, struct address_space *mapping,
+@@ -3530,7 +3530,7 @@ static int cifs_readpages(struct file *file, struct address_space *mapping,
  		}
  
  		if (!rdata->cfile->invalidHandle ||

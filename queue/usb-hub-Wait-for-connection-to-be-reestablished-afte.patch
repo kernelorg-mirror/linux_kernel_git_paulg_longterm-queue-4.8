@@ -1,4 +1,4 @@
-From 22547c4cc4fe20698a6a85a55b8788859134b8e4 Mon Sep 17 00:00:00 2001
+From 48dfe27047b8d1674d46317fbdf92fa46ed5129e Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Thu, 1 Dec 2016 13:49:59 -0800
 Subject: [PATCH] usb: hub: Wait for connection to be reestablished after port
@@ -36,12 +36,13 @@ Cc: Douglas Anderson <dianders@chromium.org>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 71bf1c7635de..143454ea385b 100644
+index ae54ee189cd4..fc412c650334 100644
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
-@@ -2681,8 +2681,15 @@ static int hub_port_wait_reset(struct usb_hub *hub, int port1,
+@@ -2652,8 +2652,15 @@ static int hub_port_wait_reset(struct usb_hub *hub, int port1,
  		if (ret < 0)
  			return ret;
  

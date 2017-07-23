@@ -1,4 +1,4 @@
-From 858b2c1bf820ebfba89c5e2867ab882bdb5b2f5a Mon Sep 17 00:00:00 2001
+From ff16ff451e078f6d494705f9e5e5d96ce3be04cc Mon Sep 17 00:00:00 2001
 From: Daniel Vetter <daniel.vetter@ffwll.ch>
 Date: Wed, 25 Jan 2017 07:26:51 +0100
 Subject: [PATCH] drm/mga: remove device_is_agp callback
@@ -11,9 +11,10 @@ callback.
 Acked-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Daniel Vetter <daniel.vetter@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/20170125062657.19270-10-daniel.vetter@ffwll.ch
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/mga/mga_dma.c b/drivers/gpu/drm/mga/mga_dma.c
-index a1d8dd15b131..1ffdafea27e4 100644
+index 1f2f9ca25901..4556e2b13ac5 100644
 --- a/drivers/gpu/drm/mga/mga_dma.c
 +++ b/drivers/gpu/drm/mga/mga_dma.c
 @@ -392,6 +392,24 @@ int mga_driver_load(struct drm_device *dev, unsigned long flags)
@@ -51,7 +52,7 @@ index a1d8dd15b131..1ffdafea27e4 100644
  	drm_mga_private_t *const dev_priv =
  	    (drm_mga_private_t *) dev->dev_private;
 diff --git a/drivers/gpu/drm/mga/mga_drv.c b/drivers/gpu/drm/mga/mga_drv.c
-index 25b2a1a424e6..63ba0699d107 100644
+index 5e2f131a6a72..becbbec87a74 100644
 --- a/drivers/gpu/drm/mga/mga_drv.c
 +++ b/drivers/gpu/drm/mga/mga_drv.c
 @@ -37,8 +37,6 @@

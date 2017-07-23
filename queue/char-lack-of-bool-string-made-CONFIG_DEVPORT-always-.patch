@@ -1,4 +1,4 @@
-From f2cfa58b136e4b06a9b9db7af5ef62fbb5992f62 Mon Sep 17 00:00:00 2001
+From d6ed10f472fc84a797e5ee9d9acc3d2e4f14bf08 Mon Sep 17 00:00:00 2001
 From: Max Bires <jbires@google.com>
 Date: Tue, 3 Jan 2017 08:18:07 -0800
 Subject: [PATCH] char: lack of bool string made CONFIG_DEVPORT always on
@@ -14,9 +14,10 @@ used. Adding a message here in order to make this user visible.
 Signed-off-by: Max Bires <jbires@google.com>
 Acked-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/Kconfig b/drivers/char/Kconfig
-index fde005ef9d36..4ee2a10207d0 100644
+index dcc09739a54e..8453a49471d7 100644
 --- a/drivers/char/Kconfig
 +++ b/drivers/char/Kconfig
 @@ -571,9 +571,12 @@ config TELCLOCK

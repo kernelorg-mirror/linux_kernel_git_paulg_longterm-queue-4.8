@@ -1,4 +1,4 @@
-From 86e3e83b443669dd2bcc5c8a83b23e3aa0694c0d Mon Sep 17 00:00:00 2001
+From 24def1a8de6f68c1fcff222032bee38983a79caf Mon Sep 17 00:00:00 2001
 From: Sami Tolvanen <samitolvanen@google.com>
 Date: Fri, 31 Mar 2017 12:32:45 -0700
 Subject: [PATCH] dm verity fec: fix bufio leaks
@@ -11,6 +11,7 @@ Fixes: a739ff3f543a ("dm verity: add support for forward error correction")
 Cc: stable@vger.kernel.org # v4.5+
 Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-verity-fec.c b/drivers/md/dm-verity-fec.c
 index c3cc04d89524..78f36012eaca 100644

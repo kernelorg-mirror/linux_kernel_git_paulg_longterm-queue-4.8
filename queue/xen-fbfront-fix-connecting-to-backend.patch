@@ -1,4 +1,4 @@
-From 7767b78837e24e96dc973c9ab02a6690e8763337 Mon Sep 17 00:00:00 2001
+From ccb30ac73653ba2d65f460a353746b2e5c569d3b Mon Sep 17 00:00:00 2001
 From: Juergen Gross <jgross@suse.com>
 Date: Fri, 7 Apr 2017 17:28:23 +0200
 Subject: [PATCH] xen, fbfront: fix connecting to backend

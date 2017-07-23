@@ -1,4 +1,4 @@
-From 62277de758b155dc04b78f195a1cb5208c37b2df Mon Sep 17 00:00:00 2001
+From f777d9ed11885f59e0004f5ca4f32eaa7e7edd59 Mon Sep 17 00:00:00 2001
 From: Wei Yongjun <yongjun_wei@trendmicro.com.cn>
 Date: Fri, 17 Jun 2016 17:33:59 +0000
 Subject: [PATCH] ring-buffer: Fix return value check in test_ringbuffer()
@@ -15,12 +15,13 @@ Cc: stable@vger.kernel.org
 Fixes: 6c43e554a ("ring-buffer: Add ring buffer startup selftest")
 Signed-off-by: Wei Yongjun <yongjun_wei@trendmicro.com.cn>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index 96fc3c043ad6..54e7a90db848 100644
+index 9c143739b8d7..f30847af7310 100644
 --- a/kernel/trace/ring_buffer.c
 +++ b/kernel/trace/ring_buffer.c
-@@ -4826,9 +4826,9 @@ static __init int test_ringbuffer(void)
+@@ -4870,9 +4870,9 @@ static __init int test_ringbuffer(void)
  		rb_data[cpu].cnt = cpu;
  		rb_threads[cpu] = kthread_create(rb_test, &rb_data[cpu],
  						 "rbtester/%d", cpu);
@@ -32,7 +33,7 @@ index 96fc3c043ad6..54e7a90db848 100644
  			goto out_free;
  		}
  
-@@ -4838,9 +4838,9 @@ static __init int test_ringbuffer(void)
+@@ -4882,9 +4882,9 @@ static __init int test_ringbuffer(void)
  
  	/* Now create the rb hammer! */
  	rb_hammer = kthread_run(rb_hammer_test, NULL, "rbhammer");

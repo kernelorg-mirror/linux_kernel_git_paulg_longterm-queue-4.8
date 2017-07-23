@@ -1,4 +1,4 @@
-From 055d801133a565546d458eaf7e8cd8241fd6b3c8 Mon Sep 17 00:00:00 2001
+From 64ad90044ebd280f627aaec24801e8b7de48003f Mon Sep 17 00:00:00 2001
 From: Cameron Gutman <aicommander@gmail.com>
 Date: Mon, 10 Apr 2017 20:44:25 -0700
 Subject: [PATCH] Input: xpad - add support for Razer Wildcat gamepad

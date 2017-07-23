@@ -1,4 +1,4 @@
-From c6a6db439868c7ba5cc90d4c461d9697ec731fa1 Mon Sep 17 00:00:00 2001
+From e771f45d83d1b0bd6d534730395dcddb1426b044 Mon Sep 17 00:00:00 2001
 From: "subhashj@codeaurora.org" <subhashj@codeaurora.org>
 Date: Wed, 23 Nov 2016 16:32:08 -0800
 Subject: [PATCH] scsi: ufs: ensure that host pa_tactivate is higher than
@@ -13,6 +13,7 @@ This change allows this by using quirk.
 Reviewed-by: Venkat Gopalakrishnan <venkatg@codeaurora.org>
 Signed-off-by: Subhash Jadavani <subhashj@codeaurora.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ufs/ufs_quirks.h b/drivers/scsi/ufs/ufs_quirks.h
 index 22f881e9253a..f7983058f3f7 100644
@@ -42,10 +43,10 @@ index 22f881e9253a..f7983058f3f7 100644
  		UFS_DEVICE_QUIRK_DELAY_BEFORE_LPM),
  	UFS_FIX(UFS_VENDOR_TOSHIBA, "THGLF2G9C8KBADG",
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
-index 393f6d55df5a..28cbca21c4dd 100644
+index c491682bc50a..b2440abf4a23 100644
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -5089,6 +5089,76 @@ out:
+@@ -4976,6 +4976,76 @@ out:
  	return ret;
  }
  
@@ -122,7 +123,7 @@ index 393f6d55df5a..28cbca21c4dd 100644
  static void ufshcd_tune_unipro_params(struct ufs_hba *hba)
  {
  	if (ufshcd_is_unipro_pa_params_tuning_req(hba)) {
-@@ -5099,6 +5169,9 @@ static void ufshcd_tune_unipro_params(struct ufs_hba *hba)
+@@ -4986,6 +5056,9 @@ static void ufshcd_tune_unipro_params(struct ufs_hba *hba)
  	if (hba->dev_quirks & UFS_DEVICE_QUIRK_PA_TACTIVATE)
  		/* set 1ms timeout for PA_TACTIVATE */
  		ufshcd_dme_set(hba, UIC_ARG_MIB(PA_TACTIVATE), 10);

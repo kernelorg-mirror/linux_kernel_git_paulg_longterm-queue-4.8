@@ -1,4 +1,4 @@
-From 680a0873e193bae666439f4b5e32c758e68f114c Mon Sep 17 00:00:00 2001
+From c2b77e459a257940883f3b01f5ac127811cc5784 Mon Sep 17 00:00:00 2001
 From: Andy Gross <andy.gross@linaro.org>
 Date: Wed, 1 Feb 2017 11:28:27 -0600
 Subject: [PATCH] arm: kernel: Add SMC structure parameter
@@ -16,6 +16,7 @@ This patch and partial implementation was suggested by Will Deacon.
 Signed-off-by: Andy Gross <andy.gross@linaro.org>
 Reviewed-by: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kernel/armksyms.c b/arch/arm/kernel/armksyms.c
 index 7e45f69a0ddc..8e8d20cdbce7 100644
@@ -73,10 +74,10 @@ index 78f368039c79..e9c4dc9e0ada 100644
 +EXPORT_SYMBOL(__arm_smccc_smc);
 +EXPORT_SYMBOL(__arm_smccc_hvc);
 diff --git a/arch/arm64/kernel/asm-offsets.c b/arch/arm64/kernel/asm-offsets.c
-index bc049afc73a7..b3bb7ef97bc8 100644
+index 05070b72fc28..ad0e126317ae 100644
 --- a/arch/arm64/kernel/asm-offsets.c
 +++ b/arch/arm64/kernel/asm-offsets.c
-@@ -143,8 +143,11 @@ int main(void)
+@@ -139,8 +139,11 @@ int main(void)
    DEFINE(SLEEP_STACK_DATA_SYSTEM_REGS,	offsetof(struct sleep_stack_data, system_regs));
    DEFINE(SLEEP_STACK_DATA_CALLEE_REGS,	offsetof(struct sleep_stack_data, callee_saved_regs));
  #endif

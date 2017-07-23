@@ -1,4 +1,4 @@
-From 48fe9e9488743eec9b7c1addd3c93f12f2123d54 Mon Sep 17 00:00:00 2001
+From de2972c78441162fc9ebc69b4cb44465cf3aafaa Mon Sep 17 00:00:00 2001
 From: Paul Mackerras <paulus@ozlabs.org>
 Date: Tue, 4 Apr 2017 14:56:05 +1000
 Subject: [PATCH] powerpc: Don't try to fix up misaligned load-with-reservation
@@ -27,9 +27,10 @@ in a SIGBUS being delivered to the process.
 Cc: stable@vger.kernel.org
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/align.c b/arch/powerpc/kernel/align.c
-index cbc7c42cdb74..ec7a8b099dd9 100644
+index 033f3385fa49..b2da7c8baed7 100644
 --- a/arch/powerpc/kernel/align.c
 +++ b/arch/powerpc/kernel/align.c
 @@ -807,14 +807,25 @@ int fix_alignment(struct pt_regs *regs)

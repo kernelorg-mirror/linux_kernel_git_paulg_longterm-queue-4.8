@@ -1,4 +1,4 @@
-From 0d00dc39ab0d864a11dd74191ea78e31f8d61d4b Mon Sep 17 00:00:00 2001
+From b624cfa4ed4c54b10f54d9cee26a06b467ef0108 Mon Sep 17 00:00:00 2001
 From: Carlos Santa <carlos.santa@intel.com>
 Date: Wed, 17 Aug 2016 12:30:37 -0700
 Subject: [PATCH] drm/i915: Remove .is_mobile field from platform struct
@@ -13,6 +13,7 @@ as it is still needed for ilk-ivb.
 Signed-off-by: Carlos Santa <carlos.santa@intel.com>
 Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/early-quirks.c b/arch/x86/kernel/early-quirks.c
 index 8b8852bc2f4a..f306698a4cb4 100644

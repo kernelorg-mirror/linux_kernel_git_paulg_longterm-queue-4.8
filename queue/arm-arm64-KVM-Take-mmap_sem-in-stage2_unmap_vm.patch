@@ -1,4 +1,4 @@
-From 90f6e150e44a0dc3883110eeb3ab35d1be42b6bb Mon Sep 17 00:00:00 2001
+From 9af4e00b14a655c8693bd436b44aef4c02caeed5 Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Thu, 16 Mar 2017 18:20:49 +0000
 Subject: [PATCH] arm/arm64: KVM: Take mmap_sem in stage2_unmap_vm
@@ -14,12 +14,13 @@ Cc: stable@vger.kernel.org # v3.19+
 Reviewed-by: Christoffer Dall <cdall@linaro.org>
 Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kvm/mmu.c b/arch/arm/kvm/mmu.c
-index 962616fd4ddd..f2e2e0c6d6fd 100644
+index e9a5c0e0c115..7bc33138c746 100644
 --- a/arch/arm/kvm/mmu.c
 +++ b/arch/arm/kvm/mmu.c
-@@ -803,6 +803,7 @@ void stage2_unmap_vm(struct kvm *kvm)
+@@ -804,6 +804,7 @@ void stage2_unmap_vm(struct kvm *kvm)
  	int idx;
  
  	idx = srcu_read_lock(&kvm->srcu);
@@ -27,7 +28,7 @@ index 962616fd4ddd..f2e2e0c6d6fd 100644
  	spin_lock(&kvm->mmu_lock);
  
  	slots = kvm_memslots(kvm);
-@@ -810,6 +811,7 @@ void stage2_unmap_vm(struct kvm *kvm)
+@@ -811,6 +812,7 @@ void stage2_unmap_vm(struct kvm *kvm)
  		stage2_unmap_memslot(kvm, memslot);
  
  	spin_unlock(&kvm->mmu_lock);

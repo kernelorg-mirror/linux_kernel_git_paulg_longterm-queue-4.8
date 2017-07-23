@@ -1,4 +1,4 @@
-From 72f2ff0deb870145a5a2d24cd75b4f9936159a62 Mon Sep 17 00:00:00 2001
+From de7805f34d749b4338ff67f96f37da16b7d116c3 Mon Sep 17 00:00:00 2001
 From: Dongdong Liu <liudongdong3@huawei.com>
 Date: Fri, 3 Feb 2017 15:02:07 -0600
 Subject: [PATCH] PCI: Disable MSI for HiSilicon Hip06/Hip07 Root Ports
@@ -16,12 +16,13 @@ Signed-off-by: Dongdong Liu <liudongdong3@huawei.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Gabriele Paoloni <gabriele.paoloni@huawei.com>
 Reviewed-by: Zhou Wang <wangzhou1@hisilicon.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 1800befa8b8b..c49ac99bda4b 100644
+index 7b267ab79cdb..825d62a897f4 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -1634,6 +1634,7 @@ static void quirk_pcie_mch(struct pci_dev *pdev)
+@@ -1623,6 +1623,7 @@ static void quirk_pcie_mch(struct pci_dev *pdev)
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,	PCI_DEVICE_ID_INTEL_E7520_MCH,	quirk_pcie_mch);
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,	PCI_DEVICE_ID_INTEL_E7320_MCH,	quirk_pcie_mch);
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,	PCI_DEVICE_ID_INTEL_E7525_MCH,	quirk_pcie_mch);
@@ -30,10 +31,10 @@ index 1800befa8b8b..c49ac99bda4b 100644
  
  /*
 diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
-index 73dda0edcb97..a4f77feecbb0 100644
+index f020ab4079d3..3e5dbbe75f70 100644
 --- a/include/linux/pci_ids.h
 +++ b/include/linux/pci_ids.h
-@@ -2516,6 +2516,8 @@
+@@ -2513,6 +2513,8 @@
  #define PCI_DEVICE_ID_KORENIX_JETCARDF2	0x1700
  #define PCI_DEVICE_ID_KORENIX_JETCARDF3	0x17ff
  

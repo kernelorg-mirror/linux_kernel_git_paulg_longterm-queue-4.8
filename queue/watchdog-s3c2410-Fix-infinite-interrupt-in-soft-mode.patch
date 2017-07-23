@@ -1,4 +1,4 @@
-From 0b445549ea6f91ffea78a976fe89b932db6e077a Mon Sep 17 00:00:00 2001
+From eab2b03e5e4cc9419134fa54c484d76be4c4d4f1 Mon Sep 17 00:00:00 2001
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Date: Fri, 24 Feb 2017 17:11:16 +0200
 Subject: [PATCH] watchdog: s3c2410: Fix infinite interrupt in soft mode
@@ -22,6 +22,7 @@ watchdog quirk and flavor are needed.
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/devicetree/bindings/watchdog/samsung-wdt.txt b/Documentation/devicetree/bindings/watchdog/samsung-wdt.txt
 index 8f3d96af81d7..1f6e101e299a 100644
@@ -44,7 +45,7 @@ index 8f3d96af81d7..1f6e101e299a 100644
  - reg : base physical address of the controller and length of memory mapped
  	region.
 diff --git a/drivers/watchdog/s3c2410_wdt.c b/drivers/watchdog/s3c2410_wdt.c
-index b305b8717d9f..558789b8805f 100644
+index 59e95762a6de..c5a567a73f59 100644
 --- a/drivers/watchdog/s3c2410_wdt.c
 +++ b/drivers/watchdog/s3c2410_wdt.c
 @@ -46,6 +46,7 @@

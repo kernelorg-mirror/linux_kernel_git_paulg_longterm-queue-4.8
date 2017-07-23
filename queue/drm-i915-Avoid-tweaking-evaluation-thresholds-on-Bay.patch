@@ -1,4 +1,4 @@
-From 34dc8993eef63681b062871413a9484008a2a78f Mon Sep 17 00:00:00 2001
+From 01acf8fd6129cf5f15c7bf9159f1ebb71c4dd800 Mon Sep 17 00:00:00 2001
 From: Mika Kuoppala <mika.kuoppala@linux.intel.com>
 Date: Wed, 15 Feb 2017 15:52:59 +0200
 Subject: [PATCH] drm/i915: Avoid tweaking evaluation thresholds on Baytrail v3
@@ -63,12 +63,13 @@ Signed-off-by: Mika Kuoppala <mika.kuoppala@intel.com>
 Link: http://patchwork.freedesktop.org/patch/msgid/1487166779-26945-1-git-send-email-mika.kuoppala@intel.com
 (cherry picked from commit 6067a27d1f0184596d51decbac1c1fdc4acb012f)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_pm.c b/drivers/gpu/drm/i915/intel_pm.c
-index 249623d45be0..65cd4c56c9dd 100644
+index 076cfa546ac3..b168076fe0ee 100644
 --- a/drivers/gpu/drm/i915/intel_pm.c
 +++ b/drivers/gpu/drm/i915/intel_pm.c
-@@ -4891,6 +4891,12 @@ static void gen6_set_rps_thresholds(struct drm_i915_private *dev_priv, u8 val)
+@@ -4924,6 +4924,12 @@ static void gen6_set_rps_thresholds(struct drm_i915_private *dev_priv, u8 val)
  		break;
  	}
  
@@ -81,7 +82,7 @@ index 249623d45be0..65cd4c56c9dd 100644
  	I915_WRITE(GEN6_RP_UP_EI,
  		   GT_INTERVAL_FROM_US(dev_priv, ei_up));
  	I915_WRITE(GEN6_RP_UP_THRESHOLD,
-@@ -4911,6 +4917,7 @@ static void gen6_set_rps_thresholds(struct drm_i915_private *dev_priv, u8 val)
+@@ -4944,6 +4950,7 @@ static void gen6_set_rps_thresholds(struct drm_i915_private *dev_priv, u8 val)
  		   GEN6_RP_UP_BUSY_AVG |
  		   GEN6_RP_DOWN_IDLE_AVG);
  

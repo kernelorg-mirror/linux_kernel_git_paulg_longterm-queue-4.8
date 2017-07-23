@@ -1,4 +1,4 @@
-From 8413299cb3933dade6186bbee8363f190032107e Mon Sep 17 00:00:00 2001
+From f61febe4a20b3ba45f7cb69ed3b92f5cfdb7c2f6 Mon Sep 17 00:00:00 2001
 From: Patrice Chotard <patrice.chotard@st.com>
 Date: Fri, 27 Jan 2017 15:45:11 +0100
 Subject: [PATCH] ARM: dts: STiH407-family: set snps,dis_u3_susphy_quirk
@@ -17,12 +17,13 @@ After analysis, xhci try to set link in U3 and returns an error.
 Using snps,dis_u3_susphy_quirk fix this issue.
 
 Signed-off-by: Patrice Chotard <patrice.chotard@st.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/stih407-family.dtsi b/arch/arm/boot/dts/stih407-family.dtsi
-index c8b2944e304a..ace97e8576db 100644
+index 8b063ab10c19..1e1676bf06c0 100644
 --- a/arch/arm/boot/dts/stih407-family.dtsi
 +++ b/arch/arm/boot/dts/stih407-family.dtsi
-@@ -680,6 +680,7 @@
+@@ -661,6 +661,7 @@
  				phy-names	= "usb2-phy", "usb3-phy";
  				phys		= <&usb2_picophy0>,
  						  <&phy_port2 PHY_TYPE_USB3>;

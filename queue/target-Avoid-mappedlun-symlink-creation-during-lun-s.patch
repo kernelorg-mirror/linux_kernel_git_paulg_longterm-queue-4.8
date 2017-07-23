@@ -1,4 +1,4 @@
-From 49cb77e297dc611a1b795cfeb79452b3002bd331 Mon Sep 17 00:00:00 2001
+From 33eb496b7b4aecb63311e10103d96f709f66803b Mon Sep 17 00:00:00 2001
 From: Nicholas Bellinger <nab@linux-iscsi.org>
 Date: Mon, 27 Mar 2017 16:12:43 -0700
 Subject: [PATCH] target: Avoid mappedlun symlink creation during lun shutdown
@@ -36,9 +36,10 @@ Cc: James Shen <jcs@datera.io>
 Tested-by: James Shen <jcs@datera.io>
 Cc: stable@vger.kernel.org # 3.10+
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/target_core_fabric_configfs.c b/drivers/target/target_core_fabric_configfs.c
-index d8a16ca6baa5..d1e6cab8e3d3 100644
+index 31a096aa16ab..6e456de5e564 100644
 --- a/drivers/target/target_core_fabric_configfs.c
 +++ b/drivers/target/target_core_fabric_configfs.c
 @@ -92,6 +92,11 @@ static int target_fabric_mappedlun_link(
@@ -54,10 +55,10 @@ index d8a16ca6baa5..d1e6cab8e3d3 100644
  
  	nacl_ci = &lun_acl_ci->ci_parent->ci_group->cg_item;
 diff --git a/drivers/target/target_core_tpg.c b/drivers/target/target_core_tpg.c
-index 6fb191914f45..dfaef4d3b2d2 100644
+index 2744251178ad..1949f50725a5 100644
 --- a/drivers/target/target_core_tpg.c
 +++ b/drivers/target/target_core_tpg.c
-@@ -642,6 +642,8 @@ void core_tpg_remove_lun(
+@@ -640,6 +640,8 @@ void core_tpg_remove_lun(
  	 */
  	struct se_device *dev = rcu_dereference_raw(lun->lun_se_dev);
  
@@ -66,7 +67,7 @@ index 6fb191914f45..dfaef4d3b2d2 100644
  	core_clear_lun_from_tpg(lun, tpg);
  	/*
  	 * Wait for any active I/O references to percpu se_lun->lun_ref to
-@@ -663,6 +665,8 @@ void core_tpg_remove_lun(
+@@ -661,6 +663,8 @@ void core_tpg_remove_lun(
  	}
  	if (!(dev->se_hba->hba_flags & HBA_FLAGS_INTERNAL_USE))
  		hlist_del_rcu(&lun->link);
@@ -76,7 +77,7 @@ index 6fb191914f45..dfaef4d3b2d2 100644
  
  	percpu_ref_exit(&lun->lun_ref);
 diff --git a/include/target/target_core_base.h b/include/target/target_core_base.h
-index 4b784b6e21c0..2e282461cfa5 100644
+index 6233e8fd95b5..0383c601e17c 100644
 --- a/include/target/target_core_base.h
 +++ b/include/target/target_core_base.h
 @@ -705,6 +705,7 @@ struct se_lun {

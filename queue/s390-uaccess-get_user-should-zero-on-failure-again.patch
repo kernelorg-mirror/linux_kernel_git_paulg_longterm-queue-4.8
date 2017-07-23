@@ -1,4 +1,4 @@
-From d09c5373e8e4eaaa09233552cbf75dc4c4f21203 Mon Sep 17 00:00:00 2001
+From 19063e337f7cadfa3ef9a6d5784416c770e0d90e Mon Sep 17 00:00:00 2001
 From: Heiko Carstens <heiko.carstens@de.ibm.com>
 Date: Mon, 27 Mar 2017 09:48:04 +0200
 Subject: [PATCH] s390/uaccess: get_user() should zero on failure (again)
@@ -24,12 +24,13 @@ Cc: stable@vger.kernel.org
 Cc: Al Viro <viro@zeniv.linux.org.uk>
 Signed-off-by: Heiko Carstens <heiko.carstens@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/include/asm/uaccess.h b/arch/s390/include/asm/uaccess.h
-index 136932ff4250..3ea1554d04b3 100644
+index 52d7c8709279..a7ef70220126 100644
 --- a/arch/s390/include/asm/uaccess.h
 +++ b/arch/s390/include/asm/uaccess.h
-@@ -147,7 +147,7 @@ unsigned long __must_check __copy_to_user(void __user *to, const void *from,
+@@ -144,7 +144,7 @@ unsigned long __must_check __copy_to_user(void __user *to, const void *from,
  		"	jg	2b\n"				\
  		".popsection\n"					\
  		EX_TABLE(0b,3b) EX_TABLE(1b,3b)			\

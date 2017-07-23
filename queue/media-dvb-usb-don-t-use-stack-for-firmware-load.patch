@@ -1,7 +1,7 @@
-From bdf8118faf7881b51036410fa6e52260ee172816 Mon Sep 17 00:00:00 2001
+From a13fb5ee317973071d6ca5f8971d82a58d0d8f1d Mon Sep 17 00:00:00 2001
 From: Mauro Carvalho Chehab <mchehab@s-opensource.com>
 Date: Tue, 24 Jan 2017 08:13:11 -0200
-Subject: [PATCH] dvb-usb: don't use stack for firmware load
+Subject: [PATCH] [media] dvb-usb: don't use stack for firmware load
 
 commit 43fab9793c1f44e665b4f98035a14942edf03ddc upstream.
 
@@ -74,6 +74,7 @@ So, allocate the structure dynamically.
 
 Cc: stable@vger.kernel.org # Kernel 4.9+
 Signed-off-by: Mauro Carvalho Chehab <mchehab@s-opensource.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/dvb-usb/dvb-usb-firmware.c b/drivers/media/usb/dvb-usb/dvb-usb-firmware.c
 index dd048a7c461c..53a11a064fc5 100644

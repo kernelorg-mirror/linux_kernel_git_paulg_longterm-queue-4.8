@@ -1,4 +1,4 @@
-From e2474541032db65d02bf88b6a8c2f954654b443f Mon Sep 17 00:00:00 2001
+From 12bc93ab89d8ad575da4e01e1cab2708c9e08076 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Noralf=20Tr=C3=B8nnes?= <noralf@tronnes.org>
 Date: Mon, 3 Oct 2016 22:06:08 +0200
 Subject: [PATCH] i2c: bcm2835: Fix hang for writing messages larger than 16
@@ -30,6 +30,7 @@ Signed-off-by: Noralf Trønnes <noralf@tronnes.org>
 Reviewed-by: Eric Anholt <eric@anholt.net>
 Reviewed-by: Martin Sperl <kernel@martin.sperl.org>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-bcm2835.c b/drivers/i2c/busses/i2c-bcm2835.c
 index d4f3239b5686..f283b714aa79 100644

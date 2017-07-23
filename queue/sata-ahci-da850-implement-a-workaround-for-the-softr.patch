@@ -1,4 +1,4 @@
-From f4d435f3265661d04e5290a0a0450e3a38898128 Mon Sep 17 00:00:00 2001
+From 2c90fc66105f3a3c1631e7c79c463c2a3fe98858 Mon Sep 17 00:00:00 2001
 From: Bartosz Golaszewski <bgolaszewski@baylibre.com>
 Date: Mon, 30 Jan 2017 11:02:05 +0100
 Subject: [PATCH] sata: ahci-da850: implement a workaround for the softreset
@@ -16,9 +16,10 @@ with pmp - if the operation fails with -EBUSY, retry without pmp.
 Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
 Acked-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sekhar Nori <nsekhar@ti.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/ata/ahci_da850.c b/drivers/ata/ahci_da850.c
-index 72126a0415fb..84c7805c0247 100644
+index 267a3d3e79f4..52f2674d5e89 100644
 --- a/drivers/ata/ahci_da850.c
 +++ b/drivers/ata/ahci_da850.c
 @@ -54,11 +54,42 @@ static void da850_sata_init(struct device *dev, void __iomem *pwrdn_reg,

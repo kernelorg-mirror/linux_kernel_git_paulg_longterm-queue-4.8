@@ -1,4 +1,4 @@
-From 8b3405e345b5a098101b0c31b264c812bba045d9 Mon Sep 17 00:00:00 2001
+From e80f58f2326dc4fe7c5a76d39990254cc7863de0 Mon Sep 17 00:00:00 2001
 From: Suzuki K Poulose <suzuki.poulose@arm.com>
 Date: Mon, 3 Apr 2017 15:12:43 +0100
 Subject: [PATCH] kvm: arm/arm64: Fix locking for kvm_free_stage2_pgd
@@ -23,9 +23,10 @@ Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
 Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Christoffer Dall <cdall@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kvm/mmu.c b/arch/arm/kvm/mmu.c
-index 13b9c1fa8961..582a972371cf 100644
+index b3063ee63593..5911297093b7 100644
 --- a/arch/arm/kvm/mmu.c
 +++ b/arch/arm/kvm/mmu.c
 @@ -292,11 +292,18 @@ static void unmap_stage2_range(struct kvm *kvm, phys_addr_t start, u64 size)
@@ -47,7 +48,7 @@ index 13b9c1fa8961..582a972371cf 100644
  	} while (pgd++, addr = next, addr != end);
  }
  
-@@ -831,7 +838,10 @@ void kvm_free_stage2_pgd(struct kvm *kvm)
+@@ -832,7 +839,10 @@ void kvm_free_stage2_pgd(struct kvm *kvm)
  	if (kvm->arch.pgd == NULL)
  		return;
  

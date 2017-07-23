@@ -1,4 +1,4 @@
-From f1a880a93baaadb14c10a348fd199f1cdb6bcccd Mon Sep 17 00:00:00 2001
+From 6b239cab7a48cf6dfa82218f909a45d57a530f4e Mon Sep 17 00:00:00 2001
 From: Sami Tolvanen <samitolvanen@google.com>
 Date: Wed, 15 Mar 2017 15:12:23 -0700
 Subject: [PATCH] dm verity fec: limit error correction recursion
@@ -14,6 +14,7 @@ Fixes: a739ff3f543a ("dm verity: add support for forward error correction")
 Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
 Cc: stable@vger.kernel.org # v4.5+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-verity-fec.c b/drivers/md/dm-verity-fec.c
 index 0f0eb8a3d922..c3cc04d89524 100644

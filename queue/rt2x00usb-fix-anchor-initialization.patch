@@ -1,4 +1,4 @@
-From 0488a6121dfe6cbd44de15ea3627913b7549a1e9 Mon Sep 17 00:00:00 2001
+From 284e2550741db197027cdb91051d67c4586f1622 Mon Sep 17 00:00:00 2001
 From: Stanislaw Gruszka <sgruszka@redhat.com>
 Date: Wed, 8 Feb 2017 12:18:10 +0100
 Subject: [PATCH] rt2x00usb: fix anchor initialization
@@ -34,12 +34,13 @@ Cc: Vishal Thanki <vishalthanki@gmail.com>
 Fixes: 8b4c0009313f ("rt2x00usb: Use usb anchor to manage URB")
 Signed-off-by: Stanislaw Gruszka <sgruszka@redhat.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-index fe13dd07cc2a..c696f0ad6a68 100644
+index 6005e14213ca..4104cf5608e2 100644
 --- a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
 +++ b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-@@ -825,10 +825,6 @@ int rt2x00usb_probe(struct usb_interface *usb_intf,
+@@ -824,10 +824,6 @@ int rt2x00usb_probe(struct usb_interface *usb_intf,
  	if (retval)
  		goto exit_free_device;
  
@@ -50,7 +51,7 @@ index fe13dd07cc2a..c696f0ad6a68 100644
  	rt2x00dev->anchor = devm_kmalloc(&usb_dev->dev,
  					sizeof(struct usb_anchor),
  					GFP_KERNEL);
-@@ -836,10 +832,17 @@ int rt2x00usb_probe(struct usb_interface *usb_intf,
+@@ -835,10 +831,17 @@ int rt2x00usb_probe(struct usb_interface *usb_intf,
  		retval = -ENOMEM;
  		goto exit_free_reg;
  	}

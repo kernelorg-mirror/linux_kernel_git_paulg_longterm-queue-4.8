@@ -1,4 +1,4 @@
-From 5cc5084dd9afa2f9bf953b0217bdb1b7c2158be1 Mon Sep 17 00:00:00 2001
+From 083e47567857ae0b7165a460a3588412223b03ae Mon Sep 17 00:00:00 2001
 From: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Date: Fri, 25 Nov 2016 11:03:44 +0100
 Subject: [PATCH] HID: sensor-hub: add quirk for Microchip MM7150
@@ -10,12 +10,13 @@ One more device requiring a quirk :/
 Reported-by: Christian-Nils Boda <christian-nils.boda@gadz.org>
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index 0646278db7b3..5c925228847c 100644
+index 41e4b05a8c56..8b9ebe83e0cd 100644
 --- a/drivers/hid/hid-sensor-hub.c
 +++ b/drivers/hid/hid-sensor-hub.c
-@@ -798,6 +798,9 @@ static const struct hid_device_id sensor_hub_devices[] = {
+@@ -783,6 +783,9 @@ static const struct hid_device_id sensor_hub_devices[] = {
  	{ HID_DEVICE(HID_BUS_ANY, HID_GROUP_SENSOR_HUB, USB_VENDOR_ID_MICROSOFT,
  			0x07bd), /* Microsoft Surface 3 */
  			.driver_data = HID_SENSOR_HUB_ENUM_QUIRK},

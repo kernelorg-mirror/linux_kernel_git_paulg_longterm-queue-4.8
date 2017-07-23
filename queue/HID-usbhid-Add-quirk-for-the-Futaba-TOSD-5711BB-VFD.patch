@@ -1,4 +1,4 @@
-From f83f90cf7ba68deb09406ea9da80852a64c4db29 Mon Sep 17 00:00:00 2001
+From 36133ed224d4f4c4aae692bf1cb1d2ae9f8165bd Mon Sep 17 00:00:00 2001
 From: Alex Wood <thetewood@gmail.com>
 Date: Fri, 23 Dec 2016 12:50:13 +0000
 Subject: [PATCH] HID: usbhid: Add quirk for the Futaba TOSD-5711BB VFD
@@ -10,12 +10,13 @@ register the display in hid-ids and tell hid-quirks to not do the init.
 
 Signed-off-by: Alex Wood <thetewood@gmail.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index ec277b96eaa1..62b03d53ecd1 100644
+index 39303015f495..b8197ecfcdbf 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -365,6 +365,9 @@
+@@ -366,6 +366,9 @@
  #define USB_VENDOR_ID_FLATFROG		0x25b5
  #define USB_DEVICE_ID_MULTITOUCH_3200	0x0002
  
@@ -26,7 +27,7 @@ index ec277b96eaa1..62b03d53ecd1 100644
  #define USB_DEVICE_ID_ESSENTIAL_REALITY_P5 0x0100
  
 diff --git a/drivers/hid/usbhid/hid-quirks.c b/drivers/hid/usbhid/hid-quirks.c
-index b3e01c82af05..6fd49788fbe6 100644
+index 201906ab9ae0..2677fd4d7d22 100644
 --- a/drivers/hid/usbhid/hid-quirks.c
 +++ b/drivers/hid/usbhid/hid-quirks.c
 @@ -88,6 +88,7 @@ static const struct hid_blacklist {

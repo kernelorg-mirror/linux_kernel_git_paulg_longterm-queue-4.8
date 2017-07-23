@@ -1,4 +1,4 @@
-From 7ed23e1bae8bf7e37fd555066550a00b95a3a98b Mon Sep 17 00:00:00 2001
+From f5d1ea75be2a1d6949a83b74efbbef74cb287c6d Mon Sep 17 00:00:00 2001
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Date: Mon, 20 Mar 2017 17:49:03 +1100
 Subject: [PATCH] powerpc: Disable HFSCR[TM] if TM is not supported
@@ -30,12 +30,13 @@ Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Tested-by: Sam Bobroff <sam.bobroff@au1.ibm.com>
 [mpe: Rewrite change log with input from Sam, add Fixes/stable]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/setup_64.c b/arch/powerpc/kernel/setup_64.c
-index 9cfaa8b69b5f..f997154dfc41 100644
+index 8d586cff8a41..a12be60181bf 100644
 --- a/arch/powerpc/kernel/setup_64.c
 +++ b/arch/powerpc/kernel/setup_64.c
-@@ -236,6 +236,15 @@ static void cpu_ready_for_interrupts(void)
+@@ -245,6 +245,15 @@ static void cpu_ready_for_interrupts(void)
  		mtspr(SPRN_LPCR, lpcr | LPCR_AIL_3);
  	}
  

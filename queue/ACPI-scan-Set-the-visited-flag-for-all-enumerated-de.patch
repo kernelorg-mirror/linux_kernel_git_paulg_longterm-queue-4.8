@@ -1,4 +1,4 @@
-From f406270bf73d71ea7b35ee3f7a08a44f6594c9b1 Mon Sep 17 00:00:00 2001
+From b22eb6bbc4f8ec398131fee0c6cec2c5db4aab9b Mon Sep 17 00:00:00 2001
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Date: Tue, 11 Apr 2017 00:23:42 +0200
 Subject: [PATCH] ACPI / scan: Set the visited flag for all enumerated devices
@@ -16,12 +16,13 @@ Reported-and-tested-by: Kevin Locke <kevin@kevinlocke.name>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Reviewed-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Cc: 4.8+ <stable@vger.kernel.org> # 4.8+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
-index 192691880d55..2433569b02ef 100644
+index e878fc799af7..791dbb87f9b6 100644
 --- a/drivers/acpi/scan.c
 +++ b/drivers/acpi/scan.c
-@@ -1857,15 +1857,20 @@ static void acpi_bus_attach(struct acpi_device *device)
+@@ -1827,15 +1827,20 @@ static void acpi_bus_attach(struct acpi_device *device)
  		return;
  
  	device->flags.match_driver = true;

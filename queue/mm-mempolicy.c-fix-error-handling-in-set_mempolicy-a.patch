@@ -1,4 +1,4 @@
-From cf01fb9985e8deb25ccf0ea54d916b8871ae0e62 Mon Sep 17 00:00:00 2001
+From 150d8b23d89c3feb022c4506d775eda6430e707a Mon Sep 17 00:00:00 2001
 From: Chris Salls <salls@cs.ucsb.edu>
 Date: Fri, 7 Apr 2017 23:48:11 -0700
 Subject: [PATCH] mm/mempolicy.c: fix error handling in set_mempolicy and
@@ -12,12 +12,13 @@ sensitive data.
 
 Signed-off-by: Chris Salls <salls@cs.ucsb.edu>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 75b2745bac41..37d0b334bfe9 100644
+index a5fd6533adc6..01f7011e84e2 100644
 --- a/mm/mempolicy.c
 +++ b/mm/mempolicy.c
-@@ -1529,7 +1529,6 @@ COMPAT_SYSCALL_DEFINE5(get_mempolicy, int __user *, policy,
+@@ -1524,7 +1524,6 @@ COMPAT_SYSCALL_DEFINE5(get_mempolicy, int __user *, policy,
  COMPAT_SYSCALL_DEFINE3(set_mempolicy, int, mode, compat_ulong_t __user *, nmask,
  		       compat_ulong_t, maxnode)
  {
@@ -25,7 +26,7 @@ index 75b2745bac41..37d0b334bfe9 100644
  	unsigned long __user *nm = NULL;
  	unsigned long nr_bits, alloc_size;
  	DECLARE_BITMAP(bm, MAX_NUMNODES);
-@@ -1538,14 +1537,13 @@ COMPAT_SYSCALL_DEFINE3(set_mempolicy, int, mode, compat_ulong_t __user *, nmask,
+@@ -1533,14 +1532,13 @@ COMPAT_SYSCALL_DEFINE3(set_mempolicy, int, mode, compat_ulong_t __user *, nmask,
  	alloc_size = ALIGN(nr_bits, BITS_PER_LONG) / 8;
  
  	if (nmask) {
@@ -44,7 +45,7 @@ index 75b2745bac41..37d0b334bfe9 100644
  	return sys_set_mempolicy(mode, nm, nr_bits+1);
  }
  
-@@ -1553,7 +1551,6 @@ COMPAT_SYSCALL_DEFINE6(mbind, compat_ulong_t, start, compat_ulong_t, len,
+@@ -1548,7 +1546,6 @@ COMPAT_SYSCALL_DEFINE6(mbind, compat_ulong_t, start, compat_ulong_t, len,
  		       compat_ulong_t, mode, compat_ulong_t __user *, nmask,
  		       compat_ulong_t, maxnode, compat_ulong_t, flags)
  {
@@ -52,7 +53,7 @@ index 75b2745bac41..37d0b334bfe9 100644
  	unsigned long __user *nm = NULL;
  	unsigned long nr_bits, alloc_size;
  	nodemask_t bm;
-@@ -1562,14 +1559,13 @@ COMPAT_SYSCALL_DEFINE6(mbind, compat_ulong_t, start, compat_ulong_t, len,
+@@ -1557,14 +1554,13 @@ COMPAT_SYSCALL_DEFINE6(mbind, compat_ulong_t, start, compat_ulong_t, len,
  	alloc_size = ALIGN(nr_bits, BITS_PER_LONG) / 8;
  
  	if (nmask) {

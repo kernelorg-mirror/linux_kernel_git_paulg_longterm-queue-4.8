@@ -1,4 +1,4 @@
-From dfd1972c2b464c10fb585c4c60b594e09d181a01 Mon Sep 17 00:00:00 2001
+From e01597efd950d1fc481c44c89ebe04605d11147d Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Thu, 1 Dec 2016 11:33:57 -0600
 Subject: [PATCH] arm64: PCI: Add local struct device pointers
@@ -10,9 +10,10 @@ intended.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Acked-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/pci.c b/arch/arm64/kernel/pci.c
-index acf38722457b..8183c9803206 100644
+index 95e0bb4fe97f..409abc45bdb6 100644
 --- a/arch/arm64/kernel/pci.c
 +++ b/arch/arm64/kernel/pci.c
 @@ -121,6 +121,7 @@ int pcibios_root_bridge_prepare(struct pci_host_bridge *bridge)

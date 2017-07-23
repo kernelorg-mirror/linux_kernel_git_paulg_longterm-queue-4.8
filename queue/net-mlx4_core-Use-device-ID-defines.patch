@@ -1,4 +1,4 @@
-From c19e4b9037fa8a0477525a64e93847f534e8cc17 Mon Sep 17 00:00:00 2001
+From 86839aa8f67117ab2b21a8cfc34b4f9a045291c3 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Thu, 17 Nov 2016 16:11:39 -0600
 Subject: [PATCH] net/mlx4_core: Use device ID defines
@@ -11,6 +11,7 @@ both places.  No functional change intended.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Acked-by: Tariq Toukan <tariqt@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c b/drivers/net/ethernet/mellanox/mlx4/main.c
 index 7183ac4135d2..62788b7c728d 100644

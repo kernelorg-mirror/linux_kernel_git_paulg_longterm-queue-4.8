@@ -1,4 +1,4 @@
-From b2554000f5b5d2a3a368d09c6debf7da64901fcf Mon Sep 17 00:00:00 2001
+From 57be2961ddc2f9bfa6f41e123b183fe5a43ee9ad Mon Sep 17 00:00:00 2001
 From: Marcel Hasler <mahasler@gmail.com>
 Date: Thu, 3 Nov 2016 19:47:26 +0100
 Subject: [PATCH] HID: usbhid: Add quirks for Mayflash/Dragonrise GameCube and
@@ -14,12 +14,13 @@ quirk those adapters are falsely recognized as tablets. Fixes bug 115841
 Signed-off-by: Marcel Hasler <mahasler@gmail.com>
 Reviewed-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 6cfb5cacc253..642e64861654 100644
+index cdea2cb911b0..feb08fae0e54 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -314,8 +314,10 @@
+@@ -317,8 +317,10 @@
  #define USB_VENDOR_ID_DMI		0x0c0b
  #define USB_DEVICE_ID_DMI_ENC		0x5fab
  
@@ -33,10 +34,10 @@ index 6cfb5cacc253..642e64861654 100644
  #define USB_VENDOR_ID_DWAV		0x0eef
  #define USB_DEVICE_ID_EGALAX_TOUCHCONTROLLER	0x0001
 diff --git a/drivers/hid/usbhid/hid-quirks.c b/drivers/hid/usbhid/hid-quirks.c
-index 354d49ea36dd..05f6f61f0213 100644
+index 862d6800e751..182d3a2b6c7c 100644
 --- a/drivers/hid/usbhid/hid-quirks.c
 +++ b/drivers/hid/usbhid/hid-quirks.c
-@@ -81,6 +81,8 @@ static const struct hid_blacklist {
+@@ -82,6 +82,8 @@ static const struct hid_blacklist {
  	{ USB_VENDOR_ID_CREATIVELABS, USB_DEVICE_ID_CREATIVE_SB_OMNI_SURROUND_51, HID_QUIRK_NOGET },
  	{ USB_VENDOR_ID_DMI, USB_DEVICE_ID_DMI_ENC, HID_QUIRK_NOGET },
  	{ USB_VENDOR_ID_DRAGONRISE, USB_DEVICE_ID_DRAGONRISE_WIIU, HID_QUIRK_MULTI_INPUT },

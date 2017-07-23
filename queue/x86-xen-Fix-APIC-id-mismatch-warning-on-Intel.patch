@@ -1,4 +1,4 @@
-From cc272163ea554a97dac180fa8dd6cd54c2810bd1 Mon Sep 17 00:00:00 2001
+From 0a27bc3f95c077083570734d8283e29f70f9ce3b Mon Sep 17 00:00:00 2001
 From: Mohit Gambhir <mohit.gambhir@oracle.com>
 Date: Thu, 26 Jan 2017 13:12:27 -0500
 Subject: [PATCH] x86/xen: Fix APIC id mismatch warning on Intel
@@ -39,6 +39,7 @@ as opposed to using apicid from cpuid as is done on Intel machines.
 Signed-off-by: Mohit Gambhir <mohit.gambhir@oracle.com>
 Reviewed-by: Juergen Gross <jgross@suse.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/xen/apic.c b/arch/x86/xen/apic.c
 index 44c88ad1841a..bcea81f36fc5 100644

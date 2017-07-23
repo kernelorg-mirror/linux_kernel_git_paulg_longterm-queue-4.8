@@ -1,4 +1,4 @@
-From 4a54eccc93c7394af236cb82dd4eeda1214cd7a3 Mon Sep 17 00:00:00 2001
+From 6ad2a6b9683507dfb09e09e5ee58da1ccafa71c2 Mon Sep 17 00:00:00 2001
 From: Subhash Jadavani <subhashj@codeaurora.org>
 Date: Mon, 5 Dec 2016 19:25:32 -0800
 Subject: [PATCH] scsi: ufs: add quirk to increase host PA_SaveConfigTime

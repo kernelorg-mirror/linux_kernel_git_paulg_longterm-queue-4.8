@@ -1,4 +1,4 @@
-From bd726c90b6b8ce87602208701b208a208e6d5600 Mon Sep 17 00:00:00 2001
+From 40187a5ffff1a32889872b360660f277533b8cc9 Mon Sep 17 00:00:00 2001
 From: Helge Deller <deller@gmx.de>
 Date: Mon, 19 Jun 2017 17:34:05 +0200
 Subject: [PATCH] Allow stack to grow up to address space limit
@@ -12,12 +12,13 @@ the address space limit given by TASK_SIZE.
 Signed-off-by: Helge Deller <deller@gmx.de>
 Acked-by: Hugh Dickins <hughd@google.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/mmap.c b/mm/mmap.c
-index 290b77d9a01e..a5e3dcd75e79 100644
+index 5680e300e279..bd4483153911 100644
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -2230,16 +2230,19 @@ int expand_upwards(struct vm_area_struct *vma, unsigned long address)
+@@ -2073,16 +2073,19 @@ int expand_upwards(struct vm_area_struct *vma, unsigned long address)
  	if (!(vma->vm_flags & VM_GROWSUP))
  		return -EFAULT;
  

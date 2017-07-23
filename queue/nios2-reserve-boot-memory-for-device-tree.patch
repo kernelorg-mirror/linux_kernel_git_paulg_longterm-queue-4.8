@@ -1,4 +1,4 @@
-From 921d701e6f31e1ffaca3560416af1aa04edb4c4f Mon Sep 17 00:00:00 2001
+From 0b6a815bd464619591e022ff88c3321991339a3b Mon Sep 17 00:00:00 2001
 From: Tobias Klauser <tklauser@distanz.ch>
 Date: Sun, 2 Apr 2017 20:08:04 -0700
 Subject: [PATCH] nios2: reserve boot memory for device tree
@@ -33,6 +33,7 @@ Reference: http://lkml.kernel.org/r/20170226210338.GA19476@roeck-us.net
 Tested-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
 Acked-by: Ley Foon Tan <ley.foon.tan@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/nios2/kernel/prom.c b/arch/nios2/kernel/prom.c
 index 367c5426157b..3901b80d4420 100644
@@ -53,10 +54,10 @@ index 367c5426157b..3901b80d4420 100644
  {
  	__be32 *dtb = (u32 *)__dtb_start;
 diff --git a/arch/nios2/kernel/setup.c b/arch/nios2/kernel/setup.c
-index 6e57ffa5db27..6044d9be28b4 100644
+index a4ff86d58d5c..6c4e351a7930 100644
 --- a/arch/nios2/kernel/setup.c
 +++ b/arch/nios2/kernel/setup.c
-@@ -201,6 +201,9 @@ void __init setup_arch(char **cmdline_p)
+@@ -195,6 +195,9 @@ void __init setup_arch(char **cmdline_p)
  	}
  #endif /* CONFIG_BLK_DEV_INITRD */
  

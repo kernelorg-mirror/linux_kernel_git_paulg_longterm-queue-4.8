@@ -1,4 +1,4 @@
-From 563ddc1076109f2b3f88e6d355eab7b6fd4662cb Mon Sep 17 00:00:00 2001
+From dc18f938de61a812a6c4d05a6a4e723cb1e93ce5 Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Fri, 31 Mar 2017 11:14:02 +0100
 Subject: [PATCH] metag/usercopy: Zero rest of buffer from copy_from_user
@@ -24,6 +24,7 @@ Reported-by: Al Viro <viro@zeniv.linux.org.uk>
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
 Cc: linux-metag@vger.kernel.org
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/metag/include/asm/uaccess.h b/arch/metag/include/asm/uaccess.h
 index 273e61225c27..07238b39638c 100644

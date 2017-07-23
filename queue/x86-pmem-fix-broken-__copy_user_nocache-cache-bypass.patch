@@ -1,4 +1,4 @@
-From 11e63f6d920d6f2dfd3cd421e939a4aec9a58dcd Mon Sep 17 00:00:00 2001
+From cd6abbe43dc297c41056b3962077560b1a26292e Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Thu, 6 Apr 2017 09:04:31 -0700
 Subject: [PATCH] x86, pmem: fix broken __copy_user_nocache cache-bypass
@@ -33,12 +33,13 @@ Cc: Matthew Wilcox <mawilcox@microsoft.com>
 Reviewed-by: Ross Zwisler <ross.zwisler@linux.intel.com>
 Signed-off-by: Toshi Kani <toshi.kani@hpe.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/pmem.h b/arch/x86/include/asm/pmem.h
-index 2c1ebeb4d737..529bb4a6487a 100644
+index 643eba42d620..4850c6d3f2c1 100644
 --- a/arch/x86/include/asm/pmem.h
 +++ b/arch/x86/include/asm/pmem.h
-@@ -55,7 +55,8 @@ static inline int arch_memcpy_from_pmem(void *dst, const void *src, size_t n)
+@@ -58,7 +58,8 @@ static inline int arch_memcpy_from_pmem(void *dst, const void *src, size_t n)
   * @size:	number of bytes to write back
   *
   * Write back a cache range using the CLWB (cache line write back)
@@ -48,7 +49,7 @@ index 2c1ebeb4d737..529bb4a6487a 100644
   */
  static inline void arch_wb_cache_pmem(void *addr, size_t size)
  {
-@@ -69,15 +70,6 @@ static inline void arch_wb_cache_pmem(void *addr, size_t size)
+@@ -72,15 +73,6 @@ static inline void arch_wb_cache_pmem(void *addr, size_t size)
  		clwb(p);
  }
  
@@ -64,7 +65,7 @@ index 2c1ebeb4d737..529bb4a6487a 100644
  /**
   * arch_copy_from_iter_pmem - copy data from an iterator to PMEM
   * @addr:	PMEM destination address
-@@ -94,7 +86,35 @@ static inline size_t arch_copy_from_iter_pmem(void *addr, size_t bytes,
+@@ -97,7 +89,35 @@ static inline size_t arch_copy_from_iter_pmem(void *addr, size_t bytes,
  	/* TODO: skip the write-back by always using non-temporal stores */
  	len = copy_from_iter_nocache(addr, bytes, i);
  

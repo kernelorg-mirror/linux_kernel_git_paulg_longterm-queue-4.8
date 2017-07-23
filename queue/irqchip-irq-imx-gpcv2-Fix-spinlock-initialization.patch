@@ -1,4 +1,4 @@
-From 75eb5e1e7b4edbc8e8f930de59004d21cb46961f Mon Sep 17 00:00:00 2001
+From f7dd71ac2b30aa3d91210b26b08432dbc8252f8e Mon Sep 17 00:00:00 2001
 From: Tyler Baker <tyler.baker@linaro.org>
 Date: Thu, 13 Apr 2017 15:27:31 -0700
 Subject: [PATCH] irqchip/irq-imx-gpcv2: Fix spinlock initialization
@@ -25,6 +25,7 @@ Cc: linux-arm-kernel@lists.infradead.org
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/20170413222731.5917-1-tyler.baker@linaro.org
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/irqchip/irq-imx-gpcv2.c b/drivers/irqchip/irq-imx-gpcv2.c
 index 15af9a9753e5..2d203b422129 100644

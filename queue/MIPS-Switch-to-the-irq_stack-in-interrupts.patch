@@ -1,4 +1,4 @@
-From dda45f701c9d7ad4ac0bb446e3a96f6df9a468d9 Mon Sep 17 00:00:00 2001
+From e625a4e855abd8fbf7ed6f97fa34c29acb8e10d5 Mon Sep 17 00:00:00 2001
 From: Matt Redfearn <matt.redfearn@imgtec.com>
 Date: Mon, 19 Dec 2016 14:20:59 +0000
 Subject: [PATCH] MIPS: Switch to the irq_stack in interrupts
@@ -26,9 +26,10 @@ Cc: linux-mips@linux-mips.org
 Cc: linux-kernel@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/14743/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/genex.S b/arch/mips/kernel/genex.S
-index dc0b29612891..0a7ba4b2f687 100644
+index 52a4fdfc8513..3a98ef64fdf0 100644
 --- a/arch/mips/kernel/genex.S
 +++ b/arch/mips/kernel/genex.S
 @@ -187,9 +187,44 @@ NESTED(handle_int, PT_SIZE, sp)

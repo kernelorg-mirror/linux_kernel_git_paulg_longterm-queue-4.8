@@ -1,4 +1,4 @@
-From 9ed1e1338f46b2b726facc2e40959131d29ff9c4 Mon Sep 17 00:00:00 2001
+From 9c50160eeb937c54dad6743fac8df46bd2563eed Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 6 Jan 2017 19:32:01 +0100
 Subject: [PATCH] random: use chacha20 for get_random_int/long

@@ -1,4 +1,4 @@
-From 57c1d4c33e8f7ec90976d79127059c1919cc0651 Mon Sep 17 00:00:00 2001
+From d86034f1d0fab40c24804b57b570b7f6e168aa29 Mon Sep 17 00:00:00 2001
 From: Markus Marb <markus@marb.org>
 Date: Fri, 17 Mar 2017 23:14:47 +0100
 Subject: [PATCH] can: ifi: use correct register to read rx status
@@ -10,9 +10,10 @@ The incorrect offset was used when trying to read the RXSTCMD register.
 Signed-off-by: Markus Marb <markus@marb.org>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/ifi_canfd/ifi_canfd.c b/drivers/net/can/ifi_canfd/ifi_canfd.c
-index 138f5ae75c0b..4d1fe8d95042 100644
+index 368bb0710d8f..481895b2f9f4 100644
 --- a/drivers/net/can/ifi_canfd/ifi_canfd.c
 +++ b/drivers/net/can/ifi_canfd/ifi_canfd.c
 @@ -557,7 +557,7 @@ static int ifi_canfd_poll(struct napi_struct *napi, int quota)

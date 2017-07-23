@@ -1,4 +1,4 @@
-From 85ee890f9311ef647f60b9292398d3cbeab91b24 Mon Sep 17 00:00:00 2001
+From 9a19ece92934ea75926a26257917540556716f46 Mon Sep 17 00:00:00 2001
 From: Lv Zheng <lv.zheng@intel.com>
 Date: Thu, 12 Jan 2017 15:47:34 +0800
 Subject: [PATCH] ACPI / button: Change default behavior to lid_init_state=open

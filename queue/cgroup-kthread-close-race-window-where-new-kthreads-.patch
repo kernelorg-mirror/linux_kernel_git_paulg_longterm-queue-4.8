@@ -1,4 +1,4 @@
-From e320d538783ac616638a6fe7a80ae23cd4618939 Mon Sep 17 00:00:00 2001
+From c109ccb5dd7b7b4ed06d4522c0d62b7ae2182279 Mon Sep 17 00:00:00 2001
 From: Tejun Heo <tj@kernel.org>
 Date: Thu, 16 Mar 2017 16:54:24 -0400
 Subject: [PATCH] cgroup, kthread: close race window where new kthreads can be

@@ -1,4 +1,4 @@
-From 82bcd087029f6056506ea929f11af02622230901 Mon Sep 17 00:00:00 2001
+From c761c37c668d2c985e68eaae5b8c6ae660cc1d28 Mon Sep 17 00:00:00 2001
 From: Andy Gross <andy.gross@linaro.org>
 Date: Wed, 1 Feb 2017 11:28:28 -0600
 Subject: [PATCH] firmware: qcom: scm: Fix interrupted SCM calls
@@ -20,6 +20,7 @@ https://lkml.org/lkml/2016/9/28/272
 Signed-off-by: Andy Gross <andy.gross@linaro.org>
 Reviewed-by: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/smccc-call.S b/arch/arm64/kernel/smccc-call.S
 index ba60a8cb07d2..62522342e1e4 100644

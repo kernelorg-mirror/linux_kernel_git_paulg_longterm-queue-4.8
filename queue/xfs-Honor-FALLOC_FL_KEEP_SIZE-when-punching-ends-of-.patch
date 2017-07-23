@@ -1,4 +1,4 @@
-From 3dd09d5a8589c640abb49cfcf92b4ed669eafad1 Mon Sep 17 00:00:00 2001
+From c154989d1a83c28b39ddf8004fcbee8e4cd33196 Mon Sep 17 00:00:00 2001
 From: Calvin Owens <calvinowens@fb.com>
 Date: Mon, 3 Apr 2017 12:22:29 -0700
 Subject: [PATCH] xfs: Honor FALLOC_FL_KEEP_SIZE when punching ends of files
@@ -33,12 +33,13 @@ Signed-off-by: Calvin Owens <calvinowens@fb.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_bmap_util.c b/fs/xfs/xfs_bmap_util.c
-index 8b75dcea5966..828532ce0adc 100644
+index da1677dd1e65..0299c7dbfcde 100644
 --- a/fs/xfs/xfs_bmap_util.c
 +++ b/fs/xfs/xfs_bmap_util.c
-@@ -1311,8 +1311,16 @@ xfs_free_file_space(
+@@ -1179,8 +1179,16 @@ xfs_free_file_space(
  	/*
  	 * Now that we've unmap all full blocks we'll have to zero out any
  	 * partial block at the beginning and/or end.  xfs_zero_range is

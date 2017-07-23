@@ -1,4 +1,4 @@
-From e9acc77dd046b22c7ebf70e35f68968978445f8b Mon Sep 17 00:00:00 2001
+From c4ebacda84a54b7c98171ffad38c2584e8fb5d81 Mon Sep 17 00:00:00 2001
 From: yangbo lu <yangbo.lu@nxp.com>
 Date: Mon, 26 Dec 2016 17:40:44 +0800
 Subject: [PATCH] mmc: sdhci-of-esdhc: remove default broken-cd for ARM
@@ -20,12 +20,13 @@ little-endian eSDHC) This makes broken-cd property work again for ARM.
 Signed-off-by: Yangbo Lu <yangbo.lu@nxp.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-of-esdhc.c b/drivers/mmc/host/sdhci-of-esdhc.c
-index 9a6eb4492172..364f6b87a728 100644
+index 2267601f0ac1..cfd5b64576d9 100644
 --- a/drivers/mmc/host/sdhci-of-esdhc.c
 +++ b/drivers/mmc/host/sdhci-of-esdhc.c
-@@ -569,16 +569,19 @@ static const struct sdhci_ops sdhci_esdhc_le_ops = {
+@@ -559,16 +559,19 @@ static const struct sdhci_ops sdhci_esdhc_le_ops = {
  };
  
  static const struct sdhci_pltfm_data sdhci_esdhc_be_pdata = {
@@ -51,7 +52,7 @@ index 9a6eb4492172..364f6b87a728 100644
  	.ops = &sdhci_esdhc_le_ops,
  };
  
-@@ -643,8 +646,7 @@ static int sdhci_esdhc_probe(struct platform_device *pdev)
+@@ -623,8 +626,7 @@ static int sdhci_esdhc_probe(struct platform_device *pdev)
  	    of_device_is_compatible(np, "fsl,p5020-esdhc") ||
  	    of_device_is_compatible(np, "fsl,p4080-esdhc") ||
  	    of_device_is_compatible(np, "fsl,p1020-esdhc") ||

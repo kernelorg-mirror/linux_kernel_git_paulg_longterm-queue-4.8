@@ -1,4 +1,4 @@
-From efb2ea770bb3b0f40007530bc8b0c22f36e1c5eb Mon Sep 17 00:00:00 2001
+From af3779a34a7e2942f9acdef0392e5a768948e1a9 Mon Sep 17 00:00:00 2001
 From: Nicholas Bellinger <nab@linux-iscsi.org>
 Date: Thu, 23 Mar 2017 17:19:24 -0700
 Subject: [PATCH] iscsi-target: Fix TMR reference leak during session shutdown
@@ -39,12 +39,13 @@ Cc: Chu Yuan Lin <cyl@datera.io>
 Tested-by: Chu Yuan Lin <cyl@datera.io>
 Cc: stable@vger.kernel.org # 3.10+
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/iscsi/iscsi_target_util.c b/drivers/target/iscsi/iscsi_target_util.c
-index 5041a9c8bdcb..b4640338f8d8 100644
+index 1f38177207e0..da5a5fcb8c29 100644
 --- a/drivers/target/iscsi/iscsi_target_util.c
 +++ b/drivers/target/iscsi/iscsi_target_util.c
-@@ -737,21 +737,23 @@ void iscsit_free_cmd(struct iscsi_cmd *cmd, bool shutdown)
+@@ -735,21 +735,23 @@ void iscsit_free_cmd(struct iscsi_cmd *cmd, bool shutdown)
  {
  	struct se_cmd *se_cmd = NULL;
  	int rc;

@@ -1,4 +1,4 @@
-From 2e6c7747730296a6d4fd700894286db1132598c4 Mon Sep 17 00:00:00 2001
+From cccec28b1abb1974cf8d3db21d98ef562a305b04 Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Thu, 16 Feb 2017 12:39:01 +0000
 Subject: [PATCH] MIPS: Force o32 fp64 support on 32bit MIPS64r6 kernels
@@ -26,12 +26,13 @@ Cc: linux-mips@linux-mips.org
 Cc: <stable@vger.kernel.org> # 4.0.x-
 Patchwork: https://patchwork.linux-mips.org/patch/15310/
 Signed-off-by: James Hogan <james.hogan@imgtec.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index a008a9f03072..e0bb576410bb 100644
+index 212ff92920d2..e6f5a4a1f021 100644
 --- a/arch/mips/Kconfig
 +++ b/arch/mips/Kconfig
-@@ -1531,7 +1531,7 @@ config CPU_MIPS64_R6
+@@ -1495,7 +1495,7 @@ config CPU_MIPS64_R6
  	select CPU_SUPPORTS_HIGHMEM
  	select CPU_SUPPORTS_MSA
  	select GENERIC_CSUM

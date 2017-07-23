@@ -1,4 +1,4 @@
-From 1c99de981f30b3e7868b8d20ce5479fa1c0fea46 Mon Sep 17 00:00:00 2001
+From 332d7431ff539476686a9a906f89d04bc65dfb28 Mon Sep 17 00:00:00 2001
 From: Nicholas Bellinger <nab@linux-iscsi.org>
 Date: Sun, 2 Apr 2017 13:36:44 -0700
 Subject: [PATCH] iscsi-target: Drop work-around for legacy GlobalSAN initiator
@@ -49,9 +49,10 @@ Cc: Himanshu Madhani <Himanshu.Madhani@cavium.com>
 Cc: Arun Easi <arun.easi@cavium.com>
 Cc: stable@vger.kernel.org # 3.1+
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/iscsi/iscsi_target_parameters.c b/drivers/target/iscsi/iscsi_target_parameters.c
-index e65bf78ceef3..fce627628200 100644
+index 0efa80bb8962..4a073339ae2e 100644
 --- a/drivers/target/iscsi/iscsi_target_parameters.c
 +++ b/drivers/target/iscsi/iscsi_target_parameters.c
 @@ -782,22 +782,6 @@ static void iscsi_check_proposer_for_optional_reply(struct iscsi_param *param)

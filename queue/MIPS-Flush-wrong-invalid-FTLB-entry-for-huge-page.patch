@@ -1,4 +1,4 @@
-From 0115f6cbf26663c86496bc56eeea293f85b77897 Mon Sep 17 00:00:00 2001
+From 35aecc9d64cf3b7f6a7bed734f6103c5778cf286 Mon Sep 17 00:00:00 2001
 From: Huacai Chen <chenhc@lemote.com>
 Date: Thu, 16 Mar 2017 21:00:27 +0800
 Subject: [PATCH] MIPS: Flush wrong invalid FTLB entry for huge page
@@ -31,12 +31,13 @@ Cc: linux-mips@linux-mips.org
 Cc: stable@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/15754/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/mm/tlbex.c b/arch/mips/mm/tlbex.c
-index 9bfee8988eaf..4f642e07c2b1 100644
+index 55ce39606cb8..2da5649fc545 100644
 --- a/arch/mips/mm/tlbex.c
 +++ b/arch/mips/mm/tlbex.c
-@@ -760,7 +760,8 @@ static void build_huge_update_entries(u32 **p, unsigned int pte,
+@@ -762,7 +762,8 @@ static void build_huge_update_entries(u32 **p, unsigned int pte,
  static void build_huge_handler_tail(u32 **p, struct uasm_reloc **r,
  				    struct uasm_label **l,
  				    unsigned int pte,
@@ -46,7 +47,7 @@ index 9bfee8988eaf..4f642e07c2b1 100644
  {
  #ifdef CONFIG_SMP
  	UASM_i_SC(p, pte, 0, ptr);
-@@ -769,6 +770,22 @@ static void build_huge_handler_tail(u32 **p, struct uasm_reloc **r,
+@@ -771,6 +772,22 @@ static void build_huge_handler_tail(u32 **p, struct uasm_reloc **r,
  #else
  	UASM_i_SW(p, pte, 0, ptr);
  #endif
@@ -69,7 +70,7 @@ index 9bfee8988eaf..4f642e07c2b1 100644
  	build_huge_update_entries(p, pte, ptr);
  	build_huge_tlb_write_entry(p, l, r, pte, tlb_indexed, 0);
  }
-@@ -2199,7 +2216,7 @@ static void build_r4000_tlb_load_handler(void)
+@@ -2197,7 +2214,7 @@ static void build_r4000_tlb_load_handler(void)
  		uasm_l_tlbl_goaround2(&l, p);
  	}
  	uasm_i_ori(&p, wr.r1, wr.r1, (_PAGE_ACCESSED | _PAGE_VALID));
@@ -78,7 +79,7 @@ index 9bfee8988eaf..4f642e07c2b1 100644
  #endif
  
  	uasm_l_nopage_tlbl(&l, p);
-@@ -2254,7 +2271,7 @@ static void build_r4000_tlb_store_handler(void)
+@@ -2252,7 +2269,7 @@ static void build_r4000_tlb_store_handler(void)
  	build_tlb_probe_entry(&p);
  	uasm_i_ori(&p, wr.r1, wr.r1,
  		   _PAGE_ACCESSED | _PAGE_MODIFIED | _PAGE_VALID | _PAGE_DIRTY);
@@ -87,7 +88,7 @@ index 9bfee8988eaf..4f642e07c2b1 100644
  #endif
  
  	uasm_l_nopage_tlbs(&l, p);
-@@ -2310,7 +2327,7 @@ static void build_r4000_tlb_modify_handler(void)
+@@ -2308,7 +2325,7 @@ static void build_r4000_tlb_modify_handler(void)
  	build_tlb_probe_entry(&p);
  	uasm_i_ori(&p, wr.r1, wr.r1,
  		   _PAGE_ACCESSED | _PAGE_MODIFIED | _PAGE_VALID | _PAGE_DIRTY);

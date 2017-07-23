@@ -1,4 +1,4 @@
-From 806a28efe9b78ffae5e2757e1ee924b8e50c08ab Mon Sep 17 00:00:00 2001
+From 0d19a34183b662df9ae8b753638e670760dd6c64 Mon Sep 17 00:00:00 2001
 From: Jan-Marek Glogowski <glogow@fbihome.de>
 Date: Mon, 20 Feb 2017 12:25:58 +0100
 Subject: [PATCH] Reset TreeId to zero on SMB2 TREE_CONNECT
@@ -16,12 +16,13 @@ Reviewed-by: Aurelien Aptel <aaptel@suse.com>
 Tested-by: Aurelien Aptel <aaptel@suse.com>
 Signed-off-by: Steve French <smfrench@gmail.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2pdu.c b/fs/cifs/smb2pdu.c
-index 7446496850a3..66fa1b941cdf 100644
+index 32e0e06f972c..4c139f407e89 100644
 --- a/fs/cifs/smb2pdu.c
 +++ b/fs/cifs/smb2pdu.c
-@@ -1185,6 +1185,10 @@ SMB2_tcon(const unsigned int xid, struct cifs_ses *ses, const char *tree,
+@@ -949,6 +949,10 @@ SMB2_tcon(const unsigned int xid, struct cifs_ses *ses, const char *tree,
  		return -EINVAL;
  	}
  

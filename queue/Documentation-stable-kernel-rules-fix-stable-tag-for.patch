@@ -1,4 +1,4 @@
-From 35a2d95ce59ed6443c6359a6add3b5be894f5b15 Mon Sep 17 00:00:00 2001
+From 83540e1805fb1bb7fce14dd32e241b3e6a626bfd Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 3 Apr 2017 15:53:34 +0200
 Subject: [PATCH] Documentation: stable-kernel-rules: fix stable-tag format

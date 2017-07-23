@@ -1,4 +1,4 @@
-From fd058ecfe97b25bf4db3bbfc703ddb9a566786f4 Mon Sep 17 00:00:00 2001
+From 9c2ac436243e10bfca64d840f02c0867d79894de Mon Sep 17 00:00:00 2001
 From: Xiubo Li <lixiubo@cmss.chinamobile.com>
 Date: Mon, 27 Mar 2017 17:07:40 +0800
 Subject: [PATCH] tcmu: Fix possible overwrite of t_data_sg's last iov[]

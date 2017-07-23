@@ -1,4 +1,4 @@
-From cbc00c1310d34139a63946482b40a6b261a03fb9 Mon Sep 17 00:00:00 2001
+From 4a59cde8cfcad02314cbfdd732f51e8737fcde60 Mon Sep 17 00:00:00 2001
 From: Zhang Rui <rui.zhang@intel.com>
 Date: Mon, 16 Jan 2017 10:55:45 +0800
 Subject: [PATCH] ACPI: save NVS memory for Lenovo G50-45
@@ -18,9 +18,10 @@ Tested-by: Przemek <soprwa@gmail.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
 [ rjw: Drop unnecessary code ]
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/sleep.c b/drivers/acpi/sleep.c
-index 54abb26b7366..a4327af676fe 100644
+index 7a2e4d45b266..5766ffc4625e 100644
 --- a/drivers/acpi/sleep.c
 +++ b/drivers/acpi/sleep.c
 @@ -130,6 +130,12 @@ void __init acpi_nvs_nosave_s3(void)
