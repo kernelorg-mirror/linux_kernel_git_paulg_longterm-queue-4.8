@@ -9,7 +9,6 @@ s390-mm-fix-CMMA-vs-KSM-vs-others.patch
 Input-elantech-add-Fujitsu-Lifebook-E547-to-force-cr.patch
 mmc-sdhci-esdhc-imx-increase-the-pad-I-O-drive-stren.patch
 mac80211-reject-ToDS-broadcast-data-frames.patch
-mac80211-fix-MU-MIMO-follow-MAC-mode.patch
 ubi-upd-Always-flush-after-prepared-for-an-update.patch
 powerpc-kprobe-Fix-oops-when-kprobed-on-stdu-instruc.patch
 x86-mce-AMD-Give-a-name-to-MCA-bank-3-when-accessed-.patch
