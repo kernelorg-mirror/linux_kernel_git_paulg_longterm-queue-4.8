@@ -1,0 +1,30 @@
+From 2559a1ef688f933835912c731bed2254146a9b04 Mon Sep 17 00:00:00 2001
+From: Finn Thain <fthain@telegraphics.com.au>
+Date: Thu, 23 Feb 2017 09:08:02 +1100
+Subject: [PATCH] scsi: mac_scsi: Fix MAC_SCSI=m option when SCSI=m
+
+commit 2559a1ef688f933835912c731bed2254146a9b04 upstream.
+
+The mac_scsi driver still gets disabled when SCSI=m. This should have
+been fixed back when I enabled the tristate but I didn't see the bug.
+
+Fixes: 6e9ae6d560e1 ("[PATCH] mac_scsi: Add module option to Kconfig")
+Signed-off-by: Finn Thain <fthain@telegraphics.com.au>
+Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+
+diff --git a/drivers/scsi/Kconfig b/drivers/scsi/Kconfig
+index 8aa9bd34123e..230043c1c90f 100644
+--- a/drivers/scsi/Kconfig
++++ b/drivers/scsi/Kconfig
+@@ -1480,7 +1480,7 @@ config ATARI_SCSI
+ 
+ config MAC_SCSI
+ 	tristate "Macintosh NCR5380 SCSI"
+-	depends on MAC && SCSI=y
++	depends on MAC && SCSI
+ 	select SCSI_SPI_ATTRS
+ 	help
+ 	  This is the NCR 5380 SCSI controller included on most of the 68030
+-- 
+2.12.0
+

@@ -1,0 +1,109 @@
+From acfa28b3649ec07775efaac0c00de2db39d71634 Mon Sep 17 00:00:00 2001
+From: Jon Mason <jon.mason@broadcom.com>
+Date: Wed, 1 Mar 2017 18:02:28 -0500
+Subject: [PATCH] ARM: dts: NSP: GPIO reboot open-source
+
+commit acfa28b3649ec07775efaac0c00de2db39d71634 upstream.
+
+The libgpio code pre-sets the GPIO values for the gpio-reset in the
+device tree.  This results in the device being reset during bringup.
+To prevent this pre-setting, use the "open-source" flag in the device
+tree.
+
+Signed-off-by: Jon Mason <jon.mason@broadcom.com>
+Fixes: b1aaf88 ("ARM: dts: NSP: Add GPIO reboot method to bcm958625hr DTS file")
+Fixes: 10baed1 ("ARM: dts: NSP: Add GPIO reboot method to bcm958625xmc DTS file")
+Fixes: 088e3148 ("ARM: dts: NSP: Add new DT file for bcm958522er")
+Fixes: e3227c1 ("ARM: dts: NSP: Add new DT file for bcm958525er")
+Fixes: 2f8bc00 ("ARM: dts: NSP: Add new DT file for bcm958622hr")
+Fixes: d454c37 ("ARM: dts: NSP: Add new DT file for bcm958623hr")
+Fixes: f27eacf ("ARM: dts: NSP: Add new DT file for bcm988312hr")
+Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+
+diff --git a/arch/arm/boot/dts/bcm958522er.dts b/arch/arm/boot/dts/bcm958522er.dts
+index 3f04a40eb90c..df05e7f568af 100644
+--- a/arch/arm/boot/dts/bcm958522er.dts
++++ b/arch/arm/boot/dts/bcm958522er.dts
+@@ -55,6 +55,7 @@
+ 	gpio-restart {
+ 		compatible = "gpio-restart";
+ 		gpios = <&gpioa 15 GPIO_ACTIVE_LOW>;
++		open-source;
+ 		priority = <200>;
+ 	};
+ };
+diff --git a/arch/arm/boot/dts/bcm958525er.dts b/arch/arm/boot/dts/bcm958525er.dts
+index 9fd542200d3d..4a3ab19c6281 100644
+--- a/arch/arm/boot/dts/bcm958525er.dts
++++ b/arch/arm/boot/dts/bcm958525er.dts
+@@ -55,6 +55,7 @@
+ 	gpio-restart {
+ 		compatible = "gpio-restart";
+ 		gpios = <&gpioa 15 GPIO_ACTIVE_LOW>;
++		open-source;
+ 		priority = <200>;
+ 	};
+ };
+diff --git a/arch/arm/boot/dts/bcm958525xmc.dts b/arch/arm/boot/dts/bcm958525xmc.dts
+index 41e7fd350fcd..81f78435d8c7 100644
+--- a/arch/arm/boot/dts/bcm958525xmc.dts
++++ b/arch/arm/boot/dts/bcm958525xmc.dts
+@@ -55,6 +55,7 @@
+ 	gpio-restart {
+ 		compatible = "gpio-restart";
+ 		gpios = <&gpioa 31 GPIO_ACTIVE_LOW>;
++		open-source;
+ 		priority = <200>;
+ 	};
+ };
+diff --git a/arch/arm/boot/dts/bcm958622hr.dts b/arch/arm/boot/dts/bcm958622hr.dts
+index 477c4860db52..c88b8fefcb2f 100644
+--- a/arch/arm/boot/dts/bcm958622hr.dts
++++ b/arch/arm/boot/dts/bcm958622hr.dts
+@@ -55,6 +55,7 @@
+ 	gpio-restart {
+ 		compatible = "gpio-restart";
+ 		gpios = <&gpioa 15 GPIO_ACTIVE_LOW>;
++		open-source;
+ 		priority = <200>;
+ 	};
+ };
+diff --git a/arch/arm/boot/dts/bcm958623hr.dts b/arch/arm/boot/dts/bcm958623hr.dts
+index c0a499d5ba44..d503fa0dde31 100644
+--- a/arch/arm/boot/dts/bcm958623hr.dts
++++ b/arch/arm/boot/dts/bcm958623hr.dts
+@@ -55,6 +55,7 @@
+ 	gpio-restart {
+ 		compatible = "gpio-restart";
+ 		gpios = <&gpioa 15 GPIO_ACTIVE_LOW>;
++		open-source;
+ 		priority = <200>;
+ 	};
+ };
+diff --git a/arch/arm/boot/dts/bcm958625hr.dts b/arch/arm/boot/dts/bcm958625hr.dts
+index f7eb5854a224..cc0363b843c1 100644
+--- a/arch/arm/boot/dts/bcm958625hr.dts
++++ b/arch/arm/boot/dts/bcm958625hr.dts
+@@ -55,6 +55,7 @@
+ 	gpio-restart {
+ 		compatible = "gpio-restart";
+ 		gpios = <&gpioa 15 GPIO_ACTIVE_LOW>;
++		open-source;
+ 		priority = <200>;
+ 	};
+ };
+diff --git a/arch/arm/boot/dts/bcm988312hr.dts b/arch/arm/boot/dts/bcm988312hr.dts
+index 16666324fda8..74e15a3cd9f8 100644
+--- a/arch/arm/boot/dts/bcm988312hr.dts
++++ b/arch/arm/boot/dts/bcm988312hr.dts
+@@ -55,6 +55,7 @@
+ 	gpio-restart {
+ 		compatible = "gpio-restart";
+ 		gpios = <&gpioa 15 GPIO_ACTIVE_LOW>;
++		open-source;
+ 		priority = <200>;
+ 	};
+ };
+-- 
+2.12.0
+

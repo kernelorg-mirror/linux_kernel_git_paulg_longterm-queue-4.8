@@ -1,0 +1,33 @@
+From 6492f09e864417d382e22b922ae30693a7ce2982 Mon Sep 17 00:00:00 2001
+From: Noam Camus <noamca@mellanox.com>
+Date: Tue, 4 Apr 2017 11:00:41 +0300
+Subject: [PATCH] ARC: [plat-eznps] Fix build error
+
+commit 6492f09e864417d382e22b922ae30693a7ce2982 upstream.
+
+Make ATOMIC_INIT available for all ARC platforms (including plat-eznps)
+
+Cc: <stable@vger.kernel.org>	# 4.9+
+Signed-off-by: Noam Camus <noamca@mellanox.com>
+Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
+
+diff --git a/arch/arc/include/asm/atomic.h b/arch/arc/include/asm/atomic.h
+index b65930a49589..54b54da6384c 100644
+--- a/arch/arc/include/asm/atomic.h
++++ b/arch/arc/include/asm/atomic.h
+@@ -17,10 +17,11 @@
+ #include <asm/barrier.h>
+ #include <asm/smp.h>
+ 
++#define ATOMIC_INIT(i)	{ (i) }
++
+ #ifndef CONFIG_ARC_PLAT_EZNPS
+ 
+ #define atomic_read(v)  READ_ONCE((v)->counter)
+-#define ATOMIC_INIT(i)	{ (i) }
+ 
+ #ifdef CONFIG_ARC_HAS_LLSC
+ 
+-- 
+2.12.0
+
