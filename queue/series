@@ -51,14 +51,12 @@ net-mlx5e-Fix-small-packet-threshold.patch
 net-mlx5e-Fix-ETHTOOL_GRXCLSRLALL-handling.patch
 macvlan-Fix-device-ref-leak-when-purging-bc_queue.patch
 net-ipv6-regenerate-host-route-if-moved-to-gc-list.patch
-net-phy-fix-auto-negotiation-stall-due-to-unavailabl.patch
 ipv6-check-skb-protocol-before-lookup-for-nexthop.patch
 tcp-memset-ca_priv-data-to-0-properly.patch
 ipv6-check-raw-payload-size-correctly-in-ioctl.patch
 ALSA-oxfw-fix-regression-to-handle-Stanton-SCS.1m-1d.patch
 ALSA-firewire-lib-fix-inappropriate-assignment-betwe.patch
 ALSA-seq-Don-t-break-snd_use_lock_sync-loop-by-timeo.patch
-ARC-plat-eznps-Fix-build-error.patch
 MIPS-KGDB-Use-kernel-context-for-sleeping-threads.patch
 MIPS-cevt-r4k-Fix-out-of-bounds-array-access.patch
 MIPS-Avoid-BUG-warning-in-arch_check_elf.patch
@@ -191,14 +189,10 @@ usb-xhci-bInterval-quirk-for-TI-TUSB73x0.patch
 usb-host-xhci-print-correct-command-ring-address.patch
 USB-serial-ftdi_sio-add-device-ID-for-Microsemi-Arro.patch
 USB-Proper-handling-of-Race-Condition-when-two-USB-c.patch
-USB-Revert-cdc-wdm-fix-out-of-sync-due-to-missing-no.patch
-staging-vt6656-use-off-stack-for-in-buffer-USB-trans.patch
-staging-vt6656-use-off-stack-for-out-buffer-USB-tran.patch
 staging-gdm724x-gdm_mux-fix-use-after-free-on-module.patch
 staging-comedi-jr3_pci-fix-possible-null-pointer-der.patch
 staging-comedi-jr3_pci-cope-with-jiffies-wraparound.patch
 usb-misc-add-missing-continue-in-switch.patch
-usb-gadget-legacy-gadgets-are-optional.patch
 usb-Make-sure-usb-phy-of-gets-built-in.patch
 usb-hub-Fix-error-loop-seen-after-hub-communication-.patch
 usb-hub-Do-not-attempt-to-autosuspend-disconnected-d.patch
@@ -227,7 +221,6 @@ IB-IPoIB-ibX-failed-to-create-mcg-debug-file.patch
 IB-mlx4-Fix-ib-device-initialization-error-flow.patch
 IB-mlx4-Reduce-SRIOV-multicast-cleanup-warning-messa.patch
 IB-hfi1-Prevent-kernel-QP-post-send-hard-lockups.patch
-perf-auxtrace-Fix-no_size-logic-in-addr_filter__reso.patch
 ext4-evict-inline-data-when-writing-to-memory-map.patch
 orangefs-fix-bounds-check-for-listxattr.patch
 orangefs-clean-up-oversize-xattr-validation.patch
@@ -260,5 +253,4 @@ ipmi-Fix-kernel-panic-at-ipmi_ssif_thread.patch
 libnvdimm-region-fix-flush-hint-detection-crash.patch
 libnvdimm-pmem-fix-a-NULL-pointer-BUG-in-nd_pmem_not.patch
 libnvdimm-pfn-fix-npfns-vs-section-alignment.patch
-pstore-Fix-flags-to-enable-dumps-on-powerpc.patch
 pstore-Shut-down-worker-when-unregistering.patch
