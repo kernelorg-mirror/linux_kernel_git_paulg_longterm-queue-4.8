@@ -12,7 +12,6 @@ mac80211-reject-ToDS-broadcast-data-frames.patch
 ubi-upd-Always-flush-after-prepared-for-an-update.patch
 powerpc-kprobe-Fix-oops-when-kprobed-on-stdu-instruc.patch
 x86-mce-AMD-Give-a-name-to-MCA-bank-3-when-accessed-.patch
-x86-mce-Make-the-MCE-notifier-a-blocking-one.patch
 device-dax-switch-to-srcu-fix-rcu_read_lock-vs-pte-a.patch
 Revert-mmc-sdhci-msm-Enable-few-quirks.patch
 ping-implement-proper-locking.patch
