@@ -19,7 +19,6 @@ sparc64-Fix-kernel-panic-due-to-erroneous-ifdef-surr.patch
 net-neigh-guard-against-NULL-solicit-method.patch
 net-phy-handle-state-correctly-in-phy_stop_machine.patch
 kcm-return-immediately-after-copy_from_user-failure.patch
-bpf-improve-verifier-packet-range-checks.patch
 l2tp-purge-socket-queues-in-the-.destruct-callback.patch
 net-packet-fix-overflow-in-check-for-tp_frame_nr.patch
 net-packet-fix-overflow-in-check-for-tp_reserve.patch
