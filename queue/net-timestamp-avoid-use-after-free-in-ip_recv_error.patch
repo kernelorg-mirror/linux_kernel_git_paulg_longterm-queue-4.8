@@ -1,4 +1,4 @@
-From 1862d6208db0aeca9c8ace44915b08d5ab2cd667 Mon Sep 17 00:00:00 2001
+From f355c1bfd8431323cb5a0022eabff2c88d1f73cc Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Wed, 12 Apr 2017 19:24:35 -0400
 Subject: [PATCH] net-timestamp: avoid use-after-free in ip_recv_error
@@ -34,22 +34,22 @@ Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 9f781092fda9..35c1e2460206 100644
+index b9953905f446..3d7b494fe934 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -3807,6 +3807,7 @@ static void __skb_complete_tx_timestamp(struct sk_buff *skb,
+@@ -3755,6 +3755,7 @@ static void __skb_complete_tx_timestamp(struct sk_buff *skb,
+ 	serr->ee.ee_errno = ENOMSG;
  	serr->ee.ee_origin = SO_EE_ORIGIN_TIMESTAMPING;
  	serr->ee.ee_info = tstype;
- 	serr->opt_stats = opt_stats;
 +	serr->header.h4.iif = skb->dev ? skb->dev->ifindex : 0;
  	if (sk->sk_tsflags & SOF_TIMESTAMPING_OPT_ID) {
  		serr->ee.ee_data = skb_shinfo(skb)->tskey;
  		if (sk->sk_protocol == IPPROTO_TCP &&
 diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-index bda318ae9876..1d46d05efb0f 100644
+index 8fde2d4e8d61..cd7d5acaee3f 100644
 --- a/net/ipv4/ip_sockglue.c
 +++ b/net/ipv4/ip_sockglue.c
-@@ -488,16 +488,15 @@ static bool ipv4_datagram_support_cmsg(const struct sock *sk,
+@@ -471,16 +471,15 @@ static bool ipv4_datagram_support_cmsg(const struct sock *sk,
  		return false;
  
  	/* Support IP_PKTINFO on tstamp packets if requested, to correlate
@@ -71,10 +71,10 @@ index bda318ae9876..1d46d05efb0f 100644
  }
  
 diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-index eec27f87efac..e011122ebd43 100644
+index 5d4d5f3e6fee..0d5e42ecdf4e 100644
 --- a/net/ipv6/datagram.c
 +++ b/net/ipv6/datagram.c
-@@ -405,9 +405,6 @@ static inline bool ipv6_datagram_support_addr(struct sock_exterr_skb *serr)
+@@ -398,9 +398,6 @@ static inline bool ipv6_datagram_support_addr(struct sock_exterr_skb *serr)
   * At one point, excluding local errors was a quick test to identify icmp/icmp6
   * errors. This is no longer true, but the test remained, so the v6 stack,
   * unlike v4, also honors cmsg requests on all wifi and timestamp errors.
@@ -84,7 +84,7 @@ index eec27f87efac..e011122ebd43 100644
   */
  static bool ip6_datagram_support_cmsg(struct sk_buff *skb,
  				      struct sock_exterr_skb *serr)
-@@ -419,14 +416,9 @@ static bool ip6_datagram_support_cmsg(struct sk_buff *skb,
+@@ -412,14 +409,9 @@ static bool ip6_datagram_support_cmsg(struct sk_buff *skb,
  	if (serr->ee.ee_origin == SO_EE_ORIGIN_LOCAL)
  		return false;
  
