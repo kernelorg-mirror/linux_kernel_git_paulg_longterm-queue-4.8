@@ -1,4 +1,4 @@
-From 17c3060b1701fc69daedb4c90be6325d3d9fca8e Mon Sep 17 00:00:00 2001
+From c3c18654c38844bf53df24b770a5a47d2d9797d0 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 8 Apr 2017 08:07:33 -0700
 Subject: [PATCH] tcp: clear saved_syn in tcp_disconnect()
@@ -38,17 +38,17 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 1e319a525d51..40ba4249a586 100644
+index 02b5d1f8af2f..87aa0d523261 100644
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -2322,6 +2322,7 @@ int tcp_disconnect(struct sock *sk, int flags)
+@@ -2269,6 +2269,7 @@ int tcp_disconnect(struct sock *sk, int flags)
  	tcp_init_send_head(sk);
  	memset(&tp->rx_opt, 0, sizeof(tp->rx_opt));
  	__sk_dst_reset(sk);
 +	tcp_saved_syn_free(tp);
  
- 	/* Clean up fastopen related fields */
- 	tcp_free_fastopen_req(tp);
+ 	WARN_ON(inet->inet_num && !icsk->icsk_bind_hash);
+ 
 -- 
 2.12.0
 
