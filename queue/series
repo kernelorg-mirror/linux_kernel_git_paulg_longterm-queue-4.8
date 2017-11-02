@@ -60,7 +60,6 @@ net-can-usb-gs_usb-Fix-buffer-on-stack.patch
 ARCv2-save-r30-on-kernel-entry-as-gcc-uses-it-for-co.patch
 ftrace-x86-Fix-triple-fault-with-graph-tracing-and-s.patch
 timerfd-Protect-the-might-cancel-mechanism-proper.patch
-tpm_tis-use-default-timeout-value-if-chip-reports-it.patch
 scsi-storvsc-Workaround-for-virtual-DVD-SCSI-version.patch
 hwmon-it87-Avoid-registering-the-same-chip-on-both-S.patch
 ceph-try-getting-buffer-capability-for-readahead-fad.patch
