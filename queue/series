@@ -55,7 +55,6 @@ Input-i8042-add-Clevo-P650RS-to-the-i8042-reset-list.patch
 nfsd-check-for-oversized-NFSv2-v3-arguments.patch
 nfsd4-minor-NFSv2-v3-write-decoding-cleanup.patch
 nfsd-stricter-decoding-of-write-like-NFSv2-v3-ops.patch
-ceph-fix-recursion-between-ceph_set_acl-and-__ceph_s.patch
 macsec-avoid-heap-overflow-in-skb_to_sgvec.patch
 net-can-usb-gs_usb-Fix-buffer-on-stack.patch
 ARCv2-save-r30-on-kernel-entry-as-gcc-uses-it-for-co.patch
