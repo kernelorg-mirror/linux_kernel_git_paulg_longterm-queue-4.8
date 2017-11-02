@@ -1,4 +1,4 @@
-From 1e38da300e1e395a15048b0af1e5305bd91402f6 Mon Sep 17 00:00:00 2001
+From dc78daea7bcea8b1b2a55d36bd2ba811b9b342a2 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 31 Jan 2017 15:24:03 +0100
 Subject: [PATCH] timerfd: Protect the might cancel mechanism proper
@@ -26,7 +26,7 @@ Link: http://lkml.kernel.org/r/alpine.DEB.2.20.1701311521430.3457@nanos
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 
 diff --git a/fs/timerfd.c b/fs/timerfd.c
-index c173cc196175..384fa759a563 100644
+index 9ae4abb4110b..ab8dd1538381 100644
 --- a/fs/timerfd.c
 +++ b/fs/timerfd.c
 @@ -40,6 +40,7 @@ struct timerfd_ctx {
@@ -59,7 +59,7 @@ index c173cc196175..384fa759a563 100644
 +
  static bool timerfd_canceled(struct timerfd_ctx *ctx)
  {
- 	if (!ctx->might_cancel || ctx->moffs != KTIME_MAX)
+ 	if (!ctx->might_cancel || ctx->moffs.tv64 != KTIME_MAX)
 @@ -132,6 +140,7 @@ static bool timerfd_canceled(struct timerfd_ctx *ctx)
  
  static void timerfd_setup_cancel(struct timerfd_ctx *ctx, int flags)
