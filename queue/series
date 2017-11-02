@@ -63,7 +63,6 @@ timerfd-Protect-the-might-cancel-mechanism-proper.patch
 scsi-storvsc-Workaround-for-virtual-DVD-SCSI-version.patch
 hwmon-it87-Avoid-registering-the-same-chip-on-both-S.patch
 ceph-try-getting-buffer-capability-for-readahead-fad.patch
-cpu-hotplug-Serialize-callback-invocations-proper.patch
 dm-ioctl-prevent-stack-leak-in-dm-ioctl-call.patch
 9p-fix-a-potential-acl-leak.patch
 drm-sti-fix-GDP-size-to-support-up-to-UHD-resolution.patch
