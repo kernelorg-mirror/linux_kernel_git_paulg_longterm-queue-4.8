@@ -69,7 +69,6 @@ drm-sti-fix-GDP-size-to-support-up-to-UHD-resolution.patch
 hwmon-it87-Fix-pwm4-detection-for-IT8620-and-IT8628.patch
 tpm-fix-RC-value-check-in-tpm2_seal_trusted.patch
 tmp-use-pdev-for-parent-device-in-tpm_chip_alloc.patch
-power-supply-lp8788-prevent-out-of-bounds-array-acce.patch
 cpupower-Fix-turbo-frequency-reporting-for-pre-Sandy.patch
 powerpc-mm-Fixup-wrong-LPCR_VRMASD-value.patch
 powerpc-powernv-Fix-opal_exit-tracepoint-opcode.patch
