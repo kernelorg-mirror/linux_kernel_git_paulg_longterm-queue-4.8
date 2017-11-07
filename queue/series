@@ -73,7 +73,6 @@ cpupower-Fix-turbo-frequency-reporting-for-pre-Sandy.patch
 powerpc-mm-Fixup-wrong-LPCR_VRMASD-value.patch
 powerpc-powernv-Fix-opal_exit-tracepoint-opcode.patch
 powerpc-ftrace-Fix-confusing-help-text-for-DISABLE_M.patch
-power-supply-bq24190_charger-Install-irq_handler_thr.patch
 power-supply-bq24190_charger-Call-power_supply_chang.patch
 power-supply-bq24190_charger-Don-t-read-fault-regist.patch
 power-supply-bq24190_charger-Handle-fault-before-sta.patch
