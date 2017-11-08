@@ -1,4 +1,4 @@
-From 04fa3e680b4dd2fdd11d0152fb9b6067e7aac140 Mon Sep 17 00:00:00 2001
+From 4c4da3c15256324b3592e357603cd2e128b328a4 Mon Sep 17 00:00:00 2001
 From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Date: Sat, 7 Jan 2017 20:11:47 +0200
 Subject: [PATCH] iwlwifi: pcie: don't increment / decrement a bool
@@ -16,10 +16,10 @@ Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/internal.h b/drivers/net/wireless/intel/iwlwifi/pcie/internal.h
-index cf5bda06042c..10937309641a 100644
+index 11e347dd44c7..9cd2ca33c83e 100644
 --- a/drivers/net/wireless/intel/iwlwifi/pcie/internal.h
 +++ b/drivers/net/wireless/intel/iwlwifi/pcie/internal.h
-@@ -279,7 +279,7 @@ struct iwl_txq {
+@@ -291,7 +291,7 @@ struct iwl_txq {
  	bool frozen;
  	u8 active;
  	bool ampdu;
@@ -27,7 +27,7 @@ index cf5bda06042c..10937309641a 100644
 +	int block;
  	unsigned long wd_timeout;
  	struct sk_buff_head overflow_q;
- 
+ };
 -- 
 2.12.0
 
