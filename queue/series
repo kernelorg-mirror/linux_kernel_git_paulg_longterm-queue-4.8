@@ -86,7 +86,6 @@ iwlwifi-mvm-overwrite-skb-info-later.patch
 iwlwifi-pcie-don-t-increment-decrement-a-bool.patch
 iwlwifi-mvm-fix-reorder-timer-re-arming.patch
 iwlwifi-mvm-Use-aux-queue-for-offchannel-frames-in-d.patch
-iwlwifi-mvm-pcie-adjust-A-MSDU-tx_cmd-length-in-PCIe.patch
 iwlwifi-mvm-fix-pending-frame-counter-calculation.patch
 iwlwifi-mvm-fix-references-to-first_agg_queue-in-DQA.patch
 iwlwifi-mvm-synchronize-firmware-DMA-paging-memory.patch
