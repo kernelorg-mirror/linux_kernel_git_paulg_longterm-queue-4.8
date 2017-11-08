@@ -84,7 +84,6 @@ mwifiex-Avoid-skipping-WEP-key-deletion-for-AP.patch
 iwlwifi-fix-MODULE_FIRMWARE-for-6030.patch
 iwlwifi-mvm-overwrite-skb-info-later.patch
 iwlwifi-pcie-don-t-increment-decrement-a-bool.patch
-iwlwifi-pcie-fix-the-set-of-DMA-memory-mask.patch
 iwlwifi-mvm-fix-reorder-timer-re-arming.patch
 iwlwifi-mvm-Use-aux-queue-for-offchannel-frames-in-d.patch
 iwlwifi-mvm-pcie-adjust-A-MSDU-tx_cmd-length-in-PCIe.patch
