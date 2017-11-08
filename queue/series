@@ -82,7 +82,6 @@ mwifiex-debugfs-Fix-sometimes-off-by-1-SSID-print.patch
 mwifiex-remove-redundant-dma-padding-in-AMSDU.patch
 mwifiex-Avoid-skipping-WEP-key-deletion-for-AP.patch
 iwlwifi-fix-MODULE_FIRMWARE-for-6030.patch
-iwlwifi-mvm-don-t-restart-HW-if-suspend-fails-with-u.patch
 iwlwifi-mvm-overwrite-skb-info-later.patch
 iwlwifi-pcie-don-t-increment-decrement-a-bool.patch
 iwlwifi-pcie-fix-the-set-of-DMA-memory-mask.patch
