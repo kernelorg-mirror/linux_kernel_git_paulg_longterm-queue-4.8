@@ -1,4 +1,4 @@
-From f35b6542c3ac3f28056d298348a81f7d56d3a041 Mon Sep 17 00:00:00 2001
+From f8bb383829b7dd513402bc45f43965ccf16b0937 Mon Sep 17 00:00:00 2001
 From: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Date: Mon, 23 Jan 2017 12:07:41 -0600
 Subject: [PATCH] clk: Make x86/ conditional on CONFIG_COMMON_CLK
@@ -14,11 +14,11 @@ Acked-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Stephen Boyd <sboyd@codeaurora.org>
 
 diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-index e0754d9fc2df..92c12b86c2e8 100644
+index 3b6f9cf3464a..05f8ac5973ff 100644
 --- a/drivers/clk/Makefile
 +++ b/drivers/clk/Makefile
-@@ -88,6 +88,8 @@ obj-y					+= ti/
- obj-$(CONFIG_CLK_UNIPHIER)		+= uniphier/
+@@ -88,6 +88,8 @@ obj-$(CONFIG_ARCH_TEGRA)		+= tegra/
+ obj-y					+= ti/
  obj-$(CONFIG_ARCH_U8500)		+= ux500/
  obj-$(CONFIG_COMMON_CLK_VERSATILE)	+= versatile/
 +ifeq ($(CONFIG_COMMON_CLK), y)
