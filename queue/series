@@ -112,7 +112,6 @@ USB-serial-quatech2-fix-control-message-error-handli.patch
 USB-serial-mct_u232-fix-modem-status-error-handling.patch
 USB-serial-io_edgeport-fix-descriptor-error-handling.patch
 clk-rockchip-add-to-mux_pll_src_apll_dpll_gpll_usb48.patch
-phy-qcom-usb-hs-Add-depends-on-EXTCON.patch
 serial-8250_omap-Fix-probe-and-remove-for-PM-runtime.patch
 scsi-mac_scsi-Fix-MAC_SCSI-m-option-when-SCSI-m.patch
 MIPS-R2-on-R6-MULTU-MADDU-MSUBU-emulation-bugfix.patch
