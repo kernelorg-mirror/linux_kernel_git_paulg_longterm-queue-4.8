@@ -164,10 +164,6 @@ KVM-arm-arm64-fix-races-in-kvm_psci_vcpu_on.patch
 arm64-KVM-Fix-decoding-of-Rt-Rt2-when-trapping-AArch.patch
 block-fix-blk_integrity_register-to-use-template-s-i.patch
 crypto-algif_aead-Require-setkey-before-accept-2.patch
-crypto-ccp-Use-only-the-relevant-interrupt-bits.patch
-crypto-ccp-Disable-interrupts-early-on-unload.patch
-crypto-ccp-Change-ISR-handler-method-for-a-v3-CCP.patch
-crypto-ccp-Change-ISR-handler-method-for-a-v5-CCP.patch
 dm-era-save-spacemap-metadata-root-after-the-pre-com.patch
 dm-rq-check-blk_mq_register_dev-return-value-in-dm_m.patch
 dm-thin-fix-a-memory-leak-when-passing-discard-bio-d.patch
