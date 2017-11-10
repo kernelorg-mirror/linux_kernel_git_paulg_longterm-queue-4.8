@@ -167,7 +167,6 @@ crypto-algif_aead-Require-setkey-before-accept-2.patch
 dm-era-save-spacemap-metadata-root-after-the-pre-com.patch
 dm-rq-check-blk_mq_register_dev-return-value-in-dm_m.patch
 dm-thin-fix-a-memory-leak-when-passing-discard-bio-d.patch
-vfio-type1-Remove-locked-page-accounting-workqueue.patch
 IB-core-Fix-sysfs-registration-error-flow.patch
 IB-core-For-multicast-functions-verify-that-LIDs-are.patch
 IB-IPoIB-ibX-failed-to-create-mcg-debug-file.patch
