@@ -190,7 +190,6 @@ CIFS-fix-oplock-break-deadlocks.patch
 cifs-fix-CIFS_IOC_GET_MNT_INFO-oops.patch
 CIFS-add-misssing-SFM-mapping-for-doublequote.patch
 padata-free-correct-variable.patch
-fscrypt-fix-context-consistency-check-when-key-s-una.patch
 serial-samsung-Use-right-device-for-DMA-mapping-call.patch
 serial-omap-fix-runtime-pm-handling-on-unbind.patch
 serial-omap-suspend-device-on-probe-errors.patch
