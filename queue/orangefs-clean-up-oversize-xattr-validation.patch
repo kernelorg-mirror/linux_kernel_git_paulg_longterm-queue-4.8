@@ -1,4 +1,4 @@
-From e675c5ec51fe2554719a7b6bcdbef0a770f2c19b Mon Sep 17 00:00:00 2001
+From b9d3f13a3396a85d4ee65b5d114a9e31be5a4025 Mon Sep 17 00:00:00 2001
 From: Martin Brandenburg <martin@omnibond.com>
 Date: Tue, 25 Apr 2017 15:37:57 -0400
 Subject: [PATCH] orangefs: clean up oversize xattr validation
@@ -19,12 +19,12 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Mike Marshall <hubcap@omnibond.com>
 
 diff --git a/fs/orangefs/xattr.c b/fs/orangefs/xattr.c
-index fba4db7d0512..237c9c04dc3b 100644
+index 996698a60ca7..4a31a1fe82fb 100644
 --- a/fs/orangefs/xattr.c
 +++ b/fs/orangefs/xattr.c
-@@ -76,11 +76,8 @@ ssize_t orangefs_inode_getxattr(struct inode *inode, const char *name,
- 	if (S_ISLNK(inode->i_mode))
- 		return -EOPNOTSUPP;
+@@ -73,11 +73,8 @@ ssize_t orangefs_inode_getxattr(struct inode *inode, const char *name,
+ 		     "%s: name %s, buffer_size %zd\n",
+ 		     __func__, name, size);
  
 -	if (strlen(name) >= ORANGEFS_MAX_XATTR_NAMELEN) {
 -		gossip_err("Invalid key length (%d)\n",
@@ -35,7 +35,7 @@ index fba4db7d0512..237c9c04dc3b 100644
  
  	fsuid = from_kuid(&init_user_ns, current_fsuid());
  	fsgid = from_kgid(&init_user_ns, current_fsgid());
-@@ -172,6 +169,9 @@ static int orangefs_inode_removexattr(struct inode *inode, const char *name,
+@@ -169,6 +166,9 @@ static int orangefs_inode_removexattr(struct inode *inode, const char *name,
  	struct orangefs_kernel_op_s *new_op = NULL;
  	int ret = -ENOMEM;
  
@@ -45,7 +45,7 @@ index fba4db7d0512..237c9c04dc3b 100644
  	down_write(&orangefs_inode->xattr_sem);
  	new_op = op_alloc(ORANGEFS_VFS_OP_REMOVEXATTR);
  	if (!new_op)
-@@ -231,23 +231,13 @@ int orangefs_inode_setxattr(struct inode *inode, const char *name,
+@@ -228,23 +228,13 @@ int orangefs_inode_setxattr(struct inode *inode, const char *name,
  		     "%s: name %s, buffer_size %zd\n",
  		     __func__, name, size);
  
