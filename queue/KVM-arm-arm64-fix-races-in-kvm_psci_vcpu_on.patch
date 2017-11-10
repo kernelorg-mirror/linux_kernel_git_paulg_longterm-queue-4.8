@@ -1,4 +1,4 @@
-From 6c7a5dce22b3f3cc44be098e2837fa6797edb8b8 Mon Sep 17 00:00:00 2001
+From 6c16259e39b7ab79b8bc4535ae6235085021412b Mon Sep 17 00:00:00 2001
 From: Andrew Jones <drjones@redhat.com>
 Date: Tue, 18 Apr 2017 17:59:58 +0200
 Subject: [PATCH] KVM: arm/arm64: fix races in kvm_psci_vcpu_on
@@ -21,6 +21,7 @@ Suggested-by: Christoffer Dall <cdall@linaro.org>
 Signed-off-by: Andrew Jones <drjones@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Christoffer Dall <cdall@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kvm/psci.c b/arch/arm/kvm/psci.c
 index c2b131527a64..a08d7a93aebb 100644

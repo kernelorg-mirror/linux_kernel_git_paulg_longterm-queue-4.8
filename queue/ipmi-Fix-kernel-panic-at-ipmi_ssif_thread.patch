@@ -1,4 +1,4 @@
-From 6de65fcfdb51835789b245203d1bfc8d14cb1e06 Mon Sep 17 00:00:00 2001
+From ed70e2afbb0a89fe6eb0d42c4584d09fecb1fa9f Mon Sep 17 00:00:00 2001
 From: Joeseph Chang <joechang@codeaurora.org>
 Date: Mon, 27 Mar 2017 20:22:09 -0600
 Subject: [PATCH] ipmi: Fix kernel panic at ipmi_ssif_thread()
@@ -15,12 +15,13 @@ it to fix NULL pointer kernel panic and incorrect ssif_info->multi_pos.
 Signed-off-by: Joeseph Chang <joechang@codeaurora.org>
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
 Cc: stable@vger.kernel.org # 3.19-
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/ipmi/ipmi_ssif.c b/drivers/char/ipmi/ipmi_ssif.c
-index cca6e5bc1cea..51ba67de862e 100644
+index 5673ffff00be..6958b5ce9145 100644
 --- a/drivers/char/ipmi/ipmi_ssif.c
 +++ b/drivers/char/ipmi/ipmi_ssif.c
-@@ -891,6 +891,7 @@ static void msg_written_handler(struct ssif_info *ssif_info, int result,
+@@ -892,6 +892,7 @@ static void msg_written_handler(struct ssif_info *ssif_info, int result,
  		 * for details on the intricacies of this.
  		 */
  		int left;
@@ -28,7 +29,7 @@ index cca6e5bc1cea..51ba67de862e 100644
  
  		ssif_inc_stat(ssif_info, sent_messages_parts);
  
-@@ -899,6 +900,7 @@ static void msg_written_handler(struct ssif_info *ssif_info, int result,
+@@ -900,6 +901,7 @@ static void msg_written_handler(struct ssif_info *ssif_info, int result,
  			left = 32;
  		/* Length byte. */
  		ssif_info->multi_data[ssif_info->multi_pos] = left;
@@ -36,7 +37,7 @@ index cca6e5bc1cea..51ba67de862e 100644
  		ssif_info->multi_pos += left;
  		if (left < 32)
  			/*
-@@ -912,7 +914,7 @@ static void msg_written_handler(struct ssif_info *ssif_info, int result,
+@@ -913,7 +915,7 @@ static void msg_written_handler(struct ssif_info *ssif_info, int result,
  		rv = ssif_i2c_send(ssif_info, msg_written_handler,
  				  I2C_SMBUS_WRITE,
  				  SSIF_IPMI_MULTI_PART_REQUEST_MIDDLE,

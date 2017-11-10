@@ -1,4 +1,4 @@
-From df62db5be2e5f070ecd1a5ece5945b590ee112e0 Mon Sep 17 00:00:00 2001
+From 5498c898d3daeb188791a4e53480ac1778c1dd1e Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Wed, 19 Apr 2017 12:07:08 -0400
 Subject: [PATCH] tracing: Allocate the snapshot buffer before enabling probe
@@ -17,12 +17,13 @@ Also add a check of the return status of alloc_snapshot().
 Cc: stable@vger.kernel.org
 Fixes: 77fd5c15e3 ("tracing: Add snapshot trigger to function probes")
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index d484452ae648..0ad75e9698f6 100644
+index a8116a2bdac4..39df1b5d1abe 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
-@@ -6733,11 +6733,13 @@ ftrace_trace_snapshot_callback(struct ftrace_hash *hash,
+@@ -6457,11 +6457,13 @@ ftrace_trace_snapshot_callback(struct ftrace_hash *hash,
  		return ret;
  
   out_reg:

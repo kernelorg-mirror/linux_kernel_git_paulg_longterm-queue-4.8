@@ -1,4 +1,4 @@
-From b05c73bd1e3ec60357580eb042ee932a5ed754d5 Mon Sep 17 00:00:00 2001
+From fb378bc038250debba86d93c842f78bb669640ff Mon Sep 17 00:00:00 2001
 From: Maksim Salau <maksim.salau@gmail.com>
 Date: Sun, 23 Apr 2017 20:31:40 +0300
 Subject: [PATCH] net: can: usb: gs_usb: Fix buffer on stack
@@ -11,12 +11,13 @@ that are to be sent using usb_control_msg().
 Signed-off-by: Maksim Salau <maksim.salau@gmail.com>
 Cc: linux-stable <stable@vger.kernel.org> # >= v4.8
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 300349fe8dc0..eecee7f8dfb7 100644
+index 0c3ceca38a8e..e215ab5b34c4 100644
 --- a/drivers/net/can/usb/gs_usb.c
 +++ b/drivers/net/can/usb/gs_usb.c
-@@ -739,13 +739,18 @@ static const struct net_device_ops gs_usb_netdev_ops = {
+@@ -745,13 +745,18 @@ static const struct net_device_ops gs_usb_netdev_ops = {
  static int gs_usb_set_identify(struct net_device *netdev, bool do_identify)
  {
  	struct gs_can *dev = netdev_priv(netdev);
@@ -38,7 +39,7 @@ index 300349fe8dc0..eecee7f8dfb7 100644
  
  	rc = usb_control_msg(interface_to_usbdev(dev->iface),
  			     usb_sndctrlpipe(interface_to_usbdev(dev->iface),
-@@ -755,10 +760,12 @@ static int gs_usb_set_identify(struct net_device *netdev, bool do_identify)
+@@ -761,10 +766,12 @@ static int gs_usb_set_identify(struct net_device *netdev, bool do_identify)
  			     USB_RECIP_INTERFACE,
  			     dev->channel,
  			     0,

@@ -1,4 +1,4 @@
-From 197b806ae5db60c6f609d74da04ddb62ea5e1b00 Mon Sep 17 00:00:00 2001
+From 6c9a18a637383fe535d6a8edff3471692787dd7e Mon Sep 17 00:00:00 2001
 From: Nicholas Bellinger <nab@linux-iscsi.org>
 Date: Tue, 25 Apr 2017 10:55:12 -0700
 Subject: [PATCH] iscsi-target: Set session_fall_back_to_erl0 when forcing
@@ -35,12 +35,13 @@ Tested-by: Gary Guo <ghg@datera.io>
 Cc: Gary Guo <ghg@datera.io>
 Cc: <stable@vger.kernel.org> # v4.1+
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index 0f7ade04b583..26a9bcd5ee6a 100644
+index 39b928c2849d..4881daffc672 100644
 --- a/drivers/target/iscsi/iscsi_target.c
 +++ b/drivers/target/iscsi/iscsi_target.c
-@@ -4663,6 +4663,7 @@ int iscsit_release_sessions_for_tpg(struct iscsi_portal_group *tpg, int force)
+@@ -4667,6 +4667,7 @@ int iscsit_release_sessions_for_tpg(struct iscsi_portal_group *tpg, int force)
  			continue;
  		}
  		atomic_set(&sess->session_reinstatement, 1);
@@ -49,10 +50,10 @@ index 0f7ade04b583..26a9bcd5ee6a 100644
  
  		list_move_tail(&se_sess->sess_list, &free_list);
 diff --git a/drivers/target/iscsi/iscsi_target_configfs.c b/drivers/target/iscsi/iscsi_target_configfs.c
-index 344e8448869c..96d9c73af1ae 100644
+index e980e2d0c2db..7e70fe849f0d 100644
 --- a/drivers/target/iscsi/iscsi_target_configfs.c
 +++ b/drivers/target/iscsi/iscsi_target_configfs.c
-@@ -1528,6 +1528,7 @@ static void lio_tpg_close_session(struct se_session *se_sess)
+@@ -1530,6 +1530,7 @@ static void lio_tpg_close_session(struct se_session *se_sess)
  		return;
  	}
  	atomic_set(&sess->session_reinstatement, 1);
@@ -61,10 +62,10 @@ index 344e8448869c..96d9c73af1ae 100644
  
  	iscsit_stop_time2retain_timer(sess);
 diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target/iscsi/iscsi_target_login.c
-index ad8f3011bdc2..66238477137b 100644
+index adf419fa4291..f658911831d4 100644
 --- a/drivers/target/iscsi/iscsi_target_login.c
 +++ b/drivers/target/iscsi/iscsi_target_login.c
-@@ -208,6 +208,7 @@ int iscsi_check_for_session_reinstatement(struct iscsi_conn *conn)
+@@ -204,6 +204,7 @@ int iscsi_check_for_session_reinstatement(struct iscsi_conn *conn)
  			    initiatorname_param->value) &&
  		   (sess_p->sess_ops->SessionType == sessiontype))) {
  			atomic_set(&sess_p->session_reinstatement, 1);

@@ -1,4 +1,4 @@
-From c528fcb116e61afc379a2e0a0f70906b937f1e2c Mon Sep 17 00:00:00 2001
+From b7ef0899f228953e4ba4e219d8e6d762fc527cb4 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 31 Jan 2017 17:17:29 +0100
 Subject: [PATCH] USB: serial: keyspan_pda: fix receive sanity checks
@@ -11,9 +11,10 @@ to avoid acting on stale data.
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/keyspan_pda.c b/drivers/usb/serial/keyspan_pda.c
-index 83523fcf6fb9..d2dab2a341b8 100644
+index 930be98d59b3..6b0942428917 100644
 --- a/drivers/usb/serial/keyspan_pda.c
 +++ b/drivers/usb/serial/keyspan_pda.c
 @@ -139,6 +139,7 @@ static void keyspan_pda_rx_interrupt(struct urb *urb)

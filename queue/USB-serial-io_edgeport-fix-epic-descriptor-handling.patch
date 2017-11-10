@@ -1,4 +1,4 @@
-From e4457d9798adb96272468e93da663de9bd0a4198 Mon Sep 17 00:00:00 2001
+From 6ee4b543ad318ec3d572aa6cb0fcbb096e6a5080 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 12 Jan 2017 14:56:13 +0100
 Subject: [PATCH] USB: serial: io_edgeport: fix epic-descriptor handling
@@ -11,9 +11,10 @@ short transfers to avoid parsing a corrupt descriptor.
 Fixes: 6e8cf7751f9f ("USB: add EPIC support to the io_edgeport driver")
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/io_edgeport.c b/drivers/usb/serial/io_edgeport.c
-index d50e5773483f..993a36a3e557 100644
+index 36dfe9972b17..653ea2e35c31 100644
 --- a/drivers/usb/serial/io_edgeport.c
 +++ b/drivers/usb/serial/io_edgeport.c
 @@ -492,20 +492,24 @@ static int get_epic_descriptor(struct edgeport_serial *ep)
@@ -63,7 +64,7 @@ index d50e5773483f..993a36a3e557 100644
  	return result;
  }
  
-@@ -2779,7 +2791,7 @@ static int edge_startup(struct usb_serial *serial)
+@@ -2782,7 +2794,7 @@ static int edge_startup(struct usb_serial *serial)
  	dev_info(&serial->dev->dev, "%s detected\n", edge_serial->name);
  
  	/* Read the epic descriptor */

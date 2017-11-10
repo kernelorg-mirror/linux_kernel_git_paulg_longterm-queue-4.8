@@ -1,4 +1,4 @@
-From 9cd9a21ce070be8a918ffd3381468315a7a76ba6 Mon Sep 17 00:00:00 2001
+From edce4ec9529f922ae679c2b8d2a8afef4fb46aac Mon Sep 17 00:00:00 2001
 From: Sebastian Siewior <bigeasy@linutronix.de>
 Date: Wed, 22 Feb 2017 17:15:21 +0100
 Subject: [PATCH] ubi/upd: Always flush after prepared for an update
@@ -37,6 +37,7 @@ usually there not that many spare EB that can be used.
 Cc: stable@vger.kernel.org
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Signed-off-by: Richard Weinberger <richard@nod.at>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/ubi/upd.c b/drivers/mtd/ubi/upd.c
 index 0134ba32a057..39712560b4c1 100644

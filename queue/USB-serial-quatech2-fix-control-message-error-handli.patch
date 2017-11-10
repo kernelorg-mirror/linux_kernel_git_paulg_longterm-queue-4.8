@@ -1,4 +1,4 @@
-From 8c34cb8ddfe808d557b51da983ff10c02793beb2 Mon Sep 17 00:00:00 2001
+From 4d628d6638bd70d23f2fd40cce069d2ebd8ef6dc Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 12 Jan 2017 14:56:20 +0100
 Subject: [PATCH] USB: serial: quatech2: fix control-message error handling
@@ -17,9 +17,10 @@ error handling.
 Fixes: f7a33e608d9a ("USB: serial: add quatech2 usb to serial driver")
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/quatech2.c b/drivers/usb/serial/quatech2.c
-index 5709cc93b083..cf29128327d3 100644
+index bd1a1307e0f0..1d17779b2203 100644
 --- a/drivers/usb/serial/quatech2.c
 +++ b/drivers/usb/serial/quatech2.c
 @@ -188,22 +188,22 @@ static inline int qt2_setdevice(struct usb_device *dev, u8 *data)

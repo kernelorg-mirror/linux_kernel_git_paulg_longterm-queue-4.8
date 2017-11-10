@@ -1,4 +1,4 @@
-From db44bac41bbfc0c0d9dd943092d8bded3c9db19b Mon Sep 17 00:00:00 2001
+From c3b63d720788a8c9df406195c944cc84f84203ec Mon Sep 17 00:00:00 2001
 From: "J. Bruce Fields" <bfields@redhat.com>
 Date: Tue, 25 Apr 2017 16:21:34 -0400
 Subject: [PATCH] nfsd4: minor NFSv2/v3 write decoding cleanup
@@ -9,6 +9,7 @@ Use a couple shortcuts that will simplify a following bugfix.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/nfs3xdr.c b/fs/nfsd/nfs3xdr.c
 index dba2ff8eaa68..d18cfddbe115 100644

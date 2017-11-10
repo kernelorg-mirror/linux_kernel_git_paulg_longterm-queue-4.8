@@ -1,4 +1,4 @@
-From 3998e6b87d4258a70df358296d6f1c7234012bfe Mon Sep 17 00:00:00 2001
+From ad6ba66963f51a31c9fd057166f65c5ff60df9f0 Mon Sep 17 00:00:00 2001
 From: Rabin Vincent <rabinv@axis.com>
 Date: Wed, 3 May 2017 17:54:01 +0200
 Subject: [PATCH] CIFS: fix oplock break deadlocks
@@ -136,9 +136,10 @@ the oplock break work.
 Signed-off-by: Rabin Vincent <rabinv@axis.com>
 Signed-off-by: Steve French <smfrench@gmail.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/cifsfs.c b/fs/cifs/cifsfs.c
-index 34fee9fb7e4f..5c52c8f56102 100644
+index 8c68d03a6949..3991e1cc569c 100644
 --- a/fs/cifs/cifsfs.c
 +++ b/fs/cifs/cifsfs.c
 @@ -87,6 +87,7 @@ extern mempool_t *cifs_req_poolp;
@@ -149,7 +150,7 @@ index 34fee9fb7e4f..5c52c8f56102 100644
  __u32 cifs_lock_secret;
  
  /*
-@@ -1374,9 +1375,16 @@ init_cifs(void)
+@@ -1290,9 +1291,16 @@ init_cifs(void)
  		goto out_clean_proc;
  	}
  
@@ -167,7 +168,7 @@ index 34fee9fb7e4f..5c52c8f56102 100644
  
  	rc = cifs_init_inodecache();
  	if (rc)
-@@ -1424,7 +1432,9 @@ out_destroy_inodecache:
+@@ -1340,7 +1348,9 @@ out_destroy_inodecache:
  	cifs_destroy_inodecache();
  out_unreg_fscache:
  	cifs_fscache_unregister();
@@ -178,7 +179,7 @@ index 34fee9fb7e4f..5c52c8f56102 100644
  	destroy_workqueue(cifsiod_wq);
  out_clean_proc:
  	cifs_proc_clean();
-@@ -1447,6 +1457,7 @@ exit_cifs(void)
+@@ -1363,6 +1373,7 @@ exit_cifs(void)
  	cifs_destroy_mids();
  	cifs_destroy_inodecache();
  	cifs_fscache_unregister();
@@ -187,10 +188,10 @@ index 34fee9fb7e4f..5c52c8f56102 100644
  	cifs_proc_clean();
  }
 diff --git a/fs/cifs/cifsglob.h b/fs/cifs/cifsglob.h
-index 5c0e11a166ff..8be55be70faf 100644
+index 96f927694cf2..d12a7a8c52ee 100644
 --- a/fs/cifs/cifsglob.h
 +++ b/fs/cifs/cifsglob.h
-@@ -1702,6 +1702,7 @@ void cifs_oplock_break(struct work_struct *work);
+@@ -1621,6 +1621,7 @@ void cifs_oplock_break(struct work_struct *work);
  
  extern const struct slow_work_ops cifs_oplock_break_ops;
  extern struct workqueue_struct *cifsiod_wq;
@@ -199,10 +200,10 @@ index 5c0e11a166ff..8be55be70faf 100644
  
  extern mempool_t *cifs_mid_poolp;
 diff --git a/fs/cifs/misc.c b/fs/cifs/misc.c
-index d8f8ddcdd57c..b08531977daa 100644
+index c6729156f9a0..5419afea0a36 100644
 --- a/fs/cifs/misc.c
 +++ b/fs/cifs/misc.c
-@@ -489,7 +489,7 @@ is_valid_oplock_break(char *buffer, struct TCP_Server_Info *srv)
+@@ -492,7 +492,7 @@ is_valid_oplock_break(char *buffer, struct TCP_Server_Info *srv)
  					   CIFS_INODE_DOWNGRADE_OPLOCK_TO_L2,
  					   &pCifsInode->flags);
  
@@ -212,10 +213,10 @@ index d8f8ddcdd57c..b08531977daa 100644
  				netfile->oplock_break_cancelled = false;
  
 diff --git a/fs/cifs/smb2misc.c b/fs/cifs/smb2misc.c
-index 1a04b3a5beb1..7b08a1446a7f 100644
+index 3d383489b9cf..db195d4b030b 100644
 --- a/fs/cifs/smb2misc.c
 +++ b/fs/cifs/smb2misc.c
-@@ -499,7 +499,7 @@ smb2_tcon_has_lease(struct cifs_tcon *tcon, struct smb2_lease_break *rsp,
+@@ -494,7 +494,7 @@ smb2_tcon_has_lease(struct cifs_tcon *tcon, struct smb2_lease_break *rsp,
  		else
  			cfile->oplock_break_cancelled = true;
  
@@ -224,7 +225,7 @@ index 1a04b3a5beb1..7b08a1446a7f 100644
  		kfree(lw);
  		return true;
  	}
-@@ -643,7 +643,8 @@ smb2_is_valid_oplock_break(char *buffer, struct TCP_Server_Info *server)
+@@ -638,7 +638,8 @@ smb2_is_valid_oplock_break(char *buffer, struct TCP_Server_Info *server)
  					   CIFS_INODE_DOWNGRADE_OPLOCK_TO_L2,
  					   &cinode->flags);
  				spin_unlock(&cfile->file_info_lock);

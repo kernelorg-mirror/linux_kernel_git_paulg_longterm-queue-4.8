@@ -1,4 +1,4 @@
-From 62be1511b1db8066220b18b7d4da2e6b9fdc69fb Mon Sep 17 00:00:00 2001
+From 9626903624b222a394badab36d4d3f0057fa92c4 Mon Sep 17 00:00:00 2001
 From: Vlastimil Babka <vbabka@suse.cz>
 Date: Mon, 8 May 2017 15:59:46 -0700
 Subject: [PATCH] mm: prevent potential recursive reclaim due to clearing
@@ -55,12 +55,13 @@ Cc: Richard Weinberger <richard@nod.at>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index e7486afa7fa7..1daf509722c7 100644
+index a549a6a6a338..feb79df09be4 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -3283,6 +3283,7 @@ __alloc_pages_direct_compact(gfp_t gfp_mask, unsigned int order,
+@@ -3105,6 +3105,7 @@ __alloc_pages_direct_compact(gfp_t gfp_mask, unsigned int order,
  		enum compact_priority prio, enum compact_result *compact_result)
  {
  	struct page *page;
@@ -68,7 +69,7 @@ index e7486afa7fa7..1daf509722c7 100644
  
  	if (!order)
  		return NULL;
-@@ -3290,7 +3291,7 @@ __alloc_pages_direct_compact(gfp_t gfp_mask, unsigned int order,
+@@ -3112,7 +3113,7 @@ __alloc_pages_direct_compact(gfp_t gfp_mask, unsigned int order,
  	current->flags |= PF_MEMALLOC;
  	*compact_result = try_to_compact_pages(gfp_mask, order, alloc_flags, ac,
  									prio);

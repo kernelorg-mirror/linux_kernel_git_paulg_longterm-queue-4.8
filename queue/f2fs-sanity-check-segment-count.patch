@@ -1,4 +1,4 @@
-From b9dd46188edc2f0d1f37328637860bb65a771124 Mon Sep 17 00:00:00 2001
+From 5bfde747c8183d3b73f90ffbd4a2ebdf97da02ad Mon Sep 17 00:00:00 2001
 From: Jin Qian <jinqian@google.com>
 Date: Tue, 25 Apr 2017 16:28:48 -0700
 Subject: [PATCH] f2fs: sanity check segment count
@@ -10,12 +10,13 @@ size of disk is 16 TB and it equals to 16 * 1024 * 1024 / 2 segments.
 
 Signed-off-by: Jin Qian <jinqian@google.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index 97c07a5153e9..4cd3bee6775f 100644
+index a3f558dc0bd5..efa18d04791d 100644
 --- a/fs/f2fs/super.c
 +++ b/fs/f2fs/super.c
-@@ -1494,6 +1494,13 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
+@@ -1399,6 +1399,13 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
  		return 1;
  	}
  
@@ -30,10 +31,10 @@ index 97c07a5153e9..4cd3bee6775f 100644
  	if (sanity_check_area_boundary(sbi, bh))
  		return 1;
 diff --git a/include/linux/f2fs_fs.h b/include/linux/f2fs_fs.h
-index 639cbdf65e2b..093549e10ee2 100644
+index 4c02c6521fef..b7228c6b1e63 100644
 --- a/include/linux/f2fs_fs.h
 +++ b/include/linux/f2fs_fs.h
-@@ -302,6 +302,12 @@ struct f2fs_nat_block {
+@@ -285,6 +285,12 @@ struct f2fs_nat_block {
  #define SIT_ENTRY_PER_BLOCK (PAGE_SIZE / sizeof(struct f2fs_sit_entry))
  
  /*

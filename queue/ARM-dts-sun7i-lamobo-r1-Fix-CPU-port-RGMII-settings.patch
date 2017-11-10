@@ -1,4 +1,4 @@
-From 0cdefd5b5485ee6eb3512a75739d09a4090176ed Mon Sep 17 00:00:00 2001
+From 65608ad7776615d44023a9babce6ab88750c59c2 Mon Sep 17 00:00:00 2001
 From: Florian Fainelli <f.fainelli@gmail.com>
 Date: Sat, 18 Mar 2017 21:53:20 -0700
 Subject: [PATCH] ARM: dts: sun7i: lamobo-r1: Fix CPU port RGMII settings
@@ -14,9 +14,10 @@ Fixes: d7b9eaff5f0c ("ARM: dts: sun7i: Add BCM53125 switch nodes to the lamobo-r
 Reported-by: Hartmut Knaack <knaack.h@gmx.de>
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: Maxime Ripard <maxime.ripard@free-electrons.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/sun7i-a20-lamobo-r1.dts b/arch/arm/boot/dts/sun7i-a20-lamobo-r1.dts
-index 72ec0d5ae052..bbf1c8cbaac6 100644
+index 73c05dab0a69..e00539ae1b8a 100644
 --- a/arch/arm/boot/dts/sun7i-a20-lamobo-r1.dts
 +++ b/arch/arm/boot/dts/sun7i-a20-lamobo-r1.dts
 @@ -167,7 +167,7 @@

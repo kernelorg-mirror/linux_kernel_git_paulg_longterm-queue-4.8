@@ -1,4 +1,4 @@
-From 8ec04a491825e08068e92bed0bba7821893b6433 Mon Sep 17 00:00:00 2001
+From 5438432701ce3b080eec7254338d131b24518e82 Mon Sep 17 00:00:00 2001
 From: Ian Abbott <abbotti@mev.co.uk>
 Date: Fri, 17 Feb 2017 11:09:09 +0000
 Subject: [PATCH] staging: comedi: jr3_pci: cope with jiffies wraparound
@@ -15,12 +15,13 @@ sense to handle the expiry one jiffy earlier than the current test.  Use
 Cc: <stable@vger.kernel.org> # 3.15+
 Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/comedi/drivers/jr3_pci.c b/drivers/staging/comedi/drivers/jr3_pci.c
-index 25909a936e7c..eb0a095efe9c 100644
+index d7e2fd438576..d08cdd318a67 100644
 --- a/drivers/staging/comedi/drivers/jr3_pci.c
 +++ b/drivers/staging/comedi/drivers/jr3_pci.c
-@@ -611,7 +611,7 @@ static void jr3_pci_poll_dev(unsigned long data)
+@@ -610,7 +610,7 @@ static void jr3_pci_poll_dev(unsigned long data)
  		s = &dev->subdevices[i];
  		spriv = s->private;
  

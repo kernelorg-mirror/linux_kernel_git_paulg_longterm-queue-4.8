@@ -1,4 +1,4 @@
-From 2559a1ef688f933835912c731bed2254146a9b04 Mon Sep 17 00:00:00 2001
+From 8f6d2eaa8e95346e802697c071b451146fe511e5 Mon Sep 17 00:00:00 2001
 From: Finn Thain <fthain@telegraphics.com.au>
 Date: Thu, 23 Feb 2017 09:08:02 +1100
 Subject: [PATCH] scsi: mac_scsi: Fix MAC_SCSI=m option when SCSI=m
@@ -11,12 +11,13 @@ been fixed back when I enabled the tristate but I didn't see the bug.
 Fixes: 6e9ae6d560e1 ("[PATCH] mac_scsi: Add module option to Kconfig")
 Signed-off-by: Finn Thain <fthain@telegraphics.com.au>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/Kconfig b/drivers/scsi/Kconfig
-index 8aa9bd34123e..230043c1c90f 100644
+index 7d1b4317eccc..4058a15cd68b 100644
 --- a/drivers/scsi/Kconfig
 +++ b/drivers/scsi/Kconfig
-@@ -1480,7 +1480,7 @@ config ATARI_SCSI
+@@ -1631,7 +1631,7 @@ config ATARI_SCSI
  
  config MAC_SCSI
  	tristate "Macintosh NCR5380 SCSI"

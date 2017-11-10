@@ -1,4 +1,4 @@
-From 162b270c664dca2e0944308e92f9fcc887151a72 Mon Sep 17 00:00:00 2001
+From 721b69aca631f54edfab711fd943a0b533977a56 Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Thu, 30 Mar 2017 16:06:02 +0100
 Subject: [PATCH] MIPS: KGDB: Use kernel context for sleeping threads
@@ -45,9 +45,10 @@ Cc: linux-mips@linux-mips.org
 Cc: stable@vger.kernel.org
 Patchwork: https://patchwork.linux-mips.org/patch/15829/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/kgdb.c b/arch/mips/kernel/kgdb.c
-index 1f4bd222ba76..eb6c0d582626 100644
+index de63d36af895..732d6171ac6a 100644
 --- a/arch/mips/kernel/kgdb.c
 +++ b/arch/mips/kernel/kgdb.c
 @@ -244,9 +244,6 @@ static int compute_signal(int tt)

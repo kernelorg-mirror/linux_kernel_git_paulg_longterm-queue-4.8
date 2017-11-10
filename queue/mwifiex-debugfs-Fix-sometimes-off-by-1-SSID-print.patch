@@ -1,4 +1,4 @@
-From 6183468a23fc6b6903f8597982017ad2c7fdefcf Mon Sep 17 00:00:00 2001
+From da4ca7f34b817b7d3450a02761a6f8704217587a Mon Sep 17 00:00:00 2001
 From: Brian Norris <briannorris@chromium.org>
 Date: Mon, 9 Jan 2017 15:33:50 -0800
 Subject: [PATCH] mwifiex: debugfs: Fix (sometimes) off-by-1 SSID print
@@ -29,9 +29,10 @@ and the correct output:
 Fixes: 5e6e3a92b9a4 ("wireless: mwifiex: initial commit for Marvell mwifiex driver")
 Signed-off-by: Brian Norris <briannorris@chromium.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/marvell/mwifiex/debugfs.c b/drivers/net/wireless/marvell/mwifiex/debugfs.c
-index b9284b533294..ae2b69db5994 100644
+index bccf17ad588e..3f7ce6a44e2e 100644
 --- a/drivers/net/wireless/marvell/mwifiex/debugfs.c
 +++ b/drivers/net/wireless/marvell/mwifiex/debugfs.c
 @@ -114,7 +114,8 @@ mwifiex_info_read(struct file *file, char __user *ubuf,

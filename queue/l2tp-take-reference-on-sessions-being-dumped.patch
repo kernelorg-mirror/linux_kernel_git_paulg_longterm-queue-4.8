@@ -1,4 +1,4 @@
-From 0a2440d9fd7a33a3f5bdac912c1c4e67681aa8e1 Mon Sep 17 00:00:00 2001
+From 0f0035614e381b34ca16f574f3446766bf2d57a4 Mon Sep 17 00:00:00 2001
 From: Guillaume Nault <g.nault@alphalink.fr>
 Date: Mon, 3 Apr 2017 12:03:13 +0200
 Subject: [PATCH] l2tp: take reference on sessions being dumped
@@ -22,6 +22,7 @@ Fixes: 0ad6614048cf ("l2tp: Add debugfs files for dumping l2tp debug info")
 Fixes: 309795f4bec2 ("l2tp: Add netlink control API for L2TP")
 Signed-off-by: Guillaume Nault <g.nault@alphalink.fr>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
 index a2ed3bda4ddc..e702cb95b89b 100644

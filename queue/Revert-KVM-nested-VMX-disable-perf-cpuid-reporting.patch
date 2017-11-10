@@ -1,4 +1,4 @@
-From 0b4c208d443ba2af82b4c70f99ca8df31e9a0020 Mon Sep 17 00:00:00 2001
+From 3293ae1e7a72dba478e6895003bd76c1f37f7de8 Mon Sep 17 00:00:00 2001
 From: Jim Mattson <jmattson@google.com>
 Date: Tue, 20 Dec 2016 16:34:50 -0800
 Subject: [PATCH] Revert "KVM: nested VMX: disable perf cpuid reporting"
@@ -18,12 +18,13 @@ Signed-off-by: Jim Mattson <jmattson@google.com>
 [The issue solved by bc6134942dbb has been resolved with ff651cb613b4
  ("KVM: nVMX: Add nested msr load/restore algorithm").]
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/cpuid.c b/arch/x86/kvm/cpuid.c
-index 09c2ac741567..c0e2036217ad 100644
+index 3235e0fe7792..f7f33c1d05a2 100644
 --- a/arch/x86/kvm/cpuid.c
 +++ b/arch/x86/kvm/cpuid.c
-@@ -861,12 +861,6 @@ void kvm_cpuid(struct kvm_vcpu *vcpu, u32 *eax, u32 *ebx, u32 *ecx, u32 *edx)
+@@ -845,12 +845,6 @@ void kvm_cpuid(struct kvm_vcpu *vcpu, u32 *eax, u32 *ebx, u32 *ecx, u32 *edx)
  	if (!best)
  		best = check_cpuid_limit(vcpu, function, index);
  
@@ -37,10 +38,10 @@ index 09c2ac741567..c0e2036217ad 100644
  		*eax = best->eax;
  		*ebx = best->ebx;
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
-index 4e691035a32d..c7bafa1457e2 100644
+index fbc958ae7007..86d806895367 100644
 --- a/arch/x86/kvm/vmx.c
 +++ b/arch/x86/kvm/vmx.c
-@@ -8203,8 +8203,6 @@ static bool nested_vmx_exit_handled(struct kvm_vcpu *vcpu)
+@@ -8001,8 +8001,6 @@ static bool nested_vmx_exit_handled(struct kvm_vcpu *vcpu)
  	case EXIT_REASON_TASK_SWITCH:
  		return true;
  	case EXIT_REASON_CPUID:

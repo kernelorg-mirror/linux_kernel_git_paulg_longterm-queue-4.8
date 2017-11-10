@@ -1,4 +1,4 @@
-From a9b4f08770b415f30f2fb0f8329a370c8f554aa3 Mon Sep 17 00:00:00 2001
+From 6b3e7b7b31e67ccf60e3b0418317dfaa07072833 Mon Sep 17 00:00:00 2001
 From: Ruslan Ruslichenko <rruslich@cisco.com>
 Date: Tue, 17 Jan 2017 16:13:52 +0200
 Subject: [PATCH] x86/ioapic: Restore IO-APIC irq_chip retrigger callback
@@ -18,12 +18,13 @@ Signed-off-by: Ruslan Ruslichenko <rruslich@cisco.com>
 Cc: xe-linux-external@cisco.com
 Link: http://lkml.kernel.org/r/1484662432-13580-1-git-send-email-rruslich@cisco.com
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/apic/io_apic.c b/arch/x86/kernel/apic/io_apic.c
-index 945e512a112a..1e35dd06b090 100644
+index 48e6d84f173e..3d8ff40ecc6f 100644
 --- a/arch/x86/kernel/apic/io_apic.c
 +++ b/arch/x86/kernel/apic/io_apic.c
-@@ -1875,6 +1875,7 @@ static struct irq_chip ioapic_chip __read_mostly = {
+@@ -1876,6 +1876,7 @@ static struct irq_chip ioapic_chip __read_mostly = {
  	.irq_ack		= irq_chip_ack_parent,
  	.irq_eoi		= ioapic_ack_level,
  	.irq_set_affinity	= ioapic_set_affinity,
@@ -31,7 +32,7 @@ index 945e512a112a..1e35dd06b090 100644
  	.flags			= IRQCHIP_SKIP_SET_WAKE,
  };
  
-@@ -1886,6 +1887,7 @@ static struct irq_chip ioapic_ir_chip __read_mostly = {
+@@ -1887,6 +1888,7 @@ static struct irq_chip ioapic_ir_chip __read_mostly = {
  	.irq_ack		= irq_chip_ack_parent,
  	.irq_eoi		= ioapic_ir_ack_level,
  	.irq_set_affinity	= ioapic_set_affinity,

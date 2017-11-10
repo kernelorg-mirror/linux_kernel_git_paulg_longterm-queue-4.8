@@ -1,4 +1,4 @@
-From 68dee8e2f2cacc54d038394e70d22411dee89da2 Mon Sep 17 00:00:00 2001
+From 073feff19390de75240e0add579154a90994a757 Mon Sep 17 00:00:00 2001
 From: Nikola Pajkovsky <npajkovsky@suse.cz>
 Date: Tue, 15 Nov 2016 09:47:49 +0100
 Subject: [PATCH] x86/pci-calgary: Fix iommu_free() comparison of unsigned
@@ -28,6 +28,7 @@ Cc: Jon Mason <jdmason@kudzu.us>
 Cc: Muli Ben-Yehuda <mulix@mulix.org>
 Link: http://lkml.kernel.org/r/7612c0f9dd7c1290407dbf8e809def922006920b.1479161177.git.npajkovsky@suse.cz
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/pci-calgary_64.c b/arch/x86/kernel/pci-calgary_64.c
 index 5d400ba1349d..d47517941bbc 100644

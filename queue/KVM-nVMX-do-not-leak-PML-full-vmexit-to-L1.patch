@@ -1,4 +1,4 @@
-From ab007cc94ff9d82f5a8db8363b3becbd946e58cf Mon Sep 17 00:00:00 2001
+From fdbdf6964c743e0bac83f81df782c59ee145acc6 Mon Sep 17 00:00:00 2001
 From: Ladi Prosek <lprosek@redhat.com>
 Date: Fri, 31 Mar 2017 10:19:26 +0200
 Subject: [PATCH] KVM: nVMX: do not leak PML full vmexit to L1
@@ -18,12 +18,13 @@ Fixes: 843e4330573c ("KVM: VMX: Add PML support in VMX")
 Signed-off-by: Ladi Prosek <lprosek@redhat.com>
 Reviewed-by: David Hildenbrand <david@redhat.com>
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
-index 2ee00dbbbd51..605183291069 100644
+index ef812392d59f..9bef32504146 100644
 --- a/arch/x86/kvm/vmx.c
 +++ b/arch/x86/kvm/vmx.c
-@@ -8198,6 +8198,9 @@ static bool nested_vmx_exit_handled(struct kvm_vcpu *vcpu)
+@@ -8085,6 +8085,9 @@ static bool nested_vmx_exit_handled(struct kvm_vcpu *vcpu)
  		return nested_cpu_has2(vmcs12, SECONDARY_EXEC_XSAVES);
  	case EXIT_REASON_PREEMPTION_TIMER:
  		return false;

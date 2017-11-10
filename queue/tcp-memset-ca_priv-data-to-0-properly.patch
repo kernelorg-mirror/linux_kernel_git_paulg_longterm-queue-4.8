@@ -1,4 +1,4 @@
-From a770ad82dd35b088dfd792a51c5807378a580fe8 Mon Sep 17 00:00:00 2001
+From c8e75d1daaf021d06464f8703dc9aa6ad9c2c2a6 Mon Sep 17 00:00:00 2001
 From: Wei Wang <weiwan@google.com>
 Date: Tue, 25 Apr 2017 17:38:02 -0700
 Subject: [PATCH] tcp: memset ca_priv data to 0 properly

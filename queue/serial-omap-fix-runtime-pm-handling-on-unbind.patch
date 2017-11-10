@@ -1,4 +1,4 @@
-From 099bd73dc17ed77aa8c98323e043613b6e8f54fc Mon Sep 17 00:00:00 2001
+From bb1bdea4647789fcb54b4742c748b06191af4855 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 10 Apr 2017 11:21:38 +0200
 Subject: [PATCH] serial: omap: fix runtime-pm handling on unbind
@@ -41,12 +41,13 @@ Signed-off-by: Johan Hovold <johan@kernel.org>
 Acked-by: Tony Lindgren <tony@atomide.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/omap-serial.c b/drivers/tty/serial/omap-serial.c
-index a4734649a0f0..50f2c5a5e450 100644
+index a2a529994ba5..d31f8af3aacf 100644
 --- a/drivers/tty/serial/omap-serial.c
 +++ b/drivers/tty/serial/omap-serial.c
-@@ -1783,9 +1783,13 @@ static int serial_omap_remove(struct platform_device *dev)
+@@ -1725,9 +1725,13 @@ static int serial_omap_remove(struct platform_device *dev)
  {
  	struct uart_omap_port *up = platform_get_drvdata(dev);
  

@@ -1,4 +1,4 @@
-From 48481c8fa16410ffa45939b13b6c53c2ca609e5f Mon Sep 17 00:00:00 2001
+From f0508cfc6b8462f754b0b3c2459341ac7fbf2a63 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Thu, 23 Mar 2017 12:39:21 -0700
 Subject: [PATCH] net: neigh: guard against NULL solicit() method
@@ -16,12 +16,13 @@ that would fire neigh timer.
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-index e7c12caa20c8..4526cbd7e28a 100644
+index 41fba8fc16c6..89fab3564a84 100644
 --- a/net/core/neighbour.c
 +++ b/net/core/neighbour.c
-@@ -860,7 +860,8 @@ static void neigh_probe(struct neighbour *neigh)
+@@ -859,7 +859,8 @@ static void neigh_probe(struct neighbour *neigh)
  	if (skb)
  		skb = skb_clone(skb, GFP_ATOMIC);
  	write_unlock(&neigh->lock);

@@ -1,4 +1,4 @@
-From 2c930e3d0aed1505e86e0928d323df5027817740 Mon Sep 17 00:00:00 2001
+From 3b70e309267d1a16492f6750bddb426d8b8b66bf Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <garsilva@embeddedor.com>
 Date: Mon, 3 Apr 2017 22:48:40 -0500
 Subject: [PATCH] usb: misc: add missing continue in switch
@@ -12,9 +12,10 @@ Signed-off-by: Gustavo A. R. Silva <garsilva@embeddedor.com>
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/misc/usbtest.c b/drivers/usb/misc/usbtest.c
-index 17c081068257..26ae5d1a2a4e 100644
+index 5c8210dc6fd9..d94927e5623b 100644
 --- a/drivers/usb/misc/usbtest.c
 +++ b/drivers/usb/misc/usbtest.c
 @@ -159,6 +159,7 @@ get_endpoints(struct usbtest_dev *dev, struct usb_interface *intf)

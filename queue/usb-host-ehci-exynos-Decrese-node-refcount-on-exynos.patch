@@ -1,4 +1,4 @@
-From 3f6026b1dcb3c8ee71198c485a72ac674c6890dd Mon Sep 17 00:00:00 2001
+From ae20d914966225feec63dd00ef516a58a8885be7 Mon Sep 17 00:00:00 2001
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Date: Sat, 7 Jan 2017 10:41:40 +0200
 Subject: [PATCH] usb: host: ehci-exynos: Decrese node refcount on
@@ -15,6 +15,7 @@ Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Reviewed-by: Javier Martinez Canillas <javier@osg.samsung.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/ehci-exynos.c b/drivers/usb/host/ehci-exynos.c
 index 42e5b66353ef..7a603f66a9bc 100644

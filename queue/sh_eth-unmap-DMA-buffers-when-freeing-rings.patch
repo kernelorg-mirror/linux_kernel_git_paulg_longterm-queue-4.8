@@ -1,4 +1,4 @@
-From 1debdc8f9ebd07daf140e417b3841596911e0066 Mon Sep 17 00:00:00 2001
+From 553b7b94143411e2da90223d462839e3608188ef Mon Sep 17 00:00:00 2001
 From: Sergei Shtylyov <sergei.shtylyov@cogentembedded.com>
 Date: Mon, 17 Apr 2017 15:55:22 +0300
 Subject: [PATCH] sh_eth: unmap DMA buffers when freeing rings
@@ -23,12 +23,13 @@ rings").
 
 Signed-off-by: Sergei Shtylyov <sergei.shtylyov@cogentembedded.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/renesas/sh_eth.c b/drivers/net/ethernet/renesas/sh_eth.c
-index 54248775f227..f68c4db656ed 100644
+index 92c9a95169c8..30ec7e8f7e1d 100644
 --- a/drivers/net/ethernet/renesas/sh_eth.c
 +++ b/drivers/net/ethernet/renesas/sh_eth.c
-@@ -1127,12 +1127,70 @@ static struct mdiobb_ops bb_ops = {
+@@ -1059,12 +1059,70 @@ static struct mdiobb_ops bb_ops = {
  	.get_mdio_data = sh_get_mdio,
  };
  
@@ -99,7 +100,7 @@ index 54248775f227..f68c4db656ed 100644
  	/* Free Rx skb ringbuffer */
  	if (mdp->rx_skbuff) {
  		for (i = 0; i < mdp->num_rx_ring; i++)
-@@ -1141,27 +1199,18 @@ static void sh_eth_ring_free(struct net_device *ndev)
+@@ -1073,27 +1131,18 @@ static void sh_eth_ring_free(struct net_device *ndev)
  	kfree(mdp->rx_skbuff);
  	mdp->rx_skbuff = NULL;
  
@@ -133,7 +134,7 @@ index 54248775f227..f68c4db656ed 100644
  }
  
  /* format skb and descriptor buffer */
-@@ -1409,43 +1458,6 @@ static void sh_eth_dev_exit(struct net_device *ndev)
+@@ -1341,43 +1390,6 @@ static void sh_eth_dev_exit(struct net_device *ndev)
  	update_mac_address(ndev);
  }
  
@@ -177,7 +178,7 @@ index 54248775f227..f68c4db656ed 100644
  /* Packet receive function */
  static int sh_eth_rx(struct net_device *ndev, u32 intr_status, int *quota)
  {
-@@ -1690,7 +1702,7 @@ static void sh_eth_error(struct net_device *ndev, u32 intr_status)
+@@ -1620,7 +1632,7 @@ ignore_link:
  			   intr_status, mdp->cur_tx, mdp->dirty_tx,
  			   (u32)ndev->state, edtrr);
  		/* dirty buffer free */
@@ -186,7 +187,7 @@ index 54248775f227..f68c4db656ed 100644
  
  		/* SH7712 BUG */
  		if (edtrr ^ sh_eth_get_edtrr_trns(mdp)) {
-@@ -1751,7 +1763,7 @@ static irqreturn_t sh_eth_interrupt(int irq, void *netdev)
+@@ -1679,7 +1691,7 @@ static irqreturn_t sh_eth_interrupt(int irq, void *netdev)
  		/* Clear Tx interrupts */
  		sh_eth_write(ndev, intr_status & cd->tx_check, EESR);
  
@@ -195,7 +196,7 @@ index 54248775f227..f68c4db656ed 100644
  		netif_wake_queue(ndev);
  	}
  
-@@ -2412,7 +2424,7 @@ static int sh_eth_start_xmit(struct sk_buff *skb, struct net_device *ndev)
+@@ -2310,7 +2322,7 @@ static int sh_eth_start_xmit(struct sk_buff *skb, struct net_device *ndev)
  
  	spin_lock_irqsave(&mdp->lock, flags);
  	if ((mdp->cur_tx - mdp->dirty_tx) >= (mdp->num_tx_ring - 4)) {

@@ -1,4 +1,4 @@
-From 77e6fe7fd2b7cba0bf2f2dc8cde51d7b9a35bf74 Mon Sep 17 00:00:00 2001
+From 18d65f7261e35c5085249ff0c24af8a66c6bdc6f Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Mon, 10 Apr 2017 11:21:39 +0200
 Subject: [PATCH] serial: omap: suspend device on probe errors
@@ -18,12 +18,13 @@ Signed-off-by: Johan Hovold <johan@kernel.org>
 Acked-by: Tony Lindgren <tony@atomide.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/omap-serial.c b/drivers/tty/serial/omap-serial.c
-index 50f2c5a5e450..1ea05ac57aa7 100644
+index d31f8af3aacf..44e5b5bf713b 100644
 --- a/drivers/tty/serial/omap-serial.c
 +++ b/drivers/tty/serial/omap-serial.c
-@@ -1770,7 +1770,8 @@ static int serial_omap_probe(struct platform_device *pdev)
+@@ -1712,7 +1712,8 @@ static int serial_omap_probe(struct platform_device *pdev)
  	return 0;
  
  err_add_port:

@@ -1,4 +1,4 @@
-From eeca958dce0a9231d1969f86196653eb50fcc9b3 Mon Sep 17 00:00:00 2001
+From fc64f3a3148eb1f919746331c251d458af05e5ec Mon Sep 17 00:00:00 2001
 From: Luis Henriques <lhenriques@suse.com>
 Date: Fri, 28 Apr 2017 11:14:04 +0100
 Subject: [PATCH] ceph: fix memory leak in __ceph_setxattr()
@@ -37,9 +37,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Luis Henriques <lhenriques@suse.com>
 Reviewed-by: "Yan, Zheng" <zyan@redhat.com>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ceph/xattr.c b/fs/ceph/xattr.c
-index febc28f9e2c2..75267cdd5dfd 100644
+index adc231892b0d..1f6c03bea3df 100644
 --- a/fs/ceph/xattr.c
 +++ b/fs/ceph/xattr.c
 @@ -392,6 +392,7 @@ static int __set_xattr(struct ceph_inode_info *ci,

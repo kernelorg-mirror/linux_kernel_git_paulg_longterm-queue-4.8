@@ -1,4 +1,4 @@
-From 5351f9ab254c30d41659924265f1ecd7b4758d9e Mon Sep 17 00:00:00 2001
+From 4ec7a03743dc1fcd17a3ee34e9658850e437b110 Mon Sep 17 00:00:00 2001
 From: Sara Sharon <sara.sharon@intel.com>
 Date: Tue, 3 Jan 2017 21:03:35 +0200
 Subject: [PATCH] iwlwifi: mvm: fix reorder timer re-arming
@@ -13,12 +13,13 @@ Fixes: 0690405fef29 ("iwlwifi: mvm: add reorder timeout per frame")
 
 Signed-off-by: Sara Sharon <sara.sharon@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
-index c154ab42c80d..d79e9c2a2654 100644
+index 2b994be10b42..570cd1f8bc58 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
-@@ -418,7 +418,7 @@ static void iwl_mvm_release_frames(struct iwl_mvm *mvm,
+@@ -408,7 +408,7 @@ static void iwl_mvm_release_frames(struct iwl_mvm *mvm,
  
  	/* ignore nssn smaller than head sn - this can happen due to timeout */
  	if (iwl_mvm_is_sn_less(nssn, ssn, reorder_buf->buf_size))
@@ -27,7 +28,7 @@ index c154ab42c80d..d79e9c2a2654 100644
  
  	while (iwl_mvm_is_sn_less(ssn, nssn, reorder_buf->buf_size)) {
  		int index = ssn % reorder_buf->buf_size;
-@@ -441,6 +441,7 @@ static void iwl_mvm_release_frames(struct iwl_mvm *mvm,
+@@ -430,6 +430,7 @@ static void iwl_mvm_release_frames(struct iwl_mvm *mvm,
  	}
  	reorder_buf->head_sn = nssn;
  

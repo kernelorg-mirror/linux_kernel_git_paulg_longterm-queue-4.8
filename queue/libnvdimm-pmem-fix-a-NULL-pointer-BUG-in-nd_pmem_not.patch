@@ -1,4 +1,4 @@
-From b2518c78ce76896f0f8f7940bf02104b227e1709 Mon Sep 17 00:00:00 2001
+From b8f4b5c1221d86de55feb3bf991ee5d0bca96fb5 Mon Sep 17 00:00:00 2001
 From: Toshi Kani <toshi.kani@hpe.com>
 Date: Tue, 25 Apr 2017 17:04:13 -0600
 Subject: [PATCH] libnvdimm, pmem: fix a NULL pointer BUG in nd_pmem_notify
@@ -31,12 +31,13 @@ Cc: Vishal Verma <vishal.l.verma@intel.com>
 Fixes: 719994660c24 ("libnvdimm: async notification support")
 Signed-off-by: Toshi Kani <toshi.kani@hpe.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvdimm/pmem.c b/drivers/nvdimm/pmem.c
-index 5b536be5a12e..0fc18262a2bc 100644
+index 571a6c7ee2fc..9a14a4ef9c5a 100644
 --- a/drivers/nvdimm/pmem.c
 +++ b/drivers/nvdimm/pmem.c
-@@ -388,12 +388,12 @@ static void nd_pmem_shutdown(struct device *dev)
+@@ -361,12 +361,12 @@ static void nd_pmem_shutdown(struct device *dev)
  
  static void nd_pmem_notify(struct device *dev, enum nvdimm_event event)
  {
@@ -51,7 +52,7 @@ index 5b536be5a12e..0fc18262a2bc 100644
  
  	if (event != NVDIMM_REVALIDATE_POISON)
  		return;
-@@ -402,20 +402,33 @@ static void nd_pmem_notify(struct device *dev, enum nvdimm_event event)
+@@ -375,20 +375,33 @@ static void nd_pmem_notify(struct device *dev, enum nvdimm_event event)
  		struct nd_btt *nd_btt = to_nd_btt(dev);
  
  		ndns = nd_btt->ndns;

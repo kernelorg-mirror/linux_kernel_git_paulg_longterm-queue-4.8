@@ -1,4 +1,4 @@
-From e0541cc1b76b746abf6d6edfe8ff2ffe31604cae Mon Sep 17 00:00:00 2001
+From c2b74b33185282fe398ca2e0aca54019a1a47a63 Mon Sep 17 00:00:00 2001
 From: Eugenia Emantayev <eugenia@mellanox.com>
 Date: Wed, 22 Mar 2017 11:44:14 +0200
 Subject: [PATCH] net/mlx5e: Fix small packet threshold
@@ -20,6 +20,7 @@ Tested regular TCP_STREAM with iperf for 1 and 8 streams, no degradation was fou
 Fixes: 461017cb006a ("net/mlx5e: Support RX multi-packet WQE (Striding RQ)")
 Signed-off-by: Eugenia Emantayev <eugenia@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
 index f4953e68a8e4..c7126b0ee606 100644

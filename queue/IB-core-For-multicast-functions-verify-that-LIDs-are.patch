@@ -1,4 +1,4 @@
-From 8561eae60ff9417a50fa1fb2b83ae950dc5c1e21 Mon Sep 17 00:00:00 2001
+From b73dcd42d34d39de0dfe1d7827c92ef1ed0beb17 Mon Sep 17 00:00:00 2001
 From: "Michael J. Ruhl" <michael.j.ruhl@intel.com>
 Date: Sun, 9 Apr 2017 10:15:51 -0700
 Subject: [PATCH] IB/core: For multicast functions, verify that LIDs are
@@ -21,12 +21,13 @@ Signed-off-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Reviewed-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/core/verbs.c b/drivers/infiniband/core/verbs.c
-index 85ed5051fdfd..207e5c2457cc 100644
+index 5f88ccd6806b..99410954cdc9 100644
 --- a/drivers/infiniband/core/verbs.c
 +++ b/drivers/infiniband/core/verbs.c
-@@ -1519,7 +1519,9 @@ int ib_attach_mcast(struct ib_qp *qp, union ib_gid *gid, u16 lid)
+@@ -1517,7 +1517,9 @@ int ib_attach_mcast(struct ib_qp *qp, union ib_gid *gid, u16 lid)
  
  	if (!qp->device->attach_mcast)
  		return -ENOSYS;
@@ -37,7 +38,7 @@ index 85ed5051fdfd..207e5c2457cc 100644
  		return -EINVAL;
  
  	ret = qp->device->attach_mcast(qp, gid, lid);
-@@ -1535,7 +1537,9 @@ int ib_detach_mcast(struct ib_qp *qp, union ib_gid *gid, u16 lid)
+@@ -1533,7 +1535,9 @@ int ib_detach_mcast(struct ib_qp *qp, union ib_gid *gid, u16 lid)
  
  	if (!qp->device->detach_mcast)
  		return -ENOSYS;

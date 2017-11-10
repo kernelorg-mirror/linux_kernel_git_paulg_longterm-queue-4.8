@@ -1,4 +1,4 @@
-From 53950ef541675df48c219a8d665111a0e68dfc2f Mon Sep 17 00:00:00 2001
+From 5f8db3bc09b7cb812b330b9fa3445d94c6766be5 Mon Sep 17 00:00:00 2001
 From: Martin Brandenburg <martin@omnibond.com>
 Date: Tue, 25 Apr 2017 15:38:04 -0400
 Subject: [PATCH] orangefs: do not check possibly stale size on truncate
@@ -22,12 +22,13 @@ nothing to do.
 Signed-off-by: Martin Brandenburg <martin@omnibond.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Mike Marshall <hubcap@omnibond.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/orangefs/inode.c b/fs/orangefs/inode.c
-index 8baf5458cecf..9428ea0aac16 100644
+index 28a0557a69be..ca0b4b9cced4 100644
 --- a/fs/orangefs/inode.c
 +++ b/fs/orangefs/inode.c
-@@ -218,8 +218,7 @@ int orangefs_setattr(struct dentry *dentry, struct iattr *iattr)
+@@ -223,8 +223,7 @@ int orangefs_setattr(struct dentry *dentry, struct iattr *iattr)
  	if (ret)
  		goto out;
  

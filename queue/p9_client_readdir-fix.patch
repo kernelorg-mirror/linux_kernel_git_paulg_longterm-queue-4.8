@@ -1,4 +1,4 @@
-From 71d6ad08379304128e4bdfaf0b4185d54375423e Mon Sep 17 00:00:00 2001
+From 9c7e54c7358395dd1b236c67d39f62ef91ea3de0 Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Fri, 14 Apr 2017 17:22:18 -0400
 Subject: [PATCH] p9_client_readdir() fix
@@ -10,9 +10,10 @@ asked for.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/9p/client.c b/net/9p/client.c
-index 3ce672af1596..8e5c6a8d0a37 100644
+index 3fc94a49ccd5..cf129fec7329 100644
 --- a/net/9p/client.c
 +++ b/net/9p/client.c
 @@ -2101,6 +2101,10 @@ int p9_client_readdir(struct p9_fid *fid, char *data, u32 count, u64 offset)

@@ -1,4 +1,4 @@
-From 199ab00f3cdb6f154ea93fa76fd80192861a821d Mon Sep 17 00:00:00 2001
+From fcb46689a325794ebdb011d640a3bfc47822abb9 Mon Sep 17 00:00:00 2001
 From: WANG Cong <xiyou.wangcong@gmail.com>
 Date: Tue, 25 Apr 2017 14:37:15 -0700
 Subject: [PATCH] ipv6: check skb->protocol before lookup for nexthop
@@ -38,12 +38,13 @@ Tested-by: Andrey Konovalov <andreyknvl@google.com>
 Cc: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-index 75fac933c209..a9692ec0cd6d 100644
+index f804e408a0ee..9af1a730f1d1 100644
 --- a/net/ipv6/ip6_tunnel.c
 +++ b/net/ipv6/ip6_tunnel.c
-@@ -1037,7 +1037,7 @@ int ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev, __u8 dsfield,
+@@ -1017,7 +1017,7 @@ int ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev, __u8 dsfield,
  	struct ip6_tnl *t = netdev_priv(dev);
  	struct net *net = t->net;
  	struct net_device_stats *stats = &t->dev->stats;
@@ -52,7 +53,7 @@ index 75fac933c209..a9692ec0cd6d 100644
  	struct ipv6_tel_txoption opt;
  	struct dst_entry *dst = NULL, *ndst = NULL;
  	struct net_device *tdev;
-@@ -1057,26 +1057,28 @@ int ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev, __u8 dsfield,
+@@ -1029,26 +1029,28 @@ int ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev, __u8 dsfield,
  
  	/* NBMA tunnel */
  	if (ipv6_addr_any(&t->parms.raddr)) {

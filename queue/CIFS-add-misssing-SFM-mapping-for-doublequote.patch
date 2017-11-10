@@ -1,4 +1,4 @@
-From 85435d7a15294f9f7ef23469e6aaf7c5dfcc54f0 Mon Sep 17 00:00:00 2001
+From 6ea57898324542df7112e227c653fe7939e9691c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Bj=C3=B6rn=20Jacke?= <bj@sernet.de>
 Date: Fri, 5 May 2017 04:36:16 +0200
 Subject: [PATCH] CIFS: add misssing SFM mapping for doublequote
@@ -12,6 +12,7 @@ Without this patch creating files with doublequote fails to Windows/Mac
 Signed-off-by: Bjoern Jacke <bjacke@samba.org>
 Signed-off-by: Steve French <smfrench@gmail.com>
 CC: stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/cifs_unicode.c b/fs/cifs/cifs_unicode.c
 index 02b071bf3732..a0b3e7d1be48 100644
@@ -38,7 +39,7 @@ index 02b071bf3732..a0b3e7d1be48 100644
  		dest_char = cpu_to_le16(SFM_ASTERISK);
  		break;
 diff --git a/fs/cifs/cifs_unicode.h b/fs/cifs/cifs_unicode.h
-index 7bfb76e60401..8a79a34e66b8 100644
+index a61b9166622c..07ade707fa60 100644
 --- a/fs/cifs/cifs_unicode.h
 +++ b/fs/cifs/cifs_unicode.h
 @@ -57,6 +57,7 @@

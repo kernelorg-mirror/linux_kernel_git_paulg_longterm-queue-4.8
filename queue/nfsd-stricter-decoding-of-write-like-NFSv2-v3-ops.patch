@@ -1,4 +1,4 @@
-From 13bf9fbff0e5e099e2b6f003a0ab8ae145436309 Mon Sep 17 00:00:00 2001
+From fd933d047f2c198484a337878787dfde40c8264f Mon Sep 17 00:00:00 2001
 From: "J. Bruce Fields" <bfields@redhat.com>
 Date: Fri, 21 Apr 2017 15:26:30 -0400
 Subject: [PATCH] nfsd: stricter decoding of write-like NFSv2/v3 ops
@@ -19,6 +19,7 @@ Reported-by: Ari Kauppi <ari@synopsys.com>
 Reviewed-by: NeilBrown <neilb@suse.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/nfs3xdr.c b/fs/nfsd/nfs3xdr.c
 index d18cfddbe115..452334694a5d 100644

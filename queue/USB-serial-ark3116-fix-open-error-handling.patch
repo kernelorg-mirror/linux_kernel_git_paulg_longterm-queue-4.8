@@ -1,4 +1,4 @@
-From b631433b175f1002a31020e09bbfc2e5caecf290 Mon Sep 17 00:00:00 2001
+From a99d5e90ef714838f3790b526d0b5ed0cfaa7cfd Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 12 Jan 2017 14:56:10 +0100
 Subject: [PATCH] USB: serial: ark3116: fix open error handling
@@ -17,6 +17,7 @@ Fixes: f4c1e8d597d1 ("USB: ark3116: Make existing functions 16450-aware
 and add close and release functions.")
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ark3116.c b/drivers/usb/serial/ark3116.c
 index 7812052dc700..754fc3e41005 100644

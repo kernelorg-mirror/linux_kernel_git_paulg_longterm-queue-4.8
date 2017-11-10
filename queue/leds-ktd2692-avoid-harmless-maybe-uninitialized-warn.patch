@@ -1,4 +1,4 @@
-From cbe99c538d1776009e8710755bb6e726f7fffa9b Mon Sep 17 00:00:00 2001
+From 13cb6eb372f28c0b86b2442473fd15e4ac14d782 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Wed, 25 Jan 2017 23:22:36 +0100
 Subject: [PATCH] leds: ktd2692: avoid harmless maybe-uninitialized warning
@@ -20,6 +20,7 @@ Fixes: 77e7915b15bb ("leds: ktd2692: Add missing of_node_put")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Acked-by: Pavel Machek <pavel@ucw.cz>
 Signed-off-by: Jacek Anaszewski <jacek.anaszewski@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/leds/leds-ktd2692.c b/drivers/leds/leds-ktd2692.c
 index bf23ba191ad0..45296aaca9da 100644

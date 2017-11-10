@@ -1,4 +1,4 @@
-From 9cc4b7cb86cbcc6330a3faa8cd65268cd2d3c227 Mon Sep 17 00:00:00 2001
+From 7a7e1df6d5c69afe433ef6fc1b92da34e5a50bd6 Mon Sep 17 00:00:00 2001
 From: James Hughes <james.hughes@raspberrypi.org>
 Date: Tue, 25 Apr 2017 10:15:06 +0100
 Subject: [PATCH] brcmfmac: Make skb header writable before use
@@ -14,12 +14,13 @@ skb_cow_header function used to make header writable.
 Signed-off-by: James Hughes <james.hughes@raspberrypi.org>
 Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-index 753db686649f..a3d82368f1a9 100644
+index 4c1535444984..ce2f40034c02 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-@@ -210,22 +210,13 @@ static netdev_tx_t brcmf_netdev_start_xmit(struct sk_buff *skb,
+@@ -222,22 +222,13 @@ static netdev_tx_t brcmf_netdev_start_xmit(struct sk_buff *skb,
  		goto done;
  	}
  

@@ -1,4 +1,4 @@
-From 9d7f29cdb4ca53506115cf1d7a02ce6013894df0 Mon Sep 17 00:00:00 2001
+From d2ca555091079f1b4da8288d6097f137845d7ebd Mon Sep 17 00:00:00 2001
 From: James Hogan <james.hogan@imgtec.com>
 Date: Wed, 5 Apr 2017 16:32:45 +0100
 Subject: [PATCH] MIPS: cevt-r4k: Fix out-of-bounds array access
@@ -68,6 +68,7 @@ Cc: linux-mips@linux-mips.org
 Cc: <stable@vger.kernel.org> # 4.7.x-
 Patchwork: https://patchwork.linux-mips.org/patch/15892/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/cevt-r4k.c b/arch/mips/kernel/cevt-r4k.c
 index 804d2a2a19fe..dd6a18bc10ab 100644

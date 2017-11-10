@@ -1,4 +1,4 @@
-From 81be3dee96346fbe08c31be5ef74f03f6b63cf68 Mon Sep 17 00:00:00 2001
+From 0dbc0cde8c3534b5edb9fd06f9791c93a14acf31 Mon Sep 17 00:00:00 2001
 From: Michal Hocko <mhocko@suse.com>
 Date: Mon, 8 May 2017 15:57:24 -0700
 Subject: [PATCH] fs/xattr.c: zero out memory copied to userspace in getxattr
@@ -20,12 +20,13 @@ Signed-off-by: Michal Hocko <mhocko@suse.com>
 Cc: <stable@vger.kernel.org>	[3.6+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xattr.c b/fs/xattr.c
-index 7e3317cf4045..94f49a082dd2 100644
+index c243905835ab..edee3b647f6c 100644
 --- a/fs/xattr.c
 +++ b/fs/xattr.c
-@@ -530,7 +530,7 @@ getxattr(struct dentry *d, const char __user *name, void __user *value,
+@@ -425,7 +425,7 @@ getxattr(struct dentry *d, const char __user *name, void __user *value,
  			size = XATTR_SIZE_MAX;
  		kvalue = kzalloc(size, GFP_KERNEL | __GFP_NOWARN);
  		if (!kvalue) {

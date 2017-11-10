@@ -1,4 +1,4 @@
-From 1b0aed2b1600f6e5c7b9acfbd610a4e351ef5232 Mon Sep 17 00:00:00 2001
+From 7bc05cb874c22012c38bd80eaa129db96e272791 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 31 Jan 2017 17:17:28 +0100
 Subject: [PATCH] USB: serial: digi_acceleport: fix incomplete rx sanity check
@@ -13,6 +13,7 @@ by the caller.
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/digi_acceleport.c b/drivers/usb/serial/digi_acceleport.c
 index 3b610f1e3f7c..eb433922598c 100644

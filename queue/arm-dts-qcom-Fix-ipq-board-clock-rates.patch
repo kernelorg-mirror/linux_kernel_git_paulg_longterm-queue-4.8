@@ -1,4 +1,4 @@
-From 06dbf468a2c42bf6c327a8eaf11ecb3ea96196f9 Mon Sep 17 00:00:00 2001
+From 263cde907ffe2559ca2646c593ae539902baed79 Mon Sep 17 00:00:00 2001
 From: Stephen Boyd <sboyd@codeaurora.org>
 Date: Wed, 9 Nov 2016 17:13:57 -0800
 Subject: [PATCH] arm: dts: qcom: Fix ipq board clock rates
@@ -12,6 +12,7 @@ to fix the rates here.
 Fixes: 30fc4212d541 ("arm: dts: qcom: Add more board clocks")
 Signed-off-by: Stephen Boyd <sboyd@codeaurora.org>
 Signed-off-by: Andy Gross <andy.gross@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/qcom-ipq8064.dtsi b/arch/arm/boot/dts/qcom-ipq8064.dtsi
 index 2e375576ffd0..76f4e8921d58 100644

@@ -1,4 +1,4 @@
-From ab949d519601880fd46e8bc1445d6a453bf2dc09 Mon Sep 17 00:00:00 2001
+From c2a7e5d0fb394a923e9456a6ad22c1cbfc13e881 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Mon, 2 Jan 2017 11:37:04 +0100
 Subject: [PATCH] ALSA: hda - Fix deadlock of controller device lock at
@@ -39,12 +39,13 @@ bind call should be still suppressed by the parent's device lock.
 Reported-by: Imre Deak <imre.deak@intel.com>
 Fixes: 0b8c82190c12 ("ALSA: hda - Cancel probe work instead of flush at remove")
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/hda_intel.c b/sound/pci/hda/hda_intel.c
-index c64d986009a9..2587c197e353 100644
+index e286e4aafead..d1d781baaa8c 100644
 --- a/sound/pci/hda/hda_intel.c
 +++ b/sound/pci/hda/hda_intel.c
-@@ -2155,7 +2155,20 @@ static void azx_remove(struct pci_dev *pci)
+@@ -2138,7 +2138,20 @@ static void azx_remove(struct pci_dev *pci)
  		/* cancel the pending probing work */
  		chip = card->private_data;
  		hda = container_of(chip, struct hda_intel, chip);

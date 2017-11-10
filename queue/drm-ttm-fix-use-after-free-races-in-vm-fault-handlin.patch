@@ -1,4 +1,4 @@
-From e962f49e63b18cd1f94985c3833e8ae1b3b07ffd Mon Sep 17 00:00:00 2001
+From 70075078dc4a51ef8a36e6dd9c0719e2ec72b996 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Nicolai=20H=C3=A4hnle?= <nicolai.haehnle@amd.com>
 Date: Sat, 18 Feb 2017 22:59:56 +0100
 Subject: [PATCH] drm/ttm: fix use-after-free races in vm fault handling
@@ -20,6 +20,7 @@ Fixes: cbe12e74ee4e ("drm/ttm: Allow vm fault retries")
 Signed-off-by: Nicolai Hähnle <nicolai.haehnle@amd.com>
 Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ttm/ttm_bo_vm.c b/drivers/gpu/drm/ttm/ttm_bo_vm.c
 index a6ed9d5e5167..750733a8cce2 100644

@@ -1,4 +1,4 @@
-From 8358378b22518d92424597503d3c1cd302a490b6 Mon Sep 17 00:00:00 2001
+From 95b0fdbe6a8400944da748845857de35a59b90e2 Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Sun, 12 Mar 2017 06:18:58 -0700
 Subject: [PATCH] hwmon: (it87) Avoid registering the same chip on both SIO
@@ -12,12 +12,13 @@ may result in system lockups.
 Reported-by: Russell King <linux@armlinux.org.uk>
 Fixes: e84bd9535e2b ("hwmon: (it87) Add support for second Super-IO chip")
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index efb01c247e2d..4dfc7238313e 100644
+index 3e64105aa5d0..b5d796f7f135 100644
 --- a/drivers/hwmon/it87.c
 +++ b/drivers/hwmon/it87.c
-@@ -3198,7 +3198,7 @@ static int __init sm_it87_init(void)
+@@ -3115,7 +3115,7 @@ static int __init sm_it87_init(void)
  {
  	int sioaddr[2] = { REG_2E, REG_4E };
  	struct it87_sio_data sio_data;
@@ -26,7 +27,7 @@ index efb01c247e2d..4dfc7238313e 100644
  	bool found = false;
  	int i, err;
  
-@@ -3208,15 +3208,29 @@ static int __init sm_it87_init(void)
+@@ -3125,15 +3125,29 @@ static int __init sm_it87_init(void)
  
  	for (i = 0; i < ARRAY_SIZE(sioaddr); i++) {
  		memset(&sio_data, 0, sizeof(struct it87_sio_data));

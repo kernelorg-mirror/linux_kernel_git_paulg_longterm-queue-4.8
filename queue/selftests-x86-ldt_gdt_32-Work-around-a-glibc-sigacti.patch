@@ -1,4 +1,4 @@
-From 65973dd3fd31151823f4b8c289eebbb3fb7e6bc0 Mon Sep 17 00:00:00 2001
+From 5f4bf136feeb430dbf8389de5532e676f327d2a1 Mon Sep 17 00:00:00 2001
 From: Andy Lutomirski <luto@kernel.org>
 Date: Wed, 22 Mar 2017 14:32:29 -0700
 Subject: [PATCH] selftests/x86/ldt_gdt_32: Work around a glibc sigaction() bug
@@ -36,12 +36,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/aaab0f9f93c9af25396f01232608c163a760a668.1490218061.git.luto@kernel.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/x86/ldt_gdt.c b/tools/testing/selftests/x86/ldt_gdt.c
-index f6121612e769..b9a22f18566a 100644
+index 4af47079cf04..e717fed80219 100644
 --- a/tools/testing/selftests/x86/ldt_gdt.c
 +++ b/tools/testing/selftests/x86/ldt_gdt.c
-@@ -409,6 +409,51 @@ static void *threadproc(void *ctx)
+@@ -403,6 +403,51 @@ static void *threadproc(void *ctx)
  	}
  }
  
@@ -93,7 +94,7 @@ index f6121612e769..b9a22f18566a 100644
  static void sethandler(int sig, void (*handler)(int, siginfo_t *, void *),
  		       int flags)
  {
-@@ -420,6 +465,7 @@ static void sethandler(int sig, void (*handler)(int, siginfo_t *, void *),
+@@ -414,6 +459,7 @@ static void sethandler(int sig, void (*handler)(int, siginfo_t *, void *),
  	if (sigaction(sig, &sa, 0))
  		err(1, "sigaction");
  

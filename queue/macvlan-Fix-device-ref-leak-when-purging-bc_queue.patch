@@ -1,4 +1,4 @@
-From 6f65a957266c290435e1dc27331a4f5b134a5599 Mon Sep 17 00:00:00 2001
+From af768bf55934027ea8d7c0f50180147bb2212385 Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Thu, 20 Apr 2017 20:55:12 +0800
 Subject: [PATCH] macvlan: Fix device ref leak when purging bc_queue
@@ -15,6 +15,7 @@ Fixes: 260916dfb48c ("macvlan: Fix potential use-after free for...")
 Reported-by: Joe Ghalam <Joe.Ghalam@dell.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
 index 3234fcdea317..67f86639d06d 100644

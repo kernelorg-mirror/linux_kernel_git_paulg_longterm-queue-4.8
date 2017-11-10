@@ -1,4 +1,4 @@
-From 07a77929ba672d93642a56dc2255dd21e6e2290b Mon Sep 17 00:00:00 2001
+From 847ca007d245d7641f7f2f16cbaaeac40053e4bc Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 7 Apr 2017 02:33:30 +0200
 Subject: [PATCH] padata: free correct variable
@@ -12,12 +12,13 @@ patch rectifies that.
 Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/padata.c b/kernel/padata.c
-index 3202aa17492c..f1aef1639204 100644
+index 49075a521daa..adb2b6151739 100644
 --- a/kernel/padata.c
 +++ b/kernel/padata.c
-@@ -354,7 +354,7 @@ static int padata_setup_cpumasks(struct parallel_data *pd,
+@@ -357,7 +357,7 @@ static int padata_setup_cpumasks(struct parallel_data *pd,
  
  	cpumask_and(pd->cpumask.pcpu, pcpumask, cpu_online_mask);
  	if (!alloc_cpumask_var(&pd->cpumask.cbcpu, GFP_KERNEL)) {

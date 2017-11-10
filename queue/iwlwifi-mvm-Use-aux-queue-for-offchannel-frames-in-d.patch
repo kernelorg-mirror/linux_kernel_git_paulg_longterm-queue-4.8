@@ -1,4 +1,4 @@
-From 6574dc943fc32a2fce69fab14891abca7eecb67c Mon Sep 17 00:00:00 2001
+From 38d165be2c590e4724d4b512905d73f20605abf9 Mon Sep 17 00:00:00 2001
 From: Beni Lev <beni.lev@intel.com>
 Date: Thu, 17 Nov 2016 14:03:17 +0200
 Subject: [PATCH] iwlwifi: mvm: Use aux queue for offchannel frames in dqa
@@ -13,12 +13,13 @@ Use the auxilary queue instead
 Fixes: e3118ad74d7e ("iwlwifi: mvm: support tdls in dqa mode")
 Signed-off-by: Beni Lev <beni.lev@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-index 2b2db38eee3e..ea5d5b0d85b3 100644
+index b392b3a8121b..7a2963568c08 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-@@ -570,9 +570,10 @@ int iwl_mvm_tx_skb_non_sta(struct iwl_mvm *mvm, struct sk_buff *skb)
+@@ -550,9 +550,10 @@ int iwl_mvm_tx_skb_non_sta(struct iwl_mvm *mvm, struct sk_buff *skb)
  	 * (this is not possible for unicast packets as a TLDS discovery
  	 * response are sent without a station entry); otherwise use the
  	 * AUX station.
@@ -32,7 +33,7 @@ index 2b2db38eee3e..ea5d5b0d85b3 100644
  	 */
  	sta_id = mvm->aux_sta.sta_id;
  	if (info.control.vif) {
-@@ -594,7 +595,8 @@ int iwl_mvm_tx_skb_non_sta(struct iwl_mvm *mvm, struct sk_buff *skb)
+@@ -571,7 +572,8 @@ int iwl_mvm_tx_skb_non_sta(struct iwl_mvm *mvm, struct sk_buff *skb)
  			if (ap_sta_id != IWL_MVM_STATION_COUNT)
  				sta_id = ap_sta_id;
  		} else if (iwl_mvm_is_dqa_supported(mvm) &&

@@ -1,4 +1,4 @@
-From c70b17b775edb21280e9de7531acf6db3b365274 Mon Sep 17 00:00:00 2001
+From bda19d0f0c258c3baf15865291cfcfab46e7a0b7 Mon Sep 17 00:00:00 2001
 From: Tushar Dave <tushar.n.dave@oracle.com>
 Date: Thu, 20 Apr 2017 15:57:31 -0700
 Subject: [PATCH] netpoll: Check for skb->queue_mapping
@@ -68,9 +68,10 @@ Caller[0000000000000000]:           (null)
 
 Signed-off-by: Tushar Dave <tushar.n.dave@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/netpoll.c b/net/core/netpoll.c
-index 9424673009c1..29be2466970c 100644
+index 53599bd0c82d..457f882b0f7b 100644
 --- a/net/core/netpoll.c
 +++ b/net/core/netpoll.c
 @@ -105,15 +105,21 @@ static void queue_process(struct work_struct *work)

@@ -1,4 +1,4 @@
-From dfa7b2d06800cc57fa4d2a12e4d1d49edc1827c4 Mon Sep 17 00:00:00 2001
+From ec06cedd8463782cf04ecf16024ed0342f31cbde Mon Sep 17 00:00:00 2001
 From: Germano Percossi <germano.percossi@citrix.com>
 Date: Fri, 7 Apr 2017 12:29:37 +0100
 Subject: [PATCH] CIFS: remove bad_network_name flag
@@ -22,6 +22,7 @@ Signed-off-by: Germano Percossi <germano.percossi@citrix.com>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
 Signed-off-by: Steve French <smfrench@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/cifsglob.h b/fs/cifs/cifsglob.h
 index 24184cae83d2..96f927694cf2 100644

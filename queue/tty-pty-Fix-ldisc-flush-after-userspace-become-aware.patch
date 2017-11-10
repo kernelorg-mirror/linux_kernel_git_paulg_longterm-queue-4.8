@@ -1,4 +1,4 @@
-From 77dae6134440420bac334581a3ccee94cee1c054 Mon Sep 17 00:00:00 2001
+From 80c16c502c0c7a8f0f01cd481a1640b5e0b10b64 Mon Sep 17 00:00:00 2001
 From: Wang YanQing <udknight@gmail.com>
 Date: Wed, 22 Feb 2017 19:37:08 +0800
 Subject: [PATCH] tty: pty: Fix ldisc flush after userspace become aware of the
@@ -56,9 +56,10 @@ Fixes: 1d1d14da12e7 ("pty: Fix buffer flush deadlock")
 CC: stable@vger.kernel.org # v4.0+
 Signed-off-by: Wang YanQing <udknight@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/pty.c b/drivers/tty/pty.c
-index 66b59a15780d..65799575c666 100644
+index 51e0d32883ba..5a8b944f2b98 100644
 --- a/drivers/tty/pty.c
 +++ b/drivers/tty/pty.c
 @@ -216,16 +216,11 @@ static int pty_signal(struct tty_struct *tty, int sig)

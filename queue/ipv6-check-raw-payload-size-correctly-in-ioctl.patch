@@ -1,4 +1,4 @@
-From 105f5528b9bbaa08b526d3405a5bcd2ff0c953c8 Mon Sep 17 00:00:00 2001
+From 947fe10059f1eab088c8c69267b0313624d1d72c Mon Sep 17 00:00:00 2001
 From: Jamie Bainbridge <jbainbri@redhat.com>
 Date: Wed, 26 Apr 2017 10:43:27 +1000
 Subject: [PATCH] ipv6: check raw payload size correctly in ioctl
@@ -17,12 +17,13 @@ for both linear and paged data.
 
 Signed-off-by: Jamie Bainbridge <jbainbri@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/raw.c b/net/ipv6/raw.c
-index f174e76e6505..0da6a12b5472 100644
+index dc6dfa7ab3d3..3290aa760bb8 100644
 --- a/net/ipv6/raw.c
 +++ b/net/ipv6/raw.c
-@@ -1178,8 +1178,7 @@ static int rawv6_ioctl(struct sock *sk, int cmd, unsigned long arg)
+@@ -1164,8 +1164,7 @@ static int rawv6_ioctl(struct sock *sk, int cmd, unsigned long arg)
  		spin_lock_bh(&sk->sk_receive_queue.lock);
  		skb = skb_peek(&sk->sk_receive_queue);
  		if (skb)

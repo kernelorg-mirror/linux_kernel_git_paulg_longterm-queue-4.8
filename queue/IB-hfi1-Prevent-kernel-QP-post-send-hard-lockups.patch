@@ -1,4 +1,4 @@
-From 30eb329c8f25953abf0eab402c73f994cb1b9f64 Mon Sep 17 00:00:00 2001
+From 698e6a4e581496faf862f4214cee195e081e52a8 Mon Sep 17 00:00:00 2001
 From: Mike Marciniszyn <mike.marciniszyn@intel.com>
 Date: Sun, 9 Apr 2017 10:16:35 -0700
 Subject: [PATCH] IB/hfi1: Prevent kernel QP post send hard lockups
@@ -24,6 +24,7 @@ Reviewed-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Mike Marciniszyn <mike.marciniszyn@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hfi1/ruc.c b/drivers/infiniband/hw/hfi1/ruc.c
 index 48d5094f98e2..e3060dc1d30e 100644

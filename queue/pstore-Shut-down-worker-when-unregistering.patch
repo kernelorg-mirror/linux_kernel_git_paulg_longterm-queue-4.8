@@ -1,4 +1,4 @@
-From 8ff530971677ac77b4dbe3d7a2042cab2d21e0da Mon Sep 17 00:00:00 2001
+From c804779b366d9fb12bb83c7a92bb030a1f89b375 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Mon, 6 Mar 2017 12:42:12 -0800
 Subject: [PATCH] pstore: Shut down worker when unregistering
@@ -11,6 +11,7 @@ the worker is stopped before unloading.
 
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
 index 16ecca5b72d8..0872b8861d99 100644

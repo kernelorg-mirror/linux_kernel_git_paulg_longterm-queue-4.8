@@ -1,4 +1,4 @@
-From c3c18654c38844bf53df24b770a5a47d2d9797d0 Mon Sep 17 00:00:00 2001
+From 4f9896bd02d52d7e48b8342916bd810c9601a05f Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 8 Apr 2017 08:07:33 -0700
 Subject: [PATCH] tcp: clear saved_syn in tcp_disconnect()
@@ -36,6 +36,7 @@ Tested:
 Fixes: cd8ae85299d5 ("tcp: provide SYN headers for passive connections")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
 index 02b5d1f8af2f..87aa0d523261 100644

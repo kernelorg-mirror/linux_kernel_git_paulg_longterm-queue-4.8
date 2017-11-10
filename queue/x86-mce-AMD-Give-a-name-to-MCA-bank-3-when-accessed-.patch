@@ -1,4 +1,4 @@
-From 29f72ce3e4d18066ec75c79c857bee0618a3504b Mon Sep 17 00:00:00 2001
+From 5f79c0579b086f85cc1694bf8b3375a94a546a23 Mon Sep 17 00:00:00 2001
 From: Yazen Ghannam <yazen.ghannam@amd.com>
 Date: Thu, 30 Mar 2017 13:17:14 +0200
 Subject: [PATCH] x86/mce/AMD: Give a name to MCA bank 3 when accessed with
@@ -33,12 +33,13 @@ Signed-off-by: Yazen Ghannam <yazen.ghannam@amd.com>
 Signed-off-by: Borislav Petkov <bp@suse.de>
 Link: http://lkml.kernel.org/r/1490102285-3659-1-git-send-email-Yazen.Ghannam@amd.com
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/mcheck/mce_amd.c b/arch/x86/kernel/cpu/mcheck/mce_amd.c
-index 524cc5780a77..6e4a047e4b68 100644
+index 7b7f3be783d4..b89da1407b15 100644
 --- a/arch/x86/kernel/cpu/mcheck/mce_amd.c
 +++ b/arch/x86/kernel/cpu/mcheck/mce_amd.c
-@@ -60,7 +60,7 @@ static const char * const th_names[] = {
+@@ -58,7 +58,7 @@ static const char * const th_names[] = {
  	"load_store",
  	"insn_fetch",
  	"combined_unit",

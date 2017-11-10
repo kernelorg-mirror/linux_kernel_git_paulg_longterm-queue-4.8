@@ -1,4 +1,4 @@
-From 5f0a221f59ad6b72202ef9c6e232086de8c336f2 Mon Sep 17 00:00:00 2001
+From 00f89484431e256692a6ec09d3312d0700b848e4 Mon Sep 17 00:00:00 2001
 From: Xinming Hu <huxm@marvell.com>
 Date: Wed, 11 Jan 2017 21:41:24 +0530
 Subject: [PATCH] mwifiex: remove redundant dma padding in AMSDU
@@ -41,6 +41,7 @@ Fixes: 84b313b35f8158d ("mwifiex: make tx packet 64 byte DMA aligned")
 Signed-off-by: Xinming Hu <huxm@marvell.com>
 Signed-off-by: Amitkumar Karwar <akarwar@marvell.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/marvell/mwifiex/11n_aggr.c b/drivers/net/wireless/marvell/mwifiex/11n_aggr.c
 index c47d6366875d..a75013ac84d7 100644

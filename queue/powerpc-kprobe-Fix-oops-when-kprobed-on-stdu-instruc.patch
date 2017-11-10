@@ -1,4 +1,4 @@
-From 9e1ba4f27f018742a1aa95d11e35106feba08ec1 Mon Sep 17 00:00:00 2001
+From 018f69800c40d1327d2195e62ce58a44e9dccf82 Mon Sep 17 00:00:00 2001
 From: Ravi Bangoria <ravi.bangoria@linux.vnet.ibm.com>
 Date: Tue, 11 Apr 2017 10:38:13 +0530
 Subject: [PATCH] powerpc/kprobe: Fix oops when kprobed on 'stdu' instruction
@@ -33,12 +33,13 @@ Reviewed-by: Naveen N. Rao <naveen.n.rao@linux.vnet.ibm.com>
 Reviewed-by: Ananth N Mavinakayanahalli <ananth@linux.vnet.ibm.com>
 [mpe: Change log massage, add stable tag]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/entry_64.S b/arch/powerpc/kernel/entry_64.S
-index 6432d4bf08c8..767ef6d68c9e 100644
+index 5afd03e5e8b8..c2d41b14b609 100644
 --- a/arch/powerpc/kernel/entry_64.S
 +++ b/arch/powerpc/kernel/entry_64.S
-@@ -689,7 +689,7 @@ resume_kernel:
+@@ -690,7 +690,7 @@ resume_kernel:
  
  	addi	r8,r1,INT_FRAME_SIZE	/* Get the kprobed function entry */
  
@@ -47,7 +48,7 @@ index 6432d4bf08c8..767ef6d68c9e 100644
  	subi	r3,r3,INT_FRAME_SIZE	/* dst: Allocate a trampoline exception frame */
  	mr	r4,r1			/* src:  current exception frame */
  	mr	r1,r3			/* Reroute the trampoline frame to r1 */
-@@ -703,8 +703,8 @@ resume_kernel:
+@@ -704,8 +704,8 @@ resume_kernel:
  	addi	r6,r6,8
  	bdnz	2b
  

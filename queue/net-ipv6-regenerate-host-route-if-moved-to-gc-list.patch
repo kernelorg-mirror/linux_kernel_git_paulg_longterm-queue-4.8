@@ -1,4 +1,4 @@
-From 8048ced9beb21a52e3305f3332ae82020619f24e Mon Sep 17 00:00:00 2001
+From ef43070f18dc0b471a62d88bfb180aec15b76a3a Mon Sep 17 00:00:00 2001
 From: David Ahern <dsa@cumulusnetworks.com>
 Date: Tue, 25 Apr 2017 09:17:29 -0700
 Subject: [PATCH] net: ipv6: regenerate host route if moved to gc list
@@ -42,12 +42,13 @@ Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
-index 80ce478c4851..0ea96c4d334d 100644
+index c759ab756f51..a5223aba20f6 100644
 --- a/net/ipv6/addrconf.c
 +++ b/net/ipv6/addrconf.c
-@@ -3271,14 +3271,24 @@ static void addrconf_gre_config(struct net_device *dev)
+@@ -3248,14 +3248,24 @@ static void addrconf_gre_config(struct net_device *dev)
  static int fixup_permanent_addr(struct inet6_dev *idev,
  				struct inet6_ifaddr *ifp)
  {

@@ -1,4 +1,4 @@
-From 78f7a45dac2a2d2002f98a3a95f7979867868d73 Mon Sep 17 00:00:00 2001
+From 0691948d952251b973374a9e641c337ccdfe574e Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Wed, 19 Apr 2017 14:29:46 -0400
 Subject: [PATCH] ring-buffer: Have ring_buffer_iter_empty() return true when
@@ -50,12 +50,13 @@ all pages were empty, the buffer is also.
 Cc: stable@vger.kernel.org
 Fixes: 651e22f2701b ("ring-buffer: Always reset iterator to reader page")
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index 54e7a90db848..ca47a4fa2986 100644
+index f30847af7310..f5c016e8fc88 100644
 --- a/kernel/trace/ring_buffer.c
 +++ b/kernel/trace/ring_buffer.c
-@@ -3405,11 +3405,23 @@ EXPORT_SYMBOL_GPL(ring_buffer_iter_reset);
+@@ -3435,11 +3435,23 @@ EXPORT_SYMBOL_GPL(ring_buffer_iter_reset);
  int ring_buffer_iter_empty(struct ring_buffer_iter *iter)
  {
  	struct ring_buffer_per_cpu *cpu_buffer;

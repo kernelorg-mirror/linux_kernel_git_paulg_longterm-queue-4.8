@@ -1,4 +1,4 @@
-From a2d6cbb0670d54806f18192cb0db266b4a6d285a Mon Sep 17 00:00:00 2001
+From 116e87709e4f277f52f1a014bedc265227ba472c Mon Sep 17 00:00:00 2001
 From: Rabin Vincent <rabinv@axis.com>
 Date: Mon, 10 Apr 2017 08:36:39 +0200
 Subject: [PATCH] ipv6: Fix idev->addr_list corruption
@@ -27,12 +27,13 @@ Fixes: 6a923934c33 (Revert "ipv6: Revert optional address flusing on ifdown.")
 Signed-off-by: Rabin Vincent <rabinv@axis.com>
 Acked-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
-index 363172527e43..80ce478c4851 100644
+index c8f6b64ef138..c759ab756f51 100644
 --- a/net/ipv6/addrconf.c
 +++ b/net/ipv6/addrconf.c
-@@ -3626,14 +3626,19 @@ restart:
+@@ -3600,14 +3600,19 @@ restart:
  	INIT_LIST_HEAD(&del_list);
  	list_for_each_entry_safe(ifa, tmp, &idev->addr_list, if_list) {
  		struct rt6_info *rt = NULL;
@@ -54,7 +55,7 @@ index 363172527e43..80ce478c4851 100644
  			/* set state to skip the notifier below */
  			state = INET6_IFADDR_STATE_DEAD;
  			ifa->state = 0;
-@@ -3645,8 +3650,6 @@ restart:
+@@ -3619,8 +3624,6 @@ restart:
  		} else {
  			state = ifa->state;
  			ifa->state = INET6_IFADDR_STATE_DEAD;

@@ -1,4 +1,4 @@
-From 332b90c10ecbdaeb226379ccd6a2167671edf71b Mon Sep 17 00:00:00 2001
+From a16d73525e64feb207209ca08e7fe7a0f682469b Mon Sep 17 00:00:00 2001
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Date: Sun, 12 Mar 2017 17:07:44 +0200
 Subject: [PATCH] x86/platform/intel-mid: Correct MSI IRQ line for watchdog
@@ -24,6 +24,7 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: 78a3bb9e408b ("x86: intel-mid: add watchdog platform code for Merrifield")
 Link: http://lkml.kernel.org/r/20170312150744.45493-1-andriy.shevchenko@linux.intel.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/platform/intel-mid/device_libs/platform_wdt.c b/arch/x86/platform/intel-mid/device_libs/platform_wdt.c
 index de734134bc8d..40c616495da7 100644

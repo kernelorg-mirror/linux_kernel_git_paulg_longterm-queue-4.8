@@ -1,4 +1,4 @@
-From 9d386cd9a755c8293e8916264d4d053878a7c9c7 Mon Sep 17 00:00:00 2001
+From 9be3977b9140fad2a50868e2bb94523808f0c3df Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Tue, 18 Apr 2017 22:14:26 +0300
 Subject: [PATCH] dp83640: don't recieve time stamps twice
@@ -23,9 +23,10 @@ Fixes: 4b063258ab93 ("dp83640: Delay scheduled work.")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Acked-by: Stefan Sørensen <stefan.sorensen@spectralink.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/dp83640.c b/drivers/net/phy/dp83640.c
-index e2460a57e4b1..ed0d10f54f26 100644
+index 7a240fce3a7e..4865221aa9ac 100644
 --- a/drivers/net/phy/dp83640.c
 +++ b/drivers/net/phy/dp83640.c
 @@ -1438,8 +1438,6 @@ static bool dp83640_rxtstamp(struct phy_device *phydev,

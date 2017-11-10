@@ -1,4 +1,4 @@
-From dc78daea7bcea8b1b2a55d36bd2ba811b9b342a2 Mon Sep 17 00:00:00 2001
+From 590ef0b485bf9cb1901537a38f4ee8be4535083f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 31 Jan 2017 15:24:03 +0100
 Subject: [PATCH] timerfd: Protect the might cancel mechanism proper
@@ -24,6 +24,7 @@ Cc: Al Viro <viro@zeniv.linux.org.uk>
 Cc: linux-fsdevel@vger.kernel.org
 Link: http://lkml.kernel.org/r/alpine.DEB.2.20.1701311521430.3457@nanos
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/timerfd.c b/fs/timerfd.c
 index 9ae4abb4110b..ab8dd1538381 100644

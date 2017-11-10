@@ -1,4 +1,4 @@
-From 559040a100a7e9268103ff8ed739d74dc44e768a Mon Sep 17 00:00:00 2001
+From a926fb44a7e0b2ff21c5afd960cf0c50efdd9077 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Tue, 18 Apr 2017 18:43:20 +0200
 Subject: [PATCH] block: get rid of blk_integrity_revalidate()
@@ -39,6 +39,7 @@ Cc: stable@vger.kernel.org # 4.4+, needs backporting
 Tested-by: Dan Williams <dan.j.williams@intel.com>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Signed-off-by: Jens Axboe <axboe@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/blk-integrity.c b/block/blk-integrity.c
 index d69c5c79f98e..319f2e4f4a8b 100644

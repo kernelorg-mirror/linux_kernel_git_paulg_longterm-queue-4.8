@@ -1,4 +1,4 @@
-From d65e5677ad5b3a49c43f60ec07644dc1f87bbd2e Mon Sep 17 00:00:00 2001
+From 6fc2a043bfb5251e510656019b4696e71ae54276 Mon Sep 17 00:00:00 2001
 From: Leonid Yegoshin <Leonid.Yegoshin@imgtec.com>
 Date: Thu, 25 Aug 2016 10:37:38 -0700
 Subject: [PATCH] MIPS: R2-on-R6 MULTU/MADDU/MSUBU emulation bugfix
@@ -21,12 +21,13 @@ Cc: macro@imgtec.com
 Cc: linux-mips@linux-mips.org
 Patchwork: https://patchwork.linux-mips.org/patch/14043/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/mips-r2-to-r6-emul.c b/arch/mips/kernel/mips-r2-to-r6-emul.c
-index ef2ca28a028b..d8f1cf1ec370 100644
+index 0a7e10b5f9e3..b0046478f8d4 100644
 --- a/arch/mips/kernel/mips-r2-to-r6-emul.c
 +++ b/arch/mips/kernel/mips-r2-to-r6-emul.c
-@@ -433,8 +433,8 @@ static int multu_func(struct pt_regs *regs, u32 ir)
+@@ -434,8 +434,8 @@ static int multu_func(struct pt_regs *regs, u32 ir)
  	rs = regs->regs[MIPSInst_RS(ir)];
  	res = (u64)rt * (u64)rs;
  	rt = res;
@@ -37,7 +38,7 @@ index ef2ca28a028b..d8f1cf1ec370 100644
  
  	MIPS_R2_STATS(muls);
  
-@@ -670,9 +670,9 @@ static int maddu_func(struct pt_regs *regs, u32 ir)
+@@ -671,9 +671,9 @@ static int maddu_func(struct pt_regs *regs, u32 ir)
  	res += ((((s64)rt) << 32) | (u32)rs);
  
  	rt = res;
@@ -49,7 +50,7 @@ index ef2ca28a028b..d8f1cf1ec370 100644
  
  	MIPS_R2_STATS(dsps);
  
-@@ -728,9 +728,9 @@ static int msubu_func(struct pt_regs *regs, u32 ir)
+@@ -729,9 +729,9 @@ static int msubu_func(struct pt_regs *regs, u32 ir)
  	res = ((((s64)rt) << 32) | (u32)rs) - res;
  
  	rt = res;

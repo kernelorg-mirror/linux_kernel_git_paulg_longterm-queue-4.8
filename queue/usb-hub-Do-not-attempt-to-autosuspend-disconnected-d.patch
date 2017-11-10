@@ -1,4 +1,4 @@
-From f5cccf49428447dfbc9edb7a04bb8fc316269781 Mon Sep 17 00:00:00 2001
+From 42f97777277c06898847a91847cff5fbb3b31c32 Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Mon, 20 Mar 2017 14:30:50 -0700
 Subject: [PATCH] usb: hub: Do not attempt to autosuspend disconnected devices
@@ -67,12 +67,13 @@ Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
-index 7ebdf2a4e8fe..eb87a259d55c 100644
+index 3f6873b2ce32..0bb380a9fcf7 100644
 --- a/drivers/usb/core/driver.c
 +++ b/drivers/usb/core/driver.c
-@@ -1781,6 +1781,9 @@ static int autosuspend_check(struct usb_device *udev)
+@@ -1778,6 +1778,9 @@ static int autosuspend_check(struct usb_device *udev)
  	int			w, i;
  	struct usb_interface	*intf;
  
@@ -83,7 +84,7 @@ index 7ebdf2a4e8fe..eb87a259d55c 100644
  	 * any interface drivers require remote wakeup but it isn't available.
  	 */
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 735e8ab2cc1f..8f6593d7b68c 100644
+index e4904a16d3d0..bfabf05bcd12 100644
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
 @@ -2087,6 +2087,12 @@ void usb_disconnect(struct usb_device **pdev)

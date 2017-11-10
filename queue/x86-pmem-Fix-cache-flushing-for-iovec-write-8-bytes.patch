@@ -1,4 +1,4 @@
-From 8376efd31d3d7c44bd05be337adde023cc531fa1 Mon Sep 17 00:00:00 2001
+From ad2f344483ab2f6a93d50ea77eb846d090d7d7d9 Mon Sep 17 00:00:00 2001
 From: Ben Hutchings <ben.hutchings@codethink.co.uk>
 Date: Tue, 9 May 2017 18:00:43 +0100
 Subject: [PATCH] x86, pmem: Fix cache flushing for iovec write < 8 bytes
@@ -15,12 +15,13 @@ Cc: <stable@vger.kernel.org>
 Fixes: 11e63f6d920d ("x86, pmem: fix broken __copy_user_nocache ...")
 Signed-off-by: Ben Hutchings <ben.hutchings@codethink.co.uk>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/pmem.h b/arch/x86/include/asm/pmem.h
-index d5a22bac9988..0ff8fe71b255 100644
+index 4850c6d3f2c1..2be5bbbaf565 100644
 --- a/arch/x86/include/asm/pmem.h
 +++ b/arch/x86/include/asm/pmem.h
-@@ -98,7 +98,7 @@ static inline size_t arch_copy_from_iter_pmem(void *addr, size_t bytes,
+@@ -106,7 +106,7 @@ static inline size_t arch_copy_from_iter_pmem(void *addr, size_t bytes,
  
  		if (bytes < 8) {
  			if (!IS_ALIGNED(dest, 4) || (bytes != 4))

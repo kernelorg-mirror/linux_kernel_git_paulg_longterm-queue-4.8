@@ -1,4 +1,4 @@
-From 5e82c9e4ed60beba83f46a1a5a8307b99a23e982 Mon Sep 17 00:00:00 2001
+From 1d217aa6a5efcbf9a241287a6746204a571ce307 Mon Sep 17 00:00:00 2001
 From: Ilan Tayari <ilant@mellanox.com>
 Date: Thu, 2 Mar 2017 15:49:45 +0200
 Subject: [PATCH] net/mlx5e: Fix ETHTOOL_GRXCLSRLALL handling
@@ -24,12 +24,13 @@ ethtool -N ens8 delete 55
 Fixes: f913a72aa008 ("net/mlx5e: Add support to get ethtool flow rules")
 Signed-off-by: Ilan Tayari <ilant@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_fs_ethtool.c b/drivers/net/ethernet/mellanox/mlx5/core/en_fs_ethtool.c
-index d55fff0ba388..26fc77e80f7b 100644
+index 90e81ae9f3bc..e034dbc4913d 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_fs_ethtool.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_fs_ethtool.c
-@@ -564,6 +564,7 @@ int mlx5e_ethtool_get_all_flows(struct mlx5e_priv *priv, struct ethtool_rxnfc *i
+@@ -563,6 +563,7 @@ int mlx5e_ethtool_get_all_flows(struct mlx5e_priv *priv, struct ethtool_rxnfc *i
  	int idx = 0;
  	int err = 0;
  

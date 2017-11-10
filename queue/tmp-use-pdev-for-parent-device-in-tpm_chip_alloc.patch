@@ -1,4 +1,4 @@
-From 2998b02b2fb58f36ccbc318b00513174e9947d8e Mon Sep 17 00:00:00 2001
+From 42fa6aa6005c700ad44928fac02dfbf681ad4ce3 Mon Sep 17 00:00:00 2001
 From: "Winkler, Tomas" <tomas.winkler@intel.com>
 Date: Wed, 23 Nov 2016 12:04:13 +0200
 Subject: [PATCH] tmp: use pdev for parent device in tpm_chip_alloc
@@ -13,12 +13,13 @@ Signed-off-by: Tomas Winkler <tomas.winkler@intel.com>
 Reviewed-by: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
 Tested-by: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
-index a77262d31911..c406343848da 100644
+index e5950131bd90..a017ccd8cc3b 100644
 --- a/drivers/char/tpm/tpm-chip.c
 +++ b/drivers/char/tpm/tpm-chip.c
-@@ -141,7 +141,7 @@ static void tpm_dev_release(struct device *dev)
+@@ -140,7 +140,7 @@ static void tpm_dev_release(struct device *dev)
   * Allocates a new struct tpm_chip instance and assigns a free
   * device number for it. Must be paired with put_device(&chip->dev).
   */
@@ -27,7 +28,7 @@ index a77262d31911..c406343848da 100644
  				const struct tpm_class_ops *ops)
  {
  	struct tpm_chip *chip;
-@@ -160,7 +160,7 @@ struct tpm_chip *tpm_chip_alloc(struct device *dev,
+@@ -159,7 +159,7 @@ struct tpm_chip *tpm_chip_alloc(struct device *dev,
  	rc = idr_alloc(&dev_nums_idr, NULL, 0, TPM_NUM_DEVICES, GFP_KERNEL);
  	mutex_unlock(&idr_lock);
  	if (rc < 0) {
@@ -36,7 +37,7 @@ index a77262d31911..c406343848da 100644
  		kfree(chip);
  		return ERR_PTR(rc);
  	}
-@@ -170,7 +170,7 @@ struct tpm_chip *tpm_chip_alloc(struct device *dev,
+@@ -169,7 +169,7 @@ struct tpm_chip *tpm_chip_alloc(struct device *dev,
  
  	chip->dev.class = tpm_class;
  	chip->dev.release = tpm_dev_release;
@@ -45,7 +46,7 @@ index a77262d31911..c406343848da 100644
  	chip->dev.groups = chip->groups;
  
  	if (chip->dev_num == 0)
-@@ -182,7 +182,7 @@ struct tpm_chip *tpm_chip_alloc(struct device *dev,
+@@ -181,7 +181,7 @@ struct tpm_chip *tpm_chip_alloc(struct device *dev,
  	if (rc)
  		goto out;
  

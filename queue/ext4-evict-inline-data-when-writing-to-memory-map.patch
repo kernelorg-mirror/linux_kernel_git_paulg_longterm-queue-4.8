@@ -1,4 +1,4 @@
-From 7b4cc9787fe35b3ee2dfb1c35e22eafc32e00c33 Mon Sep 17 00:00:00 2001
+From abccd4d33fa06d4fd361098f7918e16b779ef8ae Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 30 Apr 2017 00:10:50 -0400
 Subject: [PATCH] ext4: evict inline data when writing to memory map
@@ -63,12 +63,13 @@ Cc: stable@vger.kernel.org
 Reviewed-by: Andreas Dilger <adilger@dilger.ca>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index b9ffa9f4191f..88203ae5b154 100644
+index 20fbbc34ddb8..e3b1be9b5d01 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -5874,6 +5874,11 @@ int ext4_page_mkwrite(struct vm_fault *vmf)
+@@ -5691,6 +5691,11 @@ int ext4_page_mkwrite(struct vm_area_struct *vma, struct vm_fault *vmf)
  	file_update_time(vma->vm_file);
  
  	down_read(&EXT4_I(inode)->i_mmap_sem);

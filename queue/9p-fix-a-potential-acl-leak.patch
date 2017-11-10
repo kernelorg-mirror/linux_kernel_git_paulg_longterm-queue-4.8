@@ -1,4 +1,4 @@
-From b5c66bab72a6a65edb15beb60b90d3cb84c5763b Mon Sep 17 00:00:00 2001
+From f88ef81e46d6de7a6ec5c9e1ce464eb1874f2df3 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Wed, 22 Feb 2017 15:40:53 -0800
 Subject: [PATCH] 9p: fix a potential acl leak
@@ -20,6 +20,7 @@ Cc: Ron Minnich <rminnich@sandia.gov>
 Cc: Latchesar Ionkov <lucho@ionkov.net>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/9p/acl.c b/fs/9p/acl.c
 index b3c2cc79c20d..082d227fa56b 100644

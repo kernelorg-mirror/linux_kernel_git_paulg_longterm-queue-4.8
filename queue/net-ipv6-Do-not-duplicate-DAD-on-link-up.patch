@@ -1,4 +1,4 @@
-From 6d717134a1a6e1b34a7d0d70e953037bc2642046 Mon Sep 17 00:00:00 2001
+From d0136d0625a96c29c785eb5ab15236b83f09055b Mon Sep 17 00:00:00 2001
 From: David Ahern <dsahern@gmail.com>
 Date: Tue, 2 May 2017 14:43:44 -0700
 Subject: [PATCH] net: ipv6: Do not duplicate DAD on link up
@@ -88,12 +88,13 @@ Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: David Ahern <dsahern@gmail.com>
 Tested-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
-index b09ac38d8dc4..a2a370b71249 100644
+index a5223aba20f6..4e83e57f1f43 100644
 --- a/net/ipv6/addrconf.c
 +++ b/net/ipv6/addrconf.c
-@@ -3328,7 +3328,8 @@ static int fixup_permanent_addr(struct inet6_dev *idev,
+@@ -3273,7 +3273,8 @@ static int fixup_permanent_addr(struct inet6_dev *idev,
  				      idev->dev, 0, 0);
  	}
  
@@ -103,7 +104,7 @@ index b09ac38d8dc4..a2a370b71249 100644
  
  	return 0;
  }
-@@ -3683,7 +3684,7 @@ restart:
+@@ -3625,7 +3626,7 @@ restart:
  		if (keep) {
  			/* set state to skip the notifier below */
  			state = INET6_IFADDR_STATE_DEAD;

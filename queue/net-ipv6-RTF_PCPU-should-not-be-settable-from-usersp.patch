@@ -1,4 +1,4 @@
-From 557c44be917c322860665be3d28376afa84aa936 Mon Sep 17 00:00:00 2001
+From bc698b7c713d071270a64d27b8cdd0a7d723a23e Mon Sep 17 00:00:00 2001
 From: David Ahern <dsa@cumulusnetworks.com>
 Date: Wed, 19 Apr 2017 14:19:43 -0700
 Subject: [PATCH] net: ipv6: RTF_PCPU should not be settable from userspace
@@ -44,12 +44,13 @@ Signed-off-by: David Ahern <dsa@cumulusnetworks.com>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Tested-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/uapi/linux/ipv6_route.h b/include/uapi/linux/ipv6_route.h
-index 85bbb1799df3..d496c02e14bc 100644
+index f6598d1c886e..316e838b7470 100644
 --- a/include/uapi/linux/ipv6_route.h
 +++ b/include/uapi/linux/ipv6_route.h
-@@ -35,7 +35,7 @@
+@@ -34,7 +34,7 @@
  #define RTF_PREF(pref)	((pref) << 27)
  #define RTF_PREF_MASK	0x18000000
  
@@ -59,10 +60,10 @@ index 85bbb1799df3..d496c02e14bc 100644
  
  
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 9db1418993f2..fb174b590fd3 100644
+index 9fd2414836c1..8ddec238452a 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -1854,6 +1854,10 @@ static struct rt6_info *ip6_route_info_create(struct fib6_config *cfg)
+@@ -1815,6 +1815,10 @@ static struct rt6_info *ip6_route_info_create(struct fib6_config *cfg)
  	int addr_type;
  	int err = -EINVAL;
  

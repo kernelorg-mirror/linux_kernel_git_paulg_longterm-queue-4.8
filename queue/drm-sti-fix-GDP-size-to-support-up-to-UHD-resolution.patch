@@ -1,4 +1,4 @@
-From 9e58b89635f7123e2031bb41c0f464715c918597 Mon Sep 17 00:00:00 2001
+From 13b1eb6a8728b52a9a83c05728b13d331241f853 Mon Sep 17 00:00:00 2001
 From: Vincent Abriou <vincent.abriou@st.com>
 Date: Thu, 23 Mar 2017 15:44:52 +0100
 Subject: [PATCH] drm/sti: fix GDP size to support up to UHD resolution
@@ -12,6 +12,7 @@ Signed-off-by: Vincent Abriou <vincent.abriou@st.com>
 Acked-by: Lee Jones <lee.jones@linaro.org>
 Tested-by: Lee Jones <lee.jones@linaro.org>
 Link: http://patchwork.freedesktop.org/patch/msgid/1490280292-30466-1-git-send-email-vincent.abriou@st.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/sti/sti_gdp.c b/drivers/gpu/drm/sti/sti_gdp.c
 index b8d942ca45e8..2138f984bdba 100644

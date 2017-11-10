@@ -1,4 +1,4 @@
-From 8b485ce69876c65db12ed390e7f9c0d2a64eff2c Mon Sep 17 00:00:00 2001
+From 811eee0b8ceba915f6a29e339da8e1d5ee9e714d Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 3 May 2017 06:39:31 -0700
 Subject: [PATCH] tcp: do not inherit fastopen_req from parent
@@ -129,12 +129,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Acked-by: Wei Wang <weiwan@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
-index 8f6373b0cd77..717be4de5324 100644
+index e183eeebe962..ecd8e8dc9004 100644
 --- a/net/ipv4/tcp_minisocks.c
 +++ b/net/ipv4/tcp_minisocks.c
-@@ -523,6 +523,7 @@ struct sock *tcp_create_openreq_child(const struct sock *sk,
+@@ -541,6 +541,7 @@ struct sock *tcp_create_openreq_child(const struct sock *sk,
  			newicsk->icsk_ack.last_seg_size = skb->len - newtp->tcp_header_len;
  		newtp->rx_opt.mss_clamp = req->mss;
  		tcp_ecn_openreq_child(newtp, req);

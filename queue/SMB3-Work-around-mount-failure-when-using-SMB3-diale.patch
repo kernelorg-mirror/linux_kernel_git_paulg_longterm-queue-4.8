@@ -1,4 +1,4 @@
-From 7db0a6efdc3e990cdfd4b24820d010e9eb7890ad Mon Sep 17 00:00:00 2001
+From 4827a42d3c75b26e9c6cd9db8084ff68d4fcc2e1 Mon Sep 17 00:00:00 2001
 From: Steve French <smfrench@gmail.com>
 Date: Wed, 3 May 2017 21:12:20 -0500
 Subject: [PATCH] SMB3: Work around mount failure when using SMB3 dialect to
@@ -16,12 +16,13 @@ maximum buffer size.
 
 Signed-off-by: Steve French <steve.french@primarydata.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2pdu.c b/fs/cifs/smb2pdu.c
-index 02da648041fc..0fd63f0bc440 100644
+index fc4fae3199fd..463e0e0d5eb7 100644
 --- a/fs/cifs/smb2pdu.c
 +++ b/fs/cifs/smb2pdu.c
-@@ -632,8 +632,12 @@ int smb3_validate_negotiate(const unsigned int xid, struct cifs_tcon *tcon)
+@@ -561,8 +561,12 @@ int smb3_validate_negotiate(const unsigned int xid, struct cifs_tcon *tcon)
  	}
  
  	if (rsplen != sizeof(struct validate_negotiate_info_rsp)) {
@@ -36,7 +37,7 @@ index 02da648041fc..0fd63f0bc440 100644
  	}
  
  	/* check validate negotiate info response matches what we got earlier */
-@@ -1853,8 +1857,12 @@ SMB2_ioctl(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
+@@ -1515,8 +1519,12 @@ SMB2_ioctl(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
  	 * than one credit. Windows typically sets this smaller, but for some
  	 * ioctls it may be useful to allow server to send more. No point
  	 * limiting what the server can send as long as fits in one credit

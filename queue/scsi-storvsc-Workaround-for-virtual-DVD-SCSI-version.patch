@@ -1,4 +1,4 @@
-From f1c635b439a5c01776fe3a25b1e2dc546ea82e6f Mon Sep 17 00:00:00 2001
+From ffe77503fc0f542a67dd7db7c9a70ac624b3dfea Mon Sep 17 00:00:00 2001
 From: Stephen Hemminger <stephen@networkplumber.org>
 Date: Tue, 7 Mar 2017 09:15:53 -0800
 Subject: [PATCH] scsi: storvsc: Workaround for virtual DVD SCSI version
@@ -27,9 +27,10 @@ Signed-off-by: Stephen Hemminger <sthemmin@microsoft.com>
 Reviewed-by: K. Y. Srinivasan <kys@microsoft.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-index 585e54f6512c..f555174f2cb7 100644
+index 3f218f5cf29b..c5ab1b0037fc 100644
 --- a/drivers/scsi/storvsc_drv.c
 +++ b/drivers/scsi/storvsc_drv.c
 @@ -400,8 +400,6 @@ MODULE_PARM_DESC(storvsc_vcpus_per_sub_channel, "Ratio of VCPUs to subchannels")
@@ -41,7 +42,7 @@ index 585e54f6512c..f555174f2cb7 100644
  #if IS_ENABLED(CONFIG_SCSI_FC_ATTRS)
  static struct scsi_transport_template *fc_transport_template;
  #endif
-@@ -1383,6 +1381,22 @@ static int storvsc_do_io(struct hv_device *device,
+@@ -1283,6 +1281,22 @@ static int storvsc_do_io(struct hv_device *device,
  	return ret;
  }
  
@@ -64,7 +65,7 @@ index 585e54f6512c..f555174f2cb7 100644
  static int storvsc_device_configure(struct scsi_device *sdevice)
  {
  
-@@ -1396,14 +1410,6 @@ static int storvsc_device_configure(struct scsi_device *sdevice)
+@@ -1298,14 +1312,6 @@ static int storvsc_device_configure(struct scsi_device *sdevice)
  	sdevice->no_write_same = 1;
  
  	/*
@@ -79,7 +80,7 @@ index 585e54f6512c..f555174f2cb7 100644
  	 * If the host is WIN8 or WIN8 R2, claim conformance to SPC-3
  	 * if the device is a MSFT virtual device.  If the host is
  	 * WIN10 or newer, allow write_same.
-@@ -1661,6 +1667,7 @@ static struct scsi_host_template scsi_driver = {
+@@ -1569,6 +1575,7 @@ static struct scsi_host_template scsi_driver = {
  	.eh_host_reset_handler =	storvsc_host_reset_handler,
  	.proc_name =		"storvsc_host",
  	.eh_timed_out =		storvsc_eh_timed_out,

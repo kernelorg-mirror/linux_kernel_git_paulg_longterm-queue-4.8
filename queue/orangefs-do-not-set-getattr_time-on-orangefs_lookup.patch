@@ -1,4 +1,4 @@
-From 17930b252cd6f31163c259eaa99dd8aa630fb9ba Mon Sep 17 00:00:00 2001
+From 97073d91d726d022de7db2b790ca92c59d6e0736 Mon Sep 17 00:00:00 2001
 From: Martin Brandenburg <martin@omnibond.com>
 Date: Tue, 25 Apr 2017 15:37:58 -0400
 Subject: [PATCH] orangefs: do not set getattr_time on orangefs_lookup
@@ -11,9 +11,10 @@ orangefs_inode_getattr, getattr_time will get set.
 Signed-off-by: Martin Brandenburg <martin@omnibond.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Mike Marshall <hubcap@omnibond.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/orangefs/namei.c b/fs/orangefs/namei.c
-index a290ff6ec756..7c315938e9c2 100644
+index 62c525936ee8..1b054f0ed58d 100644
 --- a/fs/orangefs/namei.c
 +++ b/fs/orangefs/namei.c
 @@ -193,8 +193,6 @@ static struct dentry *orangefs_lookup(struct inode *dir, struct dentry *dentry,

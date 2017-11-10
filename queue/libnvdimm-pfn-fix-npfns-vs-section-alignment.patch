@@ -1,4 +1,4 @@
-From d5483feda85a8f39ee2e940e279547c686aac30c Mon Sep 17 00:00:00 2001
+From fd678f94fea43f1c4b5f8b3dfd6d314ed2f1758c Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Thu, 4 May 2017 19:54:42 -0700
 Subject: [PATCH] libnvdimm, pfn: fix 'npfns' vs section alignment
@@ -37,9 +37,10 @@ Cc: <stable@vger.kernel.org>
 Fixes: 658922e57b84 ("libnvdimm, pfn: fix memmap reservation sizing")
 Reported-by: Anisha Allada <anisha.allada@intel.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvdimm/pfn_devs.c b/drivers/nvdimm/pfn_devs.c
-index c38566f4da7d..335c8175410b 100644
+index 6c033c9a2f06..78cb3e2359bd 100644
 --- a/drivers/nvdimm/pfn_devs.c
 +++ b/drivers/nvdimm/pfn_devs.c
 @@ -538,7 +538,8 @@ static struct vmem_altmap *__nvdimm_setup_pfn(struct nd_pfn *nd_pfn,

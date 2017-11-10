@@ -1,4 +1,4 @@
-From e3e574ad85a208cb179f33720bb5f12b453de33c Mon Sep 17 00:00:00 2001
+From bda209b5a7d4dba97c37b3050c59794c02ad9e87 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 12 Jan 2017 14:56:12 +0100
 Subject: [PATCH] USB: serial: ftdi_sio: fix latency-timer error handling
@@ -14,9 +14,10 @@ ASYNC_LOW_LATENCY is set by default.
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ftdi_sio.c b/drivers/usb/serial/ftdi_sio.c
-index 6dee20fc7e45..b064fad8e3ee 100644
+index 99a0a5f1b400..d8d13eede6d9 100644
 --- a/drivers/usb/serial/ftdi_sio.c
 +++ b/drivers/usb/serial/ftdi_sio.c
 @@ -1439,10 +1439,13 @@ static int read_latency_timer(struct usb_serial_port *port)

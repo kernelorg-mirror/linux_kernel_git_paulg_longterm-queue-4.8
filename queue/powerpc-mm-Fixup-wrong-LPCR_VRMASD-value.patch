@@ -1,4 +1,4 @@
-From 4ab2537c4204b976e4ca350bbdc193b4649cad28 Mon Sep 17 00:00:00 2001
+From 763959555625ffe04f7203ee51f82559e7da667c Mon Sep 17 00:00:00 2001
 From: "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>
 Date: Thu, 8 Dec 2016 09:12:13 +0530
 Subject: [PATCH] powerpc/mm: Fixup wrong LPCR_VRMASD value
@@ -24,12 +24,13 @@ Signed-off-by: Aneesh Kumar K.V <aneesh.kumar@linux.vnet.ibm.com>
 Signed-off-by: Jia He <hejianet@gmail.com>
 Acked-by: Paul Mackerras <paulus@ozlabs.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/reg.h b/arch/powerpc/include/asm/reg.h
-index 0d4531aa2052..818c4e878e60 100644
+index f519b2e75311..e626c07fa839 100644
 --- a/arch/powerpc/include/asm/reg.h
 +++ b/arch/powerpc/include/asm/reg.h
-@@ -338,7 +338,7 @@
+@@ -337,7 +337,7 @@
  #define   LPCR_DPFD_SH		52
  #define   LPCR_DPFD		(ASM_CONST(7) << LPCR_DPFD_SH)
  #define   LPCR_VRMASD_SH	47

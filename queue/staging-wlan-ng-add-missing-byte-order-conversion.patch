@@ -1,4 +1,4 @@
-From 50ee4189263ad85a8ff7a6e6168900c318ee93e7 Mon Sep 17 00:00:00 2001
+From 20e5e56eae881997b1bc585e4b2cd75dcb221aa3 Mon Sep 17 00:00:00 2001
 From: Igor Pylypiv <igor.pylypiv@gmail.com>
 Date: Mon, 30 Jan 2017 21:39:54 -0800
 Subject: [PATCH] staging: wlan-ng: add missing byte order conversion
@@ -15,6 +15,7 @@ drivers/staging/wlan-ng/p80211netdev.c:241:44:    got restricted __le16 [usertyp
 Fixes: 7ad82572348c ("staging:wlan-ng:Fix sparse warning")
 Signed-off-by: Igor Pylypiv <igor.pylypiv@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/wlan-ng/p80211netdev.c b/drivers/staging/wlan-ng/p80211netdev.c
 index 90cc8cdcf969..e73cb635f2ff 100644

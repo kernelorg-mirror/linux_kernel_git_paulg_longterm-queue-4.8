@@ -1,4 +1,4 @@
-From cd8c42968ee651b69e00f8661caff32b0086e82d Mon Sep 17 00:00:00 2001
+From f0b35cfbaa932728d18354c6378544c8921f71e3 Mon Sep 17 00:00:00 2001
 From: Sachin Prabhu <sprabhu@redhat.com>
 Date: Wed, 26 Apr 2017 14:05:46 +0100
 Subject: [PATCH] Fix match_prepath()
@@ -13,12 +13,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Sachin Prabhu <sprabhu@redhat.com>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <smfrench@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/connect.c b/fs/cifs/connect.c
-index d82467cfb0e2..d95744d8b8ab 100644
+index a178f3a5b052..e9b41ae0149f 100644
 --- a/fs/cifs/connect.c
 +++ b/fs/cifs/connect.c
-@@ -2912,16 +2912,14 @@ match_prepath(struct super_block *sb, struct cifs_mnt_data *mnt_data)
+@@ -2806,16 +2806,14 @@ match_prepath(struct super_block *sb, struct cifs_mnt_data *mnt_data)
  {
  	struct cifs_sb_info *old = CIFS_SB(sb);
  	struct cifs_sb_info *new = mnt_data->cifs_sb;

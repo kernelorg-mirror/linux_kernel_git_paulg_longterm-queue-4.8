@@ -1,4 +1,4 @@
-From 3d6159640da9c9175d1ca42f151fc1a14caded59 Mon Sep 17 00:00:00 2001
+From 519f8774b5e535a21e073cc0ae36c801f08ac160 Mon Sep 17 00:00:00 2001
 From: Alexey Brodkin <Alexey.Brodkin@synopsys.com>
 Date: Thu, 13 Apr 2017 15:33:34 +0300
 Subject: [PATCH] usb: Make sure usb/phy/of gets built-in
@@ -35,12 +35,13 @@ Cc: Jeremy Kerr <jk@ozlabs.org>
 Cc: linux-snps-arc@lists.infradead.org
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/Makefile b/drivers/Makefile
-index 2eced9afba53..8f8bdc9e3d29 100644
+index 53abb4a5f736..8e5f4ab9dee1 100644
 --- a/drivers/Makefile
 +++ b/drivers/Makefile
-@@ -104,6 +104,7 @@ obj-$(CONFIG_USB_PHY)		+= usb/
+@@ -99,6 +99,7 @@ obj-$(CONFIG_USB_PHY)		+= usb/
  obj-$(CONFIG_USB)		+= usb/
  obj-$(CONFIG_PCI)		+= usb/
  obj-$(CONFIG_USB_GADGET)	+= usb/

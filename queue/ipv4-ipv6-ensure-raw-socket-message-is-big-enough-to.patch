@@ -1,4 +1,4 @@
-From 86f4c90a1c5c1493f07f2d12c1079f5bf01936f2 Mon Sep 17 00:00:00 2001
+From 80035ac777994bb10b1794020faa17e520804c8a Mon Sep 17 00:00:00 2001
 From: Alexander Potapenko <glider@google.com>
 Date: Wed, 3 May 2017 17:06:58 +0200
 Subject: [PATCH] ipv4, ipv6: ensure raw socket message is big enough to hold
@@ -79,12 +79,13 @@ instead of a PF_INET6 one.
 
 Signed-off-by: Alexander Potapenko <glider@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/raw.c b/net/ipv4/raw.c
-index 9d943974de2b..bdffad875691 100644
+index 438f50c1a676..d4512e8df51d 100644
 --- a/net/ipv4/raw.c
 +++ b/net/ipv4/raw.c
-@@ -358,6 +358,9 @@ static int raw_send_hdrinc(struct sock *sk, struct flowi4 *fl4,
+@@ -356,6 +356,9 @@ static int raw_send_hdrinc(struct sock *sk, struct flowi4 *fl4,
  			       rt->dst.dev->mtu);
  		return -EMSGSIZE;
  	}
@@ -95,10 +96,10 @@ index 9d943974de2b..bdffad875691 100644
  		goto out;
  
 diff --git a/net/ipv6/raw.c b/net/ipv6/raw.c
-index 0da6a12b5472..1f992d9e261d 100644
+index 3290aa760bb8..77e885f035fb 100644
 --- a/net/ipv6/raw.c
 +++ b/net/ipv6/raw.c
-@@ -632,6 +632,8 @@ static int rawv6_send_hdrinc(struct sock *sk, struct msghdr *msg, int length,
+@@ -630,6 +630,8 @@ static int rawv6_send_hdrinc(struct sock *sk, struct msghdr *msg, int length,
  		ipv6_local_error(sk, EMSGSIZE, fl6, rt->dst.dev->mtu);
  		return -EMSGSIZE;
  	}

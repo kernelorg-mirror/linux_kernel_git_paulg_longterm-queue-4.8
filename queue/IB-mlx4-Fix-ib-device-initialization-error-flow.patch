@@ -1,4 +1,4 @@
-From 99e68909d5aba1861897fe7afc3306c3c81b6de0 Mon Sep 17 00:00:00 2001
+From 670dd8de2678d78a1b318beb9843b9452b53fc0b Mon Sep 17 00:00:00 2001
 From: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Date: Tue, 21 Mar 2017 12:57:05 +0200
 Subject: [PATCH] IB/mlx4: Fix ib device initialization error flow
@@ -15,12 +15,13 @@ Cc: <stable@vger.kernel.org> # v3.4+
 Signed-off-by: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx4/main.c b/drivers/infiniband/hw/mlx4/main.c
-index 2cc6f21baea1..7a1b345b6aa9 100644
+index 3be261870c4e..9735397dfd02 100644
 --- a/drivers/infiniband/hw/mlx4/main.c
 +++ b/drivers/infiniband/hw/mlx4/main.c
-@@ -2937,6 +2937,7 @@ err_counter:
+@@ -2840,6 +2840,7 @@ err_counter:
  		mlx4_ib_delete_counters_table(ibdev, &ibdev->counters_table[i]);
  
  err_map:

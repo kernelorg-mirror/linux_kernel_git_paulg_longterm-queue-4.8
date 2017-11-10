@@ -1,4 +1,4 @@
-From a8801799c6975601fd58ae62f48964caec2eb83f Mon Sep 17 00:00:00 2001
+From 635da859bda98660a4fca82246a1162361979ca3 Mon Sep 17 00:00:00 2001
 From: Florian Larysch <fl@n621.de>
 Date: Mon, 3 Apr 2017 16:46:09 +0200
 Subject: [PATCH] net: ipv4: fix multipath RTM_GETROUTE behavior when iif is
@@ -17,12 +17,13 @@ Instead, use UDP, which gets no such special treatment.
 
 Signed-off-by: Florian Larysch <fl@n621.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index 8471dd116771..acd69cfe2951 100644
+index b9c084a6e04e..56b959e2d7d2 100644
 --- a/net/ipv4/route.c
 +++ b/net/ipv4/route.c
-@@ -2620,7 +2620,7 @@ static int inet_rtm_getroute(struct sk_buff *in_skb, struct nlmsghdr *nlh)
+@@ -2570,7 +2570,7 @@ static int inet_rtm_getroute(struct sk_buff *in_skb, struct nlmsghdr *nlh)
  	skb_reset_network_header(skb);
  
  	/* Bugfix: need to give ip_route_input enough of an IP header to not gag. */

@@ -1,4 +1,4 @@
-From 28bf28887976d8881a3a59491896c718fade7355 Mon Sep 17 00:00:00 2001
+From 32092387e6a4082d4f84c2b2435206c69c4c770a Mon Sep 17 00:00:00 2001
 From: David Hildenbrand <david@redhat.com>
 Date: Thu, 23 Mar 2017 11:46:03 +0100
 Subject: [PATCH] KVM: x86: fix user triggerable warning in
@@ -21,12 +21,13 @@ Cc: stable@vger.kernel.org # 4.2+
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: David Hildenbrand <david@redhat.com>
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index bb3a1531b249..722fe854985e 100644
+index 435c6cddefe5..9a2f124b4406 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -3114,6 +3114,12 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
+@@ -3001,6 +3001,12 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
  	    (events->exception.nr > 31 || events->exception.nr == NMI_VECTOR))
  		return -EINVAL;
  
@@ -39,7 +40,7 @@ index bb3a1531b249..722fe854985e 100644
  	process_nmi(vcpu);
  	vcpu->arch.exception.pending = events->exception.injected;
  	vcpu->arch.exception.nr = events->exception.nr;
-@@ -7342,6 +7348,12 @@ int kvm_arch_vcpu_ioctl_set_mpstate(struct kvm_vcpu *vcpu,
+@@ -7115,6 +7121,12 @@ int kvm_arch_vcpu_ioctl_set_mpstate(struct kvm_vcpu *vcpu,
  	    mp_state->mp_state != KVM_MP_STATE_RUNNABLE)
  		return -EINVAL;
  

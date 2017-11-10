@@ -1,4 +1,4 @@
-From 51688b2aef5cd41778ca529a7a13178fd8742b6c Mon Sep 17 00:00:00 2001
+From 142fdaea7f23a87eeb0430e41fe54452806773e8 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Mon, 8 May 2017 00:04:09 +0200
 Subject: [PATCH] bpf: don't let ldimm64 leak map addresses on unprivileged
@@ -25,9 +25,10 @@ Reported-by: Jann Horn <jannh@google.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index daea765d72e6..b49adc52a048 100644
+index daea765d72e6..48fe5d4da143 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
 @@ -328,7 +328,8 @@ static const char *const bpf_jmp_string[16] = {

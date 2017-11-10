@@ -1,4 +1,4 @@
-From 3c7f62212018b904ae17f5636ead18a4dca3a88f Mon Sep 17 00:00:00 2001
+From 32fddf79f6114670df56b8a0bff87fe899648d4c Mon Sep 17 00:00:00 2001
 From: Dave Aldridge <david.j.aldridge@oracle.com>
 Date: Tue, 9 May 2017 02:57:35 -0600
 Subject: [PATCH] sparc64: fix fault handling in NGbzero.S and GENbzero.S
@@ -21,12 +21,13 @@ Signed-off-by: Dave Aldridge <david.j.aldridge@oracle.com>
 Reviewed-by: Rob Gardner <rob.gardner@oracle.com>
 Reviewed-by: Babu Moger <babu.moger@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/sparc/kernel/head_64.S b/arch/sparc/kernel/head_64.S
-index 44101196d02b..41a407328667 100644
+index 5f1f3ae21657..3950f59ea33e 100644
 --- a/arch/sparc/kernel/head_64.S
 +++ b/arch/sparc/kernel/head_64.S
-@@ -939,3 +939,9 @@ ENTRY(__retl_o1)
+@@ -931,3 +931,9 @@ ENTRY(__retl_o1)
  	retl
  	 mov	%o1, %o0
  ENDPROC(__retl_o1)

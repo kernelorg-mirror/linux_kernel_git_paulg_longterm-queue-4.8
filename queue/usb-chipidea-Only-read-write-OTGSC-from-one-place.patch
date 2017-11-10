@@ -1,4 +1,4 @@
-From f60f8ccd54e03c1afafb2b20ceb029a0eaf7a134 Mon Sep 17 00:00:00 2001
+From 83abae3d280819424ab9859bc9f3149ddd3fedd1 Mon Sep 17 00:00:00 2001
 From: Stephen Boyd <stephen.boyd@linaro.org>
 Date: Wed, 28 Dec 2016 14:56:50 -0800
 Subject: [PATCH] usb: chipidea: Only read/write OTGSC from one place
@@ -19,6 +19,7 @@ Cc: "Ivan T. Ivanov" <iivanov.xz@gmail.com>
 Fixes: 3ecb3e09b042 ("usb: chipidea: Use extcon framework for VBUS and ID detect")
 Signed-off-by: Stephen Boyd <stephen.boyd@linaro.org>
 Signed-off-by: Peter Chen <peter.chen@nxp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/chipidea/ci.h b/drivers/usb/chipidea/ci.h
 index cd414559040f..05bc4d631cb9 100644
@@ -35,7 +36,7 @@ index cd414559040f..05bc4d631cb9 100644
  
  int dbg_create_files(struct ci_hdrc *ci);
 diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
-index 5c35f25e9bce..24859b44c45c 100644
+index 3dbb4a21ab44..6e0d614a8075 100644
 --- a/drivers/usb/chipidea/core.c
 +++ b/drivers/usb/chipidea/core.c
 @@ -516,38 +516,6 @@ int hw_device_reset(struct ci_hdrc *ci)

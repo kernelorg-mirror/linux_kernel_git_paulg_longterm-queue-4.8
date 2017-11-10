@@ -1,4 +1,4 @@
-From a9f11f963a546fea9144f6a6d1a307e814a387e7 Mon Sep 17 00:00:00 2001
+From 6cd9e8e15750b91f58bf4a1035256973d293c3a4 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Mon, 1 May 2017 15:29:48 -0700
 Subject: [PATCH] tcp: fix wraparound issue in tcp_lp
@@ -11,9 +11,10 @@ otherwise result can be surprising.
 Fixes: 7c106d7e782b ("[TCP]: TCP Low Priority congestion control")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_lp.c b/net/ipv4/tcp_lp.c
-index 046fd3910873..d6fb6c067af4 100644
+index c67ece1390c2..7d86fc505397 100644
 --- a/net/ipv4/tcp_lp.c
 +++ b/net/ipv4/tcp_lp.c
 @@ -264,13 +264,15 @@ static void tcp_lp_pkts_acked(struct sock *sk, const struct ack_sample *sample)

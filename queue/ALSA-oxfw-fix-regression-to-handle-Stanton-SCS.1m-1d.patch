@@ -1,4 +1,4 @@
-From 3d016d57fdc5e6caa4cd67896f4b081bccad6e2c Mon Sep 17 00:00:00 2001
+From 101ab4728e22113b5e1b638f4ca6953fc8dbaad6 Mon Sep 17 00:00:00 2001
 From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Date: Mon, 3 Apr 2017 21:13:40 +0900
 Subject: [PATCH] ALSA: oxfw: fix regression to handle Stanton SCS.1m/1d
@@ -18,12 +18,13 @@ Fixes: 6c29230e2a5f ("ALSA: oxfw: delayed registration of sound card")
 Cc: <stable@vger.kernel.org> # 4.7+
 Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/firewire/oxfw/oxfw.c b/sound/firewire/oxfw/oxfw.c
-index 74d7fb6efce6..413ab6313bb6 100644
+index e629b88f7d93..474b06d8acd1 100644
 --- a/sound/firewire/oxfw/oxfw.c
 +++ b/sound/firewire/oxfw/oxfw.c
-@@ -227,11 +227,11 @@ static void do_registration(struct work_struct *work)
+@@ -226,11 +226,11 @@ static void do_registration(struct work_struct *work)
  	if (err < 0)
  		goto error;
  

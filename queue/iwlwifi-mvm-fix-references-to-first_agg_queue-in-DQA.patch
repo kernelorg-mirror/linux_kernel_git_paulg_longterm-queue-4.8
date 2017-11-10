@@ -1,4 +1,4 @@
-From c56108b58ab870892277940a1def0d6b153f3e26 Mon Sep 17 00:00:00 2001
+From 5f3f02bacab6e92e27ce93312ff2d97ae13b370d Mon Sep 17 00:00:00 2001
 From: Sara Sharon <sara.sharon@intel.com>
 Date: Sun, 1 Jan 2017 18:42:23 +0200
 Subject: [PATCH] iwlwifi: mvm: fix references to first_agg_queue in DQA mode
@@ -32,12 +32,13 @@ flow:
 Fixes: cf961e16620f ("iwlwifi: mvm: support dqa-mode agg on non-shared queue")
 Signed-off-by: Sara Sharon <sara.sharon@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-index 4ba639eda7a3..1d147599cca9 100644
+index 7a2963568c08..dd2e715d0955 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-@@ -1274,8 +1274,6 @@ static void iwl_mvm_rx_tx_cmd_single(struct iwl_mvm *mvm,
+@@ -1250,8 +1250,6 @@ static void iwl_mvm_rx_tx_cmd_single(struct iwl_mvm *mvm,
  
  		memset(&info->status, 0, sizeof(info->status));
  
@@ -46,7 +47,7 @@ index 4ba639eda7a3..1d147599cca9 100644
  		/* inform mac80211 about what happened with the frame */
  		switch (status & TX_STATUS_MSK) {
  		case TX_STATUS_SUCCESS:
-@@ -1298,10 +1296,11 @@ static void iwl_mvm_rx_tx_cmd_single(struct iwl_mvm *mvm,
+@@ -1274,10 +1272,11 @@ static void iwl_mvm_rx_tx_cmd_single(struct iwl_mvm *mvm,
  			(void *)(uintptr_t)le32_to_cpu(tx_resp->initial_rate);
  
  		/* Single frame failure in an AMPDU queue => send BAR */
@@ -59,7 +60,7 @@ index 4ba639eda7a3..1d147599cca9 100644
  
  		/* W/A FW bug: seq_ctl is wrong when the status isn't success */
  		if (status != TX_STATUS_SUCCESS) {
-@@ -1336,7 +1335,7 @@ static void iwl_mvm_rx_tx_cmd_single(struct iwl_mvm *mvm,
+@@ -1312,7 +1311,7 @@ static void iwl_mvm_rx_tx_cmd_single(struct iwl_mvm *mvm,
  		ieee80211_tx_status(mvm->hw, skb);
  	}
  

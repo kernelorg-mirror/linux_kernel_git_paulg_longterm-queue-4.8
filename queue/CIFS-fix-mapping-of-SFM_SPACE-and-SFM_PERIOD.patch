@@ -1,4 +1,4 @@
-From b704e70b7cf48f9b67c07d585168e102dfa30bb4 Mon Sep 17 00:00:00 2001
+From be2c4abe996148882fb4907ba3fb43bc651e32e0 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Bj=C3=B6rn=20Jacke?= <bj@sernet.de>
 Date: Wed, 3 May 2017 23:47:44 +0200
 Subject: [PATCH] CIFS: fix mapping of SFM_SPACE and SFM_PERIOD
@@ -14,9 +14,10 @@ that would otherwise be illegal (period or space) but is allowed by POSIX.
 Signed-off-by: Bjoern Jacke <bjacke@samba.org>
 CC: Stable <stable@vger.kernel.org>
 Signed-off-by: Steve French <smfrench@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/cifs_unicode.h b/fs/cifs/cifs_unicode.h
-index 3d7298cc0aeb..7bfb76e60401 100644
+index 479bc0a941f3..a61b9166622c 100644
 --- a/fs/cifs/cifs_unicode.h
 +++ b/fs/cifs/cifs_unicode.h
 @@ -64,8 +64,8 @@

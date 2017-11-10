@@ -1,4 +1,4 @@
-From 245b2eecee2aac6fdc77dcafaa73c33f9644c3c7 Mon Sep 17 00:00:00 2001
+From 3a2f6ff897a27e537ce8b88e285b5719b3481fd9 Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Mon, 20 Mar 2017 11:16:11 -0700
 Subject: [PATCH] usb: hub: Fix error loop seen after hub communication errors
@@ -80,12 +80,13 @@ Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
-index cdee5130638b..7ebdf2a4e8fe 100644
+index dadd1e8dfe09..3f6873b2ce32 100644
 --- a/drivers/usb/core/driver.c
 +++ b/drivers/usb/core/driver.c
-@@ -1331,6 +1331,24 @@ static int usb_suspend_both(struct usb_device *udev, pm_message_t msg)
+@@ -1328,6 +1328,24 @@ static int usb_suspend_both(struct usb_device *udev, pm_message_t msg)
  		 */
  		if (udev->parent && !PMSG_IS_AUTO(msg))
  			status = 0;
@@ -111,10 +112,10 @@ index cdee5130638b..7ebdf2a4e8fe 100644
  
  	/* If the suspend failed, resume interfaces that did get suspended */
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index f0dd08198d74..735e8ab2cc1f 100644
+index fc412c650334..e4904a16d3d0 100644
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
-@@ -1066,6 +1066,9 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
+@@ -1064,6 +1064,9 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
  
  		portstatus = portchange = 0;
  		status = hub_port_status(hub, port1, &portstatus, &portchange);
@@ -124,7 +125,7 @@ index f0dd08198d74..735e8ab2cc1f 100644
  		if (udev || (portstatus & USB_PORT_STAT_CONNECTION))
  			dev_dbg(&port_dev->dev, "status %04x change %04x\n",
  					portstatus, portchange);
-@@ -1198,7 +1201,7 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
+@@ -1196,7 +1199,7 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
  
  	/* Scan all ports that need attention */
  	kick_hub_wq(hub);

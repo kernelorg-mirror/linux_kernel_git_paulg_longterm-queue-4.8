@@ -1,4 +1,4 @@
-From 292225a7786c0b29c0423a1d8fb147bf8f14c93a Mon Sep 17 00:00:00 2001
+From dc432bbba10015d6dd8b2a245892436878c27e49 Mon Sep 17 00:00:00 2001
 From: "Yan, Zheng" <zyan@redhat.com>
 Date: Tue, 25 Oct 2016 10:51:55 +0800
 Subject: [PATCH] ceph: try getting buffer capability for readahead/fadvise
@@ -11,6 +11,7 @@ there is no buffer capability. This can cause data integrity
 issue.
 
 Signed-off-by: Yan, Zheng <zyan@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
 index d5b6f959a3c3..b0299780bdb6 100644

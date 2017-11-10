@@ -1,4 +1,4 @@
-From c46f59e90226fa5bfcc83650edebe84ae47d454b Mon Sep 17 00:00:00 2001
+From 0a2c535678d4b83431fa548ee8919eab07ead29e Mon Sep 17 00:00:00 2001
 From: James Cowgill <James.Cowgill@imgtec.com>
 Date: Tue, 11 Apr 2017 13:51:07 +0100
 Subject: [PATCH] MIPS: Avoid BUG warning in arch_check_elf
@@ -26,6 +26,7 @@ CC: <stable@vger.kernel.org> # 4.0+
 Cc: linux-mips@linux-mips.org
 Patchwork: https://patchwork.linux-mips.org/patch/15951/
 Signed-off-by: Ralf Baechle <ralf@linux-mips.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/elf.c b/arch/mips/kernel/elf.c
 index 6430bff21fff..5c429d70e17f 100644

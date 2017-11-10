@@ -1,4 +1,4 @@
-From c1644fe041ebaf6519f6809146a77c3ead9193af Mon Sep 17 00:00:00 2001
+From d0fe416fe4c80acad275be179fc0bb6d41ae0144 Mon Sep 17 00:00:00 2001
 From: David Howells <dhowells@redhat.com>
 Date: Tue, 18 Apr 2017 15:31:08 +0100
 Subject: [PATCH] KEYS: Change the name of the dead type to ".dead" to prevent
@@ -27,6 +27,7 @@ which went in before 3.18-rc1.
 
 Signed-off-by: David Howells <dhowells@redhat.com>
 cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/keys/gc.c b/security/keys/gc.c
 index addf060399e0..9cb4fe4478a1 100644

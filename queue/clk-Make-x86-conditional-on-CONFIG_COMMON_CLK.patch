@@ -1,4 +1,4 @@
-From f8bb383829b7dd513402bc45f43965ccf16b0937 Mon Sep 17 00:00:00 2001
+From 7162c5468998acd5bc7a8d04927cb03ac728e9f0 Mon Sep 17 00:00:00 2001
 From: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Date: Mon, 23 Jan 2017 12:07:41 -0600
 Subject: [PATCH] clk: Make x86/ conditional on CONFIG_COMMON_CLK
@@ -12,6 +12,7 @@ Fixes: 701190fd7419 ('clk: x86: add support for Lynxpoint LPSS clocks')
 Signed-off-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Acked-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Stephen Boyd <sboyd@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
 index 3b6f9cf3464a..05f8ac5973ff 100644

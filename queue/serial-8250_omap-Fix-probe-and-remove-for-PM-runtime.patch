@@ -1,4 +1,4 @@
-From 4e0f5cc65098ea32a1e77baae74215b9bd5276b1 Mon Sep 17 00:00:00 2001
+From 0ad8ae80f4ff04fa6ce951d30ff6457e169d0e50 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Fri, 20 Jan 2017 12:22:31 -0800
 Subject: [PATCH] serial: 8250_omap: Fix probe and remove for PM runtime
@@ -19,12 +19,13 @@ in omap8250_remove().
 Fixes: 61929cf0169d ("tty: serial: Add 8250-core based omap driver")
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index 68a6393d9636..e7e64913a748 100644
+index f4eb807a2616..da31159a03ec 100644
 --- a/drivers/tty/serial/8250/8250_omap.c
 +++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -1235,7 +1235,8 @@ static int omap8250_probe(struct platform_device *pdev)
+@@ -1237,7 +1237,8 @@ static int omap8250_probe(struct platform_device *pdev)
  	pm_runtime_put_autosuspend(&pdev->dev);
  	return 0;
  err:
@@ -34,7 +35,7 @@ index 68a6393d9636..e7e64913a748 100644
  	pm_runtime_disable(&pdev->dev);
  	return ret;
  }
-@@ -1244,6 +1245,7 @@ static int omap8250_remove(struct platform_device *pdev)
+@@ -1246,6 +1247,7 @@ static int omap8250_remove(struct platform_device *pdev)
  {
  	struct omap8250_priv *priv = platform_get_drvdata(pdev);
  
@@ -42,7 +43,7 @@ index 68a6393d9636..e7e64913a748 100644
  	pm_runtime_put_sync(&pdev->dev);
  	pm_runtime_disable(&pdev->dev);
  	serial8250_unregister_port(priv->line);
-@@ -1343,6 +1345,10 @@ static int omap8250_runtime_suspend(struct device *dev)
+@@ -1345,6 +1347,10 @@ static int omap8250_runtime_suspend(struct device *dev)
  	struct omap8250_priv *priv = dev_get_drvdata(dev);
  	struct uart_8250_port *up;
  

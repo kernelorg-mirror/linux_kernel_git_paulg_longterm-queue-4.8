@@ -1,4 +1,4 @@
-From 26c9cb668c7fbf9830516b75d8bee70b699ed449 Mon Sep 17 00:00:00 2001
+From e88c4d2e63f96436b3a59db5901448cbb2b866a8 Mon Sep 17 00:00:00 2001
 From: Steve French <smfrench@gmail.com>
 Date: Tue, 2 May 2017 13:35:20 -0500
 Subject: [PATCH] Set unicode flag on cifs echo request to avoid Mac error
@@ -13,12 +13,13 @@ with cifs) that we use to check if server is down
 
 Signed-off-by: Steve French <smfrench@gmail.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/cifssmb.c b/fs/cifs/cifssmb.c
-index 5d21f00ae341..205fd94f52fd 100644
+index 78046051bbbc..94bc95b4a970 100644
 --- a/fs/cifs/cifssmb.c
 +++ b/fs/cifs/cifssmb.c
-@@ -718,6 +718,9 @@ CIFSSMBEcho(struct TCP_Server_Info *server)
+@@ -717,6 +717,9 @@ CIFSSMBEcho(struct TCP_Server_Info *server)
  	if (rc)
  		return rc;
  

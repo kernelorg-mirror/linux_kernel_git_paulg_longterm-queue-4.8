@@ -1,4 +1,4 @@
-From b9d3f13a3396a85d4ee65b5d114a9e31be5a4025 Mon Sep 17 00:00:00 2001
+From 171e73d70a2749ed3facc1bf35c5deafe097cd9e Mon Sep 17 00:00:00 2001
 From: Martin Brandenburg <martin@omnibond.com>
 Date: Tue, 25 Apr 2017 15:37:57 -0400
 Subject: [PATCH] orangefs: clean up oversize xattr validation
@@ -17,6 +17,7 @@ This and the previous commit fix xfstests generic/020.
 Signed-off-by: Martin Brandenburg <martin@omnibond.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Mike Marshall <hubcap@omnibond.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/orangefs/xattr.c b/fs/orangefs/xattr.c
 index 996698a60ca7..4a31a1fe82fb 100644

@@ -1,4 +1,4 @@
-From a956af337b9ff25822d9ce1a59c6ed0c09fc14b9 Mon Sep 17 00:00:00 2001
+From f39af05adb039cffab3aa1960ea5f23cbe227ded Mon Sep 17 00:00:00 2001
 From: Martin Brandenburg <martin@omnibond.com>
 Date: Tue, 25 Apr 2017 15:37:56 -0400
 Subject: [PATCH] orangefs: fix bounds check for listxattr
@@ -8,12 +8,13 @@ commit a956af337b9ff25822d9ce1a59c6ed0c09fc14b9 upstream.
 Signed-off-by: Martin Brandenburg <martin@omnibond.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Mike Marshall <hubcap@omnibond.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/orangefs/xattr.c b/fs/orangefs/xattr.c
-index 74a81b1daaac..fba4db7d0512 100644
+index 2a9f07f06d10..996698a60ca7 100644
 --- a/fs/orangefs/xattr.c
 +++ b/fs/orangefs/xattr.c
-@@ -358,7 +358,7 @@ try_again:
+@@ -355,7 +355,7 @@ try_again:
  
  	returned_count = new_op->downcall.resp.listxattr.returned_count;
  	if (returned_count < 0 ||

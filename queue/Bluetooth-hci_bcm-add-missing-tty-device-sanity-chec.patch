@@ -1,4 +1,4 @@
-From 95065a61e9bf25fb85295127fba893200c2bbbd8 Mon Sep 17 00:00:00 2001
+From 613dabc60527ef99a4440f7abb45b2addb701bc9 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Wed, 29 Mar 2017 18:15:27 +0200
 Subject: [PATCH] Bluetooth: hci_bcm: add missing tty-device sanity check
@@ -14,9 +14,10 @@ Cc: stable <stable@vger.kernel.org>     # 4.3
 Cc: Frederic Danis <frederic.danis@linux.intel.com>
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/bluetooth/hci_bcm.c b/drivers/bluetooth/hci_bcm.c
-index 04fe5535a153..f87bfdfee4ff 100644
+index 1c97eda8bae3..28d88600e961 100644
 --- a/drivers/bluetooth/hci_bcm.c
 +++ b/drivers/bluetooth/hci_bcm.c
 @@ -287,6 +287,9 @@ static int bcm_open(struct hci_uart *hu)

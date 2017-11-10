@@ -1,4 +1,4 @@
-From 5294b83086cc1c35b4efeca03644cf9d12282e5b Mon Sep 17 00:00:00 2001
+From 2178180985aa326435ca2128b3d094c37b6f27e1 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Tue, 25 Apr 2017 19:08:18 +0200
 Subject: [PATCH] macsec: dynamically allocate space for sglist
@@ -14,9 +14,10 @@ Fixes: c09440f7dcb3 ("macsec: introduce IEEE 802.1AE driver")
 Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
 Acked-by: Sabrina Dubroca <sd@queasysnail.net>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
-index dbab05afcdbe..49ce4e9f4a0f 100644
+index c371596325dc..9238ba5f55e7 100644
 --- a/drivers/net/macsec.c
 +++ b/drivers/net/macsec.c
 @@ -617,7 +617,8 @@ static void macsec_encrypt_done(struct crypto_async_request *base, int err)
@@ -71,7 +72,7 @@ index dbab05afcdbe..49ce4e9f4a0f 100644
  	skb_to_sgvec(skb, sg, 0, skb->len);
  
  	if (tx_sc->encrypt) {
-@@ -917,6 +926,7 @@ static struct sk_buff *macsec_decrypt(struct sk_buff *skb,
+@@ -914,6 +923,7 @@ static struct sk_buff *macsec_decrypt(struct sk_buff *skb,
  {
  	int ret;
  	struct scatterlist *sg;
@@ -79,7 +80,7 @@ index dbab05afcdbe..49ce4e9f4a0f 100644
  	unsigned char *iv;
  	struct aead_request *req;
  	struct macsec_eth_header *hdr;
-@@ -927,7 +937,12 @@ static struct sk_buff *macsec_decrypt(struct sk_buff *skb,
+@@ -924,7 +934,12 @@ static struct sk_buff *macsec_decrypt(struct sk_buff *skb,
  	if (!skb)
  		return ERR_PTR(-ENOMEM);
  
@@ -93,7 +94,7 @@ index dbab05afcdbe..49ce4e9f4a0f 100644
  	if (!req) {
  		kfree_skb(skb);
  		return ERR_PTR(-ENOMEM);
-@@ -936,7 +951,7 @@ static struct sk_buff *macsec_decrypt(struct sk_buff *skb,
+@@ -933,7 +948,7 @@ static struct sk_buff *macsec_decrypt(struct sk_buff *skb,
  	hdr = (struct macsec_eth_header *)skb->data;
  	macsec_fill_iv(iv, sci, ntohl(hdr->packet_number));
  
@@ -102,7 +103,7 @@ index dbab05afcdbe..49ce4e9f4a0f 100644
  	skb_to_sgvec(skb, sg, 0, skb->len);
  
  	if (hdr->tci_an & MACSEC_TCI_E) {
-@@ -2716,7 +2731,7 @@ static netdev_tx_t macsec_start_xmit(struct sk_buff *skb,
+@@ -2709,7 +2724,7 @@ static netdev_tx_t macsec_start_xmit(struct sk_buff *skb,
  }
  
  #define MACSEC_FEATURES \

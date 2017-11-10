@@ -1,4 +1,4 @@
-From b312be3d87e4c80872cbea869e569175c5eb0f9a Mon Sep 17 00:00:00 2001
+From 031b558dfe13d222f4c5468ba81b9eb84a62ffb7 Mon Sep 17 00:00:00 2001
 From: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Date: Sun, 19 Mar 2017 10:55:57 +0200
 Subject: [PATCH] IB/core: Fix sysfs registration error flow
@@ -30,9 +30,10 @@ Cc: <stable@vger.kernel.org> # v4.2+
 Signed-off-by: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/core/sysfs.c b/drivers/infiniband/core/sysfs.c
-index daadf3130c9f..48bb75503255 100644
+index 15defefecb4f..115f68cd914d 100644
 --- a/drivers/infiniband/core/sysfs.c
 +++ b/drivers/infiniband/core/sysfs.c
 @@ -1301,7 +1301,7 @@ err_put:

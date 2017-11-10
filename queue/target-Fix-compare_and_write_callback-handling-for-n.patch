@@ -1,4 +1,4 @@
-From a71a5dc7f833943998e97ca8fa6a4c708a0ed1a9 Mon Sep 17 00:00:00 2001
+From ee02242d17c238bcf353fb956beda090b435b281 Mon Sep 17 00:00:00 2001
 From: Nicholas Bellinger <nab@linux-iscsi.org>
 Date: Tue, 11 Apr 2017 16:24:16 -0700
 Subject: [PATCH] target: Fix compare_and_write_callback handling for non GOOD
@@ -25,12 +25,13 @@ Tested-by: Gary Guo <ghg@datera.io>
 Cc: Gary Guo <ghg@datera.io>
 Cc: <stable@vger.kernel.org> # v4.1+
 Signed-off-by: Nicholas Bellinger <nab@linux-iscsi.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_core_sbc.c
-index f9250b3c3fd4..a0ad618f1b1a 100644
+index a53fb23a0411..b3b1461ec60d 100644
 --- a/drivers/target/target_core_sbc.c
 +++ b/drivers/target/target_core_sbc.c
-@@ -507,8 +507,11 @@ static sense_reason_t compare_and_write_callback(struct se_cmd *cmd, bool succes
+@@ -506,8 +506,11 @@ static sense_reason_t compare_and_write_callback(struct se_cmd *cmd, bool succes
  	 * been failed with a non-zero SCSI status.
  	 */
  	if (cmd->scsi_status) {

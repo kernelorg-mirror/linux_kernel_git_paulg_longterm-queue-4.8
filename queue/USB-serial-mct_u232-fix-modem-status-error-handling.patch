@@ -1,4 +1,4 @@
-From 36356a669eddb32917fc4b5c2b9b8bf80ede69de Mon Sep 17 00:00:00 2001
+From 003950ab41a08db6a664b18fbda0b0e9fdf2cebf Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 12 Jan 2017 14:56:16 +0100
 Subject: [PATCH] USB: serial: mct_u232: fix modem-status error handling
@@ -15,6 +15,7 @@ are currently not used.
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/mct_u232.c b/drivers/usb/serial/mct_u232.c
 index 885655315de1..edbc81f205c2 100644

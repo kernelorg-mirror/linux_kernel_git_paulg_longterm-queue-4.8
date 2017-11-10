@@ -1,4 +1,4 @@
-From ab89f0bdd63a3721f7cd3f064f39fc4ac7ca14d4 Mon Sep 17 00:00:00 2001
+From 9afc2b7d7a2d1b3a826097bf517a5e2405897815 Mon Sep 17 00:00:00 2001
 From: Szymon Janc <szymon.janc@codecoup.pl>
 Date: Mon, 24 Apr 2017 18:25:04 -0700
 Subject: [PATCH] Bluetooth: Fix user channel for 32bit userspace on 64bit
@@ -15,12 +15,13 @@ Signed-off-by: Szymon Janc <szymon.janc@codecoup.pl>
 Signed-off-by: Marko Kiiskila <marko@runtime.io>
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bluetooth/hci_sock.c b/net/bluetooth/hci_sock.c
-index f64d6566021f..638bf0e1a2e3 100644
+index 96f04b7b9556..302ad7f344dd 100644
 --- a/net/bluetooth/hci_sock.c
 +++ b/net/bluetooth/hci_sock.c
-@@ -1680,7 +1680,8 @@ static int hci_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+@@ -1306,7 +1306,8 @@ static int hci_sock_sendmsg(struct socket *sock, struct msghdr *msg,
  	if (msg->msg_flags & MSG_OOB)
  		return -EOPNOTSUPP;
  

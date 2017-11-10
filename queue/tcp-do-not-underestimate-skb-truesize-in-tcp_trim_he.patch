@@ -1,4 +1,4 @@
-From 7162fb242cb8322beb558828fd26b33c3e9fc805 Mon Sep 17 00:00:00 2001
+From a3ff1b7405ac4ab7caaf99689308c28fa6219539 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 26 Apr 2017 17:15:40 -0700
 Subject: [PATCH] tcp: do not underestimate skb->truesize in tcp_trim_head()
@@ -22,12 +22,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Tested-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index c3c082ed3879..a85d863c4419 100644
+index 687c5e7a0287..2605b67c0ef3 100644
 --- a/net/ipv4/tcp_output.c
 +++ b/net/ipv4/tcp_output.c
-@@ -1267,7 +1267,7 @@ int tcp_fragment(struct sock *sk, struct sk_buff *skb, u32 len,
+@@ -1235,7 +1235,7 @@ int tcp_fragment(struct sock *sk, struct sk_buff *skb, u32 len,
   * eventually). The difference is that pulled data not copied, but
   * immediately discarded.
   */
@@ -36,7 +37,7 @@ index c3c082ed3879..a85d863c4419 100644
  {
  	struct skb_shared_info *shinfo;
  	int i, k, eat;
-@@ -1277,7 +1277,7 @@ static void __pskb_trim_head(struct sk_buff *skb, int len)
+@@ -1245,7 +1245,7 @@ static void __pskb_trim_head(struct sk_buff *skb, int len)
  		__skb_pull(skb, eat);
  		len -= eat;
  		if (!len)
@@ -45,7 +46,7 @@ index c3c082ed3879..a85d863c4419 100644
  	}
  	eat = len;
  	k = 0;
-@@ -1303,23 +1303,28 @@ static void __pskb_trim_head(struct sk_buff *skb, int len)
+@@ -1271,23 +1271,28 @@ static void __pskb_trim_head(struct sk_buff *skb, int len)
  	skb_reset_tail_pointer(skb);
  	skb->data_len -= len;
  	skb->len = skb->data_len;

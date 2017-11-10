@@ -1,4 +1,4 @@
-From 922c60e89d52730050c6ccca218bff40cc8bcd8e Mon Sep 17 00:00:00 2001
+From 634b6dfbbab952bded5d4d559142960d42fdd4a1 Mon Sep 17 00:00:00 2001
 From: Jon Mason <jon.mason@broadcom.com>
 Date: Mon, 8 May 2017 17:48:35 -0400
 Subject: [PATCH] net: mdio-mux: bcm-iproc: call mdiobus_free() in error path
@@ -16,6 +16,7 @@ Signed-off-by: Jon Mason <jon.mason@broadcom.com>
 Fixes: 98bc865a1ec8 ("net: mdio-mux: Add MDIO mux driver for iProc SoCs")
 Acked-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/mdio-mux-bcm-iproc.c b/drivers/net/phy/mdio-mux-bcm-iproc.c
 index 0a0412524cec..0a5f62e0efcc 100644

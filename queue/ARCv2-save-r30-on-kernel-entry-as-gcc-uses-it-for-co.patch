@@ -1,4 +1,4 @@
-From ecd43afdbe72017aefe48080631eb625e177ef4d Mon Sep 17 00:00:00 2001
+From f5b4b3112899e0be50a182a674ead312458af51e Mon Sep 17 00:00:00 2001
 From: Vineet Gupta <vgupta@synopsys.com>
 Date: Sun, 8 Jan 2017 19:45:48 -0800
 Subject: [PATCH] ARCv2: save r30 on kernel entry as gcc uses it for code-gen
@@ -9,6 +9,7 @@ This is not exposed to userspace debugers yet, which can be done
 independently as a seperate patch !
 
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arc/include/asm/entry-arcv2.h b/arch/arc/include/asm/entry-arcv2.h
 index b5ff87e6f4b7..aee1a77934cf 100644

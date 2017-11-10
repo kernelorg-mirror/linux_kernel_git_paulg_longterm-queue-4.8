@@ -1,4 +1,4 @@
-From 4c4da3c15256324b3592e357603cd2e128b328a4 Mon Sep 17 00:00:00 2001
+From 904bbe7dca5cc9f30ee3adc22b32311dbb3c1620 Mon Sep 17 00:00:00 2001
 From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Date: Sat, 7 Jan 2017 20:11:47 +0200
 Subject: [PATCH] iwlwifi: pcie: don't increment / decrement a bool
@@ -14,6 +14,7 @@ Fixes: 0cd58eaab148 ("iwlwifi: pcie: allow the op_mode to block the tx queues")
 Reported-by: David Binderman <dcb314@hotmail.com>
 Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/internal.h b/drivers/net/wireless/intel/iwlwifi/pcie/internal.h
 index 11e347dd44c7..9cd2ca33c83e 100644

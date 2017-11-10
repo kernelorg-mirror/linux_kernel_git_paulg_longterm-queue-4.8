@@ -1,4 +1,4 @@
-From bb3a9167f9d6918400b2643cef17a8832ac452d8 Mon Sep 17 00:00:00 2001
+From 450e7a52674332c1ffd7ce2435b5526831452806 Mon Sep 17 00:00:00 2001
 From: Christian Borntraeger <borntraeger@de.ibm.com>
 Date: Sun, 9 Apr 2017 22:09:38 +0200
 Subject: [PATCH] s390/mm: fix CMMA vs KSM vs others
@@ -16,6 +16,7 @@ soon as an entry becomes present again.
 Cc: stable@vger.kernel.org
 Signed-of-by: Christian Borntraeger <borntraeger@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
 index 72c7f60bfe83..e025cfde3055 100644

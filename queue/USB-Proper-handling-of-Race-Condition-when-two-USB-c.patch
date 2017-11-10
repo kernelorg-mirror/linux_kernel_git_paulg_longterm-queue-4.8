@@ -1,4 +1,4 @@
-From 2f86a96be0ccb1302b7eee7855dbee5ce4dc5dfb Mon Sep 17 00:00:00 2001
+From efd254b4c8d314628c9566244f3d0d9ea6b42592 Mon Sep 17 00:00:00 2001
 From: Ajay Kaher <ajay.kaher@samsung.com>
 Date: Tue, 28 Mar 2017 08:09:32 -0400
 Subject: [PATCH] USB: Proper handling of Race Condition when two USB class
@@ -20,12 +20,13 @@ Signed-off-by: Ajay Kaher <ajay.kaher@samsung.com>
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/file.c b/drivers/usb/core/file.c
-index e26bd5e773ad..87ad6b6bfee8 100644
+index 822ced9639aa..422ce7b20d73 100644
 --- a/drivers/usb/core/file.c
 +++ b/drivers/usb/core/file.c
-@@ -29,6 +29,7 @@
+@@ -27,6 +27,7 @@
  #define MAX_USB_MINORS	256
  static const struct file_operations *usb_minors[MAX_USB_MINORS];
  static DECLARE_RWSEM(minor_rwsem);
@@ -33,7 +34,7 @@ index e26bd5e773ad..87ad6b6bfee8 100644
  
  static int usb_open(struct inode *inode, struct file *file)
  {
-@@ -111,8 +112,9 @@ static void release_usb_class(struct kref *kref)
+@@ -109,8 +110,9 @@ static void release_usb_class(struct kref *kref)
  
  static void destroy_usb_class(void)
  {
@@ -45,7 +46,7 @@ index e26bd5e773ad..87ad6b6bfee8 100644
  }
  
  int usb_major_init(void)
-@@ -173,7 +175,10 @@ int usb_register_dev(struct usb_interface *intf,
+@@ -171,7 +173,10 @@ int usb_register_dev(struct usb_interface *intf,
  	if (intf->minor >= 0)
  		return -EADDRINUSE;
  

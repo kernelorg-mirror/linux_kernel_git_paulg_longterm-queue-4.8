@@ -1,4 +1,4 @@
-From bd05a5bd6b11d7fd26a668de83c5cb996de05f8f Mon Sep 17 00:00:00 2001
+From 85f84b1ab6be2bd79e27dfbb463ffe381202782f Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Fri, 2 Dec 2016 09:57:40 +0100
 Subject: [PATCH] iwlwifi: mvm: overwrite skb info later
@@ -18,12 +18,13 @@ zero (or another value) by the A-MSDU logic.
 Fixes: 24afba7690e4 ("iwlwifi: mvm: support bss dynamic alloc/dealloc of queues")
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-index e2f82c10b019..0dcf0ebab45d 100644
+index a0c1e3d07db5..b392b3a8121b 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-@@ -466,7 +466,6 @@ iwl_mvm_set_tx_params(struct iwl_mvm *mvm, struct sk_buff *skb,
+@@ -459,7 +459,6 @@ iwl_mvm_set_tx_params(struct iwl_mvm *mvm, struct sk_buff *skb,
  		      struct ieee80211_sta *sta, u8 sta_id)
  {
  	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
@@ -31,7 +32,7 @@ index e2f82c10b019..0dcf0ebab45d 100644
  	struct iwl_device_cmd *dev_cmd;
  	struct iwl_tx_cmd *tx_cmd;
  
-@@ -486,12 +485,18 @@ iwl_mvm_set_tx_params(struct iwl_mvm *mvm, struct sk_buff *skb,
+@@ -479,12 +478,18 @@ iwl_mvm_set_tx_params(struct iwl_mvm *mvm, struct sk_buff *skb,
  
  	iwl_mvm_set_tx_cmd_rate(mvm, tx_cmd, info, sta, hdr->frame_control);
  
@@ -53,7 +54,7 @@ index e2f82c10b019..0dcf0ebab45d 100644
  }
  
  static int iwl_mvm_get_ctrl_vif_queue(struct iwl_mvm *mvm,
-@@ -607,6 +612,9 @@ int iwl_mvm_tx_skb_non_sta(struct iwl_mvm *mvm, struct sk_buff *skb)
+@@ -577,6 +582,9 @@ int iwl_mvm_tx_skb_non_sta(struct iwl_mvm *mvm, struct sk_buff *skb)
  	if (!dev_cmd)
  		return -1;
  
@@ -63,7 +64,7 @@ index e2f82c10b019..0dcf0ebab45d 100644
  	tx_cmd = (struct iwl_tx_cmd *)dev_cmd->payload;
  
  	/* Copy MAC header from skb into command buffer */
-@@ -917,7 +925,6 @@ static int iwl_mvm_tx_mpdu(struct iwl_mvm *mvm, struct sk_buff *skb,
+@@ -871,7 +879,6 @@ static int iwl_mvm_tx_mpdu(struct iwl_mvm *mvm, struct sk_buff *skb,
  		goto drop;
  
  	tx_cmd = (struct iwl_tx_cmd *)dev_cmd->payload;
@@ -71,7 +72,7 @@ index e2f82c10b019..0dcf0ebab45d 100644
  
  	/*
  	 * we handle that entirely ourselves -- for uAPSD the firmware
-@@ -1024,6 +1031,9 @@ static int iwl_mvm_tx_mpdu(struct iwl_mvm *mvm, struct sk_buff *skb,
+@@ -962,6 +969,9 @@ static int iwl_mvm_tx_mpdu(struct iwl_mvm *mvm, struct sk_buff *skb,
  	IWL_DEBUG_TX(mvm, "TX to [%d|%d] Q:%d - seq: 0x%x\n", mvmsta->sta_id,
  		     tid, txq_id, IEEE80211_SEQ_TO_SN(seq_number));
  

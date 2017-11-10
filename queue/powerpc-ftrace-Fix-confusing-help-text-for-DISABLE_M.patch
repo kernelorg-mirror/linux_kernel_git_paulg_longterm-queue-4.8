@@ -1,4 +1,4 @@
-From 496e9cb5b2aa2ba303d2bbd08518f9be2219ab4b Mon Sep 17 00:00:00 2001
+From afd6ae11110f1082a82e11ac265130f4f6198af1 Mon Sep 17 00:00:00 2001
 From: Anton Blanchard <anton@samba.org>
 Date: Fri, 10 Feb 2017 12:16:59 +1100
 Subject: [PATCH] powerpc/ftrace: Fix confusing help text for
@@ -13,12 +13,13 @@ this option by default, and disable it if the toolchain has a working
 Fixes: 8c50b72a3b4f ("powerpc/ftrace: Add Kconfig & Make glue for mprofile-kernel")
 Signed-off-by: Anton Blanchard <anton@samba.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-index f26c2253fdf2..260dd6a371e0 100644
+index 792cb1768c8f..48fdf1f1fdab 100644
 --- a/arch/powerpc/Kconfig
 +++ b/arch/powerpc/Kconfig
-@@ -394,8 +394,8 @@ config DISABLE_MPROFILE_KERNEL
+@@ -393,8 +393,8 @@ config DISABLE_MPROFILE_KERNEL
  	  be disabled also.
  
  	  If you have a toolchain which supports mprofile-kernel, then you can

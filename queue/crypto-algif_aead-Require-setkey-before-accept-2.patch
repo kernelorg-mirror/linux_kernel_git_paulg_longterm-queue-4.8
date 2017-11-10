@@ -1,4 +1,4 @@
-From 2a2a251f110576b1d89efbd0662677d7e7db21a8 Mon Sep 17 00:00:00 2001
+From 2901a549df78fc395168fc4253d92d358cf6bcb8 Mon Sep 17 00:00:00 2001
 From: Stephan Mueller <smueller@chronox.de>
 Date: Mon, 24 Apr 2017 11:15:23 +0200
 Subject: [PATCH] crypto: algif_aead - Require setkey before accept(2)
@@ -14,9 +14,10 @@ Fixes: 400c40cf78da ("crypto: algif - add AEAD support")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Stephan Mueller <smueller@chronox.de>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/algif_aead.c b/crypto/algif_aead.c
-index 5a8053758657..e0d55ea2f0eb 100644
+index 2f855afbc76d..cd4cd37369aa 100644
 --- a/crypto/algif_aead.c
 +++ b/crypto/algif_aead.c
 @@ -44,6 +44,11 @@ struct aead_async_req {
@@ -31,7 +32,7 @@ index 5a8053758657..e0d55ea2f0eb 100644
  struct aead_ctx {
  	struct aead_sg_list tsgl;
  	struct aead_async_rsgl first_rsgl;
-@@ -723,24 +728,146 @@ static struct proto_ops algif_aead_ops = {
+@@ -717,24 +722,146 @@ static struct proto_ops algif_aead_ops = {
  	.poll		=	aead_poll,
  };
  
@@ -182,7 +183,7 @@ index 5a8053758657..e0d55ea2f0eb 100644
  }
  
  static void aead_sock_destruct(struct sock *sk)
-@@ -757,12 +884,14 @@ static void aead_sock_destruct(struct sock *sk)
+@@ -751,12 +878,14 @@ static void aead_sock_destruct(struct sock *sk)
  	af_alg_release_parent(sk);
  }
  
@@ -200,7 +201,7 @@ index 5a8053758657..e0d55ea2f0eb 100644
  
  	ctx = sock_kmalloc(sk, len, GFP_KERNEL);
  	if (!ctx)
-@@ -789,7 +918,7 @@ static int aead_accept_parent(void *private, struct sock *sk)
+@@ -783,7 +912,7 @@ static int aead_accept_parent(void *private, struct sock *sk)
  
  	ask->private = ctx;
  
@@ -209,7 +210,7 @@ index 5a8053758657..e0d55ea2f0eb 100644
  	aead_request_set_callback(&ctx->aead_req, CRYPTO_TFM_REQ_MAY_BACKLOG,
  				  af_alg_complete, &ctx->completion);
  
-@@ -798,13 +927,25 @@ static int aead_accept_parent(void *private, struct sock *sk)
+@@ -792,13 +921,25 @@ static int aead_accept_parent(void *private, struct sock *sk)
  	return 0;
  }
  

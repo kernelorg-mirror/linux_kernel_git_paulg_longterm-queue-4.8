@@ -1,4 +1,4 @@
-From e6838a29ecb484c97e4efef9429643b9851fba6e Mon Sep 17 00:00:00 2001
+From 8cfbf15ba3a792249ba078a030250ea5bcff94d2 Mon Sep 17 00:00:00 2001
 From: "J. Bruce Fields" <bfields@redhat.com>
 Date: Fri, 21 Apr 2017 16:10:18 -0400
 Subject: [PATCH] nfsd: check for oversized NFSv2/v3 arguments
@@ -42,12 +42,13 @@ Reported-by: Ari Kauppi <ari@synopsys.com>
 Cc: stable@vger.kernel.org
 Reviewed-by: NeilBrown <neilb@suse.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/nfssvc.c b/fs/nfsd/nfssvc.c
-index 31e1f9593457..59979f0bbd4b 100644
+index a2b65fc56dd6..1645b977c9c6 100644
 --- a/fs/nfsd/nfssvc.c
 +++ b/fs/nfsd/nfssvc.c
-@@ -747,6 +747,37 @@ static __be32 map_new_errors(u32 vers, __be32 nfserr)
+@@ -733,6 +733,37 @@ static __be32 map_new_errors(u32 vers, __be32 nfserr)
  	return nfserr;
  }
  
@@ -85,7 +86,7 @@ index 31e1f9593457..59979f0bbd4b 100644
  int
  nfsd_dispatch(struct svc_rqst *rqstp, __be32 *statp)
  {
-@@ -759,6 +790,11 @@ nfsd_dispatch(struct svc_rqst *rqstp, __be32 *statp)
+@@ -745,6 +776,11 @@ nfsd_dispatch(struct svc_rqst *rqstp, __be32 *statp)
  				rqstp->rq_vers, rqstp->rq_proc);
  	proc = rqstp->rq_procinfo;
  

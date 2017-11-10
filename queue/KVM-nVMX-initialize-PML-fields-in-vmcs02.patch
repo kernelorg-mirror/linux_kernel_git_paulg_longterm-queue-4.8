@@ -1,4 +1,4 @@
-From 1fb883bb827ee8efc1cc9ea0154f953f8a219d38 Mon Sep 17 00:00:00 2001
+From 8970d02882cb8d991fb7ce517a4788887c649d83 Mon Sep 17 00:00:00 2001
 From: Ladi Prosek <lprosek@redhat.com>
 Date: Tue, 4 Apr 2017 14:18:53 +0200
 Subject: [PATCH] KVM: nVMX: initialize PML fields in vmcs02
@@ -15,12 +15,13 @@ behavior of the nested guest.
 Fixes: 843e4330573c ("KVM: VMX: Add PML support in VMX")
 Signed-off-by: Ladi Prosek <lprosek@redhat.com>
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
-index 605183291069..259e9b28ccf8 100644
+index 86d806895367..ef812392d59f 100644
 --- a/arch/x86/kvm/vmx.c
 +++ b/arch/x86/kvm/vmx.c
-@@ -10270,6 +10270,18 @@ static int prepare_vmcs02(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12,
+@@ -10025,6 +10025,18 @@ static void prepare_vmcs02(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12)
  
  	}
  

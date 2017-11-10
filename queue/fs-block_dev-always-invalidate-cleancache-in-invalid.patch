@@ -1,4 +1,4 @@
-From a5f6a6a9c72eac38a7fadd1a038532bc8516337c Mon Sep 17 00:00:00 2001
+From fa0d3a77b0222b8226dbf6c52ce8ee71a67e4126 Mon Sep 17 00:00:00 2001
 From: Andrey Ryabinin <aryabinin@virtuozzo.com>
 Date: Wed, 3 May 2017 14:56:02 -0700
 Subject: [PATCH] fs/block_dev: always invalidate cleancache in
@@ -27,12 +27,13 @@ Cc: Nikolay Borisov <n.borisov.lkml@gmail.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/block_dev.c b/fs/block_dev.c
-index 9ccabe3bb7de..0d435c794d76 100644
+index 585ff2c70d16..941cd4dde449 100644
 --- a/fs/block_dev.c
 +++ b/fs/block_dev.c
-@@ -103,12 +103,11 @@ void invalidate_bdev(struct block_device *bdev)
+@@ -101,12 +101,11 @@ void invalidate_bdev(struct block_device *bdev)
  {
  	struct address_space *mapping = bdev->bd_inode->i_mapping;
  

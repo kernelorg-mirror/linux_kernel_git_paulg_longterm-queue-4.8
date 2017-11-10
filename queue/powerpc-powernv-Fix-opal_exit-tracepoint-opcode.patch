@@ -1,4 +1,4 @@
-From a7e0fb6c2029a780444d09560f739e020d54fe4d Mon Sep 17 00:00:00 2001
+From 9adfcb2b6afd60a70f249c4dcd2107f7a5984c79 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Tue, 7 Feb 2017 21:01:01 +1100
 Subject: [PATCH] powerpc/powernv: Fix opal_exit tracepoint opcode
@@ -24,9 +24,10 @@ Instead load the opcode into r3, resulting in:
 
 Fixes: c49f63530bb6 ("powernv: Add OPAL tracepoints")
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/platforms/powernv/opal-wrappers.S b/arch/powerpc/platforms/powernv/opal-wrappers.S
-index f7c19c9c57ed..63fe1b2b1175 100644
+index 3d29d40eb0e9..2b42d5b35ac0 100644
 --- a/arch/powerpc/platforms/powernv/opal-wrappers.S
 +++ b/arch/powerpc/platforms/powernv/opal-wrappers.S
 @@ -146,7 +146,7 @@ opal_tracepoint_entry:

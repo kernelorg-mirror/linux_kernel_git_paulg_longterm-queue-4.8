@@ -1,4 +1,4 @@
-From bc042fdfbb92b5b13421316b4548e2d6e98eed37 Mon Sep 17 00:00:00 2001
+From 38a9a3db2821a44a04fa4acc4541db9e46565f6b Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Mon, 24 Apr 2017 15:43:05 -0700
 Subject: [PATCH] libnvdimm, region: fix flush hint detection crash
@@ -30,12 +30,13 @@ Cc: <stable@vger.kernel.org>
 Reviewed-by: Jeff Moyer <jmoyer@redhat.com>
 Fixes: f284a4f23752 ("libnvdimm: introduce nvdimm_flush() and nvdimm_has_flush()")
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvdimm/region_devs.c b/drivers/nvdimm/region_devs.c
-index 8de5a04644a1..24abceda986a 100644
+index 4c0ac4abb629..52d5fa0517ec 100644
 --- a/drivers/nvdimm/region_devs.c
 +++ b/drivers/nvdimm/region_devs.c
-@@ -1000,17 +1000,20 @@ EXPORT_SYMBOL_GPL(nvdimm_flush);
+@@ -920,17 +920,20 @@ EXPORT_SYMBOL_GPL(nvdimm_flush);
   */
  int nvdimm_has_flush(struct nd_region *nd_region)
  {

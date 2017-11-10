@@ -1,4 +1,4 @@
-From 455a1eb4654c24560eb9dfc634f29cba3d87601e Mon Sep 17 00:00:00 2001
+From 6ec230d1adc3a30bb0e927f6f091f262044b8ea7 Mon Sep 17 00:00:00 2001
 From: James Hughes <james.hughes@raspberrypi.org>
 Date: Mon, 24 Apr 2017 12:40:50 +0100
 Subject: [PATCH] brcmfmac: Ensure pointer correctly set if skb data location
@@ -15,12 +15,13 @@ Signed-off-by: James Hughes <james.hughes@raspberrypi.org>
 
 Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-index 24118ce72b4f..753db686649f 100644
+index 65e8c8766441..4c1535444984 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-@@ -197,7 +197,7 @@ static netdev_tx_t brcmf_netdev_start_xmit(struct sk_buff *skb,
+@@ -209,7 +209,7 @@ static netdev_tx_t brcmf_netdev_start_xmit(struct sk_buff *skb,
  	int ret;
  	struct brcmf_if *ifp = netdev_priv(ndev);
  	struct brcmf_pub *drvr = ifp->drvr;
@@ -29,7 +30,7 @@ index 24118ce72b4f..753db686649f 100644
  
  	brcmf_dbg(DATA, "Enter, bsscfgidx=%d\n", ifp->bsscfgidx);
  
-@@ -235,6 +235,8 @@ static netdev_tx_t brcmf_netdev_start_xmit(struct sk_buff *skb,
+@@ -247,6 +247,8 @@ static netdev_tx_t brcmf_netdev_start_xmit(struct sk_buff *skb,
  		goto done;
  	}
  

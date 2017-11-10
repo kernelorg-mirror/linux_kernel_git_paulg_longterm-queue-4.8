@@ -1,4 +1,4 @@
-From b9173138b554ef75e2ef3f1c5adfd1cb0bd9eb01 Mon Sep 17 00:00:00 2001
+From e0e2b03bb8961fdfe5f85a5f10a1a4a4e10fe047 Mon Sep 17 00:00:00 2001
 From: Daniele Palmas <dnlplm@gmail.com>
 Date: Wed, 3 May 2017 10:30:11 +0200
 Subject: [PATCH] net: usb: qmi_wwan: add Telit ME910 support
@@ -13,6 +13,7 @@ This patch adds support for Telit ME910 PID 0x1100.
 Signed-off-by: Daniele Palmas <dnlplm@gmail.com>
 Acked-by: Bjørn Mork <bjorn@mork.no>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
 index 176046544709..a8448b3d7e3c 100644

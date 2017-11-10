@@ -1,4 +1,4 @@
-From 43a6684519ab0a6c52024b5e25322476cabad893 Mon Sep 17 00:00:00 2001
+From 71e83dad805870a977fd9adbff293eb545367eb8 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 24 Mar 2017 19:36:13 -0700
 Subject: [PATCH] ping: implement proper locking
@@ -21,9 +21,10 @@ Reported-by: Daniel Jiang <danieljiang0415@gmail.com>
 Reported-by: Solar Designer <solar@openwall.com>
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ping.c b/net/ipv4/ping.c
-index 2af6244b83e2..ccfbce13a633 100644
+index 50e1b7cd9c07..b900081a2f84 100644
 --- a/net/ipv4/ping.c
 +++ b/net/ipv4/ping.c
 @@ -156,17 +156,18 @@ int ping_hash(struct sock *sk)

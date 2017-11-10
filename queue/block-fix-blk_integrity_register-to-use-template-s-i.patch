@@ -1,4 +1,4 @@
-From 2859323e35ab5fc42f351fbda23ab544eaa85945 Mon Sep 17 00:00:00 2001
+From d2546789e2c0a1056833478514c0c981324afc86 Mon Sep 17 00:00:00 2001
 From: Mike Snitzer <snitzer@redhat.com>
 Date: Sat, 22 Apr 2017 17:22:09 -0400
 Subject: [PATCH] block: fix blk_integrity_register to use template's
@@ -19,9 +19,10 @@ Reported-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
 Acked-by: Martin K. Petersen <martin.petersen@oracle.com>
 Signed-off-by: Jens Axboe <axboe@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/blk-integrity.c b/block/blk-integrity.c
-index ce43a8214d3e..0f891a9aff4d 100644
+index 319f2e4f4a8b..478f572cb1e7 100644
 --- a/block/blk-integrity.c
 +++ b/block/blk-integrity.c
 @@ -412,7 +412,8 @@ void blk_integrity_register(struct gendisk *disk, struct blk_integrity *template

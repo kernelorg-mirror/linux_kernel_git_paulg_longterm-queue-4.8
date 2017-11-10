@@ -1,4 +1,4 @@
-From 9f327845358d3dd0d8a5a7a5436b0aa5c432e757 Mon Sep 17 00:00:00 2001
+From 473eced0810eacdd09b94d20cb5d591d4254c9c9 Mon Sep 17 00:00:00 2001
 From: Haibo Chen <haibo.chen@nxp.com>
 Date: Wed, 19 Apr 2017 10:53:51 +0800
 Subject: [PATCH] mmc: sdhci-esdhc-imx: increase the pad I/O drive strength for
@@ -22,12 +22,13 @@ Cc: stable@vger.kernel.org # v4.4+
 Acked-by: Dong Aisheng <aisheng.dong@nxp.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-esdhc-imx.c
-index 7123ef96ed18..445fc47dc3e7 100644
+index 99e0b334f9df..70b22fb4654c 100644
 --- a/drivers/mmc/host/sdhci-esdhc-imx.c
 +++ b/drivers/mmc/host/sdhci-esdhc-imx.c
-@@ -830,6 +830,7 @@ static int esdhc_change_pinstate(struct sdhci_host *host,
+@@ -809,6 +809,7 @@ static int esdhc_change_pinstate(struct sdhci_host *host,
  
  	switch (uhs) {
  	case MMC_TIMING_UHS_SDR50:

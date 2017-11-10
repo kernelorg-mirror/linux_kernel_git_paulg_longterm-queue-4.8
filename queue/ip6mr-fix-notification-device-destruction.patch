@@ -1,4 +1,4 @@
-From 723b929ca0f79c0796f160c2eeda4597ee98d2b8 Mon Sep 17 00:00:00 2001
+From 6b8f3e3e7152ee7c1cde6870f75c44322479e8db Mon Sep 17 00:00:00 2001
 From: Nikolay Aleksandrov <nikolay@cumulusnetworks.com>
 Date: Fri, 21 Apr 2017 20:42:16 +0300
 Subject: [PATCH] ip6mr: fix notification device destruction
@@ -62,9 +62,10 @@ Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: Nikolay Aleksandrov <nikolay@cumulusnetworks.com>
 Tested-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index 6ba6c900ebcf..bf34d0950752 100644
+index 7f4265b1649b..117405dd07a3 100644
 --- a/net/ipv6/ip6mr.c
 +++ b/net/ipv6/ip6mr.c
 @@ -774,7 +774,8 @@ failure:
@@ -115,7 +116,7 @@ index 6ba6c900ebcf..bf34d0950752 100644
  	}
  	unregister_netdevice_many(&list);
  
-@@ -1707,7 +1706,7 @@ int ip6_mroute_setsockopt(struct sock *sk, int optname, char __user *optval, uns
+@@ -1706,7 +1705,7 @@ int ip6_mroute_setsockopt(struct sock *sk, int optname, char __user *optval, uns
  		if (copy_from_user(&mifi, optval, sizeof(mifi_t)))
  			return -EFAULT;
  		rtnl_lock();

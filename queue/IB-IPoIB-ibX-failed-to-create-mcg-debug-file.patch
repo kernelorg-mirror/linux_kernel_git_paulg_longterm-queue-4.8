@@ -1,4 +1,4 @@
-From 771a52584096c45e4565e8aabb596eece9d73d61 Mon Sep 17 00:00:00 2001
+From 883f3767b84fac3bd33d25e84b7dd97e287e0adc Mon Sep 17 00:00:00 2001
 From: Shamir Rabinovitch <shamir.rabinovitch@oracle.com>
 Date: Wed, 29 Mar 2017 06:21:59 -0400
 Subject: [PATCH] IB/IPoIB: ibX: failed to create mcg debug file
@@ -18,6 +18,7 @@ Signed-off-by: Vijay Kumar <vijay.ac.kumar@oracle.com>
 Signed-off-by: Shamir Rabinovitch <shamir.rabinovitch@oracle.com>
 Reviewed-by: Mark Bloch <markb@mellanox.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/ipoib/ipoib_fs.c b/drivers/infiniband/ulp/ipoib/ipoib_fs.c
 index 6bd5740e2691..09396bd7b02d 100644
@@ -36,7 +37,7 @@ index 6bd5740e2691..09396bd7b02d 100644
  
  int ipoib_register_debugfs(void)
 diff --git a/drivers/infiniband/ulp/ipoib/ipoib_main.c b/drivers/infiniband/ulp/ipoib/ipoib_main.c
-index d1d3fb7a6127..b319cc26c9a7 100644
+index 8ca4df70c418..26d382696865 100644
 --- a/drivers/infiniband/ulp/ipoib/ipoib_main.c
 +++ b/drivers/infiniband/ulp/ipoib/ipoib_main.c
 @@ -108,6 +108,33 @@ static struct ib_client ipoib_client = {
@@ -73,7 +74,7 @@ index d1d3fb7a6127..b319cc26c9a7 100644
  int ipoib_open(struct net_device *dev)
  {
  	struct ipoib_dev_priv *priv = netdev_priv(dev);
-@@ -1674,8 +1701,6 @@ void ipoib_dev_cleanup(struct net_device *dev)
+@@ -1651,8 +1678,6 @@ void ipoib_dev_cleanup(struct net_device *dev)
  
  	ASSERT_RTNL();
  
@@ -82,7 +83,7 @@ index d1d3fb7a6127..b319cc26c9a7 100644
  	/* Delete any child interfaces first */
  	list_for_each_entry_safe(cpriv, tcpriv, &priv->child_intfs, list) {
  		/* Stop GC on child */
-@@ -2090,8 +2115,6 @@ static struct net_device *ipoib_add_port(const char *format,
+@@ -2070,8 +2095,6 @@ static struct net_device *ipoib_add_port(const char *format,
  		goto register_failed;
  	}
  
@@ -91,7 +92,7 @@ index d1d3fb7a6127..b319cc26c9a7 100644
  	if (ipoib_cm_add_mode_attr(priv->dev))
  		goto sysfs_failed;
  	if (ipoib_add_pkey_attr(priv->dev))
-@@ -2106,7 +2129,6 @@ static struct net_device *ipoib_add_port(const char *format,
+@@ -2086,7 +2109,6 @@ static struct net_device *ipoib_add_port(const char *format,
  	return priv->dev;
  
  sysfs_failed:
@@ -99,7 +100,7 @@ index d1d3fb7a6127..b319cc26c9a7 100644
  	unregister_netdev(priv->dev);
  
  register_failed:
-@@ -2191,6 +2213,12 @@ static void ipoib_remove_one(struct ib_device *device, void *client_data)
+@@ -2171,6 +2193,12 @@ static void ipoib_remove_one(struct ib_device *device, void *client_data)
  	kfree(dev_list);
  }
  
@@ -112,7 +113,7 @@ index d1d3fb7a6127..b319cc26c9a7 100644
  static int __init ipoib_init_module(void)
  {
  	int ret;
-@@ -2243,6 +2271,9 @@ static int __init ipoib_init_module(void)
+@@ -2222,6 +2250,9 @@ static int __init ipoib_init_module(void)
  	if (ret)
  		goto err_client;
  
@@ -122,7 +123,7 @@ index d1d3fb7a6127..b319cc26c9a7 100644
  	return 0;
  
  err_client:
-@@ -2260,6 +2291,9 @@ err_fs:
+@@ -2239,6 +2270,9 @@ err_fs:
  
  static void __exit ipoib_cleanup_module(void)
  {
@@ -133,10 +134,10 @@ index d1d3fb7a6127..b319cc26c9a7 100644
  	ib_unregister_client(&ipoib_client);
  	ib_sa_unregister_client(&ipoib_sa_client);
 diff --git a/drivers/infiniband/ulp/ipoib/ipoib_vlan.c b/drivers/infiniband/ulp/ipoib/ipoib_vlan.c
-index 3e10e3dac2e7..e543bc745f34 100644
+index a2f9f29c6ab5..57eadd2b7a71 100644
 --- a/drivers/infiniband/ulp/ipoib/ipoib_vlan.c
 +++ b/drivers/infiniband/ulp/ipoib/ipoib_vlan.c
-@@ -86,8 +86,6 @@ int __ipoib_vlan_add(struct ipoib_dev_priv *ppriv, struct ipoib_dev_priv *priv,
+@@ -87,8 +87,6 @@ int __ipoib_vlan_add(struct ipoib_dev_priv *ppriv, struct ipoib_dev_priv *priv,
  		goto register_failed;
  	}
  
@@ -145,7 +146,7 @@ index 3e10e3dac2e7..e543bc745f34 100644
  	/* RTNL childs don't need proprietary sysfs entries */
  	if (type == IPOIB_LEGACY_CHILD) {
  		if (ipoib_cm_add_mode_attr(priv->dev))
-@@ -108,7 +106,6 @@ int __ipoib_vlan_add(struct ipoib_dev_priv *ppriv, struct ipoib_dev_priv *priv,
+@@ -109,7 +107,6 @@ int __ipoib_vlan_add(struct ipoib_dev_priv *ppriv, struct ipoib_dev_priv *priv,
  
  sysfs_failed:
  	result = -ENOMEM;

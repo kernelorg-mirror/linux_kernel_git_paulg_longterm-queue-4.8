@@ -1,4 +1,4 @@
-From adfae8a5d833fa2b46577a8081f350e408851f5b Mon Sep 17 00:00:00 2001
+From 0de9db17c576c6393ed5af5e0181c8afc4373318 Mon Sep 17 00:00:00 2001
 From: bob picco <bob.picco@oracle.com>
 Date: Fri, 10 Mar 2017 14:31:19 -0500
 Subject: [PATCH] sparc64: kern_addr_valid regression
@@ -17,12 +17,13 @@ v3.18-rc1~87^2~4
 
 Signed-off-by: Bob Picco <bob.picco@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/sparc/mm/init_64.c b/arch/sparc/mm/init_64.c
-index 3328043e990c..0cda653ae007 100644
+index 05c770825386..fdcbc0022a0c 100644
 --- a/arch/sparc/mm/init_64.c
 +++ b/arch/sparc/mm/init_64.c
-@@ -1567,7 +1567,7 @@ bool kern_addr_valid(unsigned long addr)
+@@ -1495,7 +1495,7 @@ bool kern_addr_valid(unsigned long addr)
  	if ((long)addr < 0L) {
  		unsigned long pa = __pa(addr);
  

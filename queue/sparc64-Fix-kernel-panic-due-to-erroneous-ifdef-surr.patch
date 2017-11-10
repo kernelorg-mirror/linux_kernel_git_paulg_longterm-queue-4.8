@@ -1,4 +1,4 @@
-From 9ae34dbd8afd790cb5f52467e4f816434379eafa Mon Sep 17 00:00:00 2001
+From 30efc336189630505b06cc636f79656c66459b1e Mon Sep 17 00:00:00 2001
 From: Tom Hromatka <tom.hromatka@oracle.com>
 Date: Fri, 31 Mar 2017 16:31:42 -0600
 Subject: [PATCH] sparc64: Fix kernel panic due to erroneous #ifdef surrounding
@@ -55,12 +55,13 @@ Call Trace:
 
 Signed-off-by: Tom Hromatka <tom.hromatka@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/sparc/include/asm/pgtable_64.h b/arch/sparc/include/asm/pgtable_64.h
-index 8a598528ec1f..6fbd931f0570 100644
+index 1fb317fbc0b3..b6802b978140 100644
 --- a/arch/sparc/include/asm/pgtable_64.h
 +++ b/arch/sparc/include/asm/pgtable_64.h
-@@ -679,26 +679,27 @@ static inline unsigned long pmd_pfn(pmd_t pmd)
+@@ -673,26 +673,27 @@ static inline unsigned long pmd_pfn(pmd_t pmd)
  	return pte_pfn(pte);
  }
  

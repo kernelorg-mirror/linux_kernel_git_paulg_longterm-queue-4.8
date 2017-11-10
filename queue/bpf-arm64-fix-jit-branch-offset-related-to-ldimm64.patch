@@ -1,4 +1,4 @@
-From ddc665a4bb4b728b4e6ecec8db1b64efa9184b9c Mon Sep 17 00:00:00 2001
+From 21f61ec25d40cfc082895d2d23c2ee3de4ab0214 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Tue, 2 May 2017 20:34:54 +0200
 Subject: [PATCH] bpf, arm64: fix jit branch offset related to ldimm64
@@ -58,12 +58,13 @@ Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Alexei Starovoitov <ast@kernel.org>
 Cc: Xi Wang <xi.wang@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
-index 4f2b35130f3c..d68abde52740 100644
+index b2fc97a2c56c..9c4b57a7b265 100644
 --- a/arch/arm64/net/bpf_jit_comp.c
 +++ b/arch/arm64/net/bpf_jit_comp.c
-@@ -776,14 +776,14 @@ static int build_body(struct jit_ctx *ctx)
+@@ -779,14 +779,14 @@ static int build_body(struct jit_ctx *ctx)
  		int ret;
  
  		ret = build_insn(insn, ctx);
@@ -83,10 +84,10 @@ index 4f2b35130f3c..d68abde52740 100644
  			return ret;
  	}
 diff --git a/lib/test_bpf.c b/lib/test_bpf.c
-index 3a7730ca81be..a0f66280ea50 100644
+index 93f45011a59d..23a54eaeafe0 100644
 --- a/lib/test_bpf.c
 +++ b/lib/test_bpf.c
-@@ -4761,6 +4761,51 @@ static struct bpf_test tests[] = {
+@@ -4656,6 +4656,51 @@ static struct bpf_test tests[] = {
  		{ },
  		{ { 0, 1 } },
  	},

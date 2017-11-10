@@ -1,4 +1,4 @@
-From f355c1bfd8431323cb5a0022eabff2c88d1f73cc Mon Sep 17 00:00:00 2001
+From ebb6c77495e7000f49285f95a9cb51e260c8813e Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Wed, 12 Apr 2017 19:24:35 -0400
 Subject: [PATCH] net-timestamp: avoid use-after-free in ip_recv_error
@@ -32,6 +32,7 @@ Fixes: 829ae9d61165 ("net-timestamp: allow reading recv cmsg on errqueue with or
 Reported-by: Andrey Konovalov <andreyknvl@google.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
 index b9953905f446..3d7b494fe934 100644

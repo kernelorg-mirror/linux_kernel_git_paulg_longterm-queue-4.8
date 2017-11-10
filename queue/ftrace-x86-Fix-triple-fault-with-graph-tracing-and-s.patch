@@ -1,4 +1,4 @@
-From 34a477e5297cbaa6ecc6e17c042a866e1cbe80d6 Mon Sep 17 00:00:00 2001
+From 321c27d967dbe0cfca5075cf9a0153b4d00c1c07 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Thu, 13 Apr 2017 17:53:55 -0500
 Subject: [PATCH] ftrace/x86: Fix triple fault with graph tracing and
@@ -53,12 +53,13 @@ Cc: stable@kernel.org
 Cc: Len Brown <lenb@kernel.org>
 Link: http://lkml.kernel.org/r/5c1272269a580660703ed2eccf44308e790c7a98.1492123841.git.jpoimboe@redhat.com
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/ftrace.c b/arch/x86/kernel/ftrace.c
-index cbd73eb42170..0e5ceac3597d 100644
+index d036cfb4495d..3334696c5d29 100644
 --- a/arch/x86/kernel/ftrace.c
 +++ b/arch/x86/kernel/ftrace.c
-@@ -989,6 +989,18 @@ void prepare_ftrace_return(unsigned long self_addr, unsigned long *parent,
+@@ -983,6 +983,18 @@ void prepare_ftrace_return(unsigned long self_addr, unsigned long *parent,
  	unsigned long return_hooker = (unsigned long)
  				&return_to_handler;
  

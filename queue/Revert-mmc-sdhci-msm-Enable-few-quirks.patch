@@ -1,4 +1,4 @@
-From cb669fc6c5eae4c0ea5aeefe4c365902686ea833 Mon Sep 17 00:00:00 2001
+From e47016a1f3fc1c0bacba99153e76eb56d217bfba Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Thu, 27 Apr 2017 12:37:20 +0200
 Subject: [PATCH] Revert "mmc: sdhci-msm: Enable few quirks"

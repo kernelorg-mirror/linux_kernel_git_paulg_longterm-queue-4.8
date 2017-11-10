@@ -1,4 +1,4 @@
-From bcc5364bdcfe131e6379363f089e7b4108d35b70 Mon Sep 17 00:00:00 2001
+From a13a66bc16e11f6d555222bf647d7edd7b6e1e13 Mon Sep 17 00:00:00 2001
 From: Andrey Konovalov <andreyknvl@google.com>
 Date: Wed, 29 Mar 2017 16:11:22 +0200
 Subject: [PATCH] net/packet: fix overflow in check for tp_reserve
@@ -12,12 +12,13 @@ Fix by checking that tp_reserve <= INT_MAX on assign.
 Signed-off-by: Andrey Konovalov <andreyknvl@google.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 3ac286ebb2f4..8489beff5c25 100644
+index 9b8c04498e7d..5b40f1544f25 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -3665,6 +3665,8 @@ packet_setsockopt(struct socket *sock, int level, int optname, char __user *optv
+@@ -3688,6 +3688,8 @@ packet_setsockopt(struct socket *sock, int level, int optname, char __user *optv
  			return -EBUSY;
  		if (copy_from_user(&val, optval, sizeof(val)))
  			return -EFAULT;

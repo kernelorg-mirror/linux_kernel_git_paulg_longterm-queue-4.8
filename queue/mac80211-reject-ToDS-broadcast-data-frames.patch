@@ -1,4 +1,4 @@
-From 3018e947d7fd536d57e2b550c33e456d921fff8c Mon Sep 17 00:00:00 2001
+From 3b0578445d24fffe28020a7d4bf634cfddee69cf Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Thu, 20 Apr 2017 21:32:16 +0200
 Subject: [PATCH] mac80211: reject ToDS broadcast data frames
@@ -26,12 +26,13 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Dave, I didn't want to send you a new pull request for a single
 commit yet again - can you apply this one patch as is?
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index 4b12c70c85f0..4d7543d1a62c 100644
+index 165bde06f58a..3abe019f5904 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -3639,6 +3639,27 @@ static bool ieee80211_accept_frame(struct ieee80211_rx_data *rx)
+@@ -3531,6 +3531,27 @@ static bool ieee80211_accept_frame(struct ieee80211_rx_data *rx)
  			    !ether_addr_equal(bssid, hdr->addr1))
  				return false;
  		}

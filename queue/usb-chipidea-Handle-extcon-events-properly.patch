@@ -1,4 +1,4 @@
-From a89b94b53371bbfa582787c2fa3378000ea4263d Mon Sep 17 00:00:00 2001
+From b6cf49482454a6fd22603fb2b5a2f5436bba13df Mon Sep 17 00:00:00 2001
 From: Stephen Boyd <stephen.boyd@linaro.org>
 Date: Wed, 28 Dec 2016 14:56:51 -0800
 Subject: [PATCH] usb: chipidea: Handle extcon events properly
@@ -20,6 +20,7 @@ Cc: "Ivan T. Ivanov" <iivanov.xz@gmail.com>
 Fixes: 3ecb3e09b042 ("usb: chipidea: Use extcon framework for VBUS and ID detect")
 Signed-off-by: Stephen Boyd <stephen.boyd@linaro.org>
 Signed-off-by: Peter Chen <peter.chen@nxp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/chipidea/otg.c b/drivers/usb/chipidea/otg.c
 index a829607c3e4d..0cf149edddd8 100644

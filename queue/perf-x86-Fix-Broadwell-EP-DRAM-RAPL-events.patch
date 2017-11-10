@@ -1,4 +1,4 @@
-From 33b88e708e7dfa58dc896da2a98f5719d2eb315c Mon Sep 17 00:00:00 2001
+From aaaf9e589f6f0abe0f423d2c56d9bff95dbe4764 Mon Sep 17 00:00:00 2001
 From: Vince Weaver <vincent.weaver@maine.edu>
 Date: Tue, 2 May 2017 14:08:50 -0400
 Subject: [PATCH] perf/x86: Fix Broadwell-EP DRAM RAPL events
@@ -27,12 +27,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: linux-kernel@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/rapl.c b/arch/x86/events/intel/rapl.c
-index 9d05c7e67f60..a45e2114a846 100644
+index 28865938aadf..66f139b4943c 100644
 --- a/arch/x86/events/intel/rapl.c
 +++ b/arch/x86/events/intel/rapl.c
-@@ -761,7 +761,7 @@ static const struct x86_cpu_id rapl_cpu_match[] __initconst = {
+@@ -757,7 +757,7 @@ static const struct x86_cpu_id rapl_cpu_match[] __initconst = {
  
  	X86_RAPL_MODEL_MATCH(INTEL_FAM6_BROADWELL_CORE,   hsw_rapl_init),
  	X86_RAPL_MODEL_MATCH(INTEL_FAM6_BROADWELL_GT3E,   hsw_rapl_init),

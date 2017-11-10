@@ -1,4 +1,4 @@
-From 62a6cfddcc0a5313e7da3e8311ba16226fe0ac10 Mon Sep 17 00:00:00 2001
+From debd8678163b89ddd483aff2ed5b8ad49d8204ec Mon Sep 17 00:00:00 2001
 From: Sachin Prabhu <sprabhu@redhat.com>
 Date: Sun, 16 Apr 2017 20:37:24 +0100
 Subject: [PATCH] cifs: Do not send echoes before Negotiate is complete
@@ -30,9 +30,10 @@ Tested-by: Jonathan Liu <net147@gmail.com>
 Acked-by: Pavel Shilovsky <pshilov@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
 Signed-off-by: Steve French <smfrench@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb1ops.c b/fs/cifs/smb1ops.c
-index cc93ba4da9b5..27bc360c7ffd 100644
+index fc537c29044e..87b87e091e8e 100644
 --- a/fs/cifs/smb1ops.c
 +++ b/fs/cifs/smb1ops.c
 @@ -1015,6 +1015,15 @@ cifs_dir_needs_close(struct cifsFileInfo *cfile)

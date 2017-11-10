@@ -1,4 +1,4 @@
-From 704de489e0e3640a2ee2d0daf173e9f7375582ba Mon Sep 17 00:00:00 2001
+From f011a335786331a97f238408b211c8d8f5f93205 Mon Sep 17 00:00:00 2001
 From: Thorsten Leemhuis <linux@leemhuis.info>
 Date: Tue, 18 Apr 2017 11:14:28 -0700
 Subject: [PATCH] Input: elantech - add Fujitsu Lifebook E547 to force
@@ -17,9 +17,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Thorsten Leemhuis <linux@leemhuis.info>
 Reviewed-by: Ulrik De Bie <ulrik.debie-os@e2big.org>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/elantech.c b/drivers/input/mouse/elantech.c
-index efc8ec342351..e73d968023f7 100644
+index ff8c10749e57..7b342687e1c3 100644
 --- a/drivers/input/mouse/elantech.c
 +++ b/drivers/input/mouse/elantech.c
 @@ -1118,6 +1118,7 @@ static int elantech_get_resolution_v4(struct psmouse *psmouse,
