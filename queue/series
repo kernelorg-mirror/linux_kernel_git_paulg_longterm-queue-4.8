@@ -35,7 +35,6 @@ dp83640-don-t-recieve-time-stamps-twice.patch
 net-ipv6-RTF_PCPU-should-not-be-settable-from-usersp.patch
 netpoll-Check-for-skb-queue_mapping.patch
 ip6mr-fix-notification-device-destruction.patch
-net-mlx5-Fix-driver-load-bad-flow-when-having-fw-ini.patch
 net-mlx5e-Fix-small-packet-threshold.patch
 net-mlx5e-Fix-ETHTOOL_GRXCLSRLALL-handling.patch
 macvlan-Fix-device-ref-leak-when-purging-bc_queue.patch
