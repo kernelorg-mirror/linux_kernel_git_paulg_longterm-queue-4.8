@@ -140,7 +140,6 @@ wlcore-Pass-win_size-taken-from-ieee80211_sta-to-FW.patch
 wlcore-Add-RX_BA_WIN_SIZE_CHANGE_EVENT-event.patch
 drm-ttm-fix-use-after-free-races-in-vm-fault-handlin.patch
 block-get-rid-of-blk_integrity_revalidate.patch
-xen-adjust-early-dom0-p2m-handling-to-xen-hypervisor.patch
 target-Fix-compare_and_write_callback-handling-for-n.patch
 target-fileio-Fix-zero-length-READ-and-WRITE-handlin.patch
 iscsi-target-Set-session_fall_back_to_erl0-when-forc.patch
