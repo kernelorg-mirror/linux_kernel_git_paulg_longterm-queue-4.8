@@ -1,4 +1,4 @@
-From 23a601248958fa4142d49294352fe8d1fdf3e509 Mon Sep 17 00:00:00 2001
+From 2d4fae89501a62154dbb368b26dfd18a9541bdd2 Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bart.vanassche@sandisk.com>
 Date: Thu, 27 Apr 2017 10:11:19 -0700
 Subject: [PATCH] dm rq: check blk_mq_register_dev() return value in
@@ -16,15 +16,15 @@ Cc: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
 
 diff --git a/drivers/md/dm-rq.c b/drivers/md/dm-rq.c
-index 90756a56c4d3..a6e8da9da7a4 100644
+index 843f898e6231..f8e03da6858d 100644
 --- a/drivers/md/dm-rq.c
 +++ b/drivers/md/dm-rq.c
-@@ -809,10 +809,14 @@ int dm_mq_init_request_queue(struct mapped_device *md, struct dm_table *t)
+@@ -977,10 +977,14 @@ int dm_mq_init_request_queue(struct mapped_device *md, struct dm_table *t)
  	dm_init_md_queue(md);
  
  	/* backfill 'mq' sysfs registration normally done in blk_register_queue */
--	blk_mq_register_dev(disk_to_dev(md->disk), q);
-+	err = blk_mq_register_dev(disk_to_dev(md->disk), q);
+-	blk_mq_register_disk(md->disk);
++	err = blk_mq_register_disk(md->disk);
 +	if (err)
 +		goto out_cleanup_queue;
  
