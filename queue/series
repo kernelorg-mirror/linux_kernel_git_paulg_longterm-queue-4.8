@@ -135,8 +135,6 @@ bnxt_en-allocate-enough-space-for-ntp_fltr_bmap.patch
 bpf-don-t-let-ldimm64-leak-map-addresses-on-unprivil.patch
 net-mdio-mux-bcm-iproc-call-mdiobus_free-in-error-pa.patch
 f2fs-sanity-check-segment-count.patch
-wlcore-Pass-win_size-taken-from-ieee80211_sta-to-FW.patch
-wlcore-Add-RX_BA_WIN_SIZE_CHANGE_EVENT-event.patch
 drm-ttm-fix-use-after-free-races-in-vm-fault-handlin.patch
 block-get-rid-of-blk_integrity_revalidate.patch
 target-Fix-compare_and_write_callback-handling-for-n.patch
