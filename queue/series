@@ -123,7 +123,6 @@ ALSA-hda-Fix-deadlock-of-controller-device-lock-at-u.patch
 sparc64-fix-fault-handling-in-NGbzero.S-and-GENbzero.patch
 macsec-dynamically-allocate-space-for-sglist.patch
 tcp-do-not-underestimate-skb-truesize-in-tcp_trim_he.patch
-bpf-enhance-verifier-to-understand-stack-pointer-ari.patch
 bpf-arm64-fix-jit-branch-offset-related-to-ldimm64.patch
 tcp-fix-wraparound-issue-in-tcp_lp.patch
 net-ipv6-Do-not-duplicate-DAD-on-link-up.patch
