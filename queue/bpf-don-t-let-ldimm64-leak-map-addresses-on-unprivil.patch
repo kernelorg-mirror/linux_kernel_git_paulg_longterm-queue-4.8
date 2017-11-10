@@ -1,4 +1,4 @@
-From 0d0e57697f162da4aa218b5feafe614fb666db07 Mon Sep 17 00:00:00 2001
+From 51688b2aef5cd41778ca529a7a13178fd8742b6c Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Mon, 8 May 2017 00:04:09 +0200
 Subject: [PATCH] bpf: don't let ldimm64 leak map addresses on unprivileged
@@ -27,10 +27,10 @@ Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index c2ff608c1984..c5b56c92f8e2 100644
+index daea765d72e6..b49adc52a048 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -298,7 +298,8 @@ static const char *const bpf_jmp_string[16] = {
+@@ -328,7 +328,8 @@ static const char *const bpf_jmp_string[16] = {
  	[BPF_EXIT >> 4] = "exit",
  };
  
@@ -40,7 +40,7 @@ index c2ff608c1984..c5b56c92f8e2 100644
  {
  	u8 class = BPF_CLASS(insn->code);
  
-@@ -362,9 +363,19 @@ static void print_bpf_insn(struct bpf_insn *insn)
+@@ -392,9 +393,19 @@ static void print_bpf_insn(struct bpf_insn *insn)
  				insn->code,
  				bpf_ldst_string[BPF_SIZE(insn->code) >> 3],
  				insn->src_reg, insn->imm);
@@ -63,7 +63,7 @@ index c2ff608c1984..c5b56c92f8e2 100644
  		} else {
  			verbose("BUG_ld_%02x\n", insn->code);
  			return;
-@@ -2853,7 +2864,7 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -2273,7 +2284,7 @@ static int do_check(struct verifier_env *env)
  
  		if (log_level) {
  			verbose("%d: ", insn_idx);
@@ -71,7 +71,7 @@ index c2ff608c1984..c5b56c92f8e2 100644
 +			print_bpf_insn(env, insn);
  		}
  
- 		err = ext_analyzer_insn_hook(env, insn_idx, prev_insn_idx);
+ 		if (class == BPF_ALU || class == BPF_ALU64) {
 -- 
 2.12.0
 
