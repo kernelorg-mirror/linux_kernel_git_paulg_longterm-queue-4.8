@@ -202,3 +202,4 @@ libnvdimm-region-fix-flush-hint-detection-crash.patch
 libnvdimm-pmem-fix-a-NULL-pointer-BUG-in-nd_pmem_not.patch
 libnvdimm-pfn-fix-npfns-vs-section-alignment.patch
 pstore-Shut-down-worker-when-unregistering.patch
+Linux-4.8.26.patch
