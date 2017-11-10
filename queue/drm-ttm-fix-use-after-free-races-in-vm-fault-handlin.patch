@@ -1,4 +1,4 @@
-From 3089c1df10e2931b1d72d2ffa7d86431084c86b3 Mon Sep 17 00:00:00 2001
+From e962f49e63b18cd1f94985c3833e8ae1b3b07ffd Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Nicolai=20H=C3=A4hnle?= <nicolai.haehnle@amd.com>
 Date: Sat, 18 Feb 2017 22:59:56 +0100
 Subject: [PATCH] drm/ttm: fix use-after-free races in vm fault handling
@@ -22,7 +22,7 @@ Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 
 diff --git a/drivers/gpu/drm/ttm/ttm_bo_vm.c b/drivers/gpu/drm/ttm/ttm_bo_vm.c
-index 68ef993ab431..88169141bef5 100644
+index a6ed9d5e5167..750733a8cce2 100644
 --- a/drivers/gpu/drm/ttm/ttm_bo_vm.c
 +++ b/drivers/gpu/drm/ttm/ttm_bo_vm.c
 @@ -66,8 +66,11 @@ static int ttm_bo_vm_fault_idle(struct ttm_buffer_object *bo,
@@ -31,7 +31,7 @@ index 68ef993ab431..88169141bef5 100644
  
 +		ttm_bo_reference(bo);
  		up_read(&vma->vm_mm->mmap_sem);
- 		(void) dma_fence_wait(bo->moving, true);
+ 		(void) fence_wait(bo->moving, true);
 +		ttm_bo_unreserve(bo);
 +		ttm_bo_unref(&bo);
  		goto out_unlock;
