@@ -158,7 +158,6 @@ um-Fix-PTRACE_POKEUSER-on-x86_64.patch
 perf-x86-Fix-Broadwell-EP-DRAM-RAPL-events.patch
 KVM-x86-fix-user-triggerable-warning-in-kvm_apic_acc.patch
 KVM-arm-arm64-fix-races-in-kvm_psci_vcpu_on.patch
-arm64-KVM-Fix-decoding-of-Rt-Rt2-when-trapping-AArch.patch
 block-fix-blk_integrity_register-to-use-template-s-i.patch
 crypto-algif_aead-Require-setkey-before-accept-2.patch
 dm-era-save-spacemap-metadata-root-after-the-pre-com.patch
