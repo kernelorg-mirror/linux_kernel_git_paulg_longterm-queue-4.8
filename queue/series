@@ -1,0 +1,62 @@
+# v4.9-rc1~163^2~21
+locking-static_keys-Provide-DECLARE-and-well-as-DEFI.patch
+# v4.9-rc1~163^2~20
+x86-mce-Add-PCI-quirks-to-identify-Xeons-with-machin.patch
+# v4.9-rc1~163^2~19
+x86-mce-Improve-memcpy_mcsafe.patch
+# v4.9-rc1~163^2~18
+x86-mce-Drop-X86_FEATURE_MCE_RECOVERY-and-the-relate.patch
+# v4.9-rc1~160^2~73
+x86-entry-Remove-duplicated-comment.patch
+# v4.9-rc1~160^2~61
+fork-Add-generic-vmalloced-stack-support.patch
+# v4.9-rc1~160^2~59
+x86-mm-64-Enable-vmapped-stacks-CONFIG_HAVE_ARCH_VMA.patch
+# v4.9-rc1~160^2~50
+sched-x86-32-kgdb-Don-t-use-thread.ip-in-sleeping_th.patch
+# v4.9-rc1~160^2~48
+sched-x86-Add-struct-inactive_task_frame-to-better-d.patch
+# v4.9-rc1~160^2~47
+sched-x86-Rewrite-the-switch_to-code.patch
+# v4.9-rc1~160^2~46
+sched-x86-Pass-kernel-thread-parameters-in-struct-fo.patch
+# v4.9-rc1~160^2~33
+x86-entry-64-Clean-up-and-document-espfix64-stack-se.patch
+# v4.9-rc1~160^2~27
+# Merge branch 'linus' into x86/asm, to pick up recent fixes
+# v4.9-rc1~160^2~26
+x86-asm-Move-the-thread_info-status-field-to-thread_.patch
+# v4.9-rc1~160^2~25
+x86-entry-Get-rid-of-pt_regs_to_thread_info.patch
+# v4.9-rc1~160^2~24
+um-Stop-conflating-task_struct-stack-with-thread_inf.patch
+# v4.9-rc1~160^2~23
+sched-core-Allow-putting-thread_info-into-task_struc.patch
+# v4.9-rc1~160^2~22
+x86-Move-thread_info-into-task_struct.patch
+# v4.9-rc1~160^2~20
+x86-entry-64-Fix-a-minor-comment-rebase-error.patch
+# v4.9-rc1~160^2~19
+sched-core-Add-try_get_task_stack-and-put_task_stack.patch
+# v4.9-rc1~160^2~14
+sched-core-Free-the-stack-early-if-CONFIG_THREAD_INF.patch
+# v4.9-rc1~160^2~13
+fork-Optimize-task-creation-by-caching-two-thread-st.patch
+# v4.9-rc1~160^2~2
+thread_info-Use-unsigned-long-for-flags.patch
+# v4.9-rc1~160^2
+x86-asm-Get-rid-of-__read_cr4_safe.patch
+# v4.9-rc1~89^2~3
+x86-entry-spell-EBX-register-correctly-in-documentat.patch
+# v4.9-rc1~11^2~20
+EXPORT_SYMBOL-for-asm.patch
+# v4.9-rc1~11^2~19
+x86-move-exports-to-actual-definitions.patch
+
+# v4.9-rc2~7^2~4
+x86-cpufeature-Add-AVX512_4VNNIW-and-AVX512_4FMAPS-f.patch
+# v4.9-rc2~7^2~1
+sched-core-x86-Make-struct-thread_info-arch-specific.patch
+
+# v4.10-rc1~64^2
+x86-kbuild-enable-modversions-for-symbols-exported-f.patch

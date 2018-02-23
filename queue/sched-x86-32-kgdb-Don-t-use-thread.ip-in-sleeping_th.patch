@@ -1,0 +1,56 @@
+From 4e047aa7f267c3449b6d323510d35864829aca70 Mon Sep 17 00:00:00 2001
+From: Brian Gerst <brgerst@gmail.com>
+Date: Sat, 13 Aug 2016 12:38:16 -0400
+Subject: [PATCH] sched/x86/32, kgdb: Don't use thread.ip in
+ sleeping_thread_to_gdb_regs()
+
+commit 4e047aa7f267c3449b6d323510d35864829aca70 upstream.
+
+Match 64-bit and set gdb_regs[GDB_PC] to zero.  thread.ip is always the
+same point in the scheduler (except for newly forked processes), and will
+be removed in a future patch.
+
+Signed-off-by: Brian Gerst <brgerst@gmail.com>
+Reviewed-by: Josh Poimboeuf <jpoimboe@redhat.com>
+Cc: Andy Lutomirski <luto@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Denys Vlasenko <dvlasenk@redhat.com>
+Cc: H. Peter Anvin <hpa@zytor.com>
+Cc: Jason Wessel <jason.wessel@windriver.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Thomas Gleixner <tglx@linutronix.de>
+Link: http://lkml.kernel.org/r/1471106302-10159-2-git-send-email-brgerst@gmail.com
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+
+diff --git a/arch/x86/kernel/kgdb.c b/arch/x86/kernel/kgdb.c
+index 04cde527d728..fe649a5f509f 100644
+--- a/arch/x86/kernel/kgdb.c
++++ b/arch/x86/kernel/kgdb.c
+@@ -172,7 +172,6 @@ void sleeping_thread_to_gdb_regs(unsigned long *gdb_regs, struct task_struct *p)
+ 	gdb_regs[GDB_ES]	= __KERNEL_DS;
+ 	gdb_regs[GDB_PS]	= 0;
+ 	gdb_regs[GDB_CS]	= __KERNEL_CS;
+-	gdb_regs[GDB_PC]	= p->thread.ip;
+ 	gdb_regs[GDB_SS]	= __KERNEL_DS;
+ 	gdb_regs[GDB_FS]	= 0xFFFF;
+ 	gdb_regs[GDB_GS]	= 0xFFFF;
+@@ -180,7 +179,6 @@ void sleeping_thread_to_gdb_regs(unsigned long *gdb_regs, struct task_struct *p)
+ 	gdb_regs32[GDB_PS]	= *(unsigned long *)(p->thread.sp + 8);
+ 	gdb_regs32[GDB_CS]	= __KERNEL_CS;
+ 	gdb_regs32[GDB_SS]	= __KERNEL_DS;
+-	gdb_regs[GDB_PC]	= 0;
+ 	gdb_regs[GDB_R8]	= 0;
+ 	gdb_regs[GDB_R9]	= 0;
+ 	gdb_regs[GDB_R10]	= 0;
+@@ -190,6 +188,7 @@ void sleeping_thread_to_gdb_regs(unsigned long *gdb_regs, struct task_struct *p)
+ 	gdb_regs[GDB_R14]	= 0;
+ 	gdb_regs[GDB_R15]	= 0;
+ #endif
++	gdb_regs[GDB_PC]	= 0;
+ 	gdb_regs[GDB_SP]	= p->thread.sp;
+ }
+ 
+-- 
+2.15.0
+
