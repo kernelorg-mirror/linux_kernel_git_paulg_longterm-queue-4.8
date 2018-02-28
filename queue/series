@@ -217,3 +217,7 @@ x86-speculation-fix-typo-ibrs_att-which-should-be-ibrs_all.patch
 
 # from 4.9.82
 kaiser-fix-compile-error-without-vsyscall.patch
+
+###########
+
+Linux-4.8.27.patch
