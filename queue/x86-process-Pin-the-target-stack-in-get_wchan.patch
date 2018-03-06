@@ -1,0 +1,78 @@
+From 57d2b47069f4fb80f0736f9101a5899b361bb18f Mon Sep 17 00:00:00 2001
+From: Andy Lutomirski <luto@kernel.org>
+Date: Thu, 15 Sep 2016 22:45:46 -0700
+Subject: [PATCH] x86/process: Pin the target stack in get_wchan()
+
+commit 74327a3e884a0ff895ba7b51d3488e6a177407b2 upstream.
+
+This will prevent a crash if get_wchan() runs after the task stack
+is freed.
+
+Signed-off-by: Andy Lutomirski <luto@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Brian Gerst <brgerst@gmail.com>
+Cc: Denys Vlasenko <dvlasenk@redhat.com>
+Cc: H. Peter Anvin <hpa@zytor.com>
+Cc: Jann Horn <jann@thejh.net>
+Cc: Josh Poimboeuf <jpoimboe@redhat.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Thomas Gleixner <tglx@linutronix.de>
+Link: http://lkml.kernel.org/r/337aeca8614024aa4d8d9c81053bbf8fcffbe4ad.1474003868.git.luto@kernel.org
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+
+diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
+index 8089f4955bbc..26c7ffa8190c 100644
+--- a/arch/x86/kernel/process.c
++++ b/arch/x86/kernel/process.c
+@@ -520,15 +520,18 @@ unsigned long arch_randomize_brk(struct mm_struct *mm)
+  */
+ unsigned long get_wchan(struct task_struct *p)
+ {
+-	unsigned long start, bottom, top, sp, fp, ip;
++	unsigned long start, bottom, top, sp, fp, ip, ret = 0;
+ 	int count = 0;
+ 
+ 	if (!p || p == current || p->state == TASK_RUNNING)
+ 		return 0;
+ 
++	if (!try_get_task_stack(p))
++		return 0;
++
+ 	start = (unsigned long)task_stack_page(p);
+ 	if (!start)
+-		return 0;
++		goto out;
+ 
+ 	/*
+ 	 * Layout of the stack page:
+@@ -552,16 +555,21 @@ unsigned long get_wchan(struct task_struct *p)
+ 
+ 	sp = READ_ONCE(p->thread.sp);
+ 	if (sp < bottom || sp > top)
+-		return 0;
++		goto out;
+ 
+ 	fp = READ_ONCE_NOCHECK(((struct inactive_task_frame *)sp)->bp);
+ 	do {
+ 		if (fp < bottom || fp > top)
+-			return 0;
++			goto out;
+ 		ip = READ_ONCE_NOCHECK(*(unsigned long *)(fp + sizeof(unsigned long)));
+-		if (!in_sched_functions(ip))
+-			return ip;
++		if (!in_sched_functions(ip)) {
++			ret = ip;
++			goto out;
++		}
+ 		fp = READ_ONCE_NOCHECK(*(unsigned long *)fp);
+ 	} while (count++ < 16 && p->state != TASK_RUNNING);
+-	return 0;
++
++out:
++	put_task_stack(p);
++	return ret;
+ }
+-- 
+2.15.0
+
