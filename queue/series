@@ -1,3 +1,5 @@
+Revert-sched-core-Free-the-stack-early-if-CONFIG_THR.patch
+
 # v4.9-rc1~160^2~60
 dma-api-Teach-the-DMA-from-stack-check-about-vmapped.patch
 # v4.9-rc1~160^2~21
@@ -10,8 +12,6 @@ x86-dumpstack-Pin-the-target-stack-when-dumping-it.patch
 x86-process-Pin-the-target-stack-in-get_wchan.patch
 # v4.9-rc1~160^2~15
 lib-syscall-Pin-the-task-stack-in-collect_syscall.patch
-# v4.9-rc1~160^2~14
-# sched/core: Free the stack early if CONFIG_THREAD_INFO_IN_TASK
 
 # v4.9-rc3~24^2~9
 mm-kmemleak-ensure-that-the-task-stack-is-not-freed-.patch
