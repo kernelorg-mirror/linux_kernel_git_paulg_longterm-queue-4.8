@@ -21,3 +21,5 @@ x86-efi-Prevent-mixed-mode-boot-corruption-with-CONF.patch
 
 # v4.14-rc7~7
 assoc_array-Fix-a-buggy-node-splitting-case.patch
+
+Linux-4.8.28.patch
